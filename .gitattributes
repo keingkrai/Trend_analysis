@@ -1,0 +1,19 @@
+# ขึ้นบรรทัดใหม่ (restructure Phase 8, 2026-11-30)
+# ไฟล์ข้อความใน repo และในเครื่องเป็น LF ทั้งหมด (Windows ใช้ได้ทั้ง VS Code / Python / Notepad) - กันไฟล์ปน LF/CRLF
+# และคำเตือน "LF will be replaced by CRLF" ทุกครั้งที่ commit
+* text=auto eol=lf
+
+# สคริปต์ของ Windows ต้องเป็น CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ไฟล์ไบนารี - ไม่แปลงอะไรเลย
+*.png binary
+*.jpg binary
+*.gz binary
+*.pkl binary
+*.parquet binary
+*.xlsx binary
+*.pdf binary
+*.pptx binary
