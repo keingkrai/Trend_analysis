@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendlab"
+version = "2.0.0"
+description = "Trend Pipeline v2 - beauty trend forecasting, product matching and reports (Thailand)"
+requires-python = ">=3.12"
+# เวอร์ชันที่ทดสอบแล้วอยู่ใน requirements.txt (ติดตั้งด้วย `pip install -r requirements.txt`)
+# ติดตั้งแพ็กเกจแบบแก้โค้ดได้: `pip install -e . --no-deps`
+dependencies = []
+
+# คำสั่ง `trend` (CLI) มาใน Phase 7 - ตอนนี้รันผ่าน `python main.py` / `python -m trendlab.<แพ็กเกจ>.<โมดูล>`
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.csv.gz", "*.j2", "*.css", "*.js", "*.png", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-p no:cacheprovider"

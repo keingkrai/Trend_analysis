@@ -1,11 +1,11 @@
 # แผนปรับโครงสร้าง repo (เริ่ม 2026-11-30)
 
 branch `restructure` · จุดย้อนกลับ = tag `pre-restructure`
-กติกา: ทุก Phase ต้องผ่านเทสต์ครบ (ฐาน = 943 passed, 1 skipped + `test_main_modes.py` 20 ตัว) ก่อนไปต่อ, 1 Phase = 1+ commit
+กติกา: ทุก Phase ต้องผ่านเทสต์ครบ (ฐาน = 963 passed, 1 skipped ; `python -m pytest -q`) ก่อนไปต่อ, 1 Phase = 1+ commit
 
 ## การตัดสินใจของเจ้าของงาน (2026-11-30)
 
-1. โค้ดสายเดิม (Paper / Social / News / ⑩ / แค็ตตาล็อก Boots-Sasa-Eve) → **เก็บไว้** ใน `legacy/` ไม่ลบ
+1. โค้ดสายเดิม (Paper / Social / News / ⑩ / แค็ตตาล็อก Boots-Sasa-Eve) → **เก็บไว้** ใน `src/trendlab/legacy/` ไม่ลบ
 2. ไฟล์ผลลัพธ์ของรอบเก่าใน `output/` → **แปลงเป็นชื่อใหม่** ด้วยสคริปต์ migrate (Phase 5)
 3. ชื่อแพ็กเกจ → `trendlab`
 
@@ -21,8 +21,8 @@ main/
 │  ├─ sources/ ingest, google_trends, lemon8, tiktok, fda, catalogs/
 │  ├─ streams/ thailand/, search/
 │  ├─ concepts/  forecast/  supply/  insight/  export/
-│  └─ reports/ common/, trend/, brand/, market/, focus/, templates/, assets/
-├─ legacy/                 สาย paper / social / news, ⑩, แค็ตตาล็อกที่เลิกใช้
+│  ├─ reports/ (Phase 1 ยังแบน - แตกเป็น common/ trend/ brand/ ใน Phase 6) + market_report/ + focus/
+│  └─ legacy/  สาย paper / social / news, ⑩, แค็ตตาล็อกที่เลิกใช้ (อยู่ในแพ็กเกจให้ import ได้)
 ├─ config/
 ├─ data/      reference/ catalogs/ inbox/ history/
 ├─ output/    runs/<run_id>/  cache/  scratch/
@@ -40,12 +40,12 @@ main/
 | Phase | งาน | สถานะ |
 |---|---|---|
 | 0 | commit งานค้าง + tag + เทสต์ฐาน + smoke test เมนู/โหมด | ✅ 2026-11-30 |
-| 1 | `pyproject.toml` + ย้าย `tool/*` -> `src/trendlab/` (git mv ทีละโดเมน) + เลิก `sys.path.insert` (~150 จุด) | |
+| 1 | `pyproject.toml` + ย้าย `tool/*` -> `src/trendlab/` (git mv) + เลิก `sys.path.insert` (~170 จุด) + `core/paths.py` + ข้อมูล `tool/product` -> `data/product` + legacy เข้า `trendlab/legacy/` เลย (ไม่ย้าย 2 รอบ) | ✅ 2026-11-30 |
 | 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ 54 ชื่อที่เดียว (ชื่อยังเดิม) | |
 | 3 | แตก `common/bootstrap.py` (2,848 บรรทัด) -> `core/*` (bootstrap เหลือ re-export ชั่วคราว) | |
-| 4 | ย้ายข้อมูลออกจาก `tool/product` -> `data/` ; `output/` -> runs / cache / scratch (แคช embedding ต้องตามไปถูกที่) | |
+| 4 | ~~ย้ายข้อมูลออกจาก `tool/product`~~ (ทำแล้วใน Phase 1 -> `data/product/`) ; แยก `data/product` เป็น reference / catalogs ; `output/` -> runs / cache / scratch (แคช embedding ต้องตามไปถูกที่) | |
 | 5 | ชื่อไฟล์ผลลัพธ์ใหม่ + `scripts/migrate_runs.py` แปลงรอบเก่า 31 รอบ | |
-| 6 | ย้ายโค้ดสายเดิมเข้า `legacy/` + งานรันครั้งเดียวเข้า `scripts/` + ตัด dependency ไม่ใช้ | |
+| 6 | ~~ย้ายโค้ดสายเดิมเข้า legacy + งานทดลองเข้า scripts~~ (ทำแล้วใน Phase 1) ; ตัด dependency ไม่ใช้ ; แตก `reports/` (37 ไฟล์) เป็น common / trend / brand | |
 | 7 | CLI `trend thai / refresh / brand / focus / report ...` (`python main.py` ยังเป็นเมนูเดิม) | |
 | 8 | ruff + pre-commit + `.gitattributes` (line ending ปน LF/CRLF) + ย้ายคอมเมนต์ประวัติ "🆕 (วันที่)" ไป CHANGELOG + README ใหม่ | |
 
@@ -53,5 +53,5 @@ main/
 
 - GI_CH มีสำเนา pipeline ของตัวเอง ไม่เรียก main.py นี้ - ไม่กระทบ
 - Web_Scraping: path ที่ ingest อ่าน -> ย้ายไป config/.env (Phase 4)
-- คำสั่งในเอกสาร `python tool/phase6_pdf_report/...` -> เปลี่ยนตาม Phase 7
+- คำสั่งในเอกสาร `python tool/...py` -> เปลี่ยนเป็น `python -m trendlab...` แล้วใน Phase 1 ; คำสั่งสั้น `trend ...` มาใน Phase 7
 - ไฟล์ Excel ที่ `Trend/` ระดับบน (lemon8 / tiktok) -> `data/inbox/` (Phase 4)

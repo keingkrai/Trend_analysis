@@ -33,7 +33,7 @@
 คือ **ความต้องการความงามที่ AI อนุมาน** ซึ่งใช้จับคู่สินค้า (ดู ⑪ ⑫)
 
 > 🆕 (2026-10-27) ①-⑤ เปลี่ยนจาก 3 สาย Paper / Social / News เป็นสาย **Search (Google Trends)** — สคริปต์ 3 สายเดิมยังอยู่
-> (ไม่รันแล้ว) และรอบเก่ายังสร้างรายงานใหม่ได้ตามเดิม ดู [`tool/phase9_search_stream/README.md`](tool/phase9_search_stream/README.md)
+> (ไม่รันแล้ว) และรอบเก่ายังสร้างรายงานใหม่ได้ตามเดิม ดู [`src/trendlab/streams/search/README.md`](src/trendlab/streams/search/README.md)
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 ### สาย Search (①-⑤ ตั้งแต่ 2026-10-27)
 
-`tool/phase9_search_stream/search_stream.py` (ตัวแปรปรับค่าและข้อจำกัดอยู่ใน [README ของสายนี้](tool/phase9_search_stream/README.md)):
+`src/trendlab/streams/search/search_stream.py` (ตัวแปรปรับค่าและข้อจำกัดอยู่ใน [README ของสายนี้](src/trendlab/streams/search/README.md)):
 
 1. **ดึงคำค้นที่กำลังขึ้น** (`rising.py`) — Google Trends "Related queries → Rising" ของทุกหมวดระดับ 1-2 ไทย + ทั่วโลก ช่วง 12 เดือนล่าสุด
    (ระบุแค่หมวด ไม่ใส่คำค้น · 1 หมวด x 1 พื้นที่ = 1 search ของ SerpAPI · cache รายเดือนที่ `output/_checkpoints/search_rising/` ~600 search ต่อเดือน
@@ -74,7 +74,7 @@ flowchart LR
 6. เขียน `phase2_search_stream_result.json` รูปแบบเดียวกับผลของสายเดิม (⑦ เป็นต้นไปไม่ต้องแก้) + งานกลางทาง `search_stream_work/` (หัวข้อ / ผลโยง / โปรไฟล์เทรนด์)
    รันขั้นนี้ซ้ำในรอบเดิมใช้ต่อ ไม่ถาม LLM ซ้ำ — ลบไฟล์ในนั้นถ้าต้องการให้ทำใหม่
 
-รายชื่อสายอยู่ที่เดียวใน `tool/common/streams.py` — แต่ละรอบใช้เฉพาะสายที่มีไฟล์ผล (รอบใหม่ = Search, รอบเก่า = 3 สายเดิม)
+รายชื่อสายอยู่ที่เดียวใน `src/trendlab/common/streams.py` — แต่ละรอบใช้เฉพาะสายที่มีไฟล์ผล (รอบใหม่ = Search, รอบเก่า = 3 สายเดิม)
 ⑩ รอบค้นพบเพิ่มใช้กับ 3 สายเดิมเท่านั้น จึงไม่ถามในรอบใหม่
 
 ### สายหลักฐานเดิม (①-⑤ ก่อน 2026-10-27 — ไม่รันแล้ว)
@@ -99,7 +99,7 @@ flowchart LR
   (> 0.8 Major Breakout, > 0.2 Rising, < −0.2 Fading, นอกนั้น Stable)
 - **⑧-⑨ สรุประดับหมวด** — รวม Z_Delta เป็นภาพรวมต่อสายและทั้งหมด (เป็นผลสรุป ไม่มีขั้นอื่นอ่านต่อ)
 - **⑥ Rank Score** (🆕 2026-09-30, 🆕 2026-10-02 ปีที่ 2, 🆕 2026-10-19 ปีที่ 3) — **คะแนนการเติบโตปีที่ 3** (ระยะสั้น = `common/horizons.SHORT_YEAR`) จาก `growth_score.py`: ความแรง = ค่าเฉลี่ยการค้นหาที่คาดในปีนั้น ÷
-  ค่าเฉลี่ย 12 เดือนล่าสุด ทายด้วย RandomForest ที่**ฝึกครั้งเดียวจากชุดคีย์เวิร์ดกลาง** (517 คำ ใน `tool/phase2_three_streams/growth_pool/`) ให้คะแนนเป็น
+  ค่าเฉลี่ย 12 เดือนล่าสุด ทายด้วย RandomForest ที่**ฝึกครั้งเดียวจากชุดคีย์เวิร์ดกลาง** (517 คำ ใน `src/trendlab/forecast/growth_pool/`) ให้คะแนนเป็น
   percentile เทียบคีย์เวิร์ดทั้งหมดในรอบ (0.5 = ค่ากลางตลาด) คำนวณปีที่ 1-5 - backtest 2016-2022 ได้ Spearman ≈ 0.40-0.52
   (Z_Delta เดิม −0.20) ไม่มีโบนัสจำนวนสายแล้ว (ใช้ตัดสินกรณีเท่ากัน) ฝึกด้วยข้อมูลถึง `LAST_TRUSTED_MONTH` (มิ.ย. 2025)
   เพราะข้อมูล cat=0 กระโดดตั้งแต่ ส.ค. 2025 **ตอนนี้ใช้โมเดลอย่างเดียว** (`growth_score.BLEND_MOMENTUM = False`) เพราะช่วง
@@ -107,7 +107,7 @@ flowchart LR
   ข้อมูลถึง ก.ค. 2027 (โปรแกรมเตือนให้เอง) กราฟหน้าเทรนด์แสดงระดับที่คาดปีที่ 1-5 พร้อมแถบ 80% จาก backtest (คลาดเฉลี่ย
   6% / 8% / 11% / 15% / 17%) และ (รอบ 3 สายเดิม) ปรับคะแนน Longevity ของเทรนด์ที่ยืนยันข้ามสาย — **รันหลัง ⑦ เพราะใช้
   ค่าการค้นหารายเดือน (step5a)**
-  - **โมเดลล็อก** (🆕 2026-10-29): เดิมฝึกใหม่ทุกรอบจากคีย์เวิร์ดของรอบนั้น รอบสาย Search มีแค่ ~44 คำ จึงได้ % ที่คาดเพี้ยน (ปีที่ 1 −10% ทั้ง 15 เทรนด์ ขณะที่รอบเก่า +8%) และอันดับไม่นิ่ง - ทดลองแล้วต้องฝึกจาก ≥ 300 คำ อันดับของคำเดียวกันข้ามชุดฝึกจึงสอดคล้องกัน ≥ 0.8 ตอนนี้ทุกรอบใช้โมเดลเดียวกัน ฝึกจากชุดกลางครั้งแรกแล้วแคชไว้ที่ `output/_checkpoints/growth_pool_models/` (ใช้เวลาหลายนาที) แถบ 80% ของโมเดลนี้อยู่ใน `growth_pool/pool_manifest.json` · สร้างชุดกลางใหม่: `python tool/phase2_three_streams/growth_pool.py --build-pool` แล้ว `--calibrate` (ทำเมื่อ `LAST_TRUSTED_MONTH` ขยับ, ดึงข้อมูลแบบระบุหมวด หรือมีคีย์เวิร์ดใหม่สะสมเกิน ~20%) · `GROWTH_MODEL=per-run` = สร้างรอบเก่าซ้ำแบบเดิม (เตือนถ้าฝึกจาก < 300 คำ)
+  - **โมเดลล็อก** (🆕 2026-10-29): เดิมฝึกใหม่ทุกรอบจากคีย์เวิร์ดของรอบนั้น รอบสาย Search มีแค่ ~44 คำ จึงได้ % ที่คาดเพี้ยน (ปีที่ 1 −10% ทั้ง 15 เทรนด์ ขณะที่รอบเก่า +8%) และอันดับไม่นิ่ง - ทดลองแล้วต้องฝึกจาก ≥ 300 คำ อันดับของคำเดียวกันข้ามชุดฝึกจึงสอดคล้องกัน ≥ 0.8 ตอนนี้ทุกรอบใช้โมเดลเดียวกัน ฝึกจากชุดกลางครั้งแรกแล้วแคชไว้ที่ `output/_checkpoints/growth_pool_models/` (ใช้เวลาหลายนาที) แถบ 80% ของโมเดลนี้อยู่ใน `growth_pool/pool_manifest.json` · สร้างชุดกลางใหม่: `python -m trendlab.forecast.growth_pool --build-pool` แล้ว `--calibrate` (ทำเมื่อ `LAST_TRUSTED_MONTH` ขยับ, ดึงข้อมูลแบบระบุหมวด หรือมีคีย์เวิร์ดใหม่สะสมเกิน ~20%) · `GROWTH_MODEL=per-run` = สร้างรอบเก่าซ้ำแบบเดิม (เตือนถ้าฝึกจาก < 300 คำ)
 
 ### ชั้นอุปทาน (⑪ ⑫ ⑬)
 
@@ -133,9 +133,9 @@ flowchart LR
     ผลเก็บใน `main_category` ใช้ร่วมกับ ⑬ และรายงาน
   - **ธง "ไม่มีสินค้าที่ใกล้พอ"** (`common/match_quality.py`): สินค้า 5 ชิ้นที่ใกล้เทรนด์ที่สุดของทั้งร้านอยู่ในหมวดหลักน้อยกว่า 2 ชิ้น = จัดอันดับในหมวดนั้นแล้วไม่สะท้อนเทรนด์
     ⑯ แสดงหน้าแจ้งแทนสินค้า / ⑰ ไม่ให้เกรด / ⑳ ส่งธงไปด้วย (ใช้เกณฑ์นี้เพราะค่าความคล้ายสูงสุดตัวเดียวแยกผลที่ใช้ได้ออกจากที่ใช้ไม่ได้ไม่ได้ — Long-Wear 0.18 ใช้ได้ Body Contouring 0.23 ใช้ไม่ได้)
-  - แยกหมวด (`by_category`, ไม่ใช้ LLM): ดูว่าสินค้า 1% แรกที่ใกล้ที่สุดอยู่หมวดไหน (**Level 2 ของ Euromonitor** ตาม `product/product_category.csv` และตลาดกรองเหลือ
+  - แยกหมวด (`by_category`, ไม่ใช้ LLM): ดูว่าสินค้า 1% แรกที่ใกล้ที่สุดอยู่หมวดไหน (**Level 2 ของ Euromonitor** ตาม `data/product/product_category.csv` และตลาดกรองเหลือ
     **L1 = Beauty and Personal Care** 22,392 ชิ้น) และ `phase3_l2_market_map.json.gz` (ความตรงเทรนด์ของสินค้าทุกชิ้นในหมวดหลัก - ใช้ทำหน้าสินค้าและเกรด) ·
-    หมวดของสินค้าแต่ละชิ้นจัดโดย LLM ล่วงหน้า ดู `product/classify_products_llm.py` · รอบที่รันก่อนมีการแยกหมวด เติมได้ด้วย `validate_at_scale_nvidia.py --categories-only`
+    หมวดของสินค้าแต่ละชิ้นจัดโดย LLM ล่วงหน้า ดู `sources/catalogs/classify_products_llm.py` · รอบที่รันก่อนมีการแยกหมวด เติมได้ด้วย `validate_at_scale_nvidia.py --categories-only`
     (NVIDIA เทรนด์ละ 1 ครั้ง ไม่แตะผลเดิม)
 - **⑫b เทรนด์นอกรายงาน** (🆕 2026-11-18) — `below_line_trends.py` ทำจุดเด่น (LLM เทรนด์ละ 1 ครั้ง ใช้ของเดิมถ้ามี) + จับคู่สินค้าแบบ ⑫ ให้ทุกเทรนด์ที่ไม่อยู่ในรายงาน
   (คาดว่าโตต่ำกว่าค่ากลางตลาด / เกิน Top N / จับคู่ไม่ได้) เขียนแยกไฟล์ `phase3_below_line_trends.json` + `phase3_l2_market_map_below_line.json.gz` — ใช้ใน **Excel ของ ⑬ เท่านั้น** (รายงาน PDF ⑯ ⑰ และ ⑳ ไม่เปลี่ยน) ;
@@ -143,8 +143,8 @@ flowchart LR
 - **⑬ ค้นหาแบรนด์** — ดูว่าสินค้าของแบรนด์ที่ระบุอยู่ตรงไหนของแต่ละเทรนด์ (ใช้ข้อความจับคู่ชุดเดียวกับ ⑫ จึงต้องรันใหม่เมื่อเปลี่ยนฐานจับคู่)
   · 🆕 (2026-11-18) Excel `phase3_brand_coverage_<แบรนด์>.xlsx` แสดง**ทุกเทรนด์ของรอบ** พร้อมคอลัมน์ "อยู่ในรายงาน" (เทรนด์ในรายงานเรียงก่อน ค่าไม่เปลี่ยน; เทรนด์นอกรายงานเก็บที่คีย์ `below_line` ของ JSON)
     รอบที่มีผล ⑬ อยู่แล้ว: รัน `below_line_trends.py` แล้ว `run_brand_coverage.py --below-line-only [--brand X]`
-- **Excel รายเทรนด์ x หมวดสินค้า** (🆕 2026-10-29) — `python tool/phase3_supply_layer/export_trend_categories.py --run <รอบ>` สร้าง `<รอบ>/phase3_trend_categories.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API): สรุปรายเทรนด์ (หมวดหลัก L2 + เหตุผล + % ที่คาด + ความต้องการที่ AI อนุมาน) / ชนิดสินค้าในหมวดหลัก (L4 ในกลุ่มเทียบ 1%) / สินค้าใกล้เทรนด์สุด 15 ชิ้นต่อเทรนด์ / หมวดของ Google ต้นทาง / คำอธิบาย
-- **Excel ที่มา + รายละเอียดของแต่ละเทรนด์** (🆕 2026-11-17, รอบสาย Search) — `python tool/phase9_search_stream/export_trend_origin.py --run <รอบ>` สร้าง `<รอบ>/phase2_trend_origin.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API) ครบทุกเทรนด์: สรุปรายเทรนด์ / หัวข้อต้นทาง / คำค้นดิบ (ทุกคำ + พื้นที่ + % ที่ Google รายงาน) / คีย์เวิร์ดที่ใช้พยากรณ์ / พยากรณ์ปี 1-5 / ดัชนีรายเดือน / คำอธิบายเทรนด์ / หลักฐานข่าว / สินค้าใกล้เทรนด์ / ตรวจชื่อเทรนด์ (AI, ใส่ `--no-audit` เพื่อตัดออก)
+- **Excel รายเทรนด์ x หมวดสินค้า** (🆕 2026-10-29) — `python -m trendlab.supply.export_trend_categories --run <รอบ>` สร้าง `<รอบ>/phase3_trend_categories.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API): สรุปรายเทรนด์ (หมวดหลัก L2 + เหตุผล + % ที่คาด + ความต้องการที่ AI อนุมาน) / ชนิดสินค้าในหมวดหลัก (L4 ในกลุ่มเทียบ 1%) / สินค้าใกล้เทรนด์สุด 15 ชิ้นต่อเทรนด์ / หมวดของ Google ต้นทาง / คำอธิบาย
+- **Excel ที่มา + รายละเอียดของแต่ละเทรนด์** (🆕 2026-11-17, รอบสาย Search) — `python -m trendlab.streams.search.export_trend_origin --run <รอบ>` สร้าง `<รอบ>/phase2_trend_origin.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API) ครบทุกเทรนด์: สรุปรายเทรนด์ / หัวข้อต้นทาง / คำค้นดิบ (ทุกคำ + พื้นที่ + % ที่ Google รายงาน) / คีย์เวิร์ดที่ใช้พยากรณ์ / พยากรณ์ปี 1-5 / ดัชนีรายเดือน / คำอธิบายเทรนด์ / หลักฐานข่าว / สินค้าใกล้เทรนด์ / ตรวจชื่อเทรนด์ (AI, ใส่ `--no-audit` เพื่อตัดออก)
 
 ### รายงาน (⑭-⑮)
 
@@ -152,12 +152,12 @@ flowchart LR
 (ข้อมูลพยากรณ์ที่ป้อนเข้า STEPIC เป็นการเติบโตที่คาดต่อเทรนด์จาก ⑥ - ไม่ใช่ z-score) แล้วประกอบเป็น Master Report ที่มีรายงานของแต่ละสาย (รอบสาย Search = สาย Search สายเดียว) ผลพยากรณ์ จุดเด่นเทรนด์ และสินค้าที่จับคู่ได้ เรียงตามอันดับของ ⑪ (การเติบโตที่คาดในปีที่ 3)
 
 ```bash
-python tool/phase5_report/run_stepic_report.py --from-saved    # ประกอบ md ใหม่จากผล STEPIC ที่บันทึกไว้ ไม่เรียก LLM
-python tool/phase5_report/run_stepic_report.py --reintegrate   # ใช้ผล 6 มิติเดิม เรียก LLM เฉพาะขั้นสังเคราะห์รวม
-python tool/phase5_report/run_stepic_report.py --narrative     # ใช้ผล STEPIC เดิมทั้งชุด เรียก LLM เฉพาะข้อความต่อเทรนด์
+python -m trendlab.insight.run_stepic_report --from-saved    # ประกอบ md ใหม่จากผล STEPIC ที่บันทึกไว้ ไม่เรียก LLM
+python -m trendlab.insight.run_stepic_report --reintegrate   # ใช้ผล 6 มิติเดิม เรียก LLM เฉพาะขั้นสังเคราะห์รวม
+python -m trendlab.insight.run_stepic_report --narrative     # ใช้ผล STEPIC เดิมทั้งชุด เรียก LLM เฉพาะข้อความต่อเทรนด์
 ```
 
-**สาย Search** (🆕 2026-10-27/28, `phase5_report/stepic_evidence.py`): แต่ละแรงขับเขียนจากคำค้นจริงของเทรนด์ที่แสดงเท่านั้น โค้ดตรวจคำค้นที่ยกมา ตัวเลข และคำบอกเหตุผล
+**สาย Search** (🆕 2026-10-27/28, `insight/stepic_evidence.py`): แต่ละแรงขับเขียนจากคำค้นจริงของเทรนด์ที่แสดงเท่านั้น โค้ดตรวจคำค้นที่ยกมา ตัวเลข และคำบอกเหตุผล
 แรงขับที่คำค้นไม่ยืนยัน = "No data" (ไม่เดา) ; Environment / Policy ต้องผ่านการตรวจหัวข้อด้วย ; ข้อความต่อเทรนด์ (Step 9d) ใช้ประโยคจากคำค้นที่ยืนยันแล้ว ส่วนตัวเลขมาจากโมเดลพยากรณ์เท่านั้น
 (`common/trend_analysis.py`) · ไม่มีหน้า persona ในรอบนี้ (คำค้นไม่บอกว่าใครให้คุณค่ากับอะไร)
 
@@ -167,9 +167,9 @@ python tool/phase5_report/run_stepic_report.py --narrative     # ใช้ผล
 ตัวเลขทุกตัวมาจากไฟล์ผลรัน LLM ใช้แค่งานภาษา และ cache ไว้ รันสร้าง PDF ซ้ำจึงไม่เรียก LLM อีก · เฉพาะเทรนด์ ไม่มีหน้าเทียบแบรนด์ (⑬ แยกจาก PDF)
 
 **PowerPoint (.pptx) 🆕 2026-11-02** — ใส่ `--pptx` (หรือ env `TREND_PPTX=1`) ทุกขั้นสร้างรายงานจะออกไฟล์ `.pptx` ชื่อเดียวกับ PDF ข้างๆ (⑯ ⑰ ⑱ เล่มเจาะรายหมวด ⑲ อังกฤษ + ไทย) · `python main.py --pptx` หรือ
-`python tool/phase6_pdf_report/build_pdf_report.py --run <รอบ> --pptx` · ข้อความ กล่อง รูป **ตารางข้อความ และกราฟ (พยากรณ์ต่อเทรนด์ / scatter CAGR x YoY / ส่วนแบ่งตลาดแบรนด์) เป็นของจริงของ PowerPoint ที่แก้ได้** (คลิกขวา -> Edit Data) · ใช้ HTML ชุดเดียวกับ PDF:
+`python -m trendlab.reports.build_pdf_report --run <รอบ> --pptx` · ข้อความ กล่อง รูป **ตารางข้อความ และกราฟ (พยากรณ์ต่อเทรนด์ / scatter CAGR x YoY / ส่วนแบ่งตลาดแบรนด์) เป็นของจริงของ PowerPoint ที่แก้ได้** (คลิกขวา -> Edit Data) · ใช้ HTML ชุดเดียวกับ PDF:
 Chromium คำนวณเลย์เอาต์ด้วยฟอนต์ที่ PowerPoint จะใช้ (ละติน Arial / ไทย Tahoma - มีทั้ง Windows และ Mac) แล้ว `pptx_export.py` สร้างสไลด์ด้วย python-pptx (`pip install python-pptx`)
-· ไม่บังคับ: ไม่มี python-pptx หรือแปลงพัง = เตือนแล้ว PDF ออกตามปกติ · แปลงไฟล์ HTML ที่มีอยู่เอง: `python tool/phase6_pdf_report/pptx_export.py <ไฟล์.html> <ไฟล์.pptx>` (ได้ HTML จาก `--keep-html`)
+· ไม่บังคับ: ไม่มี python-pptx หรือแปลงพัง = เตือนแล้ว PDF ออกตามปกติ · แปลงไฟล์ HTML ที่มีอยู่เอง: `python -m trendlab.reports.pptx_export <ไฟล์.html> <ไฟล์.pptx>` (ได้ HTML จาก `--keep-html`)
 · ข้อจำกัด: ลิงก์ใน PowerPoint มีขีดเส้นใต้เสมอ · ฟอนต์ต่างจาก PDF เล็กน้อย (PDF ใช้ Segoe UI / Leelawadee UI ซึ่งไม่มีบน Mac) · หน้าตากราฟต่างจากรูปใน PDF เล็กน้อย (PowerPoint จัดวางเอง แต่ตัวเลขชุดเดียวกัน) · ตารางที่มีรูปสินค้าในช่อง (หน้า Products by Trend ของ ⑰) ยังเป็นกล่องแยก · แท่ง/สีที่วางในช่องตารางเป็นรูปทรงซ้อนบนตาราง (ไม่ใช่กราฟในช่อง) · ปิดกราฟ/ตารางจริงได้ด้วย `pptx_export.py ... --no-native-charts --no-native-tables` · ยังไม่ได้ทดสอบบน Mac
 
 **โครงรายงานของรอบสาย Search** (รอบ 164405: 10 เทรนด์ในหน้ารายละเอียด = 45 หน้า):
@@ -209,7 +209,7 @@ Invest / Harvest / Build / Watch แล้ว (เอาออก 2026-09-30) Lo
 **งานของ LLM ในรายงาน:** ฉบับอังกฤษเรียบเรียงจุดเด่นเทรนด์เป็นภาษาอังกฤษ ฉบับไทยเขียนข้อความต่อเทรนด์เป็นไทยและแปลบทวิเคราะห์ภาษาอังกฤษ ย่อโปรไฟล์เป็น Means-End 3 บรรทัด ย่อ STEPIC / Signals ·
 ข้อความที่ AI เขียนเรื่องคำค้นผ่านตัวตรวจ (ตัวเลขต้องอยู่ในข้อมูล, ห้ามคำบอกเหตุผล/จุดประสงค์/ความรู้สึกที่คำค้นไม่ได้บอก) ไม่ผ่าน = ใช้ข้อความสำรองจากคำค้นจริง · cache ที่ `phase6_report_enrichment.json` / `_TH.json`
 (คีย์ `items` `report` `condensed` `ladder` `links` `talk` `dive` `plain_en`) · ฉบับไทยคงชื่อเทรนด์ คีย์เวิร์ดค้นหา และชื่อแบรนด์/สินค้าเป็นภาษาอังกฤษ ปีเป็น ค.ศ. ข้อความตายตัวของทั้ง 2 ภาษาอยู่ที่
-`tool/phase6_pdf_report/i18n.py` (ส่วนที่ 2: `dive_i18n.py`) · โลโก้และชื่อบริษัทตั้งที่ `config/report_branding.json`
+`src/trendlab/reports/i18n.py` (ส่วนที่ 2: `dive_i18n.py`) · โลโก้และชื่อบริษัทตั้งที่ `config/report_branding.json`
 
 ### รายงานแบรนด์ x เทรนด์ (⑰)
 
@@ -226,7 +226,7 @@ Invest / Harvest / Build / Watch แล้ว (เอาออก 2026-09-30) Lo
 🆕 2026-10-27: **เกรดใช้ความตรงเทรนด์อย่างเดียว ไม่มียอดขาย** (เจ้าของงานสั่ง — เกณฑ์ต้องใช้กับสินค้านอก Konvy ได้) ; เดิม (2026-10-19..21) ปรับ ±1 ขั้นตามยอดขาย Konvy
 และ Excellent ต้องขายดีด้วย — โค้ดเดิมอยู่ที่ `output/_backups/sales_removal_code_20261027/` ; ข้อมูลดิบยอดขายยังอยู่ในผล ⑬ และแผนที่ L2 ของ ⑫ แต่รายงาน/Excel/⑳ ไม่ใช้
 
-🆕 2026-11-05 (เจ้าของงานสั่ง): **ตลาดที่ใช้เปรียบเทียบ = Konvy + Boots (ร้านทางการบน Shopee)** ยอดขายจัดอันดับแยกแต่ละร้าน ขายดีจึงหมายถึงขายดีในร้านของตัวเอง และรายงานบอกชื่อร้านคู่กับยอดขาย รายละเอียดดู [tool/product/README.md](tool/product/README.md)
+🆕 2026-11-05 (เจ้าของงานสั่ง): **ตลาดที่ใช้เปรียบเทียบ = Konvy + Boots (ร้านทางการบน Shopee)** ยอดขายจัดอันดับแยกแต่ละร้าน ขายดีจึงหมายถึงขายดีในร้านของตัวเอง และรายงานบอกชื่อร้านคู่กับยอดขาย รายละเอียดดู [data/product/README.md](data/product/README.md)
 
 🆕 2026-11-12 (เจ้าของงานสั่ง): **เพิ่มร้านที่ 3 = Sasa (ร้านบน Shopee ส่งจากฮ่องกง)** ตลาด = Konvy + Boots + Sasa สินค้าความงาม 27,894 ชิ้น 1,347 แบรนด์ (Sasa เพิ่ม 2,884 ชิ้น) ราคา Sasa สูงกว่า Konvy ค่ากลาง 1.6 เท่าในสินค้าตัวเดียวกัน และยอดขายน้อยกว่ามาก จึงจัดอันดับยอดขายแยกร้านเหมือน Boots ทดลองบนรอบ 164405 แล้วเกรดไม่ขยับ (0/14)
 
@@ -239,7 +239,7 @@ Invest / Harvest / Build / Watch แล้ว (เอาออก 2026-09-30) Lo
 
 เกรดของเทรนด์ = เกรดของสินค้าที่ดีที่สุดของแบรนด์ในหมวดหลัก ; **เกรดภาพรวม** = ระดับที่เกินครึ่งของเทรนด์ไปถึง ; ทุกหน้าของ ⑰ และ Excel ของ ⑬ ใช้ชุดเกรดเดียวกัน
 เส้นตัดอยู่ที่ `config/brand_report.json`: `fit_top_pct` (1 / 5 / 20), `strong_fit_levels` (ระดับที่นับว่า "พร้อม") — ปรับได้โดยไม่ต้องรัน ⑬ ใหม่
-กติกาอยู่ที่ `phase6_pdf_report/brand_data.py` (`grade_product`) และ `l2_map.py` เกณฑ์ตั้งขึ้นเอง ยังไม่ได้เทียบกับการตัดสินของคน
+กติกาอยู่ที่ `reports/brand_data.py` (`grade_product`) และ `l2_map.py` เกณฑ์ตั้งขึ้นเอง ยังไม่ได้เทียบกับการตัดสินของคน
 LLM ใช้แค่เขียนเหตุผลจับคู่สินค้า (หมวดหลักเลือกด้วยความคล้ายตั้งแต่ 2026-11-18) (`--l2-reasons-only` เติมเฉพาะชิ้นที่ขาด) และแปลเป็นไทย (cache ต่อแบรนด์) ข้อความเทรนด์ใช้ cache ของ ⑯
 เทรนด์ที่ ⑫ ติดธง "ไม่มีสินค้าที่ใกล้พอ" **ไม่ให้เกรด** (ไม่มีแถวสินค้า - หน้าสรุปมีหมายเหตุบอกชื่อเทรนด์) · ผลจับคู่ของรอบสาย Search ใช้ "ความต้องการความงามที่ AI อนุมาน" เป็นหลัก (ดู ⑫) — รายงานแบรนด์ยังไม่มีป้ายบอกเรื่องนี้ และ ⑬ ต้องรันใหม่เมื่อเปลี่ยนฐานจับคู่
 
@@ -252,7 +252,7 @@ LLM ใช้แค่เขียนเหตุผลจับคู่สิ�
 ปก → สรุปผู้บริหาร (สินค้าแบรนด์แยกหมวด + จุดแข็ง + เทรนด์ที่แบรนด์ไม่มีสินค้าในหมวด) → ตารางทุกเทรนด์ (หมวดหลัก, อันดับในหมวด, อันดับในแต่ละระดับราคา) →
 เทรนด์ละ 1 หน้า (3 ระดับราคา: top 5 ของ "หมวด ∩ ระดับราคา" + สินค้าที่ดีที่สุดของแบรนด์ในระดับนั้นพร้อมอันดับ เช่น "#11 จาก 1,151 (1% แรก)" และอันดับในตลาดทั้งร้าน) → ภาคผนวก
 
-วิธีคิด (โค้ดอยู่ที่ `phase3_supply_layer/price_tiers.py` เรียกจาก ⑬ ใช้ similarity ชุดเดียวกับที่ ⑬ คำนวณอยู่แล้ว ไม่เรียก LLM เพิ่ม):
+วิธีคิด (โค้ดอยู่ที่ `supply/price_tiers.py` เรียกจาก ⑬ ใช้ similarity ชุดเดียวกับที่ ⑬ คำนวณอยู่แล้ว ไม่เรียก LLM เพิ่ม):
 1. เทรนด์ → หมวด L2 หลัก = หมวดที่มีสินค้าใน 1% แรกของตลาดมากที่สุด (ตรรกะเดียวกับ `category_breakdown.py` ของ ⑫)
 2. สินค้าของแบรนด์ในหมวดนั้น → แบ่ง**ราคาของแบรนด์เอง**เป็น ≤ 3 ระดับเท่าๆ กัน (แต่ละระดับมีสินค้าของแบรนด์ ≥ 2 ชิ้น เส้นแบ่งอยู่กึ่งกลางระหว่างราคาที่ติดกัน)
    ช่วงราคารวมจำกัดที่ [ต่ำสุด, สูงสุด] ของแบรนด์ — สินค้าตลาดที่ถูก/แพงกว่านี้ไม่ถูกเทียบ
@@ -263,14 +263,14 @@ LLM ใช้แค่เขียนเหตุผลจับคู่สิ�
 ผล ⑬ ของรอบเก่าที่ยังไม่มี `price_tiers` เติมย้อนหลังได้โดยไม่รัน ⑬ ทั้งชุด (ไม่เรียก LLM, embed เทรนด์ใหม่ ~1 เรียก/เทรนด์) แล้วสร้างรายงาน:
 
 ```powershell
-python tool/phase3_supply_layer/run_brand_coverage.py --tiers-only --brand Mizumi    # เลือกรอบด้วย TREND_RUN_ID; ไม่ใส่ --brand = ทุกแบรนด์ในรอบนั้น
-python tool/phase6_pdf_report/build_brand_category_report.py --run <รอบ> --brand Mizumi
+python -m trendlab.supply.run_brand_coverage --tiers-only --brand Mizumi    # เลือกรอบด้วย TREND_RUN_ID; ไม่ใส่ --brand = ทุกแบรนด์ในรอบนั้น
+python -m trendlab.reports.build_brand_category_report --run <รอบ> --brand Mizumi
 ```
 
 ### รายงานส่วนแบ่งตลาด (⑲) — 🆕 2026-10-12 (Phase 0-5 ครบ ได้ PDF อังกฤษ + ไทย)
 
-รายงานที่ 3 ว่าด้วย**ภาพรวมตลาด** (ไม่แยกแบรนด์ลูกค้า) และ**ปัจจัยที่ทำให้ส่วนแบ่งเปลี่ยน** ไม่ขึ้นกับรอบเทรนด์ ข้อมูลมาจาก `tool/product/euromonitor.xlsx` (Euromonitor Thailand
-Beauty and Personal Care, edition 2026) และ `tool/product/FDA.xlsx` (ใบจดแจ้ง อย.) ผลอยู่ในโฟลเดอร์ `output/market_share_<วันเวลา>/` (โหมด 2/3 ของ `main.py`
+รายงานที่ 3 ว่าด้วย**ภาพรวมตลาด** (ไม่แยกแบรนด์ลูกค้า) และ**ปัจจัยที่ทำให้ส่วนแบ่งเปลี่ยน** ไม่ขึ้นกับรอบเทรนด์ ข้อมูลมาจาก `data/product/euromonitor.xlsx` (Euromonitor Thailand
+Beauty and Personal Care, edition 2026) และ `data/product/FDA.xlsx` (ใบจดแจ้ง อย.) ผลอยู่ในโฟลเดอร์ `output/market_share_<วันเวลา>/` (โหมด 2/3 ของ `main.py`
 ไม่แสดงโฟลเดอร์นี้เพราะไม่มีผล ⑪) ลำดับงาน: ข้อมูล → **คำนวณข้อเท็จจริง (โค้ด)** → ตั้งคำถามตามกฎ → ค้นเว็บ (cache + เก็บ URL) → LLM สรุปพร้อมอ้างอิง → ตรวจตัวเลข/แหล่ง → รายงาน
 
 กติกาที่เจ้าของงานเลือก: หน้าภาพรวมใช้**ปัจจัยเป็นแกน** (ปัจจัย / ตลาดเปลี่ยนอย่างไร / แบรนด์ที่เกี่ยวข้อง / แหล่งอ้างอิง) **ไม่บอกว่าแบรนด์ไหนชนะหรือแพ้** - แบรนด์เรียงตามขนาดส่วนแบ่ง
@@ -329,15 +329,15 @@ direct ก่อน) → **แบรนด์ 3 ต่อหน้า** (กร�
 ข้อจำกัด: ข้อความไทยของ LLM อาจพิมพ์ผิด (เช่น "เหมือนเคือ") ตัวตรวจด้วยโปรแกรมจับไม่ได้ - ควรให้คนอ่านทวนก่อนส่ง
 
 ```powershell
-python tool/phase7_market_report/market_facts.py                   # รอบใหม่
-python tool/phase7_market_report/market_facts.py --run <รอบ>        # เขียนทับข้อเท็จจริงของรอบเดิม
-python tool/phase7_market_report/market_questions.py                # คำถาม + คำค้นของรอบ market_share_* ล่าสุด (ตรวจไฟล์ก่อนค้นจริง)
-python tool/phase7_market_report/market_search.py --dry-run         # จำนวน search ที่ต้องจ่ายจริง + โควตาที่เหลือ
-python tool/phase7_market_report/market_search.py                   # ค้นจริง (--max-searches N = เพดาน)
-python tool/phase7_market_report/market_synthesis.py --only q18 q20   # LLM สรุปบางคำถามก่อน (ดูคุณภาพ) แล้วค่อยรันทั้งชุด
-python tool/phase7_market_report/market_synthesis.py                # ทั้งชุด (--refresh = ไม่ใช้ cache)
-python tool/phase7_market_report/build_market_report.py             # PDF อังกฤษ + ไทย (--lang th / --keep-html)
-pytest tool/tests/test_market_facts.py tool/tests/test_market_questions.py tool/tests/test_market_search.py tool/tests/test_market_synthesis.py tool/tests/test_market_report.py -v
+python -m trendlab.market_report.market_facts                   # รอบใหม่
+python -m trendlab.market_report.market_facts --run <รอบ>        # เขียนทับข้อเท็จจริงของรอบเดิม
+python -m trendlab.market_report.market_questions                # คำถาม + คำค้นของรอบ market_share_* ล่าสุด (ตรวจไฟล์ก่อนค้นจริง)
+python -m trendlab.market_report.market_search --dry-run         # จำนวน search ที่ต้องจ่ายจริง + โควตาที่เหลือ
+python -m trendlab.market_report.market_search                   # ค้นจริง (--max-searches N = เพดาน)
+python -m trendlab.market_report.market_synthesis --only q18 q20   # LLM สรุปบางคำถามก่อน (ดูคุณภาพ) แล้วค่อยรันทั้งชุด
+python -m trendlab.market_report.market_synthesis                # ทั้งชุด (--refresh = ไม่ใช้ cache)
+python -m trendlab.market_report.build_market_report             # PDF อังกฤษ + ไทย (--lang th / --keep-html)
+pytest tests/test_market_facts.py tests/test_market_questions.py tests/test_market_search.py tests/test_market_synthesis.py tests/test_market_report.py -v
 ```
 
 ### ส่งออกให้ LLM (⑳) — 🆕 2026-10-26
@@ -360,10 +360,10 @@ pytest tool/tests/test_market_facts.py tool/tests/test_market_questions.py tool/
 (schema 1.1 ตัดยอดขายออกตั้งแต่ 2026-10-27 แต่เกรดกลับมาใช้ยอดขายตั้งแต่ 2026-10-29) · `meta.json` / ชีต README เตือนเมื่อผล ⑰ ของแบรนด์เก่ากว่า ⑯ หรือ ⑬ ที่มันสร้างจาก (ต้องรัน ⑰ ของแบรนด์นั้นใหม่)
 
 ```powershell
-python tool/phase8_llm_export/export_llm_data.py --run <รอบ>   # ไม่ใส่ --run = TREND_RUN_ID หรือรอบล่าสุดที่มี phase6_report_context.json
-python tool/phase8_llm_export/export_llm_data.py --run <รอบ> --no-xlsx                          # ไม่สร้างสมุด Excel
-python tool/phase8_llm_export/export_llm_data.py --run <รอบ> --customer-map <customer_brands.xlsx>   # ไฟล์แมปลูกค้า -> แบรนด์ (ค่าเริ่มต้น output/_experiments/customer_brand_match_20261026/)
-pytest tool/tests/test_llm_export.py -v
+python -m trendlab.export.export_llm_data --run <รอบ>   # ไม่ใส่ --run = TREND_RUN_ID หรือรอบล่าสุดที่มี phase6_report_context.json
+python -m trendlab.export.export_llm_data --run <รอบ> --no-xlsx                          # ไม่สร้างสมุด Excel
+python -m trendlab.export.export_llm_data --run <รอบ> --customer-map <customer_brands.xlsx>   # ไฟล์แมปลูกค้า -> แบรนด์ (ค่าเริ่มต้น output/_experiments/customer_brand_match_20261026/)
+pytest tests/test_llm_export.py -v
 ```
 
 ### ช่วงราคาตลาดของ ⑯/⑰/⑱: ราคาต่อปริมาณ (🆕 2026-10-12)
@@ -382,14 +382,14 @@ pytest tool/tests/test_llm_export.py -v
 | `mini_ratio` (0.25) | ขนาดเล็กกว่า (ค่ากลางของกลุ่ม x ค่านี้) = ขนาดทดลอง/ซอง ไม่นับตอนหาเส้นแบ่งแต่ยังได้ช่วงตามเส้น (ธง `is_mini`) |
 | `n_tiers` (3) | จำนวนช่วง |
 
-โค้ด: `phase3_supply_layer/unit_price_tiers.py` (ฟังก์ชันล้วน - คำนวณครั้งเดียวต่อแคตตาล็อก ⑫ กับ ⑬ ใช้ค่าชุดเดียวกัน) ใช้ขนาดรวมที่คูณแพ็กแล้ว (`size_std` ของ Konvy
+โค้ด: `supply/unit_price_tiers.py` (ฟังก์ชันล้วน - คำนวณครั้งเดียวต่อแคตตาล็อก ⑫ กับ ⑬ ใช้ค่าชุดเดียวกัน) ใช้ขนาดรวมที่คูณแพ็กแล้ว (`size_std` ของ Konvy
 เฉพาะ `size_flag` ok/bundle_summed) สินค้าที่ไม่มีขนาดที่ใช้ได้/หน่วยผสม (ml + g) เทียบราคาขายภายในชนิดสินค้าเดียวกันแทน ผล ⑫/⑬ เก็บ `tier_basis` ไว้ -
 รายงานเลือกข้อความป้ายช่วง/วิธีการตามนี้ (ผลรอบเก่าที่ไม่มีค่านี้ออกมาเหมือนเดิม) รอบเก่าเปลี่ยนช่วงได้โดยไม่รัน ⑫/⑬ ทั้งชุด (ไม่เรียก LLM เฉพาะเทรนด์ ~1 embed/เทรนด์):
 
 ```powershell
 $env:TREND_RUN_ID = "<รอบ>"
-python tool/phase3_supply_layer/validate_at_scale_nvidia.py --price-tiers-only   # ⑫: คำนวณช่วงของคอลัมน์ใหม่ + เติมขนาด/฿ต่อหน่วยให้สินค้า (ต้องเป็นผล L2 บนตลาดปัจจุบัน)
-python tool/phase3_supply_layer/run_brand_coverage.py --category-fit-only        # ⑬: เกรดใหม่ (LLM เฉพาะเหตุผลของสินค้าที่ดีที่สุดชิ้นใหม่) ตามด้วย --excel-only
+python -m trendlab.supply.validate_at_scale_nvidia --price-tiers-only   # ⑫: คำนวณช่วงของคอลัมน์ใหม่ + เติมขนาด/฿ต่อหน่วยให้สินค้า (ต้องเป็นผล L2 บนตลาดปัจจุบัน)
+python -m trendlab.supply.run_brand_coverage --category-fit-only        # ⑬: เกรดใหม่ (LLM เฉพาะเหตุผลของสินค้าที่ดีที่สุดชิ้นใหม่) ตามด้วย --excel-only
 ```
 
 ดูผลเทียบก่อนเปลี่ยนรอบจริงได้ที่ `output/_experiments/unit_price/dry_run.py` (อ่านอย่างเดียว) รอบ 082438: เกรดรายเทรนด์เปลี่ยน 3/24 คู่ เกรดรวมของแบรนด์ไม่เปลี่ยน
@@ -417,10 +417,10 @@ Means-End 3 บรรทัด, เขียน/แปลข้อความ�
 **ตรวจภาษาและทดสอบผู้อ่าน (ขั้น E, 2026-10-12)** - ตัวตรวจอัตโนมัติ + ชุดทดสอบกับผู้อ่านจริง:
 
 ```bash
-python tool/phase6_pdf_report/lint_report_language.py                       # ทุกรอบใน output/ (ข้อความตายตัว + ข้อความ LLM + PDF)
-python tool/phase6_pdf_report/lint_report_language.py --run <รอบ> --md lint.md --no-pdf
-python tool/phase6_pdf_report/reader_test.py sheet --lang th                # สร้างใบคำถาม/เฉลย/ใบตอบ -> output/_reader_test/
-python tool/phase6_pdf_report/reader_test.py score answers.csv --lang th --md result.md
+python -m trendlab.reports.lint_report_language                       # ทุกรอบใน output/ (ข้อความตายตัว + ข้อความ LLM + PDF)
+python -m trendlab.reports.lint_report_language --run <รอบ> --md lint.md --no-pdf
+python -m trendlab.reports.reader_test sheet --lang th                # สร้างใบคำถาม/เฉลย/ใบตอบ -> output/_reader_test/
+python -m trendlab.reports.reader_test score answers.csv --lang th --md result.md
 ```
 
 - `lint_report_language.py` ไม่เรียก API: **ERROR** = คำต้องห้ามนอกภาคผนวก (YoY, SKU, โมเดลภาษา, similarity ...), ศัพท์ pipeline หลุด (⑬, `--flag`, `*.py`, `{ตัวแทนค่า}`, None/nan);
@@ -455,6 +455,7 @@ cd Trend_analysis
 python -m venv .venv                 # .venv ไม่ถูก commit (อยู่ใน .gitignore)
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip install -e . --no-deps           # ติดตั้งแพ็กเกจ trendlab (src/trendlab/) แบบแก้โค้ดได้ - ไม่แตะไลบรารีที่ลงไว้แล้ว
 ```
 
 ### คีย์ API
@@ -475,7 +476,7 @@ pip install -r requirements.txt
 | `OPEN_ALEX_KEY` | สาย Paper เดิม (ไม่รันแล้ว - ไม่มี = ข้าม OpenAlex) | – |
 | `NCBI_API_KEY`, `NCBI_EMAIL` | สาย Paper เดิม / PubMed Central (ไม่รันแล้ว) | – |
 
-**SerpAPI หลายคีย์** (🆕 2026-10-12, `tool/common/serpapi_keys.py`): ใส่เป็นรายการได้ ใช้คีย์ตามลำดับ คีย์ไหนโควตาหมด / เกินลิมิต / คีย์ผิด
+**SerpAPI หลายคีย์** (🆕 2026-10-12, `src/trendlab/common/serpapi_keys.py`): ใส่เป็นรายการได้ ใช้คีย์ตามลำดับ คีย์ไหนโควตาหมด / เกินลิมิต / คีย์ผิด
 เปลี่ยนไปคีย์ถัดไปเองระหว่างรัน (ไม่กลับไปใช้ตัวที่หมดแล้ว) หมดทุกคีย์ ⑦ สลับไป pytrends เหมือนเดิม - ก่อนรัน ⑦ ⑩ เช็คโควตาที่เหลือ**รวมทุกคีย์**
 (account.json ไม่เสีย search) และข้ามคีย์ที่หมดแล้วตั้งแต่ต้น ล็อกแสดงคีย์แบบปิดบัง (`4bb0…6ec6`) เสมอ รูปแบบที่อ่านได้: คีย์เดียว, คั่นด้วยจุลภาค,
 JSON บรรทัดเดียว หรือหลายบรรทัด (`python-dotenv` อ่านแบบหลายบรรทัดไม่ได้ ได้แค่ `[` โมดูลนี้จึงอ่านบล็อกจากไฟล์ `.env` เอง บรรทัดที่ขึ้นต้นด้วย `#` ไม่นับ):
@@ -502,7 +503,7 @@ python main.py
 > 🆕 (2026-11-30) ถอดโหมดรันเทรนด์ worldwide ทั้งชุดแล้ว (ต่อไปทำเทรนด์แยกรายโซน ; `--topic` / `--years` / `--skip-discovery` ถอดตาม) และเรียงเลขโหมดใหม่ · กด Enter = โหมด 1
 > เลขเดิม → ใหม่: 4 → 1 (ไทย), 3 → 2 (อัปเดตรอบเดิม), 2 → 3 (ค้นหาแบรนด์), 5 → 4 (เจาะเรื่อง) — บันทึกประวัติที่ลงวันที่ก่อนหน้านี้ยังใช้เลขเดิม
 
-1. **เทรนด์ประเทศไทย** (🆕 2026-11-25) — สายเทรนด์ไทย (`tool/phase12_th_stream/README.md`) แล้ว ⑪ ขึ้นไปชุดเดิม · `--thai`
+1. **เทรนด์ประเทศไทย** (🆕 2026-11-25) — สายเทรนด์ไทย (`src/trendlab/streams/thailand/README.md`) แล้ว ⑪ ขึ้นไปชุดเดิม · `--thai`
 2. **อัปเดตรอบเดิมด้วย Google Trends ล่าสุด** (🆕 2026-10-07) — เลือกรอบที่มีอยู่แล้ว ระบบสร้าง**รอบใหม่** (โฟลเดอร์ใหม่ รอบเดิมไม่ถูกแตะ)
    ที่ใช้เทรนด์ + คีย์เวิร์ดของรอบเดิม (สำเนาผล ①-⑤) แล้วรัน ⑦ → ⑧-⑨ → ⑥ → ⑪ → ⑫ → ⑭-⑮ → ⑯ และ ⑬ ⑰ ⑱ ของแบรนด์ที่รอบเดิม
    มีผลอยู่ (แล้วถามแบรนด์เพิ่มได้) - หัวข้อ / จำนวนปี / Top N ใช้ของรอบเดิม, ⑪ ใช้จุดเด่นเดิม และ ⑫ ใช้เหตุผลจับคู่สินค้าเดิม
@@ -514,7 +515,7 @@ python main.py
 3. **ค้นหาแบรนด์ในเทรนด์** — เลือกรอบที่มีอยู่แล้ว แล้วรันเฉพาะ ⑬ ไม่ต้องรันเทรนด์ใหม่
 4. **เจาะเรื่องที่สนใจ** (🆕 2026-11-30) — พิมพ์เรื่องอะไรก็ได้ (ไทยอย่างเดียว) → คนไทยพูดถึงอะไร (Lemon8 โพสต์ + คอมเมนต์) + เทรนด์
    (Google Trends ไทย + โมเดลไทย ปีที่ 1-5, หัวข้อย่อย, อย., Konvy, ช่องว่างตลาด) + สรุป → `focus.xlsx` + รายงาน PDF อังกฤษ/ไทย 8 หน้า + PowerPoint แก้ไขได้ ·
-   `--focus "กันแดด"` (`--skip-pdf` = Excel อย่างเดียว) · ครั้งแรกของเรื่องในเดือน ~20-30 นาที, SerpAPI ~15 search · รายละเอียด `tool/phase13_focus/README.md`
+   `--focus "กันแดด"` (`--skip-pdf` = Excel อย่างเดียว) · ครั้งแรกของเรื่องในเดือน ~20-30 นาที, SerpAPI ~15 search · รายละเอียด `src/trendlab/focus/README.md`
 
 ### รันแบบไม่โต้ตอบ
 
@@ -537,28 +538,28 @@ python main.py --refresh beauty_and_personal_care_20260916_082438
 
 ### ลำดับที่รันจริง
 
-> 🆕 (2026-11-30) ตารางนี้คือลำดับของโหมด worldwide ทั้งชุดเดิม (ถอดแล้ว) - โหมด 2 (อัปเดตรอบเดิม) ยังรันตั้งแต่ ⑦ ลงไปตามตารางนี้ ; โหมด 1 (ไทย) ดู `tool/phase12_th_stream/README.md`
+> 🆕 (2026-11-30) ตารางนี้คือลำดับของโหมด worldwide ทั้งชุดเดิม (ถอดแล้ว) - โหมด 2 (อัปเดตรอบเดิม) ยังรันตั้งแต่ ⑦ ลงไปตามตารางนี้ ; โหมด 1 (ไทย) ดู `src/trendlab/streams/thailand/README.md`
 
 ขั้นที่ **จำเป็น** ถ้าพังไปป์ไลน์หยุดทันที ขั้นที่ไม่จำเป็นพังแล้วไปต่อได้ — 🤖 = เรียก LLM, 💸 = เสียโควตา SerpAPI
 
-| ลำดับ | ขั้น | สคริปต์ (ต่อจาก `tool/`) | ผลลัพธ์ในโฟลเดอร์รอบ |
+| ลำดับ | ขั้น | สคริปต์ (ต่อจาก `src/trendlab/`) | ผลลัพธ์ในโฟลเดอร์รอบ |
 |---|---|---|---|
-| 1 | ①-⑤ สาย Search 🤖💸 (🆕 2026-10-27 แทน Paper / Social / News) | `phase9_search_stream/search_stream.py` | `phase2_search_stream_result.json`, `phase2_search_candidates.csv` (จุดตรวจ), `search_stream_work/` (หัวข้อ ผลโยง โปรไฟล์) |
-| – | (สายเดิม - ไม่รันแล้ว) Paper / Social / News + ตรวจว่า 3 สายต่างกัน | `phase1_paper_stream/paper_stream.py`<br/>`phase2_three_streams/social/social_stream.py`<br/>`phase2_three_streams/news/news_stream.py`<br/>`phase2_three_streams/compare_all_streams.py` | `phase1_paper_stream_result.json`, `phase2_social_stream_result.json`, `phase2_news_stream_result.json`, `phase2_all_streams_comparison.json` (เก็บไว้ให้รอบเก่าสร้างรายงานใหม่) |
-| 2 | ⑦ พยากรณ์ 🤖💸 | `phase2_three_streams/fetch_trends_worldwide_serpapi.py` | `phase2_paper_social_z_delta_result.json`, `serpapi_forecast_run/step5a-5c_*.xlsx` |
-| 3 | ⑧-⑨ สรุประดับหมวด | `phase2_three_streams/run_category_aggregation.py` | `phase2_category_overall_result.json` |
-| 4 | ⑥ Rank Score (คะแนนการเติบโต) | `phase2_three_streams/rank_trends.py` (+ `growth_score.py`) | `phase2_rank_score_final_mode_result.json`, `phase2_longevity_cross_source_result.json`, `phase2_growth_score_result.json` |
-| 5 | ⑪ จุดเด่น + Top N 🤖 (สาย Search: ตรวจหลักฐานด้วยโค้ด + แนบ `beauty_need`) | `phase3_supply_layer/extract_trend_highlights.py` (+ `highlight_evidence.py`) | `phase3_trend_highlights_result.json`, `serpapi_forecast_run/step5c_df_cluster_forecast_top{N}.xlsx` |
-| 6 | ⑫ จับคู่สินค้า 🤖 (ข้อความจับคู่เริ่มจากความต้องการที่ AI อนุมาน - ดูหัวข้อ ⑫) | `phase3_supply_layer/validate_at_scale_nvidia.py` | `phase3_scale_validation_nvidia_result.json`, `phase3_l2_market_map.json.gz` |
-| 6b (ไม่จำเป็น) | ⑫b เทรนด์นอกรายงาน 🤖 (สำหรับ Excel ⑬ เท่านั้น - 🆕 2026-11-18) | `phase3_supply_layer/below_line_trends.py` | `phase3_below_line_trends.json`, `phase3_l2_market_map_below_line.json.gz` |
-| 7 | ⑭-⑮ รายงาน 🤖 (สาย Search: เขียนจากคำค้นจริง โค้ดตรวจ) | `phase5_report/run_stepic_report.py` (+ `stepic_evidence.py`) | `phase4_master_trend_report.md`, `phase4_stepic_*.json`, `phase4_trend_analysis.json`, `phase4_market_overview.json` |
-| (ถาม) | ⑩ รอบค้นพบเพิ่ม 🤖💸 | `phase2_three_streams/cross_category_discovery.py` | `phase2_cross_category_discovery_result.json` |
-| (ถาม) | ⑬ ค้นหาแบรนด์ 🤖 | `phase3_supply_layer/run_brand_coverage.py` | `phase3_brand_coverage_<แบรนด์>.json` / `.xlsx` (ตั้งแต่ 2026-10-05: ลิงก์สินค้าบน Konvy ทุกชิ้น และชีต "รายเทรนด์" จัดตามกลุ่มราคาแบบรายงาน ⑱: ต่อเทรนด์ -> หมวดหลัก (L2) -> กลุ่มราคาของแบรนด์ -> top 5 ของกลุ่ม + สินค้าที่ดีที่สุดของแบรนด์พร้อมอันดับในกลุ่ม (ผลรอบเก่าที่ยังไม่มี price_tiers ใช้ top 5 ตลาดทั้งหมด) - ภาพรวม 1 แถว/เทรนด์ย้ายไปชีต "สรุปรายเทรนด์"; Excel ของรอบเก่าสร้างใหม่ด้วย `--excel-only` ไม่เรียก API) และต่อท้ายหัวข้อแบรนด์ใน `phase4_master_trend_report.md` |
-| (ถาม) ต่อจาก ⑬ แต่ละแบรนด์ | ⑰ รายงานแบรนด์ PDF 🤖 | `phase6_pdf_report/build_brand_report.py` | `phase6_brand_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_context_<แบรนด์>.json`, `phase6_brand_enrichment_<แบรนด์>_TH.json` |
-| (เลิกแยก 2026-10-14 - รวมเข้า ⑰) | ⑱ รายงานหมวด x ระดับราคา PDF | `phase6_pdf_report/build_brand_category_report.py` | `phase6_brand_category_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_category_context_<แบรนด์>.json` (ข้อมูลมาจากช่อง `price_tiers` ในไฟล์ ⑬) |
-| (ถาม) 1 ครั้งหลัง ⑰ ของทุกแบรนด์ - `main.py` รันให้เอง | ⑳ ส่งออกให้ LLM (ไม่เรียก LLM) | `phase8_llm_export/export_llm_data.py` | `llm_export/` (`meta.json`, `briefs/<แบรนด์>.json`, `trends.csv`, `trend_top_products.csv`, `customers.csv`, `customer_trends.csv`, `llm_export.sqlite`, `customer_trend_results.xlsx`) |
-| ท้ายสุด (ไม่จำเป็น) | ⑯ รายงานเทรนด์ PDF 🤖 (รอบสาย Search รวมส่วนที่ 2 เจาะรายหมวดของ Google) | `phase6_pdf_report/build_pdf_report.py` | `phase6_trend_report.pdf` (อังกฤษ), `phase6_trend_report_TH.pdf` (ไทย), `phase6_report_context.json`, `phase6_report_enrichment.json` / `_TH.json` |
-| (ไม่จำเป็น - ไม่อยู่ในไปป์ไลน์) | เล่มแยกเฉพาะส่วนที่ 2 เจาะรายหมวดของ Google 🤖 | `phase6_pdf_report/build_category_dive.py` | `phase6_category_dive.pdf` / `_TH.pdf`, `phase6_category_dive_context.json` (เนื้อหาเดียวกับส่วนที่ 2 ในรายงานหลัก มีปก + ภาพรวม + วิธีอ่านของตัวเอง; อ่านจาก `search_stream_work/` ไม่รัน ①-⑫ ใหม่ ไม่ใช้ SerpAPI) |
+| 1 | ①-⑤ สาย Search 🤖💸 (🆕 2026-10-27 แทน Paper / Social / News) | `streams/search/search_stream.py` | `phase2_search_stream_result.json`, `phase2_search_candidates.csv` (จุดตรวจ), `search_stream_work/` (หัวข้อ ผลโยง โปรไฟล์) |
+| – | (สายเดิม - ไม่รันแล้ว) Paper / Social / News + ตรวจว่า 3 สายต่างกัน | `legacy/paper/paper_stream.py`<br/>`legacy/social/social_stream.py`<br/>`legacy/news/news_stream.py`<br/>`legacy/compare_all_streams.py` | `phase1_paper_stream_result.json`, `phase2_social_stream_result.json`, `phase2_news_stream_result.json`, `phase2_all_streams_comparison.json` (เก็บไว้ให้รอบเก่าสร้างรายงานใหม่) |
+| 2 | ⑦ พยากรณ์ 🤖💸 | `forecast/fetch_trends_worldwide_serpapi.py` | `phase2_paper_social_z_delta_result.json`, `serpapi_forecast_run/step5a-5c_*.xlsx` |
+| 3 | ⑧-⑨ สรุประดับหมวด | `forecast/run_category_aggregation.py` | `phase2_category_overall_result.json` |
+| 4 | ⑥ Rank Score (คะแนนการเติบโต) | `forecast/rank_trends.py` (+ `growth_score.py`) | `phase2_rank_score_final_mode_result.json`, `phase2_longevity_cross_source_result.json`, `phase2_growth_score_result.json` |
+| 5 | ⑪ จุดเด่น + Top N 🤖 (สาย Search: ตรวจหลักฐานด้วยโค้ด + แนบ `beauty_need`) | `supply/extract_trend_highlights.py` (+ `highlight_evidence.py`) | `phase3_trend_highlights_result.json`, `serpapi_forecast_run/step5c_df_cluster_forecast_top{N}.xlsx` |
+| 6 | ⑫ จับคู่สินค้า 🤖 (ข้อความจับคู่เริ่มจากความต้องการที่ AI อนุมาน - ดูหัวข้อ ⑫) | `supply/validate_at_scale_nvidia.py` | `phase3_scale_validation_nvidia_result.json`, `phase3_l2_market_map.json.gz` |
+| 6b (ไม่จำเป็น) | ⑫b เทรนด์นอกรายงาน 🤖 (สำหรับ Excel ⑬ เท่านั้น - 🆕 2026-11-18) | `supply/below_line_trends.py` | `phase3_below_line_trends.json`, `phase3_l2_market_map_below_line.json.gz` |
+| 7 | ⑭-⑮ รายงาน 🤖 (สาย Search: เขียนจากคำค้นจริง โค้ดตรวจ) | `insight/run_stepic_report.py` (+ `stepic_evidence.py`) | `phase4_master_trend_report.md`, `phase4_stepic_*.json`, `phase4_trend_analysis.json`, `phase4_market_overview.json` |
+| (ถาม) | ⑩ รอบค้นพบเพิ่ม 🤖💸 | `legacy/cross_category_discovery.py` | `phase2_cross_category_discovery_result.json` |
+| (ถาม) | ⑬ ค้นหาแบรนด์ 🤖 | `supply/run_brand_coverage.py` | `phase3_brand_coverage_<แบรนด์>.json` / `.xlsx` (ตั้งแต่ 2026-10-05: ลิงก์สินค้าบน Konvy ทุกชิ้น และชีต "รายเทรนด์" จัดตามกลุ่มราคาแบบรายงาน ⑱: ต่อเทรนด์ -> หมวดหลัก (L2) -> กลุ่มราคาของแบรนด์ -> top 5 ของกลุ่ม + สินค้าที่ดีที่สุดของแบรนด์พร้อมอันดับในกลุ่ม (ผลรอบเก่าที่ยังไม่มี price_tiers ใช้ top 5 ตลาดทั้งหมด) - ภาพรวม 1 แถว/เทรนด์ย้ายไปชีต "สรุปรายเทรนด์"; Excel ของรอบเก่าสร้างใหม่ด้วย `--excel-only` ไม่เรียก API) และต่อท้ายหัวข้อแบรนด์ใน `phase4_master_trend_report.md` |
+| (ถาม) ต่อจาก ⑬ แต่ละแบรนด์ | ⑰ รายงานแบรนด์ PDF 🤖 | `reports/build_brand_report.py` | `phase6_brand_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_context_<แบรนด์>.json`, `phase6_brand_enrichment_<แบรนด์>_TH.json` |
+| (เลิกแยก 2026-10-14 - รวมเข้า ⑰) | ⑱ รายงานหมวด x ระดับราคา PDF | `reports/build_brand_category_report.py` | `phase6_brand_category_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_category_context_<แบรนด์>.json` (ข้อมูลมาจากช่อง `price_tiers` ในไฟล์ ⑬) |
+| (ถาม) 1 ครั้งหลัง ⑰ ของทุกแบรนด์ - `main.py` รันให้เอง | ⑳ ส่งออกให้ LLM (ไม่เรียก LLM) | `export/export_llm_data.py` | `llm_export/` (`meta.json`, `briefs/<แบรนด์>.json`, `trends.csv`, `trend_top_products.csv`, `customers.csv`, `customer_trends.csv`, `llm_export.sqlite`, `customer_trend_results.xlsx`) |
+| ท้ายสุด (ไม่จำเป็น) | ⑯ รายงานเทรนด์ PDF 🤖 (รอบสาย Search รวมส่วนที่ 2 เจาะรายหมวดของ Google) | `reports/build_pdf_report.py` | `phase6_trend_report.pdf` (อังกฤษ), `phase6_trend_report_TH.pdf` (ไทย), `phase6_report_context.json`, `phase6_report_enrichment.json` / `_TH.json` |
+| (ไม่จำเป็น - ไม่อยู่ในไปป์ไลน์) | เล่มแยกเฉพาะส่วนที่ 2 เจาะรายหมวดของ Google 🤖 | `reports/build_category_dive.py` | `phase6_category_dive.pdf` / `_TH.pdf`, `phase6_category_dive_context.json` (เนื้อหาเดียวกับส่วนที่ 2 ในรายงานหลัก มีปก + ภาพรวม + วิธีอ่านของตัวเอง; อ่านจาก `search_stream_work/` ไม่รัน ①-⑫ ใหม่ ไม่ใช้ SerpAPI) |
 
 ### ตัวแปรที่ปรับพฤติกรรม
 
@@ -586,10 +587,10 @@ python main.py --refresh beauty_and_personal_care_20260916_082438
 ### รายงาน PDF ของรอบที่มีอยู่แล้ว
 
 ```powershell
-python tool/phase6_pdf_report/build_pdf_report.py                     # ถามว่าจะใช้รอบไหน (Enter = ล่าสุด)
-python tool/phase6_pdf_report/build_pdf_report.py --run beauty_and_personal_care_20260916_082438
-python tool/phase6_pdf_report/build_pdf_report.py --run <รอบ> --lang th # เฉพาะฉบับภาษาไทย (en = เฉพาะอังกฤษ, ค่าเริ่มต้น both)
-python tool/phase6_pdf_report/build_pdf_report.py --run <รอบ> --no-llm  # ไม่เรียก LLM (ใช้ cache หรือข้อความสำรอง)
+python -m trendlab.reports.build_pdf_report                     # ถามว่าจะใช้รอบไหน (Enter = ล่าสุด)
+python -m trendlab.reports.build_pdf_report --run beauty_and_personal_care_20260916_082438
+python -m trendlab.reports.build_pdf_report --run <รอบ> --lang th # เฉพาะฉบับภาษาไทย (en = เฉพาะอังกฤษ, ค่าเริ่มต้น both)
+python -m trendlab.reports.build_pdf_report --run <รอบ> --no-llm  # ไม่เรียก LLM (ใช้ cache หรือข้อความสำรอง)
 ```
 
 ต้องมี Chromium ของ Playwright (`playwright install chromium` ครั้งเดียว) — `--refresh-llm` เรียบเรียงข้อความใหม่ทุกเทรนด์,
@@ -598,32 +599,31 @@ python tool/phase6_pdf_report/build_pdf_report.py --run <รอบ> --no-llm  # 
 รายงานแบรนด์ (⑰) ของรอบที่มีผลค้นหาแบรนด์ (⑬) อยู่แล้ว:
 
 ```powershell
-python tool/phase6_pdf_report/build_brand_report.py --run <รอบ> --brand Mizumi                    # แบรนด์เดียว (ใส่ --brand ซ้ำได้)
-python tool/phase6_pdf_report/build_brand_report.py --run <รอบ>                                   # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
+python -m trendlab.reports.build_brand_report --run <รอบ> --brand Mizumi                    # แบรนด์เดียว (ใส่ --brand ซ้ำได้)
+python -m trendlab.reports.build_brand_report --run <รอบ>                                   # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
 ```
 
 รายงานหมวด x ระดับราคา (⑱) — พารามิเตอร์เหมือน ⑰ (`--run`, `--brand` ซ้ำได้, `--lang`, `--no-llm`, `--keep-html`):
 
 ```powershell
-python tool/phase6_pdf_report/build_brand_category_report.py --run <รอบ> --brand Mizumi
-python tool/phase6_pdf_report/build_brand_category_report.py --run <รอบ>                          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
+python -m trendlab.reports.build_brand_category_report --run <รอบ> --brand Mizumi
+python -m trendlab.reports.build_brand_category_report --run <รอบ>                          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
 # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google อยู่ในรายงานเทรนด์ ⑯ แล้ว (รอบสาย Search) - เล่มแยกเฉพาะส่วนนี้ (ปก + ภาพรวม + หน้ารายหมวด + วิธีอ่าน):
-python tool/phase6_pdf_report/build_category_dive.py --run <รอบ>                                   # --no-llm = ใช้ cache เดิม / --refresh-llm = เขียนประโยคใหม่
+python -m trendlab.reports.build_category_dive --run <รอบ>                                   # --no-llm = ใช้ cache เดิม / --refresh-llm = เขียนประโยคใหม่
 ```
 
 ---
 
 ## 🐍 ใช้เป็นไลบรารี
 
-ทุกสคริปต์โหลดค่าร่วมจาก `common/bootstrap.py` — เพิ่ม `tool/` เข้า `sys.path` แล้ว import ได้เลย
+ทุกสคริปต์โหลดค่าร่วมจาก `trendlab.common.bootstrap` — ติดตั้งแพ็กเกจครั้งเดียว (`pip install -e . --no-deps`) แล้ว import ได้จากทุกที่
 ถ้าจะทำงานกับรอบที่มีอยู่ ให้ตั้ง `TREND_RUN_ID` **ก่อน** import
 
 ```python
-import os, sys
+import os
 os.environ["TREND_RUN_ID"] = "beauty_and_personal_care_20260916_082438"
-sys.path.insert(0, "tool")
 
-from common.bootstrap import OUTPUTS, load_ranked_trends
+from trendlab.common.bootstrap import OUTPUTS, load_ranked_trends
 ranked = load_ranked_trends()   # ทุกเทรนด์ตามอันดับ ⑥
 # [{'overall_rank': 1, 'stream': 'News', 'trend': 'Pregnancy-Safe Dermocosmetics', 'rank_score': 1.08, ...}, ...]
 ```
@@ -634,7 +634,7 @@ ranked = load_ranked_trends()   # ทุกเทรนด์ตามอัน�
 ### เรียก LLM
 
 ```python
-from common.bootstrap import tf, use_bedrock
+from trendlab.common.bootstrap import tf, use_bedrock
 
 with use_bedrock():                                   # GLM-5 + สำรองอัตโนมัติ
     resp = tf.client.chat.completions.create(
@@ -653,8 +653,8 @@ print(resp.choices[0].message.content)
 ไม่ยิง SerpAPI — ส่ง DataFrame คอลัมน์ `Keyword`, `start_date`, `search_avg` เข้า `monthly_df_override`
 
 ```python
-from common import trend_final_v2_subset as tf2
-from common.bootstrap import use_bedrock
+from trendlab.common import trend_final_v2_subset as tf2
+from trendlab.common.bootstrap import use_bedrock
 
 with use_bedrock(module=tf2):
     keywords, df_forecast, master_report, llm_analysis = tf2.forecast_trend(
@@ -666,15 +666,13 @@ with use_bedrock(module=tf2):
 ### Embedding สินค้า
 
 ```python
-sys.path.insert(0, "tool/phase3_supply_layer")
 import pandas as pd
-from validate_at_scale_nvidia import TOOL_DIR, embed_all_products, load_checkpoint, get_embedding
-
-from product.euromonitor_mapping import load_catalog
+from trendlab.supply.validate_at_scale_nvidia import embed_all_products, load_checkpoint, get_embedding
+from trendlab.sources.catalogs.euromonitor_mapping import load_catalog
 df = load_catalog()                       # สินค้าความงาม (L1 = Beauty and Personal Care) + คอลัมน์หมวด EM_L1..EM_L4 / EM_Group
 vectors = embed_all_products(df)          # embed เฉพาะแถวที่ยังไม่มีใน cache (ยิงขนาน 6 ตัว) แล้วคืน {แถว: เวกเตอร์ 2,048 มิติ}
 # หรือจากบรรทัดคำสั่ง (embed อย่างเดียว ไม่แตะผล ⑫ ของรอบไหน):
-#   py -X utf8 tool/phase3_supply_layer/validate_at_scale_nvidia.py --embed-only [--workers 8]
+#   py -X utf8 -m trendlab.supply.validate_at_scale_nvidia --embed-only [--workers 8]
 cached = load_checkpoint(df)              # อ่าน cache อย่างเดียว ไม่เรียก API (แถวที่ยังไม่มีได้ None)
 vec = get_embedding("ครีมกันแดดไม่มีน้ำหอม", "query")   # สินค้าใช้ "passage" เทรนด์ใช้ "query"
 ```
@@ -693,7 +691,7 @@ vec = get_embedding("ครีมกันแดดไม่มีน้ำห�
 ทุกขั้นเป็นสคริปต์แยก เมื่อขั้นไหนพัง `main.py` จะพิมพ์คำสั่งซ่อมให้ ตั้งค่ารอบเดิมแล้วรันเฉพาะขั้นนั้นจากโฟลเดอร์บนสุดของ repo
 
 ```powershell
-$env:TREND_RUN_ID="beauty_and_personal_care_20260916_082438"; $env:TREND_TOPIC="beauty and personal care"; $env:TREND_YEARS="3"; $env:TREND_TOP_N="10"; python tool/phase3_supply_layer/extract_trend_highlights.py
+$env:TREND_RUN_ID="beauty_and_personal_care_20260916_082438"; $env:TREND_TOPIC="beauty and personal care"; $env:TREND_YEARS="3"; $env:TREND_TOP_N="10"; python -m trendlab.supply.extract_trend_highlights
 ```
 
 ถ้ารันสคริปต์ตรงๆ โดยไม่ตั้ง `TREND_RUN_ID` ผลจะลงโฟลเดอร์ `adhoc_<เวลา>` (โฟลเดอร์ที่ว่างจะลบตัวเองตอนจบ)
@@ -742,53 +740,50 @@ $env:TREND_RUN_ID="beauty_and_personal_care_20260916_082438"; $env:TREND_TOPIC="
 - **รันเทสต์ก่อน commit**
 
 ```powershell
-python -m pytest tool/tests -q                                          # ~1-1.5 นาที (699 ข้อ ข้าม 1) ไม่เรียก API
-$env:TREND_SUBSET_FULL="1"; python -m pytest tool/tests/test_trend_final_subset.py   # + เทียบพยากรณ์เต็ม ~15 นาที
+python -m pytest tests -q                                          # ~1-1.5 นาที (699 ข้อ ข้าม 1) ไม่เรียก API
+$env:TREND_SUBSET_FULL="1"; python -m pytest tests/test_trend_final_subset.py   # + เทียบพยากรณ์เต็ม ~15 นาที
 ```
 
 ### โครงสร้างโฟลเดอร์
 
 ```
 Trend_analysis/
-├── main.py                  orchestrator — เรียกแต่ละขั้นเป็น subprocess ตามลำดับ
-├── README.md                ภาพรวม วิธีติดตั้ง วิธีใช้ (ไฟล์นี้)
-├── CHANGELOG.md             ประวัติการเปลี่ยนแปลง
-├── requirements.txt
+├── main.py                  เมนู 1-4 — เรียกแต่ละขั้นเป็น subprocess `python -m trendlab.<...>` ตามลำดับ
+├── pyproject.toml           แพ็กเกจ trendlab (`pip install -e . --no-deps`) + ตั้งค่า pytest
+├── requirements.txt         เวอร์ชันไลบรารีที่ทดสอบแล้ว
+├── README.md / CHANGELOG.md
 ├── .env.example             แบบไฟล์คีย์ API — คัดลอกเป็น .env (ตัวจริงไม่ถูก commit)
-├── config/                  ตั้งค่าที่ปรับได้โดยไม่แก้โค้ด (rss_feeds, market_tiers, brand_report, brand_aliases, report_branding, market_report)
-├── docs/                    ผังการทำงาน (workflow_pipeline.svg, workflow_trend_cards.svg)
-├── notebooks/               backtest.ipynb — วัดความแม่นของโมเดลพยากรณ์ (เปิดจาก notebooks/ หรือโฟลเดอร์บนสุดก็ได้)
+├── config/                  ตั้งค่าที่ปรับได้โดยไม่แก้โค้ด (market_tiers, brand_report, brand_aliases, report_branding, th_concepts ...)
+├── data/
+│   ├── product/             แค็ตตาล็อกสินค้า Konvy, Euromonitor, FDA (ไฟล์ใหญ่ไม่ถูก commit - ดู data/product/README.md)
+│   ├── inbox/  history/     ไฟล์ scrape ที่รับเข้า (㉓) + ตารางประวัติ
+├── docs/                    ผังการทำงาน + แผนปรับโครงสร้าง (restructure_plan.md)
+├── notebooks/               backtest.ipynb — วัดความแม่นของโมเดลพยากรณ์
 ├── output/                  ผลแต่ละรอบ + _checkpoints/ (ไม่ถูก commit ยกเว้น README)
-└── tool/                    โค้ดของไปป์ไลน์ (รายละเอียดใน tool/README.md)
-    ├── common/
-    │   ├── bootstrap.py              path, .env, use_bedrock(), ฟังก์ชันร่วม (select/triplet/graph/Longevity/Top N)
-    │   ├── streams.py                รายชื่อสาย ①-⑤ ที่เดียว (Search + 3 สายเดิม)
-    │   ├── evidence_gate.py          ตรวจข้อความที่ AI เขียนกับหลักฐาน (คำค้นต้องมีจริง ตัวเลข/คำในเครื่องหมายคำพูด คำต้องห้าม)
-    │   ├── match_quality.py          ธง "ไม่มีสินค้าที่ใกล้พอ" + ฐานข้อความจับคู่ (match_basis / need_text)
-    │   ├── trend_analysis.py         ข้อความวิเคราะห์ต่อเทรนด์ที่ใช้ตัวเลขจากโมเดลเท่านั้น
-    │   ├── stepic_shape.py           โครงผล STEPIC
-    │   ├── horizons.py               ปีระยะสั้น/ระยะยาว (SHORT_YEAR / LONG_YEAR) ที่เดียว
-    │   ├── serpapi_keys.py           SerpAPI หลายคีย์ + สลับคีย์เมื่อโควตาหมด
-    │   ├── market_overview.py        ภาพรวมตลาดของรอบ
-    │   ├── trend_final_subset.py     ส่วนที่ใช้จริงของ trend_final.py (ชื่อ tf)
-    │   └── trend_final_v2_subset.py  ส่วนที่ใช้จริงของ trend_final_v2.py (ชื่อ tf2) — รวม forecast_trend
-    ├── phase1_paper_stream/          สาย Paper เดิม (+ scrapers/ MDPI, PubMed Central) — ไม่รันแล้ว
-    ├── phase2_three_streams/         ⑦ พยากรณ์, ⑧-⑨, ⑥, ⑩ + สาย Social, News เดิม (ไม่รันแล้ว)
-    ├── phase3_supply_layer/          ⑪ ⑫ ⑬ (highlight_evidence, match_supply, trend_category, l2_market_map ...)
-    ├── phase4_discovery_round/       มีแค่ README — โค้ดของ ⑩ อยู่ใน phase2_three_streams/
-    ├── phase5_report/                ⑭-⑮ (run_stepic_report + stepic_evidence)
-    ├── phase6_pdf_report/            ⑯ รายงานเทรนด์ PDF (+ ส่วนเจาะรายหมวด category_dive / dive_text) + ⑰ รายงานแบรนด์ x เทรนด์ (EN/TH)
-    ├── phase7_market_report/         ⑲ รายงานภาพรวม/ส่วนแบ่งตลาด (EN/TH)
-    ├── phase8_llm_export/            ⑳ ส่งออกผลเทรนด์ + ผลลูกค้าเป็นไฟล์สำหรับ LLM / โปรเจ็คอื่น (brief/CSV/SQLite/Excel)
-    ├── phase9_search_stream/         ①-⑤ สาย Search (rising.py ดึงคำค้น, themes.py จัดหัวข้อ/โยง, search_stream.py) — สายปัจจุบัน
-    ├── product/                      โค้ดสร้างแคตตาล็อกสินค้า + จัดหมวด + product_category.csv ;
-    │                                 ไฟล์ข้อมูลใหญ่ (product/market/ = konvy/eveandboy/market_product ; Euromonitor, FDA) ไม่อยู่ใน repo — ดู tool/product/README.md
-    └── tests/                        เทสต์ทั้งหมด (pytest, ไม่เรียก API) ; เทสที่ต้องใช้ไฟล์ข้อมูลจะข้ามเองถ้าไม่มีไฟล์
+├── scripts/experiments/     งานทดลองรันครั้งเดียว (backtest, lead-lag) - ไม่อยู่ในไปป์ไลน์
+├── tests/                   เทสต์ทั้งหมด (pytest, ไม่เรียก API) ; เทสที่ต้องใช้ไฟล์ข้อมูลจะข้ามเองถ้าไม่มีไฟล์
+└── src/trendlab/            โค้ดของไปป์ไลน์ (รายละเอียดใน src/trendlab/README.md)
+    ├── core/paths.py        ตำแหน่งโฟลเดอร์ทั้งหมด (PROJECT_ROOT / CONFIG_DIR / PRODUCT_DIR / OUTPUT_ROOT ...) ที่เดียว
+    ├── common/              bootstrap (.env, OUTPUTS, LLM, ฟังก์ชันร่วม), streams, horizons, serpapi_keys, evidence_gate ...
+    ├── sources/             ㉓ ingest + catalogs/ (สร้างแค็ตตาล็อก Konvy, จัดหมวด Euromonitor, ขนาดสินค้า)
+    ├── concepts/            พจนานุกรม concept ไทย (ตรวจ/ทบทวน)
+    ├── streams/
+    │   ├── thailand/        โหมด 1: สายเทรนด์ไทย (Google Trends ไทย + โมเดลไทย + อย. / TikTok / Lemon8)
+    │   └── search/          ①-⑤ สาย Search (rising, themes, search_stream) + Excel ที่มาของเทรนด์
+    ├── forecast/            ⑦ พยากรณ์, ⑧-⑨, ⑥ Rank Score, growth_pool (โมเดลกลาง)
+    ├── supply/              ⑪ จุดเด่น, ⑫ จับคู่สินค้า, ⑫b, ⑬ จับคู่แบรนด์ + เกรด
+    ├── insight/             ⑭-⑮ STEPIC, ㉒ ข่าว/เว็บอ้างอิง
+    ├── reports/             ⑯ รายงานเทรนด์, ⑰ รายงานแบรนด์, เล่มเจาะรายหมวด, PowerPoint (+ templates/, assets/)
+    ├── market_report/       ⑲ รายงานส่วนแบ่งตลาด
+    ├── focus/               โหมด 4: เจาะเรื่อง ㉔
+    ├── export/              ⑳ ส่งออกให้ LLM (brief / CSV / SQLite / Excel)
+    └── legacy/              โค้ดที่ไม่รันแล้วแต่เก็บไว้: สาย Paper / Social / News, ⑩ รอบค้นพบเพิ่ม, แค็ตตาล็อก Boots/Sasa/Eve
 ```
 
 > [!TIP]
-> เลขโฟลเดอร์ `phase1-9` คือลำดับที่เขียนโค้ด ไม่ตรงกับเลขขั้น ①-⑳ ในวงกลม (เลขขั้นของเอกสารออกแบบ ไม่ได้เรียงตามลำดับรัน
-> เช่น ⑥ รันหลัง ⑦) — หาสคริปต์ของแต่ละขั้นจากตาราง [ลำดับที่รันจริง](#ลำดับที่รันจริง)
+> 🆕 (2026-11-30) โฟลเดอร์ตั้งชื่อตามหน้าที่ (ไม่ใช้เลข phase แล้ว) — รันขั้นใดขั้นหนึ่งเองด้วย `python -m trendlab.<โฟลเดอร์>.<ไฟล์>`
+> จากโฟลเดอร์ main/ เช่น `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ>` · ถ้ายังไม่ได้ติดตั้งแพ็กเกจ ให้รัน
+> `pip install -e . --no-deps` ครั้งเดียว (หรือตั้ง `PYTHONPATH=src`) · หาโมดูลของแต่ละขั้นจากตาราง [ลำดับที่รันจริง](#ลำดับที่รันจริง)
 
 ---
 
@@ -796,9 +791,9 @@ Trend_analysis/
 
 - [CHANGELOG.md](CHANGELOG.md) — ประวัติการเปลี่ยนแปลง
 - [output/README.md](output/README.md) — กติกาการตั้งชื่อโฟลเดอร์ในผลลัพธ์
-- [tool/product/README.md](tool/product/README.md) — ไฟล์ข้อมูลสินค้า/ตลาดที่ต้องวางเองในเครื่อง (ไม่อยู่ใน repo)
-- [tool/phase9_search_stream/README.md](tool/phase9_search_stream/README.md) — สาย Search (①-⑤): ขั้นตอน ตัวแปรปรับค่า ข้อจำกัดที่รู้
+- [data/product/README.md](data/product/README.md) — ไฟล์ข้อมูลสินค้า/ตลาดที่ต้องวางเองในเครื่อง (ไม่อยู่ใน repo)
+- [src/trendlab/streams/search/README.md](src/trendlab/streams/search/README.md) — สาย Search (①-⑤): ขั้นตอน ตัวแปรปรับค่า ข้อจำกัดที่รู้
 - [docs/](docs/) — ผังการทำงาน (`workflow_pipeline.svg`, `workflow_trend_cards.svg`)
-- README ของแต่ละโฟลเดอร์ใน `tool/` — รายละเอียดเฉพาะขั้น
+- README ของแต่ละโฟลเดอร์ใน `src/trendlab/` — รายละเอียดเฉพาะขั้น
 - เอกสารออกแบบฉบับเต็ม (หลักการ ผังการทำงาน การควบคุมคุณภาพ ประวัติการตัดสินใจ) อยู่ใน Obsidian vault ของโปรเจกต์
   ซึ่งไม่ได้อยู่ใน repo นี้

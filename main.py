@@ -3,7 +3,7 @@
 Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด (①-⑮) ตามลำดับด้วยคำสั่งเดียว
 
 **ไม่แก้โค้ดข้างในสคริปต์ไหนเลย** — แค่เรียกแต่ละสคริปต์ที่มีอยู่แล้ว (proven, ทดสอบผ่านแล้วทุกตัว)
-ตามลำดับที่ถูกต้อง ผ่าน subprocess เหมือนรันมือทุกประการ - ดู tool/README.md ตาราง "①-⑮ ทำอะไร"
+ตามลำดับที่ถูกต้อง ผ่าน subprocess เหมือนรันมือทุกประการ - ดู src/trendlab/README.md ตาราง "①-⑮ ทำอะไร"
 สำหรับรายละเอียดว่าแต่ละสคริปต์ทำอะไร/เซฟผลที่ไหน
 
 ถามหัวข้อ + จำนวนปีพยากรณ์ **ครั้งเดียวตอนเริ่ม** แล้วส่งต่อเป็น env var (TREND_TOPIC/TREND_YEARS)
@@ -14,7 +14,7 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 ก่อนยิงจริง (หยุดเองถ้าไม่พอ) แต่ควรรู้ไว้ก่อนกด
 
 🆕 (2026-09-11) ย้ายจาก workspace/main.py มาไว้ที่ root ตามโครงสร้างใหม่ /tool + /output + main.py
-(เดิม workspace/ = ตอนนี้คือ tool/, เดิม workspace/outputs/ = ตอนนี้คือ output/ ที่ root)
+(เดิม workspace/ = ตอนนี้คือ src/trendlab/, เดิม workspace/outputs/ = ตอนนี้คือ output/ ที่ root)
 
 🆕 (2026-09-12) แต่ละรอบรันเก็บผลแยกโฟลเดอร์ตาม "หัวข้อ_วันเวลา" (`output/<run_id>/`) ไม่เขียนทับรอบเก่า
 อีกต่อไป - ตั้ง env TREND_RUN_ID ให้ทุก stage ใช้ค่าเดียวกัน (bootstrap.py เป็นคนอ่านค่านี้ไปคำนวณ OUTPUTS)
@@ -32,22 +32,22 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 ที่เจ้าของงานให้เอาออก) - --skip-plots ยังรับได้แต่ไม่มีผล
 
 🆕 (2026-09-25) ⑯ รายงาน PDF 2 ไฟล์ อังกฤษ + ไทย (เฉพาะเทรนด์ ไม่มีหน้าแบรนด์/⑬) รันท้ายโหมด 1 - ข้ามด้วย
---skip-pdf / สร้างใหม่ทีหลังด้วย `python tool/phase6_pdf_report/build_pdf_report.py --run <ชื่อรอบ>`
+--skip-pdf / สร้างใหม่ทีหลังด้วย `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ>`
 
 🆕 (2026-11-02) --pptx: ⑯ และ ⑰ สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ทุกไฟล์ (ชื่อเดียวกัน นามสกุล .pptx, อังกฤษ + ไทย) จาก HTML ชุดเดียวกัน
-(Chromium อ่านเลย์เอาต์ -> python-pptx, tool/phase6_pdf_report/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
-สร้างทีหลังได้ด้วย `python tool/phase6_pdf_report/build_pdf_report.py --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
+(Chromium อ่านเลย์เอาต์ -> python-pptx, src/trendlab/reports/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
+สร้างทีหลังได้ด้วย `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
 build_brand_category_report.py / phase7_market_report/build_market_report.py ที่มี --pptx เหมือนกัน)
 
 🆕 (2026-10-28) รอบสาย Search: ⑯ มี "ส่วนที่ 2 เจาะรายหมวดของ Google" ต่อท้ายหน้าเทรนด์อยู่ในไฟล์เดียวกัน (ไม่มีขั้นแยก) - เล่มแยกเฉพาะส่วนนี้สร้างเองได้ด้วย
-`python tool/phase6_pdf_report/build_category_dive.py --run <ชื่อรอบ>`
+`python -m trendlab.reports.build_category_dive --run <ชื่อรอบ>`
 
 🆕 (2026-09-26) ⑰ รายงานแบรนด์ x เทรนด์ PDF (อังกฤษ + ไทย) 1 ไฟล์ต่อแบรนด์ - สร้างต่อจาก ⑬ ของแต่ละแบรนด์ในลูปถามแบรนด์
 ทั้งโหมด 1 และโหมด 2 (โหมด 1 ข้ามด้วย --skip-pdf) / สร้างใหม่ทีหลังด้วย
-`python tool/phase6_pdf_report/build_brand_report.py --run <ชื่อรอบ> --brand <แบรนด์>`
+`python -m trendlab.reports.build_brand_report --run <ชื่อรอบ> --brand <แบรนด์>`
 🆕 (2026-10-14) ⑱ รวมเข้า ⑰ แล้ว (หน้าสินค้าต่อเทรนด์ของ ⑰ ใช้หน้าตาเดียวกับ ⑱ เดิม) - ไปป์ไลน์ไม่สร้าง ⑱ แยกอีก (สคริปต์ยังสร้างเองได้):
 🆕 (2026-10-05) ⑱ รายงานหมวด x ระดับราคา (อังกฤษ + ไทย) ต่อจาก ⑰ ในลูปเดียวกัน - รันลูกค้า 1 ครั้งได้ 2 รายงาน /
-`python tool/phase6_pdf_report/build_brand_category_report.py --run <ชื่อรอบ> --brand <แบรนด์>`
+`python -m trendlab.reports.build_brand_category_report --run <ชื่อรอบ> --brand <แบรนด์>`
 
 🆕 (2026-10-07) โหมด 3 อัปเดตรอบเดิมด้วย Google Trends ล่าสุด: เลือกรอบที่มีอยู่แล้ว -> สร้างรอบใหม่ (โฟลเดอร์ใหม่ ไม่แตะรอบเดิม)
 ที่สำเนาผล ①-⑤ ของรอบเดิม (เทรนด์ + คีย์เวิร์ดเหมือนเดิมทุกตัวอักษร) แล้วรัน ⑦ เป็นต้นไปตามปกติ - หัวข้อ / จำนวนปี / Top N ใช้ของ
@@ -56,10 +56,10 @@ build_brand_category_report.py / phase7_market_report/build_market_report.py ท
 
 🆕 (2026-10-26) ⑳ ส่งออกผลของรอบให้ LLM (brief ต่อลูกค้า + ตารางรวมลูกค้า/เทรนด์ CSV + SQLite) รันอัตโนมัติ **ครั้งเดียว** หลัง ⑰ ของทุกแบรนด์ในรอบ
 ทั้งโหมด 1/2/3 (ส่งออกทุกแบรนด์ที่มีผล ⑰ ในโฟลเดอร์รอบ จึงไม่รันต่อแบรนด์) - ข้ามเมื่อไม่ได้รัน ⑰ (ไม่มีแบรนด์ / --skip-pdf) ; ไม่เรียก API ไม่บังคับ /
-รันเองด้วย `python tool/phase8_llm_export/export_llm_data.py --run <ชื่อรอบ>`
+รันเองด้วย `python -m trendlab.export.export_llm_data --run <ชื่อรอบ>`
 
 🆕 (2026-10-27) ①-⑤ เปลี่ยนจาก 3 สาย Paper / Social / News เป็นสาย Search (Google Trends คำค้นที่กำลังขึ้นรายหมวด,
-tool/phase9_search_stream/search_stream.py) ตามที่เจ้าของงานสั่ง - เริ่มจากสิ่งที่คนค้นเพิ่มขึ้นจริงทุกหมวด ไม่ใช้หัวข้อตั้งต้นค้นหา
+src/trendlab/streams/search/search_stream.py) ตามที่เจ้าของงานสั่ง - เริ่มจากสิ่งที่คนค้นเพิ่มขึ้นจริงทุกหมวด ไม่ใช้หัวข้อตั้งต้นค้นหา
 (หัวข้อยังถามไว้ใช้ตั้งชื่อรอบ) มีจุดหยุดให้ตรวจรายชื่อเทรนด์ก่อน ⑦ (phase2_search_candidates.csv) / ⑩ ใช้กับ 3 สายเดิมเท่านั้น
 จึงไม่ถามในรอบใหม่ / โหมด 2-3 และการสร้างรายงานใหม่ของรอบเก่ายังใช้ผล 3 สายเดิมของรอบนั้นได้ตามเดิม (common/streams.py)
 
@@ -75,7 +75,7 @@ Usage:
     python main.py --thai --top-n 10   # 🆕 (2026-11-25) โหมด 1 เทรนด์ประเทศไทย ไม่ต้องตอบเมนู
     python main.py --refresh <ชื่อโฟลเดอร์รอบ>   # โหมด 2 อัปเดตรอบเดิม ไม่ต้องตอบเมนู/ยืนยัน
     python main.py --pptx             # + PowerPoint (.pptx) ข้างรายงาน PDF ของ ⑯ ⑰
-    python main.py --focus "กันแดด"    # 🆕 (2026-11-30) โหมด 4 เจาะเรื่อง (ไทย) -> Excel + PDF + PowerPoint (tool/phase13_focus)
+    python main.py --focus "กันแดด"    # 🆕 (2026-11-30) โหมด 4 เจาะเรื่อง (ไทย) -> Excel + PDF + PowerPoint (src/trendlab/focus)
 """
 import argparse
 import json
@@ -88,13 +88,16 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-TOOL_DIR = PROJECT_ROOT / "tool"
+# 🆕 (2026-11-30) โค้ดอยู่ในแพ็กเกจ src/trendlab/ (restructure Phase 1) - ทุกขั้นรันเป็นโมดูล `python -m trendlab.<...>`
+# ใส่ src/ ให้ main.py เองและทุกขั้นที่เรียกต่อ (PYTHONPATH) จึงรันได้แม้ยังไม่ได้ `pip install -e . --no-deps`
+SRC_DIR = PROJECT_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 OUTPUT_ROOT = PROJECT_ROOT / "output"
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (โมดูลเบา ไม่โหลดไปป์ไลน์) - รอบใหม่ = Search, รอบเก่า = Paper/Social/News
-sys.path.insert(0, str(TOOL_DIR))
-from common.streams import LEGACY_STREAMS, SEARCH_STREAM, STREAM_FILES as _STREAM_FILES  # noqa: E402
+from trendlab.common.streams import LEGACY_STREAMS, SEARCH_STREAM, STREAM_FILES as _STREAM_FILES  # noqa: E402
 # 🆕 (2026-09-16) จำนวนเทรนด์ที่ใช้ต่อหลังพยากรณ์ (⑪ เป็นต้นไป) คัดด้วย Rank Score ของ ⑥ - ต้องตรงกับ
-# tool/common/bootstrap.py's TOP_N_TRENDS_DEFAULT (ไม่ import มาตรงๆ เพราะ main.py เป็นตัวเรียก subprocess
+# src/trendlab/common/bootstrap.py's TOP_N_TRENDS_DEFAULT (ไม่ import มาตรงๆ เพราะ main.py เป็นตัวเรียก subprocess
 # บางๆ ไม่โหลดโมดูลหนักของ pipeline)
 DEFAULT_TOP_N = 10
 
@@ -105,37 +108,37 @@ def slugify(text, max_len=50):
     text = re.sub(r"\s+", "_", text.strip())
     return text[:max_len] or "topic"
 
-# (label, script path relative to TOOL_DIR, required?) - required=False แปลว่าพังแล้วไปต่อได้
+# (label, โมดูลที่รันด้วย python -m, required?) - required=False แปลว่าพังแล้วไปต่อได้
 # (สคริปต์ต่อจากนี้จะเช็ค input file เองแล้ว error ชัดเจนถ้าขั้นก่อนหน้าไม่ผ่านจริง)
 STAGES = [
     # 🆕 (2026-10-27) แทน 3 สายเดิม (phase1_paper_stream/paper_stream.py, phase2_three_streams/social/social_stream.py,
     # phase2_three_streams/news/news_stream.py + compare_all_streams.py - สคริปต์ยังอยู่ ไม่ได้ลบ แค่ไม่รันแล้ว)
     ("①-⑤ สาย Search (Google Trends คำค้นกำลังขึ้นรายหมวด - เสีย quota ถ้ายังไม่มี cache เดือนนี้)",
-     "phase9_search_stream/search_stream.py", True),
-    ("⑦ Google Trends จริง (SerpAPI - เสีย quota)", "phase2_three_streams/fetch_trends_worldwide_serpapi.py", True),
-    ("⑧-⑨ ชั้นหมวด + ภาพรวม", "phase2_three_streams/run_category_aggregation.py", True),
+     "trendlab.streams.search.search_stream", True),
+    ("⑦ Google Trends จริง (SerpAPI - เสีย quota)", "trendlab.forecast.fetch_trends_worldwide_serpapi", True),
+    ("⑧-⑨ ชั้นหมวด + ภาพรวม", "trendlab.forecast.run_category_aggregation", True),
     # 🆕 (2026-09-16) เปลี่ยนเป็นขั้นที่ต้องผ่าน - ⑪ เป็นต้นไปใช้ผลนี้คัด Top N เทรนด์ (ดู bootstrap.select_top_trends)
-    ("⑥ รวมคีย์เวิร์ด + Rank Score (ใช้คัด Top N)", "phase2_three_streams/rank_trends.py", True),
-    ("⑪ จับคู่จุดเด่น (LLM)", "phase3_supply_layer/extract_trend_highlights.py", True),
-    ("⑫ ชั้นอุปทาน (embed 10,622 SKU จริง)", "phase3_supply_layer/validate_at_scale_nvidia.py", True),
+    ("⑥ รวมคีย์เวิร์ด + Rank Score (ใช้คัด Top N)", "trendlab.forecast.rank_trends", True),
+    ("⑪ จับคู่จุดเด่น (LLM)", "trendlab.supply.extract_trend_highlights", True),
+    ("⑫ ชั้นอุปทาน (embed 10,622 SKU จริง)", "trendlab.supply.validate_at_scale_nvidia", True),
     # 🆕 (2026-11-18) ⑫b เทรนด์ที่ไม่อยู่ในรายงาน (ใต้ค่ากลางตลาด / จับคู่ไม่ได้) -> Excel ของ ⑬ แสดงทุกเทรนด์ของรอบ (รายงาน PDF ⑯ ⑰ ⑳ ใช้ชุดเดิม)
     # ไม่บังคับ: พัง = Excel มีแค่เทรนด์ในรายงาน; ปิดด้วย TREND_EXCEL_ALL_TRENDS=0
-    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬ - LLM เทรนด์ละ 1 ครั้งถ้ายังไม่มีจุดเด่น)", "phase3_supply_layer/below_line_trends.py", False),
+    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬ - LLM เทรนด์ละ 1 ครั้งถ้ายังไม่มีจุดเด่น)", "trendlab.supply.below_line_trends", False),
     # 🆕 (2026-11-02) ㉒ ข่าว/เว็บของคำค้นของเทรนด์ที่ ⑪ คัด -> quote อ้างอิงในรายงาน ⑯ เท่านั้น (ไม่กระทบการทำนาย/อันดับ/จับคู่/เกรด - เขียนไฟล์เดียว phase4_web_evidence.json)
     # ไม่บังคับ: พัง/โควตาไม่พอ = รายงานไม่มีกล่องข่าว ส่วนอื่นเหมือนเดิม; รอบ 3 สายเดิมข้ามเอง
-    ("㉒ ข่าว/เว็บอ้างอิงของคำค้น (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~20-30 search ถ้ายังไม่มี cache)", "phase5_report/web_evidence.py", False),
-    ("⑭-⑮ STEPIC → Master Report", "phase5_report/run_stepic_report.py", True),
+    ("㉒ ข่าว/เว็บอ้างอิงของคำค้น (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~20-30 search ถ้ายังไม่มี cache)", "trendlab.insight.web_evidence", False),
+    ("⑭-⑮ STEPIC → Master Report", "trendlab.insight.run_stepic_report", True),
 ]
-BRAND_STAGE = "phase3_supply_layer/run_brand_coverage.py"  # ⑬ - แยกไปด้านล่าง ไม่ใช่ topic เดียวกัน
+BRAND_STAGE = "trendlab.supply.run_brand_coverage"  # ⑬ - แยกไปด้านล่าง ไม่ใช่ topic เดียวกัน
 # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ x เทรนด์ PDF (อังกฤษ + ไทย) 1 ไฟล์ต่อแบรนด์ - รันต่อจาก ⑬ ของแต่ละแบรนด์ในลูปถามแบรนด์
-BRAND_REPORT_STAGE = "phase6_pdf_report/build_brand_report.py"
+BRAND_REPORT_STAGE = "trendlab.reports.build_brand_report"
 # 🆕 (2026-10-14) ⑱ รายงานหมวด x ระดับราคา รวมเข้า ⑰ แล้ว (หน้าสินค้าต่อเทรนด์ของ ⑰ = หน้าเทรนด์ของ ⑱ เดิม) - ไม่รัน ⑱ แยกอีก
 # (สคริปต์ phase6_pdf_report/build_brand_category_report.py ยังอยู่ ใช้สร้าง ⑱ แยกเองได้ถ้าต้องการ)
 # 🆕 (2026-10-26) ⑳ ส่งออกให้ LLM - รันครั้งเดียวหลัง ⑰ ของทุกแบรนด์ในรอบ (run_llm_export) ไม่บังคับ: พังแล้วผล ⑯ ⑰ ยังอยู่ครบ
-LLM_EXPORT_STAGE = ("⑳ ส่งออกให้ LLM (brief ต่อลูกค้า + ตารางรวม)", "phase8_llm_export/export_llm_data.py", False)
+LLM_EXPORT_STAGE = ("⑳ ส่งออกให้ LLM (brief ต่อลูกค้า + ตารางรวม)", "trendlab.export.export_llm_data", False)
 # 🆕 (2026-09-25) ⑯ รายงาน PDF - ไม่อยู่ใน STAGES เพราะไม่บังคับ (ไม่เกี่ยวกับ ⑬ แบรนด์):
 # PDF พังต้องไม่ทำให้รอบรันเป็นชั่วโมงเสีย (ผลทุกขั้นยังอยู่ครบ สร้าง PDF ใหม่ทีหลังได้ด้วยคำสั่งเดี่ยว)
-PDF_STAGE = ("⑯ รายงาน PDF (อังกฤษ + ไทย)", "phase6_pdf_report/build_pdf_report.py", False)
+PDF_STAGE = ("⑯ รายงาน PDF (อังกฤษ + ไทย)", "trendlab.reports.build_pdf_report", False)
 
 # 🆕 (2026-10-07) โหมด 3 อัปเดตรอบเดิม - ผล ①-⑤ ที่สำเนาจากรอบเดิม (ไฟล์เปรียบเทียบ 3 สายไม่บังคับ) แล้วเริ่มรันที่ ⑦
 HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
@@ -144,8 +147,8 @@ LEGACY_STREAM_FILES = tuple(_STREAM_FILES[s] for s in LEGACY_STREAMS)
 SEARCH_STREAM_FILES = (_STREAM_FILES[SEARCH_STREAM],)
 STREAM_FILES = LEGACY_STREAM_FILES + SEARCH_STREAM_FILES
 REFRESH_OPTIONAL_FILES = ("phase2_all_streams_comparison.json", "phase2_search_candidates.csv")
-REFRESH_FIRST_STAGE = next(i for i, s in enumerate(STAGES) if s[1].endswith("fetch_trends_worldwide_serpapi.py"))
-REFRESH_ENV = "TREND_REFRESH_FROM"   # ต้องตรงกับ tool/common/bootstrap.py's REFRESH_ENV
+REFRESH_FIRST_STAGE = next(i for i, s in enumerate(STAGES) if s[1].endswith(".fetch_trends_worldwide_serpapi"))
+REFRESH_ENV = "TREND_REFRESH_FROM"   # ต้องตรงกับ src/trendlab/common/bootstrap.py's REFRESH_ENV
 REFRESH_KEY = "_refresh"             # entry ใน _manifest.json ของรอบใหม่ (ขีดล่างนำหน้า = ไม่ใช่ชื่อขั้น)
 SOURCE_STREAM_STAGES = ("paper_stream", "social_stream", "news_stream", "search_stream")
 
@@ -157,14 +160,13 @@ def _stream_files_of(run_dir):
             return files
     return ()
 
-def run_stage(label, rel_path, required, env, base=TOOL_DIR, extra_args=()):
-    """base = โฟลเดอร์ที่ rel_path นับจาก (ค่าเริ่มต้น tool/ - สคริปต์กราฟอยู่ที่ root จึงส่ง base=PROJECT_ROOT)"""
-    script = base / rel_path
+def run_stage(label, module, required, env, extra_args=()):
+    """รันขั้นหนึ่งเป็น subprocess `python -m <module>` (module = ชื่อเต็มในแพ็กเกจ เช่น trendlab.supply.run_brand_coverage)"""
     print("\n" + "=" * 70)
     print(f"▶ {label}")
-    print(f"  ({rel_path})")
+    print(f"  (python -m {module})")
     print("=" * 70)
-    result = subprocess.run([sys.executable, str(script), *extra_args], cwd=str(PROJECT_ROOT), env=env)
+    result = subprocess.run([sys.executable, "-m", module, *extra_args], cwd=str(PROJECT_ROOT), env=env)
     if result.returncode != 0:
         tag = "❌ พัง (จำเป็น - หยุดที่นี่)" if required else "⚠️ พัง (ไม่บังคับ - ไปต่อ)"
         print(f"\n{tag}: {label} (exit code {result.returncode})")
@@ -175,20 +177,20 @@ def run_stage(label, rel_path, required, env, base=TOOL_DIR, extra_args=()):
     return True
 
 
-# 🆕 (2026-11-25) โหมด 4 เทรนด์ประเทศไทย (tool/phase12_th_stream) - แทน ①-⑤ ⑦ ⑧-⑨ ⑥ ของสาย worldwide ด้วยสายไทยขั้นเดียว
+# 🆕 (2026-11-25) โหมด 4 เทรนด์ประเทศไทย (src/trendlab/streams/thailand) - แทน ①-⑤ ⑦ ⑧-⑨ ⑥ ของสาย worldwide ด้วยสายไทยขั้นเดียว
 # ที่เขียนไฟล์ชื่อ/รูปแบบเดิม (ตัวเลขจากโมเดลไทย) แล้วใช้ ⑪ ขึ้นไปชุดเดิม ; ระยะสั้น = ปีที่ 1 (TREND_SHORT_YEAR=1 ดู common/horizons.py)
 THAI_TOPIC = "beauty and personal care (Thailand)"
 THAI_ENV = {"TREND_SHORT_YEAR": "1"}
 THAI_STAGES = [
-    ("㉓ รับไฟล์ scrape ใหม่จาก Web_Scraping (ไม่บังคับ)", "phase10_ingest/ingest.py", False, ["--from-scraper"]),
+    ("㉓ รับไฟล์ scrape ใหม่จาก Web_Scraping (ไม่บังคับ)", "trendlab.sources.ingest", False, ["--from-scraper"]),
     ("①-⑥ สายเทรนด์ไทย: Google Trends ไทย + โมเดลไทย + อย. / TikTok + Lemon8 (เสีย quota ~540 ถ้ายังไม่มี cache เดือนนี้)",
-     "phase12_th_stream/th_stream.py", True, ["--fetch"]),
-    ("⑪ จุดเด่นเทรนด์ (จากพจนานุกรม ไม่ใช้ LLM)", "phase3_supply_layer/extract_trend_highlights.py", True, []),
-    ("⑫ ชั้นอุปทาน (embed สินค้าจริง)", "phase3_supply_layer/validate_at_scale_nvidia.py", True, []),
-    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬)", "phase3_supply_layer/below_line_trends.py", False, []),
+     "trendlab.streams.thailand.th_stream", True, ["--fetch"]),
+    ("⑪ จุดเด่นเทรนด์ (จากพจนานุกรม ไม่ใช้ LLM)", "trendlab.supply.extract_trend_highlights", True, []),
+    ("⑫ ชั้นอุปทาน (embed สินค้าจริง)", "trendlab.supply.validate_at_scale_nvidia", True, []),
+    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬)", "trendlab.supply.below_line_trends", False, []),
     # 🆕 (2026-11-25 เจ้าของงานขอ) กล่องข่าว/บทความ + หน้ารายการบทความท้ายเล่ม - ค้นข่าวด้วยคำของ concept (อ้างอิงอย่างเดียว ไม่กระทบตัวเลข)
-    ("㉒ ข่าว/เว็บอ้างอิง (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~30-45 search ถ้ายังไม่มี cache)", "phase5_report/web_evidence.py", False, []),
-    ("⑭-⑮ STEPIC → Master Report", "phase5_report/run_stepic_report.py", True, []),
+    ("㉒ ข่าว/เว็บอ้างอิง (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~30-45 search ถ้ายังไม่มี cache)", "trendlab.insight.web_evidence", False, []),
+    ("⑭-⑮ STEPIC → Master Report", "trendlab.insight.run_stepic_report", True, []),
 ]
 
 
@@ -205,17 +207,17 @@ def _pipeline_env(**run_vars):
     env.setdefault("PYTHONUNBUFFERED", "1")
     env.setdefault("PYTHONUTF8", "1")
     env.setdefault("PYTHONIOENCODING", "utf-8")
+    env["PYTHONPATH"] = os.pathsep.join([str(SRC_DIR)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
     return env
 
 
 def _print_stage_fix(label, rel_path, run_vars, restart_note):
     """ขั้นจำเป็นพัง - พิมพ์คำสั่งซ่อมเฉพาะขั้นนี้ในรอบเดิม (ตั้ง env ชุดเดียวกับที่ main.py ส่งให้แล้วรันสคริปต์นั้นตรงๆ)"""
-    script = TOOL_DIR / rel_path
     print(f"\n🛑 หยุดไปป์ไลน์ที่ '{label}'")
     print(f"   {restart_note}")
     print(f"   ซ่อมเฉพาะขั้นนี้ในรอบเดิม ({run_vars['TREND_RUN_ID']}) โดยไม่รันขั้นก่อนหน้าซ้ำ — ตั้ง env แล้วรัน:")
-    print("   PowerShell:  " + "; ".join(f'$env:{k}="{v}"' for k, v in run_vars.items()) + f'; python "{script}"')
-    print("   Bash:        " + " ".join(f'{k}="{v}"' for k, v in run_vars.items()) + f' python "{script}"')
+    print("   PowerShell:  " + "; ".join(f'$env:{k}="{v}"' for k, v in run_vars.items()) + f'; python -m {rel_path}')
+    print("   Bash:        " + " ".join(f'{k}="{v}"' for k, v in run_vars.items()) + f' python -m {rel_path}')
 
 
 def _get_run_topic(run_dir):
@@ -561,7 +563,7 @@ def run_mode_thai(args):
 
 def run_mode_focus(args):
     """🆕 (2026-11-30) โหมด 4 (เดิมโหมด 5) — เจาะเรื่องที่สนใจ (ไทยอย่างเดียว): พิมพ์เรื่องอะไรก็ได้ -> คนไทยพูดถึงอะไร (Lemon8 โพสต์ + คอมเมนต์)
-    + เทรนด์ (Google Trends ไทย + โมเดลไทย) + สรุป -> Excel + รายงาน PDF / PowerPoint (tool/phase13_focus)"""
+    + เทรนด์ (Google Trends ไทย + โมเดลไทย) + สรุป -> Excel + รายงาน PDF / PowerPoint (src/trendlab/focus)"""
     print("=" * 70)
     print("Trend Pipeline v2 — โหมด 4 เจาะเรื่อง (ประเทศไทย)")
     print("=" * 70)
@@ -578,7 +580,7 @@ def run_mode_focus(args):
     print("ครั้งแรกของเรื่องในเดือนนี้ ~20-30 นาที (ค้น Lemon8 + ดึงคอมเมนต์) และใช้ SerpAPI ~15 search ; รันซ้ำเดือนเดียวกัน = ใช้ cache")
     extra = [topic, "--run", run_id] + (["--no-report"] if args.skip_pdf else [])
     env = _pipeline_env(TREND_RUN_ID=run_id, TREND_TOPIC=topic)
-    if not run_stage("㉔ เจาะเรื่อง: คำค้น → Lemon8 → เทรนด์ → สรุป → รายงาน PDF + PowerPoint", "phase13_focus/focus.py", True, env,
+    if not run_stage("㉔ เจาะเรื่อง: คำค้น → Lemon8 → เทรนด์ → สรุป → รายงาน PDF + PowerPoint", "trendlab.focus.focus", True, env,
                      extra_args=extra):
         print(f"\n🛑 หยุด - รันซ้ำได้ด้วย: python main.py --focus \"{topic}\" (ส่วนที่ดึงแล้วอยู่ใน cache ไม่เสียซ้ำ)")
         sys.exit(1)

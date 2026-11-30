@@ -5,6 +5,9 @@
 
 # Python
 __pycache__/
+*.egg-info/
+build/
+.ruff_cache/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
@@ -31,12 +34,13 @@ memory/
 !/output/README.md
 
 # ข้อมูลสินค้า/ตลาด: ไฟล์ใหญ่เกิน 100MB ที่ GitHub รับ และข้อมูล Euromonitor / FDA / ที่ scrape จากร้านค้า ไม่ควรเผยแพร่
-# (เก็บไว้ในเครื่อง - รายการไฟล์ที่ต้องมีดู tool/product/README.md) ; เหลือ product_category.csv (taxonomy เล็กๆ ที่โค้ดต้องใช้)
-/tool/product/*.csv
-/tool/product/*.xlsx
-/tool/product/*.jsonl
-/tool/product/market/
-!/tool/product/product_category.csv
+# (เก็บไว้ในเครื่อง - รายการไฟล์ที่ต้องมีดู data/product/README.md) ; เหลือ product_category.csv (taxonomy เล็กๆ ที่โค้ดต้องใช้)
+# 🆕 (2026-11-30) ย้ายจาก tool/product/ มา data/product/ (restructure Phase 1)
+/data/product/*.csv
+/data/product/*.xlsx
+/data/product/*.jsonl
+/data/product/market/
+!/data/product/product_category.csv
 
 # 🆕 (2026-11-25) ㉓ ingest - ไฟล์ scrape + ตารางประวัติ (ข้อมูลดิบ ใหญ่) เก็บแค่ README
 /data/inbox/*

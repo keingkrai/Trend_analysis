@@ -1,0 +1,27 @@
+# src/trendlab/
+
+โค้ดของไปป์ไลน์ทั้งหมดเป็นแพ็กเกจ Python ชื่อ `trendlab` — วิธีติดตั้ง การใช้งาน และสถาปัตยกรรมอยู่ใน [README.md](../../README.md) ที่โฟลเดอร์บนสุด
+
+🆕 (2026-11-30) ย้ายจาก `tool/phaseN_*` มาเป็นโฟลเดอร์ตามหน้าที่ (restructure Phase 1 - ดู [docs/restructure_plan.md](../../docs/restructure_plan.md))
+ทุกไฟล์ import กันด้วยชื่อเต็ม `from trendlab.<โฟลเดอร์> import <ไฟล์>` ไม่ต้องแก้ `sys.path` และ path ของโฟลเดอร์ทั้งหมดมาจาก `core/paths.py`
+
+ติดตั้งครั้งเดียว: `pip install -e . --no-deps` (จากโฟลเดอร์ main/) · รันไฟล์ใดไฟล์หนึ่ง: `python -m trendlab.<โฟลเดอร์>.<ไฟล์> [ตัวเลือก]`
+
+| โฟลเดอร์ | เดิม | มีอะไร |
+|---|---|---|
+| `core/` | – | `paths.py` ตำแหน่งโฟลเดอร์ทั้งหมด (PROJECT_ROOT, CONFIG_DIR, DATA_DIR, PRODUCT_DIR, OUTPUT_ROOT, CHECKPOINTS_DIR) |
+| `common/` | `tool/common/` | `bootstrap.py` (`.env`, OUTPUTS ของรอบ, `use_bedrock()`, ฟังก์ชันร่วม), `streams.py` (รายชื่อสาย ①-⑤), `horizons.py`, `serpapi_keys.py`, `evidence_gate.py`, `match_quality.py`, `th_concepts.py` (ตัวจับคำ concept ไทย), `trend_final_subset.py` / `trend_final_v2_subset.py` (ส่วนที่ใช้จริงของต้นฉบับ - คัดลอกตรงตัว) |
+| `sources/` | `tool/phase10_ingest/` + `tool/product/` | `ingest.py` ㉓ รับไฟล์ scrape · `catalogs/` สร้างแค็ตตาล็อก Konvy (`build_konvy_catalog.py`, `build_market_catalog.py`), จัดหมวด Euromonitor (`euromonitor_mapping.py`, `classify_products_llm.py`), ขนาดสินค้า (`size_standardiser.py`) — ไฟล์ข้อมูลอยู่ที่ `data/product/` |
+| `concepts/` | `tool/phase11_concepts/` | ตรวจ/ทบทวนพจนานุกรม concept ไทย (`coverage.py`, `llm_check.py`, `apply_review.py`) |
+| `streams/thailand/` | `tool/phase12_th_stream/` | โหมด 1 สายเทรนด์ไทย: Google Trends ไทย (`th_gt.py`), โมเดลไทย (`th_pool.py` + `th_pool/`), สัญญาณ อย./Konvy (`signals.py`), TikTok/Lemon8 (`th_talk.py`), ข้อความ (`th_text.py`) → `th_stream.py` |
+| `streams/search/` | `tool/phase9_search_stream/` | ①-⑤ สาย Search: `rising.py` ดึงคำค้นกำลังขึ้น, `themes.py` จัดหัวข้อ, `search_stream.py` · `export_trend_origin.py` Excel ที่มาของเทรนด์ |
+| `forecast/` | `tool/phase2_three_streams/` | ⑦ `fetch_trends_worldwide_serpapi.py`, ⑧-⑨ `run_category_aggregation.py`, ⑥ `rank_trends.py` + `growth_score.py`, โมเดลกลาง `growth_pool.py` (+ `growth_pool/`) |
+| `supply/` | `tool/phase3_supply_layer/` | ⑪ `extract_trend_highlights.py`, ⑫ `validate_at_scale_nvidia.py` (+ `match_supply.py`, `trend_category.py`, `l2_market_map.py`), ⑫b `below_line_trends.py`, ⑬ `run_brand_coverage.py` + เกรด (`category_fit.py`, `price_tiers.py`, `unit_price_tiers.py`, `sales_level.py`) |
+| `insight/` | `tool/phase5_report/` | ⑭-⑮ `run_stepic_report.py` (+ `stepic_evidence.py`), ㉒ `web_evidence.py` |
+| `reports/` | `tool/phase6_pdf_report/` | ⑯ `build_pdf_report.py`, ⑰ `build_brand_report.py`, เล่มเจาะรายหมวด `build_category_dive.py`, PowerPoint (`pptx_export.py`), ข้อมูลรายงาน (`report_data.py`, `brand_data.py`), ข้อความ (`i18n.py`, `thai_i18n.py` ...) + `templates/`, `assets/` |
+| `market_report/` | `tool/phase7_market_report/` | ⑲ รายงานส่วนแบ่งตลาด `build_market_report.py` (+ facts / questions / search / synthesis) |
+| `focus/` | `tool/phase13_focus/` | โหมด 4 เจาะเรื่อง ㉔ `focus.py` + `build_focus_report.py` |
+| `export/` | `tool/phase8_llm_export/` | ⑳ `export_llm_data.py` ส่งออกให้ LLM (brief / CSV / SQLite / Excel) |
+| `legacy/` | หลายที่ | ไม่รันในไปป์ไลน์แล้วแต่เก็บไว้ (เจ้าของงานเลือก 2026-11-30): สาย Paper (`paper/`), Social (`social/`), News (`news/`), ⑩ `cross_category_discovery.py`, แค็ตตาล็อก Boots/Sasa/Eve (`catalogs/`), ตัวตรวจ ⑫ รุ่นเก่า |
+
+เทสต์อยู่ที่ `tests/` (โฟลเดอร์บนสุด) — `python -m pytest -q` · งานทดลองรันครั้งเดียวอยู่ที่ `scripts/experiments/`
