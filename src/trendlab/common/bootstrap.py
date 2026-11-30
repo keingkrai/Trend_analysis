@@ -1,46 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-bootstrap — ตัวหาตำแหน่งโปรเจกต์ให้ทุกสคริปต์ใน src/trendlab/
+bootstrap - ทางเข้าชื่อเดิมของค่าร่วมทุกขั้น (re-export) ; โค้ดจริงอยู่ในโมดูลด้านล่าง (restructure Phase 3)
 
-ทำไมต้องมี: สคริปต์ใน src/trendlab/ อยู่ลึกไม่เท่ากัน (phase2_three_streams/social/ ลึก 3 ชั้น
-ส่วน phase0_cleanup/ ลึก 1 ชั้น) การเขียน BASE_DIR = parent.parent แบบตายตัวเหมือนใน analysis/
-เดิมจะพังทันทีที่ย้ายไฟล์ - ตัวนี้เดินขึ้นไปหาไฟล์ .env แทน จึงย้ายไฟล์ไปไหนก็ยังหาเจอ
+    from trendlab.common.bootstrap import OUTPUTS, CHECKPOINTS, tf, use_bedrock     # โค้ดเดิม - ใช้ได้ต่อ
+    from trendlab.core.run_context import OUTPUTS                                   # โค้ดใหม่ - import จากโมดูลจริง
 
-🆕 (2026-09-11) `PROJECT_ROOT` กับ `OUTPUTS` เป็นคนละเรื่องกันตั้งใจ แยกออกจากกันเพราะเคยพังมาแล้ว:
-`src/trendlab/` ถูกย้ายมาซ้อนอยู่ใต้โฟลเดอร์ `main/` (สำหรับแพ็กเป็นชุดที่ใช้จริงเฉพาะ v2) แต่ `trend_final.py`
-(ห้ามแตะ ห้ามย้าย เด็ดขาด) ยังอยู่ที่ root เดิมเสมอ ไม่ได้ตามมาด้วย - สูตรเดิม `PROJECT_ROOT =
-PROJECT_ROOT` ตรงๆ (fixed-depth) เลยคำนวณผิดทันทีที่ `src/trendlab/` ลึกกว่าเดิม 1 ชั้น ต้อง**เดินขึ้นไปหา
-`trend_final.py` แบบ dynamic จริง** (เหมือน `data_prep/scrape_watsons.py`/`src/trendlab/notebooks/trend.ipynb`
-ที่แก้ไปแล้วก่อนหน้านี้) แทน - ผลคือ **ไม่ต้องมีสำเนา `trend_final.py`/`trend_final_v2.py` ซ้ำอยู่ในหลาย
-ที่เลย มีต้นฉบับที่เดียวจริงตลอด ไม่ว่า `src/trendlab/` จะถูกย้ายไปซ้อนลึกแค่ไหนก็ตาม**
+ค่าหลัก:
+- `OUTPUTS` = โฟลเดอร์ของรอบ output/runs/<TREND_RUN_ID>/ (core.run_context) ; ไม่ตั้ง TREND_RUN_ID (รันสคริปต์เดี่ยว) =
+  output/scratch/adhoc_<เวลา>/ ที่ลบตัวเองตอนจบถ้ายังว่าง ; ซ่อมเฉพาะขั้นที่พังของรอบเดิม = ตั้ง TREND_RUN_ID=<รอบนั้น> แล้วรันขั้นนั้น
+- `CHECKPOINTS` = output/cache/ - cache ข้ามรอบ (เช่น embedding แค็ตตาล็อกสินค้า) ห้ามเก็บใต้รอบ ไม่งั้น embed ใหม่ทุกรอบ (เสีย API)
+- `PROJECT_ROOT` = main/ (core.paths) ; `ENV_FILE` = .env ที่โหลด (TREND_ENV_FILE > main/.env > โฟลเดอร์แม่ - core.env)
+- `tf` = common/trend_final_subset.py ส่วนที่ใช้จริงของ trend_final.py คัดลอกตรงตัว (ตรวจด้วย tests/test_trend_final_subset.py)
+- `use_bedrock()` ฯลฯ ตัวสลับ LLM (core.llm) · อันดับ ⑥ / Top N (core.trend_selection) · _manifest.json ของรอบ (core.manifest)
 
-ส่วน `OUTPUTS` ต้องอยู่ **ข้างๆ `src/trendlab/` เสมอ** (ไม่ใช่ข้างๆ `trend_final.py`) เพราะผลรันของ v2 ต้องอยู่
-ด้วยกันกับโค้ดที่สร้างมันตอนย้ายทั้งชุด - เลยคำนวณจาก `PROJECT_ROOT` ตรงๆ (ไม่ผ่านการเดินขึ้นหา
-`trend_final.py`) คนละสูตรกับ `PROJECT_ROOT` โดยเจตนา
-
-🆕 (2026-09-22) สองย่อหน้าบนเป็นประวัติ - ตอนนี้ `PROJECT_ROOT` = `main/` เสมอ (ไม่เดินขึ้นไปหา `trend_final.py`
-แล้ว) และ `tf` ชี้ไปที่ `common/trend_final_subset.py` (ส่วนที่ใช้จริงของ `trend_final.py` คัดลอกตรงตัว) - ทุกอย่าง
-ที่ไปป์ไลน์ใช้อยู่ใน `main/` แล้ว ต้นฉบับไม่ถูกแก้ (ย้ายไปเก็บที่ `_archive/root_legacy_20260922/`) ดู
-`tests/test_trend_final_subset.py`
-
-🆕 (2026-09-12) `OUTPUTS` แยกเป็น**ต่อรอบ** (`output/runs/<run_id>/`) แล้ว ตามที่เจ้าของงานขอ - เดิมทุกรอบรัน
-เขียนทับไฟล์ชื่อเดิมใน `output/` แบนๆ เห็นผลลัพธ์ปนกันหมดแยกไม่ออกว่ารอบไหน `<run_id>` มาจาก env
-`TREND_RUN_ID` ที่ `main.py` ตั้งให้ครั้งเดียวตอนเริ่ม (หัวข้อ+วันเวลา) แล้วส่งต่อให้ทุก stage
-subprocess ใช้ค่าเดียวกัน (เหมือน `TREND_TOPIC`/`TREND_YEARS`) - ถ้าไม่มี (รันสคริปต์เดี่ยวๆ เองโดยไม่
-ผ่าน `main.py` และไม่ได้ตั้ง env เอง) fallback เป็น `adhoc_<timestamp>` ใหม่ทุกครั้ง (กันปนกับรอบจริง)
-🆕 (2026-09-16) โฟลเดอร์ `adhoc_*` ที่ไม่มีไฟล์เลยจะลบตัวเองตอนจบโปรเซส (atexit + `os.rmdir`) - ดูเหตุผล
-ที่ไม่ย้ายไปสร้างตอนเขียนไฟล์จริงแทน ในคอมเมนต์ตรงจุดที่ลงมือ (ใต้ `OUTPUTS.mkdir()`)
-ถ้าจะซ่อมเฉพาะขั้นที่พังของรอบเดิม ให้ตั้ง `TREND_RUN_ID=<ชื่อโฟลเดอร์รอบนั้น>` เองก่อนรันสคริปต์นั้นตรงๆ
-(main.py พิมพ์คำสั่งที่ต้องใช้ให้เองตอนพัง)
-
-**ข้อยกเว้น:** ไฟล์ที่เป็น cache ข้ามรอบได้จริง (ไม่ขึ้นกับหัวข้อ) เช่น embedding ของแคตตาล็อกสินค้า
-10,622 SKU ต้อง**ไม่**อยู่ใต้ `<run_id>` เพราะจะถูก re-embed ใหม่ทุกรอบ (เสีย NVIDIA API เปล่าๆ) - ใช้
-`CHECKPOINTS` (แบนๆ อยู่นอก `<run_id>` เสมอ) แทน `OUTPUTS` สำหรับไฟล์ประเภทนี้โดยเฉพาะ
-
-วิธีใช้ (2026-11-30 - แพ็กเกจติดตั้งแล้ว ไม่ต้องแก้ sys.path):
-
-    from trendlab.common.bootstrap import PROJECT_ROOT, OUTPUTS, CHECKPOINTS, tf      # โค้ดเดิม - ยังใช้ได้
-    from trendlab.core.run_context import OUTPUTS                                    # โค้ดใหม่ - import จากโมดูลจริง
+ลำดับ import เท่าเดิม: โฟลเดอร์รอบ (อ่าน TREND_RUN_ID ก่อนโหลด .env) -> .env -> tf -> manifest (atexit) -> ที่เหลือ
+ประวัติ: CHANGELOG.md ; หัวไฟล์ฉบับเดิมอยู่ที่ docs/history/file_headers_2026-11-30.md
 """
 
 # 🆕 (2026-11-30) restructure Phase 3: โค้ดย้ายไปแยกโมดูลแล้ว - ไฟล์นี้ re-export ชื่อเดิมทั้งหมดให้โค้ดเก่า

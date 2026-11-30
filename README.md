@@ -704,18 +704,18 @@ vec = get_embedding("ครีมกันแดดไม่มีน้ำห�
 
 ### โฟลเดอร์รอบ
 
-แต่ละครั้งที่รัน `main.py` ผลลงที่ `output/runs/<หัวข้อ>_<วันเวลา>/` ไม่เขียนทับรอบก่อน และมี `_manifest.json`
+แต่ละรอบ (`trend thai` / `trend refresh` / `trend focus` ...) ผลลงที่ `output/runs/<รอบ>/` ไม่เขียนทับรอบก่อน (ดูรายชื่อด้วย `trend runs`) และมี `_manifest.json`
 บันทึก hash ของไฟล์ input/output, โมเดลที่ใช้จริง และเวลาของแต่ละขั้น — ตอบได้ว่ารายงานฉบับหนึ่งมาจากข้อมูลชุดไหน
 
 ### รันต่อจากขั้นที่พัง
 
-ทุกขั้นเป็นสคริปต์แยก เมื่อขั้นไหนพัง `main.py` จะพิมพ์คำสั่งซ่อมให้ ตั้งค่ารอบเดิมแล้วรันเฉพาะขั้นนั้นจากโฟลเดอร์บนสุดของ repo
+ทุกขั้นเป็นโมดูลแยก เมื่อขั้นไหนพัง `trend` จะพิมพ์คำสั่งซ่อมให้ ตั้งค่ารอบเดิมแล้วรันเฉพาะขั้นนั้นจากโฟลเดอร์บนสุดของ repo
 
 ```powershell
 $env:TREND_RUN_ID="beauty_and_personal_care_20260916_082438"; $env:TREND_TOPIC="beauty and personal care"; $env:TREND_YEARS="3"; $env:TREND_TOP_N="10"; python -m trendlab.supply.extract_trend_highlights
 ```
 
-ถ้ารันสคริปต์ตรงๆ โดยไม่ตั้ง `TREND_RUN_ID` ผลจะลงโฟลเดอร์ `adhoc_<เวลา>` (โฟลเดอร์ที่ว่างจะลบตัวเองตอนจบ)
+ถ้ารันสคริปต์ตรงๆ โดยไม่ตั้ง `TREND_RUN_ID` ผลจะลงโฟลเดอร์ `output/scratch/adhoc_<เวลา>` (โฟลเดอร์ที่ว่างจะลบตัวเองตอนจบ)
 
 ### Cache ที่ใช้ข้ามรอบ
 
@@ -751,26 +751,36 @@ $env:TREND_RUN_ID="beauty_and_personal_care_20260916_082438"; $env:TREND_TOPIC="
 
 ## 🛠️ การพัฒนาต่อ
 
-- **ใช้ `common/bootstrap.py` หา path เสมอ** (`PROJECT_ROOT` = โฟลเดอร์บนสุดของ repo, `TOOL_DIR`, `OUTPUTS`, `CHECKPOINTS`) — ห้ามเขียน path ตายตัว
-- **ผลเฉพาะรอบเขียนลง `OUTPUTS`** ส่วน cache ที่ไม่ขึ้นกับหัวข้อเขียนลง `CHECKPOINTS` (ถ้าใช้ `OUTPUTS` จะถูกสร้างใหม่ทุกรอบ)
-- **ใช้ `safe_json_parse` จาก `common.bootstrap`** เมื่อ parse คำตอบของ LLM
-- **เพิ่มขั้นใหม่** — ใส่ใน `STAGES` ของ `main.py` และลงไฟล์ input/output ใน `STAGE_IO_MAP` ของ `bootstrap.py` เพื่อให้ manifest ครบ
+- **path และชื่อไฟล์มาจากที่เดียว** — โฟลเดอร์และไฟล์ข้อมูลจาก `trendlab.core.paths` (`PROJECT_ROOT`, `MARKET_CSV`, `RUNS_DIR`, `CACHE_DIR` ...),
+  ชื่อไฟล์ผลลัพธ์ในรอบจาก `trendlab.core.artifacts` (`artifacts.HIGHLIGHTS`, `artifacts.brand_report_pdf(...)`) — ห้ามเขียน path หรือชื่อไฟล์ผลลัพธ์ตายตัว
+  (`tests/test_artifacts.py` ฟ้อง) ; import กันด้วยชื่อเต็ม `from trendlab.<โฟลเดอร์> import <ไฟล์>` ไม่แก้ `sys.path`
+- **ผลเฉพาะรอบเขียนลง `OUTPUTS`** (`trendlab.core.run_context`) ส่วน cache ที่ไม่ขึ้นกับหัวข้อเขียนลง `CHECKPOINTS` (= `output/cache/` ; ถ้าใช้ `OUTPUTS` จะถูกสร้างใหม่ทุกรอบ)
+- **ใช้ `safe_json_parse` จาก `trendlab.core.llm`** เมื่อ parse คำตอบของ LLM
+- **เพิ่มขั้นใหม่** — ใส่ใน `STAGES` / `THAI_STAGES` ของ `src/trendlab/cli.py` (ชื่อโมดูลสำหรับ `python -m`) และลงไฟล์ input/output ใน `STAGE_IO_MAP` ของ `core/manifest.py` เพื่อให้ manifest ครบ ;
+  ชื่อไฟล์ผลลัพธ์ใหม่ขึ้นต้นด้วยขั้น (`streams_` `forecast_` `supply_` `insight_` `report_` `market_`) และเพิ่มใน `core/artifacts.py`
+- **โค้ดเก่าอยู่ใน `src/trendlab/legacy/`** — ไม่รันในไปป์ไลน์และไม่ผ่าน ruff ; ไลบรารีของมันอยู่ใน `requirements-legacy.txt`
 - **`common/trend_final_subset.py` / `trend_final_v2_subset.py`** เป็นสำเนาตรงตัวของต้นฉบับ ทุกบล็อกมีป้ายบรรทัดต้นฉบับ
   ถ้าจะแก้บล็อกไหน ให้ใส่ `⚠️ แก้จากต้นฉบับ: <เหตุผล>` ในป้าย ไม่อย่างนั้นเทสต์จะฟ้อง (ต้นฉบับไม่อยู่ใน repo —
   เทสต์ที่ต้องเทียบกับต้นฉบับจะข้ามเองถ้าไม่พบไฟล์)
-- **รันเทสต์ก่อน commit**
+- **ตรวจโค้ดและรันเทสต์ก่อน commit** — ติดตั้งครั้งเดียว `pip install -r requirements-dev.txt` แล้ว `pre-commit install`
+  จากนั้นทุก `git commit` จะรัน ruff (ชื่อไม่มีนิยาม / import ไม่ได้ใช้ / key ซ้ำ - กฎอยู่ใน `pyproject.toml`) และกันไฟล์ใหญ่เกิน 5MB ให้เอง
+- **ไฟล์ข้อความเป็น LF** (`.gitattributes`) — ตั้งค่าบรรณาธิการให้บันทึกเป็น LF
 
 ```powershell
-python -m pytest tests -q                                          # ~1-1.5 นาที (699 ข้อ ข้าม 1) ไม่เรียก API
+python -m ruff check .                                             # ตรวจโค้ดเอง (pre-commit ก็รันตัวนี้)
+python -m pytest -q                                                # ~2-3 นาที (977 ข้อ ข้าม 1) ไม่เรียก API
 $env:TREND_SUBSET_FULL="1"; python -m pytest tests/test_trend_final_subset.py   # + เทียบพยากรณ์เต็ม ~15 นาที
+python scripts/migrate_runs.py                                     # รอบที่ copy มาจากเครื่องอื่นยังใช้ชื่อไฟล์เก่า? ดู/แปลงชื่อ (--apply)
 ```
 
 ### โครงสร้างโฟลเดอร์
 
 ```
 Trend_analysis/
-├── main.py                  เมนู 1-4 — เรียกแต่ละขั้นเป็น subprocess `python -m trendlab.<...>` ตามลำดับ
-├── pyproject.toml           แพ็กเกจ trendlab (`pip install -e . --no-deps`) + ตั้งค่า pytest
+├── main.py                  ตัวเรียก `trendlab.cli` (= คำสั่ง `trend`) — เมนู 1-4 / คำสั่งย่อย
+├── pyproject.toml           แพ็กเกจ trendlab (`pip install -e . --no-deps`) + คำสั่ง `trend` + ตั้งค่า pytest / ruff
+├── .pre-commit-config.yaml  ตรวจโค้ดก่อน commit (ruff + ไฟล์ใหญ่)
+├── .gitattributes           ไฟล์ข้อความเป็น LF
 ├── requirements*.txt        เวอร์ชันไลบรารีที่ทดสอบแล้ว: ไปป์ไลน์ / -dev (pytest, ruff) / -legacy (โค้ดเก่า)
 ├── README.md / CHANGELOG.md
 ├── .env.example             แบบไฟล์คีย์ API — คัดลอกเป็น .env (ตัวจริงไม่ถูก commit)
@@ -779,7 +789,7 @@ Trend_analysis/
 │   ├── reference/           Euromonitor, FDA, ตารางหมวดสินค้า (ไฟล์ใหญ่ไม่ถูก commit - ดู data/README.md)
 │   ├── catalogs/            แค็ตตาล็อกสินค้าจากร้าน (Konvy ...)
 │   ├── inbox/  history/     ไฟล์ scrape ที่รับเข้า (㉓) + ตารางประวัติ
-├── docs/                    ผังการทำงาน + แผนปรับโครงสร้าง (restructure_plan.md)
+├── docs/                    ผังการทำงาน + แผนปรับโครงสร้าง (restructure_plan.md) + history/ (หัวไฟล์ฉบับเดิม)
 ├── notebooks/               backtest.ipynb — วัดความแม่นของโมเดลพยากรณ์
 ├── output/                  runs/ ผลแต่ละรอบ · cache/ cache ข้ามรอบ · scratch/ ทดลอง/ทดสอบ (ไม่ถูก commit ยกเว้น README - ดู output/README.md)
 ├── scripts/experiments/     งานทดลองรันครั้งเดียว (backtest, lead-lag) - ไม่อยู่ในไปป์ไลน์
@@ -816,6 +826,8 @@ Trend_analysis/
 - [data/README.md](data/README.md) — ไฟล์ข้อมูลสินค้า/ตลาดที่ต้องวางเองในเครื่อง (ไม่อยู่ใน repo)
 - [src/trendlab/streams/search/README.md](src/trendlab/streams/search/README.md) — สาย Search (①-⑤): ขั้นตอน ตัวแปรปรับค่า ข้อจำกัดที่รู้
 - [docs/](docs/) — ผังการทำงาน (`workflow_pipeline.svg`, `workflow_trend_cards.svg`)
+- [docs/restructure_plan.md](docs/restructure_plan.md) — การปรับโครงสร้าง repo 2026-11-30 (Phase 0-8) และกติกาตั้งชื่อ
+- [src/trendlab/README.md](src/trendlab/README.md) — แพ็กเกจแยกตามโฟลเดอร์ + ตารางเทียบตำแหน่งเดิม (`tool/phaseN_*`)
 - README ของแต่ละโฟลเดอร์ใน `src/trendlab/` — รายละเอียดเฉพาะขั้น
 - เอกสารออกแบบฉบับเต็ม (หลักการ ผังการทำงาน การควบคุมคุณภาพ ประวัติการตัดสินใจ) อยู่ใน Obsidian vault ของโปรเจกต์
   ซึ่งไม่ได้อยู่ใน repo นี้
