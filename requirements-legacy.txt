@@ -1,0 +1,10 @@
+# เฉพาะโค้ดเก่าใน src/trendlab/legacy/ (สาย Paper / Social / News, ⑩, แค็ตตาล็อก Boots/Sasa/Eve) - ไปป์ไลน์ปัจจุบันไม่ใช้
+# เก็บไว้ตามที่เจ้าของงานเลือก (restructure 2026-11-30) - ลงเฉพาะเมื่อจะรันโค้ดเก่า: pip install -r requirements-legacy.txt
+-r requirements.txt
+feedparser==6.0.12            # RSS feed (สาย News)
+cloakbrowser==0.5.5           # scraper ร้านค้า (stealth Playwright)
+trendspyg==1.6.0              # Google Trends ทางเลือกเดิมก่อน SerpAPI
+youtube-transcript-api==1.2.4 # สาย Social
+yt-dlp==2026.8.19             # สาย Social
+faster_whisper==1.2.1         # ถอดเสียง YouTube เมื่อไม่มี caption
+imageio_ffmpeg==0.6.0         # ffmpeg ให้ faster_whisper

@@ -1,0 +1,5 @@
+# เทสต์ + ตรวจโค้ด (restructure Phase 6, 2026-11-30)
+# ติดตั้ง: pip install -r requirements-dev.txt && pip install -e . --no-deps
+-r requirements.txt
+pytest==8.4.2
+ruff==0.16.6

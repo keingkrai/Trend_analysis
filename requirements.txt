@@ -1,55 +1,43 @@
-# Trend Forecasting Pipeline — dependencies (2026-09-12, audit m4)
-# ครอบคลุมทั้ง main/tool/ (v2), trend_final.py + trend_final_v2.py (v1/v2 core), main.py
-# ตัวเลขเวอร์ชันคือที่ทดสอบผ่านจริงในเครื่องนี้ ณ วันที่เขียนไฟล์นี้ - ยึดจาก `pip show` ตรงๆ ไม่ได้เดา
+# Trend Pipeline v2 (แพ็กเกจ trendlab) — ไลบรารีที่ใช้รันไปป์ไลน์ (โหมด 1-4 + รายงาน)
+# ตัวเลขเวอร์ชันคือที่ทดสอบผ่านจริงในเครื่องนี้ - ยึดจาก `pip show` ไม่ได้เดา
+# 🆕 (2026-11-30 restructure Phase 6) แยกเป็น 3 ไฟล์ตามที่ใช้จริง (ตรวจจาก import ในโค้ดทุกไฟล์):
+#   requirements.txt         ไปป์ไลน์ปัจจุบัน (ไฟล์นี้)
+#   requirements-dev.txt     เทสต์ + ตรวจโค้ด (pytest, ruff) - รวมไฟล์นี้ด้วย
+#   requirements-legacy.txt  สาย Paper / Social / News เดิม (src/trendlab/legacy/) - ไม่ต้องลงถ้าไม่รันโค้ดเก่า
+# ตัดออก (ไม่มีโค้ดไหน import): langchain_core, langchain_nvidia_ai_endpoints, tavily-python, tqdm
+# ติดตั้ง: pip install -r requirements.txt && pip install -e . --no-deps
 
-# --- ข้อมูล/คำนวณหลัก ---
+# --- ข้อมูล/คำนวณ ---
 pandas==2.3.3
 numpy==2.5.0
+scipy==1.18.0                 # spearmanr / สถิติ (เดิมได้มาพร้อม scikit-learn แต่โค้ด import ตรง)
 scikit-learn==1.9.0
 xgboost==3.3.0
 statsmodels==0.14.6
-networkx==3.6.1              # ⑤ Louvain clustering + consensus clustering (M2 audit fix)
+networkx==3.6.1               # กราฟจาก triplet (common/trend_graph.py)
 
-# --- LLM clients / SDK ---
-openai==2.45.0                # ใช้เรียก OpenRouter/NVIDIA NIM/Typhoon/Gemini ผ่าน OpenAI-compatible endpoint
-pydantic==2.13.4              # validate โครงสร้าง JSON ที่ LLM ตอบกลับ (เช่น ForecastAnalysis)
-langchain_core==1.5.3         # import ไว้ใน trend_final.py (ChatNVIDIA) - โค้ดตาย ไม่ได้ใช้จริง แต่ยัง import อยู่
-langchain_nvidia_ai_endpoints==1.4.3  # เหตุผลเดียวกับด้านบน
-boto3==1.43.94                 # 🆕 (2026-09-15) AWS Bedrock (Claude Sonnet 5) - ใช้กับ use_bedrock() ใน common/bootstrap.py
+# --- LLM / API ---
+openai==2.45.0                # OpenRouter / NVIDIA NIM / Typhoon / Gemini ผ่าน OpenAI-compatible endpoint + embedding
+pydantic==2.13.4              # validate โครงสร้าง JSON ที่ LLM ตอบกลับ
+boto3==1.43.94                # AWS Bedrock - use_bedrock() (core/llm.py)
+python-dotenv==1.2.2          # โหลด .env (core/env.py)
+google-search-results==2.4.2  # SerpAPI - Google Trends / ข่าว (common/serpapi_keys.py)
+pytrends==4.9.2               # Google Trends ฟรี (ทางสำรอง + งานทดลอง)
 
-# --- ดึงข้อมูล/scrape ---
+# --- ดึงหน้าเว็บ ---
 requests==2.34.2
 beautifulsoup4==4.15.0
-feedparser==6.0.12            # RSS feed (v1 trend_final.py)
+lxml==6.1.1                   # parser ของ BeautifulSoup + python-pptx
 googlenewsdecoder==0.1.7      # ถอดรหัส Google News redirect URL
-apify_client==3.0.6           # scraper บทความเต็ม (Paper/Social/News stream)
-playwright==1.61.0            # MDPI scraper (headed, กัน Akamai bot detection)
-cloakbrowser==0.5.5           # Watsons/Sephora/Shopee scraper - stealth Playwright wrapper
-python-dotenv==1.2.2          # โหลด .env
+apify_client==3.0.6           # ดึงบทความเต็ม
+playwright==1.61.0            # พิมพ์รายงาน HTML -> PDF + วัดเลย์เอาต์ให้ PowerPoint (ต้อง `playwright install chromium`)
 
-# --- Google Trends (⑦) ---
-google-search-results==2.4.2  # SerpAPI (ทางหลัก - เสีย quota จริง)
-pytrends==4.9.2                # fallback ฟรีเมื่อ SerpAPI quota หมด
-trendspyg==1.6.0               # ทางเลือกเดิมก่อนเปลี่ยนมาใช้ SerpAPI (เจอปัญหาโดนบล็อก IP)
-
-# --- Social/Video (สาย Social) ---
-youtube-transcript-api==1.2.4
-yt-dlp==2026.8.19
-faster_whisper==1.2.1          # transcribe เสียง YouTube เมื่อไม่มี caption
-imageio_ffmpeg==0.6.0          # ffmpeg binary ให้ faster_whisper ใช้
-
-# --- อ่าน/เขียนไฟล์ Excel + PDF (เพิ่มตอนจัด repo 2026-10-26 - โค้ดใช้อยู่แต่เดิมไม่ได้ลงรายการ) ---
-openpyxl==3.1.5               # อ่าน konvy/eveandboy/euromonitor/FDA .xlsx + เขียน Excel ของ ⑬
-pypdf==6.16.2                 # อ่าน PDF ในสายค้นหาตลาด ⑲ (market_search.py) + ตรวจรายงาน (lint_report_language.py)
-pypdfium2==5.13.0             # เรนเดอร์ PDF เป็นภาพ/ข้อความให้ lint_report_language.py
-
-# --- อื่นๆ ---
-matplotlib==3.11.0            # กราฟใน trend.ipynb / v1 report + กราฟพยากรณ์ในรายงาน PDF ⑯
-jinja2==3.1.6                  # 🆕 (2026-09-25) เทมเพลต HTML ของรายงาน PDF ⑯ (พิมพ์เป็น PDF ด้วย playwright ด้านบน)
-pillow==12.2.0                 # 🆕 (2026-09-25) ย่อรูปสินค้าก่อนฝังในรายงาน PDF ⑯
-python-pptx==1.0.2             # 🆕 (2026-11-02) PowerPoint (.pptx) ข้างรายงาน PDF (--pptx) - tool/phase6_pdf_report/pptx_export.py (ลง lxml/XlsxWriter มาเอง) ; ไม่ลง = ข้ามขั้นนี้ PDF ปกติ
-tavily-python==0.7.27          # web search fallback (Tavily)
-tqdm==4.68.3                   # progress bar
-
-# --- เทส (audit m4) ---
-pytest==8.4.2
+# --- อ่าน/เขียนไฟล์ + รายงาน ---
+openpyxl==3.1.5               # อ่าน konvy / euromonitor / FDA .xlsx + เขียน Excel ของ ⑬
+pypdf==6.16.2                 # อ่าน PDF ในสายค้นหาตลาด ⑲ + ตรวจรายงาน (lint_report_language)
+pypdfium2==5.13.0             # เรนเดอร์ PDF เป็นภาพ/ข้อความให้ lint_report_language
+matplotlib==3.11.0            # กราฟพยากรณ์ในรายงาน PDF ⑯ + notebooks/backtest.ipynb
+jinja2==3.1.6                 # เทมเพลต HTML ของรายงาน
+markupsafe==3.0.3             # (มากับ jinja2) โค้ด import ตรง
+pillow==12.2.0                # ย่อรูปสินค้าก่อนฝังในรายงาน
+python-pptx==1.0.2            # PowerPoint (.pptx) ข้างรายงาน PDF (--pptx) ; ไม่ลง = ข้ามขั้นนี้ PDF ออกปกติ

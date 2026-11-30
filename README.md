@@ -454,7 +454,7 @@ git clone https://github.com/keingkrai/Trend_analysis.git
 cd Trend_analysis
 python -m venv .venv                 # .venv ไม่ถูก commit (อยู่ใน .gitignore)
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt          # ไปป์ไลน์ ; ทำโค้ดต่อ/รันเทสต์ใช้ requirements-dev.txt ; รันโค้ดเก่า (legacy/) เพิ่ม requirements-legacy.txt
 pip install -e . --no-deps           # ติดตั้งแพ็กเกจ trendlab (src/trendlab/) แบบแก้โค้ดได้ - ไม่แตะไลบรารีที่ลงไว้แล้ว
 ```
 
@@ -750,7 +750,7 @@ $env:TREND_SUBSET_FULL="1"; python -m pytest tests/test_trend_final_subset.py   
 Trend_analysis/
 ├── main.py                  เมนู 1-4 — เรียกแต่ละขั้นเป็น subprocess `python -m trendlab.<...>` ตามลำดับ
 ├── pyproject.toml           แพ็กเกจ trendlab (`pip install -e . --no-deps`) + ตั้งค่า pytest
-├── requirements.txt         เวอร์ชันไลบรารีที่ทดสอบแล้ว
+├── requirements*.txt        เวอร์ชันไลบรารีที่ทดสอบแล้ว: ไปป์ไลน์ / -dev (pytest, ruff) / -legacy (โค้ดเก่า)
 ├── README.md / CHANGELOG.md
 ├── .env.example             แบบไฟล์คีย์ API — คัดลอกเป็น .env (ตัวจริงไม่ถูก commit)
 ├── config/                  ตั้งค่าที่ปรับได้โดยไม่แก้โค้ด (market_tiers, brand_report, brand_aliases, report_branding, th_concepts ...)
