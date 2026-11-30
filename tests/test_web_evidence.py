@@ -308,7 +308,7 @@ def test_nothing_else_reads_the_web_evidence_file():
         (phase4_stepic_*.json / insight_master_report.md) มีแต่รายงาน ⑯ อ่าน (⑬ แค่ต่อท้ายไฟล์ md) และบทสรุปรวม (Takeaway / Signals) ไม่เห็นข่าว (stepic_evidence.search_view)
       test_stepic_evidence.py - เทสต์ของข้างบน
       export_trend_origin.py - Excel ที่มาของเทรนด์ (2026-11-17) อ่านไฟล์ไปแสดงเป็นชีต "หลักฐานข่าว" อย่างเดียว (ไม่ส่งอะไรเข้าขั้นอื่น ไม่เขียนผลกลับ)"""
-    allowed = {"src/trendlab/insight/web_evidence.py", "tests/test_web_evidence.py", "main.py",
+    allowed = {"src/trendlab/insight/web_evidence.py", "tests/test_web_evidence.py", "main.py", "src/trendlab/cli.py",
                "src/trendlab/reports/trend/report_data.py", "tests/test_pdf_report.py",
                "src/trendlab/insight/run_stepic_report.py", "src/trendlab/insight/stepic_evidence.py", "tests/test_stepic_evidence.py",
                "src/trendlab/streams/search/export_trend_origin.py",

@@ -18,7 +18,7 @@ TOOL = Path(__file__).resolve().parent.parent
 
 from trendlab.core import artifacts  # noqa: E402
 from trendlab.export import export_llm_data as ex  # noqa: E402
-import main as pipeline  # noqa: E402  (main/main.py)
+from trendlab import cli as pipeline  # noqa: E402  (โค้ดของ main.py อยู่ที่ src/trendlab/cli.py ตั้งแต่ restructure Phase 7)
 
 
 def make_ctx():

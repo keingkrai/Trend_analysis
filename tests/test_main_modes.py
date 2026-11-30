@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 TOOL = Path(__file__).resolve().parents[1]
-import main as pipeline  # noqa: E402  (main/main.py)
+from trendlab import cli as pipeline  # noqa: E402  (โค้ดของ main.py อยู่ที่ src/trendlab/cli.py ตั้งแต่ restructure Phase 7)
 
 
 @pytest.fixture
@@ -134,3 +134,71 @@ def test_mode_4_asks_for_topic_and_exits_when_blank(calls, monkeypatch):
     with pytest.raises(SystemExit):
         pipeline.run_mode_focus(args())
     assert calls == []
+
+
+# --- 🆕 (2026-11-30 restructure Phase 7) คำสั่งย่อย `trend ...` ----------------------------------------------
+@pytest.fixture
+def started(monkeypatch):
+    log = []
+    for name in ("run_mode_thai", "run_mode_refresh", "run_mode_brand_lookup", "run_mode_focus"):
+        monkeypatch.setattr(pipeline, name, lambda *a, _n=name: log.append((_n, a[0] if a else None)))
+    monkeypatch.setattr("builtins.input", lambda _p="": pytest.fail("menu must not be asked"))
+    return log
+
+
+def test_subcommand_thai_passes_its_options(started):
+    pipeline.main(["thai", "--top-n", "7", "--run-id", "th_x", "--skip-brand"])
+    (name, args), = started
+    assert name == "run_mode_thai" and args.top_n == 7 and args.run_id == "th_x" and args.skip_brand
+
+
+@pytest.mark.parametrize("argv,mode_fn,attr,value", [
+    (["refresh", "some_run"], "run_mode_refresh", "refresh", "some_run"),
+    (["focus", "กันแดด", "--skip-pdf"], "run_mode_focus", "focus", "กันแดด"),
+])
+def test_subcommand_starts_the_mode_with_its_argument(started, argv, mode_fn, attr, value):
+    pipeline.main(argv)
+    (name, args), = started
+    assert name == mode_fn and getattr(args, attr) == value
+
+
+def test_subcommand_brand_starts_mode_3(started):
+    pipeline.main(["brand"])
+    assert started == [("run_mode_brand_lookup", None)]
+
+
+def test_subcommand_menu_asks_the_menu(monkeypatch):
+    seen = []
+    monkeypatch.setattr(pipeline, "run_mode_thai", lambda a: seen.append("thai"))
+    typed(monkeypatch, "")
+    pipeline.main(["menu"])
+    assert seen == ["thai"]
+
+
+def test_report_passes_options_through_to_the_module(monkeypatch):
+    seen = {}
+
+    def fake_run(cmd, cwd=None, env=None):
+        seen["cmd"] = cmd
+        return argparse.Namespace(returncode=0)
+
+    monkeypatch.setattr(pipeline.subprocess, "run", fake_run)
+    with pytest.raises(SystemExit) as e:
+        pipeline.main(["report", "brand", "--run", "r1", "--brand", "Mizumi", "--pptx"])
+    assert e.value.code == 0
+    assert seen["cmd"][1:] == ["-m", "trendlab.reports.brand.build_brand_report", "--run", "r1", "--brand", "Mizumi", "--pptx"]
+
+
+def test_every_report_kind_points_at_a_real_module():
+    import importlib.util
+    assert all(importlib.util.find_spec(module) for _label, module in pipeline.REPORT_MODULES.values())
+
+
+def test_runs_lists_run_folders_newest_first(monkeypatch, tmp_path, capsys):
+    for name in ("thailand_20261101_090000", "focus_x", "beauty_and_personal_care_20261201_100000", "_hidden"):
+        (tmp_path / name).mkdir()
+    monkeypatch.setattr(pipeline, "RUNS_DIR", tmp_path)
+    pipeline.main(["runs"])
+    out = capsys.readouterr().out
+    assert out.index("beauty_and_personal_care_20261201_100000") < out.index("thailand_20261101_090000")
+    assert "focus_x" in out and "_hidden" not in out

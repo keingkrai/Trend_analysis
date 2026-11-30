@@ -11,7 +11,8 @@ requires-python = ">=3.12"
 # ติดตั้งแพ็กเกจแบบแก้โค้ดได้: `pip install -e . --no-deps`
 dependencies = []
 
-# คำสั่ง `trend` (CLI) มาใน Phase 7 - ตอนนี้รันผ่าน `python main.py` / `python -m trendlab.<แพ็กเกจ>.<โมดูล>`
+[project.scripts]
+trend = "trendlab.cli:main"   # คำสั่ง `trend` (restructure Phase 7) - `python main.py` ยังใช้ได้เหมือนกัน
 
 [tool.setuptools.packages.find]
 where = ["src"]

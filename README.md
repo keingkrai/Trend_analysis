@@ -492,10 +492,29 @@ SERPAPI_KEY=[
 
 ## ▶️ การใช้งาน
 
+### คำสั่ง `trend` (🆕 2026-11-30)
+
+หลัง `pip install -e . --no-deps` ใช้คำสั่ง `trend` ได้จากทุกโฟลเดอร์ (ถ้าโฟลเดอร์ Scripts ของ Python ไม่อยู่ใน PATH ใช้ `python -m trendlab` แทน
+หรือ `python main.py` จากโฟลเดอร์ main/ ก็ได้ - ทั้ง 3 แบบรับคำสั่งเดียวกัน)
+
+```powershell
+trend                                   # เมนูเลือกโหมด 1-4 (Enter = 1)
+trend thai --top-n 10                   # โหมด 1 เทรนด์ประเทศไทย
+trend refresh <รอบ>                     # โหมด 2 อัปเดตรอบเดิมด้วย Google Trends ล่าสุด
+trend brand                             # โหมด 3 ค้นหาแบรนด์ในเทรนด์ของรอบที่มีอยู่
+trend focus "กันแดด"                    # โหมด 4 เจาะเรื่อง (ไทย)
+trend runs                              # รายชื่อรอบใน output/runs/ (ใหม่สุดก่อน + รายงานที่มี)
+trend report trend --run <รอบ> --pptx    # สร้างรายงานของรอบที่มีอยู่ใหม่: trend / brand / tiers / dive / method / market / focus / lint / export
+trend report brand --run <รอบ> --brand Mizumi
+trend report <ชนิด> --help               # ตัวเลือกของรายงานแต่ละชนิด
+```
+
+`trend report <ชนิด>` ส่งตัวเลือกต่อให้สคริปต์ของรายงานนั้นตรงๆ (เหมือนรัน `python -m trendlab.reports.trend.build_pdf_report ...` เอง)
+
 ### รันแบบโต้ตอบ
 
 ```powershell
-python main.py
+trend          # หรือ python main.py
 ```
 
 เลือกโหมดตอนเริ่ม:
@@ -519,11 +538,13 @@ python main.py
 
 ### รันแบบไม่โต้ตอบ
 
-ใส่ `--thai` / `--focus` จะข้ามเมนูไปโหมด 1 / 4 ทันที / ใส่ `--refresh <ชื่อโฟลเดอร์รอบ>` จะข้ามเมนูไปโหมด 2 (ไม่ถามยืนยัน ไม่ถามแบรนด์เพิ่ม)
+ใช้คำสั่งย่อย `thai` / `focus` / `refresh` (หรือตัวเลือกแบบเดิม `--thai` / `--focus` / `--refresh`) จะข้ามเมนูไปโหมดนั้นทันที -
+`refresh` ไม่ถามยืนยันและไม่ถามแบรนด์เพิ่ม
 
 ```powershell
-python main.py --thai --top-n 10 --skip-brand
-python main.py --refresh beauty_and_personal_care_20260916_082438
+trend thai --top-n 10 --skip-brand
+trend refresh beauty_and_personal_care_20260916_082438
+python main.py --thai --top-n 10 --skip-brand     # แบบเดิมยังใช้ได้
 ```
 
 | ตัวเลือก | ความหมาย |
@@ -533,7 +554,7 @@ python main.py --refresh beauty_and_personal_care_20260916_082438
 | `--skip-pdf` | ไม่สร้างรายงาน PDF ⑯ |
 | `--skip-plots` | (ไม่มีผลแล้ว - เลิกวาดกราฟตั้งแต่ 2026-09-30) |
 | `--refresh` | โหมด 2: อัปเดตรอบที่ระบุด้วย Google Trends ล่าสุด ผลลงรอบใหม่ (ใช้กับ `--top-n` ไม่ได้ - ใช้ค่าของรอบเดิม) |
-| `--run-id` | โหมด 1 / 4: ชื่อโฟลเดอร์รอบใน `output/` (ไม่ใส่ = `thailand_<วันเวลา>` / `focus_<เรื่อง>_<วันเวลา>`) — ต้องยังไม่มีหรือว่างอยู่ |
+| `--run-id` | โหมด 1 / 4: ชื่อโฟลเดอร์รอบใน `output/runs/` (ไม่ใส่ = `thailand_<วันเวลา>` / `focus_<เรื่อง>_<วันเวลา>`) — ต้องยังไม่มีหรือว่างอยู่ |
 | `--focus` | โหมด 4: เจาะเรื่องที่ระบุ (ไทย) ผลลง `output/runs/focus_<เรื่อง>_<วันเวลา>/` |
 
 ### ลำดับที่รันจริง

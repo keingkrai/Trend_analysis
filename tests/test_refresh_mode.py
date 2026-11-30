@@ -16,7 +16,7 @@ import pytest
 
 TESTS_DIR = Path(__file__).resolve().parent
 
-import main as pipeline  # noqa: E402  (main/main.py)
+from trendlab import cli as pipeline  # noqa: E402  (โค้ดของ main.py อยู่ที่ src/trendlab/cli.py ตั้งแต่ restructure Phase 7)
 from trendlab.supply import extract_trend_highlights as eth  # noqa: E402
 from trendlab.supply import validate_at_scale_nvidia as vsn  # noqa: E402
 from trendlab.common import bootstrap  # noqa: E402
