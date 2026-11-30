@@ -10,6 +10,7 @@
 สาย Paper/Social/News ยังเก็บไว้ใน context (ใช้เป็นคีย์จับคู่ข้ามไฟล์) แต่เทมเพลตไม่แสดง - เจ้าของงานขอไม่ให้บอกสาย
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import math
 import re
 import sys
@@ -23,17 +24,17 @@ import pandas as pd
 
 from trendlab.reports.plain_text import plain_cleanup
 
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
-RANK_FILE = "phase2_rank_score_final_mode_result.json"
-LONGEVITY_FILE = "phase2_longevity_cross_source_result.json"
-FORECAST_FILE = "phase2_paper_social_z_delta_result.json"
-MATCH_FILE = "phase3_scale_validation_nvidia_result.json"
-STEPIC_FINAL_FILE = "phase4_stepic_final_insight.json"
-STEPIC_RAW_FILE = "phase4_stepic_raw_analysis.json"
-GROWTH_FILE = "phase2_growth_score_result.json"
-TREND_ANALYSIS_FILE = "phase4_trend_analysis.json"   # 🆕 (2026-10-01) ข้อความวิเคราะห์ต่อเทรนด์จากโมเดลการเติบโต (⑭-⑮) - รอบเก่าไม่มี ใช้ของ ⑦ แทน
-MARKET_FILE = "phase4_market_overview.json"   # 🆕 (2026-10-01) ภาพรวมตลาดจากคะแนนการเติบโต (⑭-⑮) - รอบเก่าไม่มี ใช้ของ ⑦ แทน
-MANIFEST_FILE = "_manifest.json"
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
+RANK_FILE = artifacts.RANK_SCORE
+LONGEVITY_FILE = artifacts.LONGEVITY
+FORECAST_FILE = artifacts.FORECAST
+MATCH_FILE = artifacts.SUPPLY_MATCH
+STEPIC_FINAL_FILE = artifacts.STEPIC_FINAL
+STEPIC_RAW_FILE = artifacts.STEPIC_RAW
+GROWTH_FILE = artifacts.GROWTH_SCORE
+TREND_ANALYSIS_FILE = artifacts.TREND_ANALYSIS   # 🆕 (2026-10-01) ข้อความวิเคราะห์ต่อเทรนด์จากโมเดลการเติบโต (⑭-⑮) - รอบเก่าไม่มี ใช้ของ ⑦ แทน
+MARKET_FILE = artifacts.MARKET_OVERVIEW   # 🆕 (2026-10-01) ภาพรวมตลาดจากคะแนนการเติบโต (⑭-⑮) - รอบเก่าไม่มี ใช้ของ ⑦ แทน
+MANIFEST_FILE = artifacts.MANIFEST
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (common/streams.py) - รอบใหม่ = สาย Search (Google Trends), รอบเก่า = Paper/Social/News
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM  # noqa: E402
 from trendlab.common.evidence_gate import place_phrase, trend_searches  # noqa: E402
@@ -574,7 +575,7 @@ def _provenance_docs(stream):
     return docs
 
 
-LINKS_FILE = "phase6_source_links.json"   # สร้างโดย build_source_links.py สำหรับรอบเก่าที่ผลสายไม่ได้เก็บลิงก์เอกสาร (รอบใหม่เก็บใน "documents")
+LINKS_FILE = artifacts.SOURCE_LINKS   # สร้างโดย build_source_links.py สำหรับรอบเก่าที่ผลสายไม่ได้เก็บลิงก์เอกสาร (รอบใหม่เก็บใน "documents")
 _PLATFORM_ORDER = {"Reddit": 0, "YouTube": 1, "Pantip": 2}
 _URL_RE = re.compile(r"https?://[^\s,]+")
 _ASR_NOTE_RE = re.compile(r"\s*\[automatic speech-to-text.*$", re.S)
@@ -630,7 +631,7 @@ def _source_documents(run_dir):
     return out
 
 
-WEB_FILE = "phase4_web_evidence.json"   # phase5_report/web_evidence.py - quote จากข่าว/เว็บของคำค้นของเทรนด์ ใช้เป็นการอ้างอิงในรายงานเท่านั้น (ไม่ใช่ข้อมูลของการทำนาย)
+WEB_FILE = artifacts.WEB_EVIDENCE   # phase5_report/web_evidence.py - quote จากข่าว/เว็บของคำค้นของเทรนด์ ใช้เป็นการอ้างอิงในรายงานเท่านั้น (ไม่ใช่ข้อมูลของการทำนาย)
 WEB_SHOWN = 3                            # quote ต่อเทรนด์ที่แสดงในหน้าเทรนด์ (หน้าเต็ม) - บทความที่แสดงเท่านั้นที่ขึ้นหน้ารายการแหล่งข้อมูล
 
 
@@ -1197,7 +1198,7 @@ def build_context(run_dir, catalog_path=None, top_products=5):
         "personas": [] if (search_run or thai_run) else _personas(stepic_final.get("emerging_personas")),
         "talk": talk,
         # 🆕 (2026-11-25) รอบไทย: หน้า "คนไทยกำลังพูดถึงอะไร" แยกตามหมวด L2 จากข้อมูลของเราเอง (phase12_th_stream/th_talk.py)
-        "th_talk": read_json(run_dir / "phase2_th_talk.json") if thai_run else None,
+        "th_talk": read_json(run_dir / artifacts.TH_TALK) if thai_run else None,
         "dive": dive,
         "signals": _signals(stepic_final.get("cross_dimensional_signals")),
         "trends": trends,

@@ -29,6 +29,7 @@ correlation ที่ตีความไม่ได้จริง (ปนส
    - lag ลบ = Social "นำ"
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -37,7 +38,7 @@ import pandas as pd
 
 from trendlab.common.bootstrap import OUTPUTS
 
-MONTHLY_PATH = OUTPUTS / "serpapi_forecast_run" / "step5a_monthly_trends.xlsx"
+MONTHLY_PATH = OUTPUTS / artifacts.FORECAST_DIR / artifacts.FORECAST_MONTHLY
 YEARS_BACK = 5
 MAX_LAG_MONTHS = 12
 
@@ -52,7 +53,7 @@ def get_rolling_z_score(x):
 
 
 def get_cluster_keywords(cluster_name):
-    for fname in ["phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json"]:
+    for fname in [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM]:
         with open(OUTPUTS / fname, encoding="utf-8") as f:
             data = json.load(f)
         for row in data["keywords"]:

@@ -29,16 +29,17 @@ momentum กับโมเดลพยากรณ์การเติบโ�
 - คีย์เวิร์ดในการทดสอบถูกเลือกในปี 2026 (survivorship) ตัวเลขความต่อเนื่องจึงน่าจะสูงกว่าความจริง
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-FORECAST_DIR_NAME = "serpapi_forecast_run"   # ต้องตรงกับ OUTPUT_DIR ของ ⑦ (fetch_trends_worldwide_serpapi.py)
-MONTHLY_FILE = "step5a_monthly_trends.xlsx"   # ค่าการค้นหารายเดือนดิบต่อคีย์เวิร์ด (0-100 ของ Google Trends)
-KEYWORD_MAP_FILE = "step5b_df_keyword_processed.xlsx"  # คีย์เวิร์ด -> คลัสเตอร์ (ชื่อคลัสเตอร์ = ชื่อเทรนด์)
-OUTPUT_FILE = "phase2_growth_score_result.json"
+FORECAST_DIR_NAME = artifacts.FORECAST_DIR   # ต้องตรงกับ OUTPUT_DIR ของ ⑦ (fetch_trends_worldwide_serpapi.py)
+MONTHLY_FILE = artifacts.FORECAST_MONTHLY   # ค่าการค้นหารายเดือนดิบต่อคีย์เวิร์ด (0-100 ของ Google Trends)
+KEYWORD_MAP_FILE = artifacts.FORECAST_KEYWORDS  # คีย์เวิร์ด -> คลัสเตอร์ (ชื่อคลัสเตอร์ = ชื่อเทรนด์)
+OUTPUT_FILE = artifacts.GROWTH_SCORE
 
 SAMPLE_START = pd.Timestamp("2008-01-01")     # เท่ากับ backtest ส่วนที่ 6
 # ข้อมูล Google Trends แบบไม่ระบุหมวด (cat=0) กระโดดขึ้นทุกคีย์เวิร์ดพร้อมกันตั้งแต่ ก.ค.-ส.ค. 2025 (ฝั่ง Google ไม่ใช่

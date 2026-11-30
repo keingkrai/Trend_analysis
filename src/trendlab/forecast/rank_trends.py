@@ -61,6 +61,7 @@ Phase 2 — Rank Score: จัดอันดับเทรนด์ด้ว�
 | **Overall Rank** | ลำดับ 1, 2, 3... ตาม Rank Score มากไปน้อย รวมทุกสายเข้าด้วยกัน | เรียงลำดับใน `rank_trends_across_streams()` | จำนวนเต็ม 1 ถึง (จำนวนเทรนด์ทั้งหมดทุกสายรวมกัน) |
 """
 from collections import defaultdict
+from trendlab.core import artifacts  # noqa: E402
 
 
 def build_keyword_stream_index(keywords_by_stream, field="Search_Keywords"):
@@ -333,7 +334,7 @@ def _note_rerank_in_manifest(path):
     import json as _json
     from datetime import datetime
 
-    manifest = path.parent / "_manifest.json"
+    manifest = path.parent / artifacts.MANIFEST
     if not manifest.exists():
         return
     data = _json.loads(manifest.read_text(encoding="utf-8"))
@@ -449,11 +450,11 @@ if __name__ == "__main__":
     # (1) ตาราง Rank Score รวมทุกสาย (2) Longevity ที่แก้ D2 แล้วต่อสาย ให้ขั้นถัดไปอ่านได้
     # ⚠️ ขั้นถัดไป (⑪ extract_trend_highlights.py, ⑭-⑮ run_stepic_report.py) ยังไม่ได้แก้ให้อ่านไฟล์นี้
     # แทนไฟล์ stream ดิบ - เป็นงานต่อยอดที่ต้องทำแยก (ดู [[แผนแก้ Data Science Audit]])
-    rank_out = OUTPUTS / "phase2_rank_score_final_mode_result.json"
+    rank_out = OUTPUTS / artifacts.RANK_SCORE
     df_result.to_json(rank_out, orient="records", force_ascii=False, indent=2)
     print(f"\n💾 บันทึก Rank Score รวมแล้ว: {rank_out}")
 
-    longevity_out = OUTPUTS / "phase2_longevity_cross_source_result.json"
+    longevity_out = OUTPUTS / artifacts.LONGEVITY
     with open(longevity_out, "w", encoding="utf-8") as f:
         json.dump(
             {stream: df.to_dict(orient="records") for stream, df in trends_by_stream.items()},

@@ -18,6 +18,7 @@ Usage:
     python -m trendlab.market_report.build_market_report --run <รอบ> --lang th --keep-html
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import re
 import sys
@@ -34,8 +35,8 @@ from trendlab.market_report.market_questions import latest_run  # noqa: E402
 from trendlab.market_report.market_report_data import build_context, euromonitor_extracted, read_inputs  # noqa: E402
 from trendlab.market_report.market_synthesis import FINDINGS_FILE  # noqa: E402
 
-PDF_FILES = {"en": "phase7_market_report.pdf", "th": "phase7_market_report_TH.pdf"}
-CONTEXT_FILE = "phase7_market_report_context.json"
+PDF_FILES = {"en": artifacts.MARKET_REPORT_PDF, "th": artifacts.MARKET_REPORT_PDF_TH}
+CONTEXT_FILE = artifacts.MARKET_REPORT_CONTEXT
 TEMPLATE_DIR = HERE / "templates"
 JUDGEMENT = {"en": re.compile(r"\b(win|wins|won|winner|winners|winning|lose|loses|lost|loser|losers|losing)\b", re.I),
              "th": re.compile(r"ชนะ|แพ้")}

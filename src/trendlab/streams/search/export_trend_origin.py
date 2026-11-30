@@ -17,6 +17,7 @@ Excel ที่มา + รายละเอียดของแต่ละ�
   python -m trendlab.streams.search.export_trend_origin --run <ชื่อรอบ> [--no-audit | --audit <ไฟล์.xlsx>]
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import math
 import os
@@ -29,14 +30,14 @@ import pandas as pd
 
 from trendlab.streams.search import themes as th  # noqa: E402  (ใช้ cat_key / PATHS / theme_examples ชุดเดียวกับตอนสร้างเทรนด์ - ไม่เรียก LLM)
 
-STREAM_FILE = "phase2_search_stream_result.json"
-GROWTH_FILE = "phase2_growth_score_result.json"
-CONTEXT_FILE = "phase6_report_context.json"
-ANALYSIS_FILE = "phase4_trend_analysis.json"
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
-WEB_FILE = "phase4_web_evidence.json"
+STREAM_FILE = artifacts.SEARCH_STREAM
+GROWTH_FILE = artifacts.GROWTH_SCORE
+CONTEXT_FILE = artifacts.REPORT_CONTEXT
+ANALYSIS_FILE = artifacts.TREND_ANALYSIS
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
+WEB_FILE = artifacts.WEB_EVIDENCE
 WORK_DIR = "search_stream_work"
-OUTPUT_FILE = "phase2_trend_origin.xlsx"
+OUTPUT_FILE = artifacts.TREND_ORIGIN_XLSX
 
 SHEET_README, SHEET_SUMMARY, SHEET_THEMES, SHEET_QUERIES = "อ่านก่อน", "สรุปรายเทรนด์", "หัวข้อต้นทาง", "คำค้นดิบ"
 SHEET_KEYWORDS, SHEET_FORECAST, SHEET_MONTHLY = "คีย์เวิร์ดที่ใช้พยากรณ์", "พยากรณ์ปี 1-5", "ดัชนีรายเดือน"
@@ -384,13 +385,13 @@ def notes_rows(meta, search_meta, growth_method, ctx_meta, n_detail, audit_note,
         ("ขั้น 4 ชื่อเทรนด์ + คีย์เวิร์ด", f"AI รวมหัวข้อที่เป็นความต้องการเดียวกัน ตั้งชื่อเทรนด์ และตั้งคีย์เวิร์ดฝั่งความงาม 3-6 คำ -> ชีต '{SHEET_KEYWORDS}' และ '{SHEET_TEXT}'"),
         ("ขั้น 5 พยากรณ์", f"ดึงดัชนี Google Trends ย้อนหลังของ 'คีย์เวิร์ดที่ AI ตั้ง' แล้วให้โมเดลพยากรณ์ 5 ปี -> ชีต '{SHEET_FORECAST}' และ '{SHEET_MONTHLY}'"),
         ("ขั้น 6 ข่าวและสินค้า", f"หลักฐานข่าวไว้อ้างอิงอย่างเดียว (ไม่ได้ใช้ในการพยากรณ์ จัดอันดับ หรือจับคู่สินค้า) -> ชีต '{SHEET_NEWS}' · "
-                                 f"สินค้าตลาดที่ใกล้เทรนด์ที่สุด -> ชีต '{SHEET_PRODUCTS}' (ภาพเต็มของสินค้าและหมวด L2 ดู phase3_trend_categories.xlsx)"),
+                                 f"สินค้าตลาดที่ใกล้เทรนด์ที่สุด -> ชีต '{SHEET_PRODUCTS}' (ภาพเต็มของสินค้าและหมวด L2 ดู {artifacts.TREND_CATEGORIES_XLSX})"),
         ("ข้อควรระวัง 1: พยากรณ์วัดจากอะไร", "ผลพยากรณ์วัดจากคีย์เวิร์ดที่ AI ตั้งในขั้น 4 ไม่ได้วัดจากคำค้นดิบในขั้น 1 โดยตรง "
                                                "ถ้าคำค้นดิบไม่ได้พูดเรื่องความงาม (เช่น ฟุตบอล มาราธอน ตารางเที่ยวบิน) ความต้องการความงามที่ได้มาจากการอนุมานของ AI"),
         ("ข้อควรระวัง 2: ขนาดของหลักฐาน", "บางเทรนด์มีหลักฐานแค่ 1-3 คำค้นจากหัวข้อเดียว ดูคอลัมน์ 'คำค้นที่ AI ยกเป็นหลักฐาน' และ 'หัวข้อต้นทาง' ในชีตสรุป"),
         ("ข้อควรระวัง 3: ความแม่นยำ", "ตัวเลขการเติบโตเป็นผลทำนายจากโมเดล ยังไม่เคยตรวจกับยอดขายจริง ควรอ่านเป็นทิศทางและอันดับ ปีไกลๆ ไม่แน่นอนกว่าปี 1-3"),
         ("อันดับในรายงาน (ปี 3)", "เรียงตามคะแนนการเติบโตปี 3 (ระยะสั้น) ตรงกับรายงาน ⑯ · 'อันดับระยะยาว' เรียงตามปี 5"),
-        ("รหัสต้นน้ำ", "S1-S15 = ลำดับที่ AI สร้างเทรนด์ ตรงกับคอลัมน์ rank ของ phase2_search_candidates.csv"),
+        ("รหัสต้นน้ำ", f"S1-S15 = ลำดับที่ AI สร้างเทรนด์ ตรงกับคอลัมน์ rank ของ {artifacts.SEARCH_CANDIDATES}"),
         ("คะแนน (0-1)", "percentile ของการเติบโตที่คาดของเทรนด์ เทียบการเติบโตที่โมเดลทายของคีย์เวิร์ดทั้งหมดในรอบนี้ - 0.5 = ค่ากลางของตลาด (เส้นตลาด)"),
         ("ระดับ (1-4)", f"จากคะแนน: 4 = เร็วกว่าตลาดมาก (ตั้งแต่ {floors[0]}) · 3 = เร็วกว่าตลาด ({floors[1]}-{floors[0]}) · "
                         f"2 = ช้ากว่าตลาด ({floors[2]}-{floors[1]}) · 1 = ช้ากว่าตลาดมาก (ต่ำกว่า {floors[2]})"),

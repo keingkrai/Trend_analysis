@@ -6,6 +6,7 @@ Phase 2 — เทียบคลัสเตอร์ 3 สาย (Paper, Socia
 เท่านั้น" - word-level Jaccard, ฟรี ไม่ใช้ LLM
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import re
 import sys
 from pathlib import Path
@@ -16,9 +17,9 @@ STOPWORDS = {"and", "or", "for", "with", "the", "a", "an", "of", "to", "in", "on
 
 # ชื่อสาย -> (ไฟล์จริง, ไฟล์ mockup สำรอง)  [mockup=None: ต้องมีไฟล์จริงเท่านั้น]
 STREAMS = {
-    "Paper": (OUTPUTS / "phase1_paper_stream_result.json", None),
-    "Social": (OUTPUTS / "phase2_social_stream_result.json", None),
-    "News": (OUTPUTS / "phase2_news_stream_result.json", None),
+    "Paper": (OUTPUTS / artifacts.PAPER_STREAM, None),
+    "Social": (OUTPUTS / artifacts.SOCIAL_STREAM, None),
+    "News": (OUTPUTS / artifacts.NEWS_STREAM, None),
 }
 
 
@@ -106,8 +107,8 @@ if __name__ == "__main__":
         verdict = "🎭 (มีข้อมูล mockup ปนอยู่ - ผลนี้ใช้ทดสอบโค้ดเท่านั้น ไม่ใช่ข้อสรุปจริง) " + verdict
     print(f"ข้อสรุป: {verdict}")
 
-    out_path = OUTPUTS / ("phase2_all_streams_comparison_MOCKUP.json" if any_mockup
-                           else "phase2_all_streams_comparison.json")
+    out_path = OUTPUTS / (artifacts.ALL_STREAMS_COMPARISON_MOCKUP if any_mockup
+                           else artifacts.ALL_STREAMS_COMPARISON)
     out_path.write_text(json.dumps({
         "_contains_mockup_data": any_mockup,
         "streams_used": {name: str(path.name) for name, path in resolved.items()},

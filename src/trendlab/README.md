@@ -9,7 +9,7 @@
 
 | โฟลเดอร์ | เดิม | มีอะไร |
 |---|---|---|
-| `core/` | – | `paths.py` ตำแหน่งโฟลเดอร์ทั้งหมด (PROJECT_ROOT, CONFIG_DIR, DATA_DIR, PRODUCT_DIR, OUTPUT_ROOT, CHECKPOINTS_DIR) |
+| `core/` | – | `paths.py` ตำแหน่งโฟลเดอร์ทั้งหมด (PROJECT_ROOT, CONFIG_DIR, DATA_DIR, PRODUCT_DIR, OUTPUT_ROOT, CHECKPOINTS_DIR) · `artifacts.py` ชื่อไฟล์ผลลัพธ์ในโฟลเดอร์รอบทั้งหมด (`artifacts.HIGHLIGHTS`, `artifacts.brand_report_pdf(...)`) - ห้ามพิมพ์ชื่อไฟล์ผลลัพธ์ตรงๆ ในโค้ด (`tests/test_artifacts.py` ตรวจ) |
 | `common/` | `tool/common/` | `bootstrap.py` (`.env`, OUTPUTS ของรอบ, `use_bedrock()`, ฟังก์ชันร่วม), `streams.py` (รายชื่อสาย ①-⑤), `horizons.py`, `serpapi_keys.py`, `evidence_gate.py`, `match_quality.py`, `th_concepts.py` (ตัวจับคำ concept ไทย), `trend_final_subset.py` / `trend_final_v2_subset.py` (ส่วนที่ใช้จริงของต้นฉบับ - คัดลอกตรงตัว) |
 | `sources/` | `tool/phase10_ingest/` + `tool/product/` | `ingest.py` ㉓ รับไฟล์ scrape · `catalogs/` สร้างแค็ตตาล็อก Konvy (`build_konvy_catalog.py`, `build_market_catalog.py`), จัดหมวด Euromonitor (`euromonitor_mapping.py`, `classify_products_llm.py`), ขนาดสินค้า (`size_standardiser.py`) — ไฟล์ข้อมูลอยู่ที่ `data/product/` |
 | `concepts/` | `tool/phase11_concepts/` | ตรวจ/ทบทวนพจนานุกรม concept ไทย (`coverage.py`, `llm_check.py`, `apply_review.py`) |

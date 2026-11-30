@@ -312,12 +312,14 @@ def test_nothing_else_reads_the_web_evidence_file():
                "src/trendlab/reports/report_data.py", "tests/test_pdf_report.py",
                "src/trendlab/insight/run_stepic_report.py", "src/trendlab/insight/stepic_evidence.py", "tests/test_stepic_evidence.py",
                "src/trendlab/streams/search/export_trend_origin.py",
-               "tests/test_main_modes.py"}   # test_main_modes: ลำดับขั้นของ main.py (ชื่อโมดูลอย่างเดียว ไม่อ่านไฟล์)
+               "tests/test_main_modes.py",
+               "src/trendlab/core/artifacts.py"}   # artifacts: แค่ตั้งชื่อไฟล์ (WEB_EVIDENCE) ไม่ได้อ่าน   # test_main_modes: ลำดับขั้นของ main.py (ชื่อโมดูลอย่างเดียว ไม่อ่านไฟล์)
     offenders = []
     for path in [p for d in ("src", "tests", "scripts") for p in (PROJECT_ROOT / d).rglob("*.py")] + [PROJECT_ROOT / "main.py"]:
         rel = path.relative_to(PROJECT_ROOT).as_posix()
         if rel in allowed or "_backups" in path.parts or "_experiments" in path.parts:
             continue
-        if "web_evidence" in path.read_text(encoding="utf-8", errors="ignore"):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if "web_evidence" in text or "WEB_EVIDENCE" in text:   # ชื่อไฟล์ผ่าน artifacts.WEB_EVIDENCE ตั้งแต่ restructure Phase 2
             offenders.append(rel)
     assert offenders == []

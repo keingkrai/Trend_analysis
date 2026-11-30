@@ -34,6 +34,7 @@ llama-nemotron-embed-vl-1b-v2 ที่เพิ่งทดสอบผ่า�
 ได้โดยไม่ต้อง embed ใหม่ตั้งแต่ต้นถ้าถูกขัดจังหวะกลางทาง (เช่น เน็ตหลุด, โดน 429 ค้างนาน)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 import pickle
 import sys
@@ -59,7 +60,7 @@ client = OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/opena
 # 🆕 (2026-09-11) เดิม hardcode "workspace"/"outputs" (ชื่อก่อนเปลี่ยนเป็น src/trendlab/+output/) - เปลี่ยนมาใช้
 # OUTPUTS export แทน (ไฟล์นี้ไม่ได้อยู่ใน STAGES ของ main.py แล้ว - เก็บไว้เป็น legacy reference)
 CHECKPOINT_PATH = CHECKPOINTS / "phase3_product_embeddings_checkpoint_watsons10k.pkl"
-RESULT_PATH = OUTPUTS / "phase3_scale_validation_watsons10k_result.json"
+RESULT_PATH = OUTPUTS / artifacts.SUPPLY_MATCH_WATSONS10K
 BATCH_SIZE = 5           # ต่อ 1 HTTP request (ไม่ช่วยเลี่ยง rate limit แต่ลด overhead จำนวน request)
 # 🆕 (2026-09-09) เจอจริง 2 ครั้งติด: pacing 85/นาที (ใต้ 100/นาทีตามสเปก) ยังโดน 429 ค้างต่อเนื่องจน
 # retry 10 ครั้ง (~22 นาที) ไม่หาย ทั้งที่ probe เดี่ยวๆ ระหว่างนั้นผ่านปกติ - แปลว่า throughput ที่ทน

@@ -19,6 +19,7 @@
       เงื่อนไขจบ: มี ERROR = exit 1 (--strict นับ WARN ด้วย)
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import re
 import sys
@@ -30,7 +31,7 @@ from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 from trendlab.reports.plain_text import _BANNED, find_banned  # noqa: E402
 
 OUTPUT_ROOT = PROJECT_ROOT / "output"
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 
 # PDF ที่ pipeline สร้าง: ⑯ trend_report, ⑰ brand_report_<แบรนด์>, ⑱ brand_category_report_<แบรนด์> (+ _TH) - growth_method เป็นเอกสารวิธีการ (เทคนิคโดยเจตนา) จึงไม่ตรวจ
 PIPELINE_PDF_RE = re.compile(r"^phase6_(trend_report|category_dive|brand_report_[^_.]+|brand_category_report_[^_.]+)(_TH)?\.pdf$")   # 🆕 (2026-10-28) + category_dive (เล่มเจาะรายหมวด)
@@ -186,7 +187,7 @@ def run_allowlist(run_dir):
     hl = _read_json(run_dir / HIGHLIGHTS_FILE) or {}
     for p in (hl.get("profiles") or []):
         names += [p.get("trend", ""), p.get("key_ingredients", ""), p.get("target", "")]
-    match = _read_json(run_dir / "phase3_scale_validation_nvidia_result.json") or {}
+    match = _read_json(run_dir / artifacts.SUPPLY_MATCH) or {}
     for r in (match.get("results") or {}).values():
         for m in r.get("top_matches") or []:
             names += [m.get("product_name", ""), m.get("brand", "")]
@@ -194,7 +195,7 @@ def run_allowlist(run_dir):
             names += [c.get("group", ""), c.get("subgroup") or ""]
             for p in (c.get("products") or []) + [t.get("product") or {} for t in c.get("price_tiers") or []]:
                 names += [p.get("product_name", ""), p.get("brand", "")]
-    for path in run_dir.glob("phase3_brand_coverage_*.json"):
+    for path in run_dir.glob(artifacts.BRAND_COVERAGE_GLOB):
         d = _read_json(path) or {}
         names.append(d.get("brand", ""))
         for v in (d.get("coverage") or {}).values():
@@ -212,8 +213,8 @@ def collect_run_texts(run_dir):
     """ข้อความที่ LLM เขียนของรอบ -> [(แหล่ง, ตำแหน่ง, ภาษา, ข้อความ)] เฉพาะเทรนด์ของรอบนี้"""
     out = []
     trends = _trend_names(run_dir)
-    en = _read_json(run_dir / "phase6_report_enrichment.json") or {}
-    th = _read_json(run_dir / "phase6_report_enrichment_TH.json") or {}
+    en = _read_json(run_dir / artifacts.REPORT_ENRICHMENT) or {}
+    th = _read_json(run_dir / artifacts.REPORT_ENRICHMENT_TH) or {}
 
     def add(source, where, lang, text):
         if isinstance(text, str) and text.strip():
@@ -248,16 +249,16 @@ def collect_run_texts(run_dir):
     for name, item in (th.get("report") or {}).items():
         block("enrichment_TH.json", f"report.{name}", "th", (item or {}).get("output"))
 
-    for path in sorted(run_dir.glob("phase6_brand_enrichment_*_TH.json")):
-        brand = path.stem.replace("phase6_brand_enrichment_", "").replace("_TH", "")
+    for path in sorted(run_dir.glob(artifacts.BRAND_ENRICHMENT_TH_GLOB)):
+        brand = path.stem.replace(artifacts.BRAND_ENRICHMENT_PREFIX, "").replace("_TH", "")
         names = set()
-        for ctx_path in run_dir.glob("phase6_brand_context_*.json"):
+        for ctx_path in run_dir.glob(artifacts.BRAND_CONTEXT_GLOB):
             if ctx_path.stem.lower().endswith(brand.lower()):
                 names = {r.get("name") for r in (_read_json(ctx_path) or {}).get("rows", [])}
         for name, item in ((_read_json(path) or {}).get("items") or {}).items():
             if not names or name in names:
                 block(path.name, f"items[{name}]", "th", (item or {}).get("output"))
-    for path in sorted(run_dir.glob("phase6_brand_context_*.json")):
+    for path in sorted(run_dir.glob(artifacts.BRAND_CONTEXT_GLOB)):
         for row in (_read_json(path) or {}).get("rows", []):
             for i, p in enumerate(row.get("products") or []):
                 add(path.name, f"rows[{row.get('name')}].products[{i}].reason", "en", p.get("reason"))
@@ -302,14 +303,14 @@ _ASCII_BANNED = {lang: [re.compile(p, re.I) for p in pats if p.isascii() and "\\
 def _keyword_phrases(run_dir):
     """คีย์เวิร์ดที่ค้น Google Trends จริงของรอบ (แสดงเป็นชิป "คีย์เวิร์ดที่ติดตาม") - เป็นข้อมูลไม่ใช่ข้อความที่เขียน ไม่ตรวจคำต้องห้าม
     (เช่น "holistic health" ที่เป็นคำค้นจริง)"""
-    ctx = _read_json(run_dir / "phase6_report_context.json") or {}
+    ctx = _read_json(run_dir / artifacts.REPORT_CONTEXT) or {}
     words = {k.strip() for t in ctx.get("trends") or [] for k in (t.get("keywords") or []) if isinstance(k, str) and k.strip()}
     # 🆕 (2026-10-28) หน้า "คนกำลังค้นหาอะไรมากขึ้น": ชื่อหมวดของ Google (เช่น "Jobs & Education") และคำค้นตัวอย่างเป็นข้อมูลตามต้นฉบับ ไม่ใช่ศัพท์ที่เราเลือกใช้
     talk = ctx.get("talk") or {}
     words |= {c["name"] for c in talk.get("categories") or [] if c.get("name")}
     words |= {e.strip() for t in talk.get("topics") or [] for e in t.get("examples") or [] if str(e).strip()}   # 🆕 (2026-11-03) คำค้นตัวอย่างของหัวข้อใหญ่
     # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวด (และเล่มแยก): ชื่อหมวด + คำค้นของหัวข้อที่แสดง (รวมหลักฐานการโยง) เป็นข้อมูลตามต้นฉบับเช่นกัน
-    dive = ctx.get("dive") or _read_json(run_dir / "phase6_category_dive_context.json") or {}
+    dive = ctx.get("dive") or _read_json(run_dir / artifacts.CATEGORY_DIVE_CONTEXT) or {}
     for c in dive.get("categories") or []:
         words.add(str(c.get("name") or "").strip())
         for t in (c.get("linked") or []) + (c.get("others") or []):
@@ -323,7 +324,7 @@ def lint_pdfs(run_dir):
     ชั้นข้อความไทยของ PDF มีสระ/วรรณยุกต์ซ้ำจึงตรวจเฉพาะคำละติน - คำไทยตรวจที่แหล่งข้อความ (ข้อ 1-2)"""
     out = []
     keywords = _keyword_phrases(run_dir)
-    for path in sorted(run_dir.glob("phase6_*.pdf")):
+    for path in sorted(run_dir.glob(artifacts.REPORT_PDF_GLOB)):
         if not PIPELINE_PDF_RE.match(path.name):
             continue   # ไฟล์ที่คัดลอก/ตั้งชื่อเองไม่ใช่ผลของ pipeline
         pages = _pdf_pages(path)

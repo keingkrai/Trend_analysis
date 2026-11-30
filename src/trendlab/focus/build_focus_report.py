@@ -13,6 +13,7 @@
   python -m trendlab.focus.build_focus_report --run focus_pilot_sunscreen --no-pptx --lang th --keep-html
 """
 from __future__ import annotations
+from trendlab.core import artifacts  # noqa: E402
 
 import argparse
 import json
@@ -27,7 +28,7 @@ from markupsafe import Markup
 MAIN_DIR = PROJECT_ROOT
 REPORT_DIR = PACKAGE_DIR / "reports"
 
-PDF_FILES = {"en": "focus_report.pdf", "th": "focus_report_TH.pdf"}
+PDF_FILES = {"en": artifacts.FOCUS_REPORT_PDF, "th": artifacts.FOCUS_REPORT_PDF_TH}
 MAX_GROWTH_SHOWN = 1000
 # อีโมจิหลายตัวไม่มีในฟอนต์รายงาน (กลายเป็นกล่อง □ ใน PDF / PPTX) - ตัดออกจากข้อความตัวอย่าง ; "@ชื่อ: " = ตอบกลับคนอื่น
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]+")
@@ -373,7 +374,7 @@ def view(result, lang, img_dir: Path | None = None) -> dict:
 def build(run_dir: Path, langs=("en", "th"), pptx=True, keep_html=False) -> list:
     from trendlab.reports import build_pdf_report as trend_report
     from trendlab.reports.render import export_pptx, html_to_pdf, make_env
-    result = json.loads((run_dir / "focus_result.json").read_text(encoding="utf-8"))
+    result = json.loads((run_dir / artifacts.FOCUS_RESULT).read_text(encoding="utf-8"))
     brand = trend_report.load_branding()
     saved = []
     for lang in langs:
@@ -401,7 +402,7 @@ def build(run_dir: Path, langs=("en", "th"), pptx=True, keep_html=False) -> list
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="㉔ รายงานเจาะเรื่อง PDF + PPTX")
-    ap.add_argument("--run", required=True, help="โฟลเดอร์รอบใน output/ ที่มี focus_result.json")
+    ap.add_argument("--run", required=True, help=f"โฟลเดอร์รอบใน output/ ที่มี {artifacts.FOCUS_RESULT}")
     ap.add_argument("--lang", default="en,th")
     ap.add_argument("--no-pptx", action="store_true")
     ap.add_argument("--keep-html", action="store_true")

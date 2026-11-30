@@ -12,6 +12,7 @@
   python -m trendlab.supply.export_trend_categories --run <ชื่อรอบ>     (ไม่ใส่ = TREND_RUN_ID หรือรอบล่าสุดที่มี context)
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import sys
@@ -22,10 +23,10 @@ from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 import pandas as pd
 
 
-CONTEXT_FILE = "phase6_report_context.json"
-RESULT_FILE = "phase3_scale_validation_nvidia_result.json"
-CANDIDATES_FILE = "phase2_search_candidates.csv"
-OUTPUT_FILE = "phase3_trend_categories.xlsx"
+CONTEXT_FILE = artifacts.REPORT_CONTEXT
+RESULT_FILE = artifacts.SUPPLY_MATCH
+CANDIDATES_FILE = artifacts.SEARCH_CANDIDATES
+OUTPUT_FILE = artifacts.TREND_CATEGORIES_XLSX
 
 SHEET_SUMMARY, SHEET_TYPES, SHEET_PRODUCTS = "สรุปรายเทรนด์", "ชนิดสินค้าในหมวดหลัก", "สินค้าใกล้เทรนด์สุด"
 SHEET_GOOGLE, SHEET_NOTES = "หมวด Google ต้นทาง", "คำอธิบาย"

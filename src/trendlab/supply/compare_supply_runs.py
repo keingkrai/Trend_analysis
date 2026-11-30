@@ -10,6 +10,7 @@
 ใช้: python -m trendlab.supply.compare_supply_runs <โฟลเดอร์รอบเดิม> <โฟลเดอร์รอบใหม่> [--out ไฟล์.md]
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 import os
@@ -18,7 +19,7 @@ from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
 
 import pandas as pd
 
-RESULT_NAME = "phase3_scale_validation_nvidia_result.json"
+RESULT_NAME = artifacts.SUPPLY_MATCH
 MARKET_CSV = Path(os.environ.get("TREND_MARKET_CSV") or PRODUCT_DIR / "market" / "market_product.csv")
 
 

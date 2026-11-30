@@ -25,6 +25,7 @@ Phase 2 — ⑥ โมเดลล็อกจากชุดคีย์เว�
 ข้อจำกัด: ชุดกลางเป็นคีย์เวิร์ดด้านความงามทั้งหมด - ยังไม่ได้ทดสอบกับหัวข้ออื่น
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import glob
 import gzip
 import hashlib
@@ -64,7 +65,7 @@ def collect_run_series(output_root=OUTPUT_ROOT):
     """รวมอนุกรมรายเดือนดิบของ ⑦ จากทุกรอบ: คีย์เวิร์ดละ 1 อนุกรม (ตัวพิมพ์เล็ก) ใช้ไฟล์ที่ดึงล่าสุดถ้าซ้ำ
     ข้าม _backups (ซ้ำกับรอบจริง) และ trendspyg (สั้น เริ่ม 2021) - คืน (pool, [โฟลเดอร์ต้นทาง])"""
     best = {}
-    pattern = str(Path(output_root) / "**" / "step5a_monthly_trends.xlsx")
+    pattern = str(Path(output_root) / "**" / artifacts.FORECAST_MONTHLY)
     for f in sorted(glob.glob(pattern, recursive=True)):
         if "_backups" in f or "trendspyg" in f:
             continue

@@ -12,6 +12,7 @@ template เต็ม) และ Detail/05 งานที่ยังไม่�
 + Key Benefits + Target ที่มีอยู่แล้วในผลลัพธ์แต่ละสาย (ไม่ต้องยิง LLM อ่านบทความดิบซ้ำ)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 import sys
 from pathlib import Path
@@ -94,8 +95,8 @@ def load_all_clusters():
 
 
 # ต้องตรงกับ OUTPUT_DIR ของ ⑦ (fetch_trends_worldwide_serpapi.py) และชื่อไฟล์ที่ trend_final_v2.forecast_trend() เขียน
-FORECAST_DIR_NAME = "serpapi_forecast_run"
-FORECAST_FILE = "step5c_df_cluster_forecast.xlsx"
+FORECAST_DIR_NAME = artifacts.FORECAST_DIR
+FORECAST_FILE = artifacts.FORECAST_CLUSTERS
 
 
 def export_top_n_forecast(selected, forecast_dir):
@@ -116,7 +117,7 @@ def export_top_n_forecast(selected, forecast_dir):
         print(f"  ⚠️ ไม่พบ {src} - ข้ามการทำสำเนาผลพยากรณ์ Top N")
         return None
     names = [s["trend"] for s in selected]
-    dst = forecast_dir / f"step5c_df_cluster_forecast_top{len(names)}.xlsx"
+    dst = forecast_dir / artifacts.forecast_clusters_top(len(names))
     with pd.ExcelFile(src) as xl:
         sheet = xl.sheet_names[0]
         df = xl.parse(sheet)
@@ -125,7 +126,7 @@ def export_top_n_forecast(selected, forecast_dir):
     if missing:
         print(f"  ⚠️ ไม่พบในผลพยากรณ์ของ ⑦: {missing} - ⑦ กับ ⑪ มาจากคนละรอบหรือเปล่า")
     top.to_excel(dst, sheet_name=sheet, index=False)
-    for old in forecast_dir.glob("step5c_df_cluster_forecast_top*.xlsx"):
+    for old in forecast_dir.glob(artifacts.FORECAST_CLUSTERS_TOP_GLOB):
         if old.name != dst.name:
             old.unlink()
             print(f"  🗑️ ลบสำเนา Top N เก่าที่ไม่ตรงชุดปัจจุบัน: {old.name}")
@@ -134,7 +135,7 @@ def export_top_n_forecast(selected, forecast_dir):
     return dst
 
 
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 
 
 def load_reusable_profiles(source_dir, include_stubs=True):

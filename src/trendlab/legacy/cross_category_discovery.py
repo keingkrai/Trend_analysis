@@ -14,6 +14,7 @@ LLM ทำได้ดีในไปป์ไลน์นี้ - เหมื�
 ตัดสินว่าเทรนด์แรงแค่ไหน** - ปล่อยให้ Google Trends จริง + forecast_trend() (Z_Delta กฎตายตัว) ตอบแทน
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 import urllib.request
 from pathlib import Path
@@ -29,9 +30,9 @@ from trendlab.forecast.fetch_trends_worldwide_serpapi import (  # noqa: E402
 
 OUTPUT_DIR = str(OUTPUTS / "serpapi_discovery_run")
 STREAM_FILES = {
-    "Paper": "phase1_paper_stream_result.json",
-    "Social": "phase2_social_stream_result.json",
-    "News": "phase2_news_stream_result.json",
+    "Paper": artifacts.PAPER_STREAM,
+    "Social": artifacts.SOCIAL_STREAM,
+    "News": artifacts.NEWS_STREAM,
 }
 
 SYSTEM_PROMPT = """You are a cross-category trend analyst for beauty & personal care. You will see up
@@ -186,7 +187,7 @@ if __name__ == "__main__":
         verdicts.append({"theme": name, "z_delta": z_delta, "status": status,
                          "data_quality": quality, "pct_months_with_data": pct, "verdict": verdict})
 
-    out_path = OUTPUTS / "phase2_cross_category_discovery_result.json"
+    out_path = OUTPUTS / artifacts.CROSS_CATEGORY_DISCOVERY
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "_note": "⑩ รอบค้นพบเพิ่ม (optional) - ธีมข้ามหมวดที่ LLM เสนอ + ผลตรวจด้วย Google Trends จริง",

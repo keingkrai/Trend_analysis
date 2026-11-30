@@ -26,6 +26,7 @@ Usage:
     python -m trendlab.market_report.market_facts --no-fda         # ไม่ใช้ข้อมูล อย. (ไม่ต้องรอโหลด ~2.5 นาทีครั้งแรก)
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import math
 import re
@@ -40,7 +41,7 @@ from trendlab.market_report.market_data import (AGGREGATE_BRANDS, FDA_CATEGORY_M
 
 OUTPUT_ROOT = PROJECT_ROOT / "output"
 CONFIG_PATH = PROJECT_ROOT / "config" / "market_report.json"
-FACTS_FILE = "phase7_market_facts.json"
+FACTS_FILE = artifacts.MARKET_FACTS
 SEGMENTS = ("Premium Beauty and Personal Care", "Mass Beauty and Personal Care")
 ECOMMERCE = "Retail E-Commerce"
 DEFAULTS = {"base_year": 2019, "last_year": None, "forecast_year": 2030, "top_brands": 10, "mover_min_share": 0.5,

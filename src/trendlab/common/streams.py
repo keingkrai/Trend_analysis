@@ -6,14 +6,15 @@ Paper / Social / News ตามที่เจ้าของงานสั่�
 แต่ละรอบใช้เฉพาะสายที่มีไฟล์ผลอยู่จริงในโฟลเดอร์รอบ (present_streams) - ไม่มีไฟล์ = ไม่ใช่สายของรอบนั้น ไม่ใช่ error
 ลำดับ: 3 สายเดิมก่อน (ผลของรอบเก่าเรียงเหมือนเดิมทุกตัวอักษร) แล้วตามด้วย Search"""
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 
 STREAM_FILES = {
-    "Paper": "phase1_paper_stream_result.json",
-    "Social": "phase2_social_stream_result.json",
-    "News": "phase2_news_stream_result.json",
-    "Search": "phase2_search_stream_result.json",
+    "Paper": artifacts.PAPER_STREAM,
+    "Social": artifacts.SOCIAL_STREAM,
+    "News": artifacts.NEWS_STREAM,
+    "Search": artifacts.SEARCH_STREAM,
     # 🆕 (2026-11-25) สายเทรนด์ไทย (src/trendlab/streams/thailand) - หน่วย = concept ความงามไทยจากพจนานุกรม, ตัวเลขจากโมเดลไทย
-    "Thai": "phase2_th_stream_result.json",
+    "Thai": artifacts.TH_STREAM,
 }
 LEGACY_STREAMS = ("Paper", "Social", "News")   # สายเดิม (รอบก่อน 2026-10-27) - main.py ไม่รันแล้ว
 SEARCH_STREAM = "Search"

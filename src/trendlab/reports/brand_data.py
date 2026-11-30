@@ -14,6 +14,7 @@ SKU (ค่าสูงสุดของหลายตัวอย่างเ
 config/brand_report.json แทน - ไม่แก้ ⑬ (tier เดิมยังใช้ใน master report/Excel ตามเดิม)
 """
 import difflib
+from trendlab.core import artifacts  # noqa: E402
 import re
 import statistics
 import sys
@@ -29,7 +30,7 @@ from trendlab.reports.report_data import SHORT_YEAR, read_json, strip_thai
 # - อันดับตายตัวเปลี่ยนความหมายเมื่อขนาดตลาดเปลี่ยน (8,738 vs 10,622 SKU) ส่วน % เทียบข้ามรอบได้
 FIT_LEVELS = ("excellent", "good", "average", "below_average")
 QUADRANTS = ("defend", "build", "maintain", "monitor")
-COVERAGE_GLOB = "phase3_brand_coverage_*.json"
+COVERAGE_GLOB = artifacts.BRAND_COVERAGE_GLOB
 DEFAULT_CONFIG = {
     "fit_top_pct": {"excellent": 1, "good": 5, "average": 20},
     # 🆕 (2026-10-29, เจ้าของงานสั่ง) เกรดสินค้า = ช่องในกราฟ 2x2 "ความคล้ายเทรนด์ x ยอดขาย" (ทั้งคู่เทียบในหมวด L2 ของเทรนด์):
@@ -209,7 +210,7 @@ def find_coverage_file(run_dir, wanted):
     by_brand = {}
     for path in list_coverage_files(run_dir):
         data = read_json(path) or {}
-        by_brand[str(data.get("brand") or path.stem.replace("phase3_brand_coverage_", "")).lower()] = path
+        by_brand[str(data.get("brand") or path.stem.replace(artifacts.BRAND_COVERAGE_PREFIX, "")).lower()] = path
     wanted = str(wanted or "").strip().lower()
     if wanted in by_brand:
         return by_brand[wanted]

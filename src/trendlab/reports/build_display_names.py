@@ -16,6 +16,7 @@
 แล้วสร้างรายงานใหม่ (build_pdf_report.py / build_brand_report.py / build_brand_category_report.py) - ไม่ต้องรันขั้นอื่น
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import sys
@@ -28,8 +29,8 @@ from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 from trendlab.reports.display_names import DISPLAY_FILE  # noqa: E402
 
 PROMPT_VERSION = "v1-2026-10-08"
-STREAM_FILES = {"Paper": "phase1_paper_stream_result.json", "Social": "phase2_social_stream_result.json",
-                "News": "phase2_news_stream_result.json"}
+STREAM_FILES = {"Paper": artifacts.PAPER_STREAM, "Social": artifacts.SOCIAL_STREAM,
+                "News": artifacts.NEWS_STREAM}
 SOURCE_TYPE = {"Paper": "scientific papers and research articles",
                "News": "industry and business news articles",
                "Social": "consumer social media posts and reviews (Thai and international)"}

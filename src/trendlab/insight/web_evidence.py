@@ -25,6 +25,7 @@
 main.py เรียกขั้นนี้ให้เองหลัง ⑫ (ไม่บังคับ - พัง/โควตาไม่พอ = รายงาน ⑯ ไม่มีกล่องข่าว ส่วนอื่นเหมือนเดิม) ผู้อ่านผลลัพธ์: ⑯ (report_data.py) เท่านั้น
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import difflib
 import hashlib
 import json
@@ -43,8 +44,8 @@ from trendlab.streams.search import rising  # noqa: E402
 from trendlab.common.evidence_gate import norm, sanitize, trend_searches, verify_snippets  # noqa: E402
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM  # noqa: E402
 
-OUTPUT_FILE = "phase4_web_evidence.json"
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
+OUTPUT_FILE = artifacts.WEB_EVIDENCE
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 SEARCH_CACHE = ms.CHECKPOINTS / "web_evidence_search"
 PAGE_CACHE = ms.CHECKPOINTS / "web_evidence_pages"
 

@@ -22,6 +22,7 @@ Usage:
     python -m trendlab.market_report.market_search --run <รอบ> --max-searches 40
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import hashlib
 import io
 import json
@@ -36,7 +37,7 @@ from urllib.parse import urlsplit
 from trendlab.market_report.market_facts import OUTPUT_ROOT, load_config  # noqa: E402
 from trendlab.market_report.market_questions import QUESTIONS_FILE, latest_run  # noqa: E402
 
-EVIDENCE_FILE = "phase7_market_evidence.json"
+EVIDENCE_FILE = artifacts.MARKET_EVIDENCE
 CHECKPOINTS = OUTPUT_ROOT / "_checkpoints"
 SEARCH_CACHE = CHECKPOINTS / "market_search"
 PAGE_CACHE = CHECKPOINTS / "market_pages"

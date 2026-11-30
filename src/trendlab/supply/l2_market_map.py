@@ -13,11 +13,12 @@
 ฟังก์ชันล้วน (ไม่เรียก API) - ผู้เรียก (validate_at_scale_nvidia.py) ส่งสินค้าที่คิดความใกล้แล้วมาให้
 """
 import gzip
+from trendlab.core import artifacts  # noqa: E402
 import json
 
 from trendlab.supply.sales_level import market_sales
 
-MAP_FILE = "phase3_l2_market_map.json.gz"
+MAP_FILE = artifacts.L2_MARKET_MAP
 COLUMNS = ("brand", "product_name", "group", "sale_price_thb", "size", "unit_label",
            "sales_pct", "sales_basis", "soldout", "zero", "sold", "reviews", "retailer")
 

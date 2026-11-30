@@ -18,6 +18,7 @@ locale อังกฤษที่นี่ด้วย (ไม่ใช้ doma
 **ใช้ฟังก์ชันเดิมจาก trend_final.py ทั้งหมด** (ผ่าน bootstrap) เหมือน paper_stream.py/social_stream.py
 """
 import sys
+from trendlab.core import artifacts  # noqa: E402
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
@@ -219,7 +220,7 @@ if __name__ == "__main__":
     if result is None:
         raise SystemExit(1)
 
-    out_path = OUTPUTS / "phase2_news_intl_stream_result.json"
+    out_path = OUTPUTS / artifacts.NEWS_INTL_STREAM
     import json
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({

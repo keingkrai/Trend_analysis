@@ -11,6 +11,7 @@
 ใช้: python -m trendlab.reports.build_method_page [--run <ชื่อรอบ>] [--keep-html]
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import html
 import json
 import sys
@@ -30,7 +31,7 @@ from trendlab.common.horizons import LONG_YEAR, SHORT_YEAR, apply_tokens  # noqa
 
 CSS = (HERE / "templates" / "style.css").read_text(encoding="utf-8")
 EXAMPLE_MONTH = "2020-08"   # เดือนของโจทย์ตัวอย่าง (ต้องมีเฉลยครบ 12 เดือนและข้อมูลพอ - ไม่พอจะขยับไปปีอื่น)
-OUT_FILES = {"en": "phase6_growth_method.pdf", "th": "phase6_growth_method_TH.pdf"}
+OUT_FILES = {"en": artifacts.GROWTH_METHOD_PDF, "th": artifacts.GROWTH_METHOD_PDF_TH}
 
 # 🆕 (2026-10-02) ตัวเลข backtest หลังเพิ่มฟีเจอร์ใหม่ + 5 ปี (PIT_SCALING ปิด): walk-forward 2 รอบข้อมูล (082438 + 111455,
 # 15 เทรนด์ต่อรอบ, 13 จุดตัด - ปีที่ 5 มี 9) ระดับดัชนีที่คาดคลาดเคลื่อนมัธยฐานปี 1/2/5, Spearman เฉลี่ย 2 รอบ
@@ -252,7 +253,7 @@ def main():
     args = ap.parse_args()
     run = pick_run(args.run)
     growth = json.loads((run / gs.OUTPUT_FILE).read_text(encoding="utf-8"))
-    ctx_file = run / "phase6_report_context.json"
+    ctx_file = run / artifacts.REPORT_CONTEXT
     first = json.loads(ctx_file.read_text(encoding="utf-8"))["trends"][0] if ctx_file.exists() else None
     trend = first["name"] if first else max(growth["clusters"], key=lambda c: c[f"score_y{SHORT_YEAR}"] or 0)["trend"]
     # 🆕 (2026-10-08) หัวกราฟใช้ชื่อที่แสดงในรายงาน (display_names.py) - name ยังเป็นชื่อในไปป์ไลน์ ใช้หาข้อมูล

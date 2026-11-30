@@ -14,6 +14,7 @@ prompt เล็กๆ)** อาจเป็นเพราะ reasoning ฝั�
 คิวของ NVIDIA NIM community tier - ยอมรับได้เพราะเรียกแค่ครั้งเดียว ไม่ใช่ยิงซ้ำหลายรอบ
 """
 import sys
+from trendlab.core import artifacts  # noqa: E402
 from pathlib import Path
 
 import pandas as pd
@@ -28,7 +29,7 @@ load_dotenv(dotenv_path=PROJECT_ROOT / ".env", override=True)
 import os  # noqa: E402
 from openai import OpenAI  # noqa: E402
 
-RUN_DIR = OUTPUTS / "serpapi_forecast_run"
+RUN_DIR = OUTPUTS / artifacts.FORECAST_DIR
 OUTPUT_DIR = str(OUTPUTS / "serpapi_forecast_run_deepseek")
 USER_QUERY = "Global Body Wash Beauty Trends 2030"  # ห้ามมีคำ thailand/thai/ไทย - ดูสคริปต์เดิม
 
@@ -46,7 +47,7 @@ try:
     trend_keyword_mapping = None
     import json
     mapping = {}
-    for fname in ["phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json"]:
+    for fname in [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM]:
         with open(OUTPUTS / fname, encoding="utf-8") as f:
             data = json.load(f)
         for row in data["keywords"]:
@@ -56,7 +57,7 @@ try:
                 mapping[trend_name] = kws
     trend_keyword_mapping = mapping
 
-    monthly_df = pd.read_excel(RUN_DIR / "step5a_monthly_trends.xlsx")
+    monthly_df = pd.read_excel(RUN_DIR / artifacts.FORECAST_MONTHLY)
     print(f"โหลด monthly_df จริงที่ fetch มาแล้ว: {len(monthly_df)} แถว (ไม่ยิง SerpAPI ใหม่เลย)")
 
     print("กำลังรัน forecast_trend() ซ้ำ (modeling local ฟรี) + Step 6-7 ผ่าน deepseek-v4-pro-0813...")
@@ -72,7 +73,7 @@ try:
         import json as _json
         print(_json.dumps(llm_analysis, ensure_ascii=False, indent=2)[:3000])
 
-        result_path = OUTPUTS / "phase2_paper_social_llm_analysis_deepseek.json"
+        result_path = OUTPUTS / artifacts.LLM_ANALYSIS_DEEPSEEK
         with open(result_path, "w", encoding="utf-8") as f:
             _json.dump(llm_analysis, f, ensure_ascii=False, indent=2)
         print(f"\nบันทึกผลเต็มลง {result_path}")

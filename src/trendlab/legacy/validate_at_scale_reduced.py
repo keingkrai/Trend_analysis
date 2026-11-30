@@ -13,6 +13,7 @@ validate_at_scale.py รอบก่อนที่โดน 429 ตอน 800/1
 (RAM เหลือแค่ 2.3GB, ไม่มี GPU) เจ้าของงานเลือกใช้ 800 ที่มีอยู่แล้วแทนหลังจากได้เห็นตัวเลขนี้)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 import pickle
 import sys
@@ -34,7 +35,7 @@ client = OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/opena
 # 🆕 (2026-09-11) เดิม hardcode "workspace"/"outputs" (ชื่อก่อนเปลี่ยนเป็น src/trendlab/+output/) - เปลี่ยนมาใช้
 # OUTPUTS export แทน (ไฟล์นี้ไม่ได้อยู่ใน STAGES ของ main.py แล้ว - เก็บไว้เป็น legacy reference)
 CHECKPOINT_PATH = CHECKPOINTS / "phase3_product_embeddings_checkpoint.pkl"
-RESULT_PATH = OUTPUTS / "phase3_scale_validation_800_result.json"
+RESULT_PATH = OUTPUTS / artifacts.SUPPLY_MATCH_800
 TOP_K = 15
 
 

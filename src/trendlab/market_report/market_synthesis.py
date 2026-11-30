@@ -28,6 +28,7 @@ Usage:
     python -m trendlab.market_report.market_synthesis --refresh          # ถามใหม่ทั้งหมด ไม่ใช้ cache
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import hashlib
 import json
 import re
@@ -42,7 +43,7 @@ from trendlab.market_report.market_facts import OUTPUT_ROOT, load_config  # noqa
 from trendlab.market_report.market_questions import CATEGORY_TERMS, OUTLET_TERMS, QUESTIONS_FILE, latest_run  # noqa: E402
 from trendlab.market_report.market_search import EVIDENCE_FILE, is_skipped  # noqa: E402
 
-FINDINGS_FILE = "phase7_market_findings.json"
+FINDINGS_FILE = artifacts.MARKET_FINDINGS
 # 2 (2026-10-12): เพิ่ม relevance (direct/background) + บอกว่าใครพูด + ตัดข่าวแบรนด์ทั่วไป - ทดลองรุ่น 1 กับ 3 คำถาม
 # ผ่านการตรวจหมดแต่ Mistine ได้ข่าวขยายไปจีน/รางวัลในจีน (ไม่ได้อธิบายส่วนแบ่งในไทยที่ลดลง) และคำโฆษณาแบรนด์เขียนเป็นข้อเท็จจริง
 PROMPT_VERSION = 2

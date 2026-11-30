@@ -20,6 +20,7 @@ Phase 2 — สายข่าว (News) — รวม News-Intl + News-Thai เ
 เลิกใช้ Typhoon/NVIDIA LLM ทั้งหมด (ดู Detail/.../แผนเปลี่ยนโมเดล LLM — Bedrock + Typhoon.md)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 import time
 from datetime import datetime
@@ -213,7 +214,7 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"⚠️ verification ล้มเหลว (ไม่กระทบผลหลัก): {e}")
 
-    out_path = OUTPUTS / "phase2_news_stream_result.json"
+    out_path = OUTPUTS / artifacts.NEWS_STREAM
     payload = {k: v for k, v in result.items() if k not in ("df_trends", "df_keywords", "scraped_data")}
     payload["_model_used"] = MODEL_USED
     payload["_verification"] = verification

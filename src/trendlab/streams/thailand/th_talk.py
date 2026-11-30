@@ -7,6 +7,7 @@
 เขียน phase2_th_talk.json ในโฟลเดอร์รอบ -> ⑯ (report_data) แสดงเป็นการ์ดต่อหมวด
 """
 from __future__ import annotations
+from trendlab.core import artifacts  # noqa: E402
 
 import json
 import sys
@@ -18,7 +19,7 @@ import pandas as pd
 from trendlab.common import th_concepts as tc  # noqa: E402
 from trendlab.sources import ingest  # noqa: E402
 
-TALK_FILE = "phase2_th_talk.json"
+TALK_FILE = artifacts.TH_TALK
 PER_PAGE = 6               # 🆕 (2026-11-25) การ์ดต่อหน้า (2 คอลัมน์ x 3 แถว) - สูงสุด 2 หน้า
 SUMMARY_SYSTEM = """You summarise what Thai people are searching for and posting about in each beauty product category.
 For each category you get counted facts from our own data: the concepts whose Thai Google searches grew fastest (with % over the last

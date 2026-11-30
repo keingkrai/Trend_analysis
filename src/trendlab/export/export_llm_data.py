@@ -26,6 +26,7 @@ Usage:
     python -m trendlab.export.export_llm_data --customer-map <customer_brands.xlsx>   # ไฟล์แมปลูกค้า -> แบรนด์ (ชีต customer_coverage)
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import csv
 import json
 import os
@@ -45,8 +46,8 @@ from trendlab.reports.report_data import read_json  # noqa: E402
 SCHEMA_VERSION = "1.2"   # 1.1 (2026-10-27): sales fields removed from the grade and from every table
 #                          1.2 (2026-11-12): run_id on every table row; the sales axis of the grade is back (own_is_similar, own_sales_*, own_units_sold,
 #                          own_reviews, graded, grade_ord) because the grade is a closeness x sales box again since 2026-10-29; stream text updated
-CONTEXT_FILE = "phase6_report_context.json"
-BRAND_GLOB = "phase6_brand_context_*.json"
+CONTEXT_FILE = artifacts.REPORT_CONTEXT
+BRAND_GLOB = artifacts.BRAND_CONTEXT_GLOB
 EXPORT_DIR = "llm_export"
 XLSX_FILE = "customer_trend_results.xlsx"
 DEFAULT_CUSTOMER_MAP = OUTPUT_ROOT / "_experiments" / "customer_brand_match_20261026" / "customer_brands.xlsx"   # 325 ลูกค้า -> แบรนด์ (ไม่มีไฟล์ = ข้ามชีต customer_coverage)
@@ -670,7 +671,7 @@ def staleness_warnings(run_dir, brand_files, tolerance=STALE_TOLERANCE_S):
         made = _mtime(path)
         if made is None:
             continue
-        coverage = run_dir / f"phase3_brand_coverage_{safe_file_part(brand)}.json"
+        coverage = run_dir / artifacts.brand_coverage(safe_file_part(brand))
         for label, src_time in ((CONTEXT_FILE, ctx_time), (coverage.name, _mtime(coverage))):
             if src_time is not None and src_time > made + tolerance:
                 out.append(f"{brand}: {path.name} is older than {label} ({datetime.fromtimestamp(made):%Y-%m-%d %H:%M} vs "

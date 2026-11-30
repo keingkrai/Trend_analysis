@@ -25,6 +25,7 @@ Detail/05 งานที่ยังไม่ได้ทำ/Workflow v2 — �
 สิ่งเดียวที่เขียนใหม่คือ "จะไปดึงข่าวจากไหน" (fetch_paper_pool) กับ "จะถามอะไร" (คำค้นเฉพาะสายวิชาการ)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 import sys
 from datetime import datetime, timedelta
@@ -470,7 +471,7 @@ if __name__ == "__main__":
         print(f"⚠️ verification ล้มเหลว (ไม่กระทบผลหลัก): {e}")
         verification = None
 
-    out_path = OUTPUTS / "phase1_paper_stream_result.json"
+    out_path = OUTPUTS / artifacts.PAPER_STREAM
     import json
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({

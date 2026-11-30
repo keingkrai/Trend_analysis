@@ -20,6 +20,7 @@
 env: TREND_TH_TOP_K (ค่าเริ่มต้น 15 = จำนวนเทรนด์ในรายงาน)
 """
 from __future__ import annotations
+from trendlab.core import artifacts  # noqa: E402
 
 import argparse
 import json
@@ -40,8 +41,8 @@ from trendlab.streams.thailand import signals as sg  # noqa: E402
 from trendlab.streams.thailand import th_gt  # noqa: E402
 from trendlab.streams.thailand import th_pool  # noqa: E402
 
-RESULT_FILE = "phase2_th_stream_result.json"
-EXCEL_FILE = "phase2_th_trends.xlsx"
+RESULT_FILE = artifacts.TH_STREAM
+EXCEL_FILE = artifacts.TH_TRENDS_XLSX
 TOP_K = int(os.getenv("TREND_TH_TOP_K") or 15)   # เทรนด์ในรายงาน (รายการสั้น) - เท่ารอบสาย Search (15)
 PCT_YEARS = (1, 2, 3, 4, 5)     # แสดงเป็น % (🆕 2026-11-25 เจ้าของงาน: ปีที่ 3-5 เป็นตัวเลขด้วย)
 DIRECTION_YEARS = (3, 4, 5)     # คำนวณทิศทางเก็บไว้ด้วย (ไม่ได้แสดงแทนตัวเลขแล้ว)

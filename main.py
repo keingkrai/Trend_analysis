@@ -96,6 +96,7 @@ if str(SRC_DIR) not in sys.path:
 OUTPUT_ROOT = PROJECT_ROOT / "output"
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (โมดูลเบา ไม่โหลดไปป์ไลน์) - รอบใหม่ = Search, รอบเก่า = Paper/Social/News
 from trendlab.common.streams import LEGACY_STREAMS, SEARCH_STREAM, STREAM_FILES as _STREAM_FILES  # noqa: E402
+from trendlab.core import artifacts  # noqa: E402
 # 🆕 (2026-09-16) จำนวนเทรนด์ที่ใช้ต่อหลังพยากรณ์ (⑪ เป็นต้นไป) คัดด้วย Rank Score ของ ⑥ - ต้องตรงกับ
 # src/trendlab/common/bootstrap.py's TOP_N_TRENDS_DEFAULT (ไม่ import มาตรงๆ เพราะ main.py เป็นตัวเรียก subprocess
 # บางๆ ไม่โหลดโมดูลหนักของ pipeline)
@@ -141,12 +142,12 @@ LLM_EXPORT_STAGE = ("⑳ ส่งออกให้ LLM (brief ต่อลู�
 PDF_STAGE = ("⑯ รายงาน PDF (อังกฤษ + ไทย)", "trendlab.reports.build_pdf_report", False)
 
 # 🆕 (2026-10-07) โหมด 3 อัปเดตรอบเดิม - ผล ①-⑤ ที่สำเนาจากรอบเดิม (ไฟล์เปรียบเทียบ 3 สายไม่บังคับ) แล้วเริ่มรันที่ ⑦
-HIGHLIGHTS_FILE = "phase3_trend_highlights_result.json"
+HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 # 🆕 (2026-10-27) รอบหนึ่งมีผล ①-⑤ ได้ 2 แบบ: สาย Search (รอบใหม่) หรือ 3 สายเดิมครบ (รอบเก่า)
 LEGACY_STREAM_FILES = tuple(_STREAM_FILES[s] for s in LEGACY_STREAMS)
 SEARCH_STREAM_FILES = (_STREAM_FILES[SEARCH_STREAM],)
 STREAM_FILES = LEGACY_STREAM_FILES + SEARCH_STREAM_FILES
-REFRESH_OPTIONAL_FILES = ("phase2_all_streams_comparison.json", "phase2_search_candidates.csv")
+REFRESH_OPTIONAL_FILES = (artifacts.ALL_STREAMS_COMPARISON, artifacts.SEARCH_CANDIDATES)
 REFRESH_FIRST_STAGE = next(i for i, s in enumerate(STAGES) if s[1].endswith(".fetch_trends_worldwide_serpapi"))
 REFRESH_ENV = "TREND_REFRESH_FROM"   # ต้องตรงกับ src/trendlab/common/bootstrap.py's REFRESH_ENV
 REFRESH_KEY = "_refresh"             # entry ใน _manifest.json ของรอบใหม่ (ขีดล่างนำหน้า = ไม่ใช่ชื่อขั้น)
@@ -229,7 +230,7 @@ def _get_run_topic(run_dir):
     คืน "" ถ้าอ่านไม่ได้ (ไฟล์ไม่มี/parse ไม่ได้/ไม่มีฟิลด์ topic) - ไม่ error ให้ caller ใช้ label เดิม
     แทนถ้าอ่านหัวข้อจริงไม่ได้
     🆕 (2026-10-27) รอบใหม่ไม่มีสาย Paper - อ่านจากผลสาย Search แทน"""
-    for name in ("phase1_paper_stream_result.json",) + SEARCH_STREAM_FILES:
+    for name in (artifacts.PAPER_STREAM,) + SEARCH_STREAM_FILES:
         path = run_dir / name
         if not path.exists():
             continue
@@ -244,7 +245,7 @@ def _get_run_topic(run_dir):
 def _refreshed_from(run_dir):
     """🆕 (2026-10-07) ชื่อรอบต้นทางถ้ารอบนี้สร้างจากโหมด 3 (อ่านจาก _manifest.json) - ไม่ใช่ = สตริงว่าง"""
     try:
-        with open(run_dir / "_manifest.json", encoding="utf-8") as f:
+        with open(run_dir / artifacts.MANIFEST, encoding="utf-8") as f:
             entry = json.load(f).get(REFRESH_KEY) or {}
     except (OSError, json.JSONDecodeError):
         return ""
@@ -379,7 +380,7 @@ def _read_json(path):
 def _refresh_config(run_dir):
     """🆕 (2026-10-07) ค่าของรอบเดิมที่โหมด 3 ใช้ต่อ: หัวข้อ / จำนวนปี / Top N ที่ขอ + เดือนสุดท้ายของข้อมูล Google Trends
     (as_of ของ ⑥, "" ถ้ารอบเดิมยังไม่มีผล ⑥) - อ่านไม่ได้ใช้ค่าเริ่มต้นเดียวกับโหมด 1"""
-    manifest = _read_json(run_dir / "_manifest.json") or {}
+    manifest = _read_json(run_dir / artifacts.MANIFEST) or {}
     entries = [v for v in manifest.values() if isinstance(v, dict)]
     topic = (_get_run_topic(run_dir) or next((v["topic"] for v in entries if v.get("topic")), "")
              or "beauty and personal care")
@@ -391,14 +392,14 @@ def _refresh_config(run_dir):
         years = 3
     highlights = _read_json(run_dir / HIGHLIGHTS_FILE) or {}
     top_n = int(highlights.get("requested_top_n") or DEFAULT_TOP_N)
-    as_of = (_read_json(run_dir / "phase2_growth_score_result.json") or {}).get("as_of") or ""
+    as_of = (_read_json(run_dir / artifacts.GROWTH_SCORE) or {}).get("as_of") or ""
     return {"topic": topic, "years": years, "top_n": top_n, "as_of": as_of}
 
 
 def _source_brands(run_dir):
     """แบรนด์ที่รอบเดิมมีผล ⑬ (ช่อง brand ในไฟล์ ไม่ใช่ชื่อไฟล์ที่แทนวรรคด้วย _) เรียงตามชื่อไฟล์"""
     brands = []
-    for path in sorted(run_dir.glob("phase3_brand_coverage_*.json")):
+    for path in sorted(run_dir.glob(artifacts.BRAND_COVERAGE_GLOB)):
         brand = (_read_json(path) or {}).get("brand")
         if brand and brand not in brands:
             brands.append(brand)
@@ -437,7 +438,7 @@ def _prepare_refresh_run(source_dir, run_dir, config):
             shutil.copyfile(source_dir / name, run_dir / name)
             copied.append(name)
 
-    source_manifest = _read_json(source_dir / "_manifest.json") or {}
+    source_manifest = _read_json(source_dir / artifacts.MANIFEST) or {}
     stream_entries = [source_manifest.get(s) or {} for s in SOURCE_STREAM_STAGES + (REFRESH_KEY,)]
     models = {}
     for entry in stream_entries:
@@ -452,7 +453,7 @@ def _prepare_refresh_run(source_dir, run_dir, config):
         "refreshed_from": source_dir.name, "source_data_as_of": config["as_of"],
         "evidence_collected": collected, "copied_files": copied, "models_used": models,
     }}
-    with open(run_dir / "_manifest.json", "w", encoding="utf-8") as f:
+    with open(run_dir / artifacts.MANIFEST, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     return copied
 
@@ -586,7 +587,7 @@ def run_mode_focus(args):
         sys.exit(1)
     print("\n" + "=" * 70)
     print(f"🏁 จบ — ผลทั้งหมดอยู่ที่ {run_dir}")
-    print("   focus.xlsx · focus_report_TH.pdf / focus_report.pdf" + ("" if args.skip_pdf else " · .pptx ชื่อเดียวกัน"))
+    print(f"   {artifacts.FOCUS_XLSX} · {artifacts.FOCUS_REPORT_PDF_TH} / {artifacts.FOCUS_REPORT_PDF}" + ("" if args.skip_pdf else " · .pptx ชื่อเดียวกัน"))
     print("=" * 70)
 
 

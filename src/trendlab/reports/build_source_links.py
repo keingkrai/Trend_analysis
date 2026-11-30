@@ -26,6 +26,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT  # noqa: E402
 
 
@@ -217,7 +218,7 @@ def _resolve(group, platform, shown, news_rows, mdpi_rows, env, use_api, token, 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="⑯ เติมลิงก์เอกสารต้นทางของรอบเก่า (phase6_source_links.json)")
+    parser = argparse.ArgumentParser(description=f"⑯ เติมลิงก์เอกสารต้นทางของรอบเก่า ({artifacts.SOURCE_LINKS})")
     parser.add_argument("--run", nargs="+", required=True, help="ชื่อโฟลเดอร์รอบใน main/output (ใส่ได้หลายรอบ)")
     parser.add_argument("--no-api", action="store_true", help="ใช้เฉพาะไฟล์ในเครื่อง (ไม่เรียก OpenAlex/Reddit/YouTube)")
     parser.add_argument("--force", action="store_true", help="หาใหม่ทั้งหมด (ปกติเก็บลิงก์ที่หาไว้แล้ว)")

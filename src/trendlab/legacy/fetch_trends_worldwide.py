@@ -25,6 +25,7 @@ trendspyg แต่ pipeline การพยากรณ์ที่เหลื
 ไม่ได้เขียนซ้ำเลย
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import pickle
 import sys
 import time
@@ -49,7 +50,7 @@ def build_trend_keyword_mapping():
     (คีย์เวิร์ด "gentle cleanser" ซ้ำกันข้ามสายจะได้ไม่ต้อง fetch ซ้ำ)
     """
     mapping = {}
-    for fname in ["phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json"]:
+    for fname in [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM]:
         with open(OUTPUTS / fname, encoding="utf-8") as f:
             data = json.load(f)
         for row in data["keywords"]:
@@ -154,7 +155,7 @@ if __name__ == "__main__":
     )
 
     OUTPUTS.mkdir(exist_ok=True)
-    result_path = OUTPUTS / "phase2_paper_social_z_delta_result.json"
+    result_path = OUTPUTS / artifacts.FORECAST
     with open(result_path, "w", encoding="utf-8") as f:
         json.dump({
             "_note": "Z_Delta จริงตัวแรกของโปรเจกต์ v2 (worldwide, ผ่าน trendspyg) - ดู Backlog",

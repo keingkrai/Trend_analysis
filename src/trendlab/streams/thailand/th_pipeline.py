@@ -14,6 +14,7 @@
 ชื่อเทรนด์ = ชื่ออังกฤษของ concept (รายงานภาษาอังกฤษ) ; ชื่อไทยอยู่ใน "Trend Name TH" ให้รายงานภาษาไทยใช้
 """
 from __future__ import annotations
+from trendlab.core import artifacts  # noqa: E402
 
 import json
 import re
@@ -148,20 +149,20 @@ def export(df: pd.DataFrame, run_dir: Path, top_k: int, topic: str = "beauty and
                      "Past_Growth_Pct": g.get("past_growth_pct"), "Recent_Change_Pct": g.get("recent_change_pct"),
                      "Recent_Decline": g.get("recent_decline"), "Stream_Count": 1, "Cluster_Size": 1,
                      "Cluster_Size_Normalized": 1.0, "concept_id": cid})
-    (run_dir / "phase2_rank_score_final_mode_result.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    (run_dir / artifacts.RANK_SCORE).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 5) ไฟล์ของขั้นที่รอบไทยไม่รัน (รูปแบบเดิม ค่าเท่าที่มี)
     master = [[i, r["trend"], "TH pool RandomForest", None, None, None, None, None,
                ", ".join(terms[cid]), "Thailand", "rich", None] for i, (cid, r) in enumerate(ranked.iterrows())]
-    (run_dir / "phase2_paper_social_z_delta_result.json").write_text(json.dumps(
+    (run_dir / artifacts.FORECAST).write_text(json.dumps(
         {"_note": "รอบไทย: ไม่มี z-score (⑦ ไม่รัน) - Status ว่าง", "master_report": master,
          "llm_forecast_analysis": None}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (run_dir / "phase2_category_overall_result.json").write_text(json.dumps(
+    (run_dir / artifacts.CATEGORY_OVERALL).write_text(json.dumps(
         {"_note": "รอบไทย: ⑧-⑨ ไม่รัน", "category_level": [], "overall": {"Streams_Included": [THAI_STREAM]}},
         ensure_ascii=False, indent=1), encoding="utf-8")
-    (run_dir / "phase2_longevity_cross_source_result.json").write_text("{}", encoding="utf-8")   # ไม่มีการยืนยันข้ามสาย
+    (run_dir / artifacts.LONGEVITY).write_text("{}", encoding="utf-8")   # ไม่มีการยืนยันข้ามสาย
     pd.DataFrame(columns=["cluster_id", "cluster_name", "Model", "Date", "Type", "z_score", "best_model"]).to_excel(
-        fdir / "step5c_df_cluster_forecast.xlsx", index=False)   # รอบไทยไม่มีผลพยากรณ์ z-score ของ ⑦
+        fdir / artifacts.FORECAST_CLUSTERS, index=False)   # รอบไทยไม่มีผลพยากรณ์ z-score ของ ⑦
     # 🆕 (2026-11-25) หน้า "คนไทยกำลังพูดถึงอะไร" แยกตามหมวด L2 (th_talk.py - ข้อมูลจริงล้วน)
     from trendlab.streams.thailand import th_talk
     th_talk.build(df.assign(thin=df["thin"].fillna(True)), {cid: (n, r["trend"], r["trend_th"]) for n, (cid, r) in enumerate(ranked.iterrows(), 1)}, run_dir)

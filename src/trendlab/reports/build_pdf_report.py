@@ -23,6 +23,7 @@ Usage:
 main.py เรียกขั้นนี้ให้เองท้ายไปป์ไลน์ โดยส่ง TREND_RUN_ID มาทาง env (ได้ทั้ง 2 ภาษา)
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import sys
@@ -35,9 +36,9 @@ BRANDING_FILE = PROJECT_ROOT / "config" / "report_branding.json"
 PRODUCT_CSV = Path(os.environ.get("TREND_MARKET_CSV") or PRODUCT_DIR / "market" / "market_product.csv")   # ตลาด Konvy + Boots ตั้งแต่ 2026-11-05, + Sasa ตั้งแต่ 2026-11-12, กลับเป็น Konvy ล้วน 2026-11-24 (เจ้าของงานสั่งถอด Boots + Sasa; Konvy ล้วนก่อน 11-05 ด้วย; Eve and Boy ถอดออก 2026-10-19; ไฟล์เดิมชื่อ market_product.csv) - ต้องตรงกับ euromonitor_mapping.CSV_PATH
 IMAGE_CACHE = OUTPUT_ROOT / "_checkpoints" / "product_images"
 
-PDF_FILES = {"en": "phase6_trend_report.pdf", "th": "phase6_trend_report_TH.pdf"}
-CONTEXT_FILE = "phase6_report_context.json"
-ENRICH_FILES = {"en": "phase6_report_enrichment.json", "th": "phase6_report_enrichment_TH.json"}
+PDF_FILES = {"en": artifacts.TREND_REPORT_PDF, "th": artifacts.TREND_REPORT_PDF_TH}
+CONTEXT_FILE = artifacts.REPORT_CONTEXT
+ENRICH_FILES = {"en": artifacts.REPORT_ENRICHMENT, "th": artifacts.REPORT_ENRICHMENT_TH}
 LANG_LABELS = {"en": "ภาษาอังกฤษ", "th": "ภาษาไทย"}
 
 from trendlab.reports.report_data import HIGHLIGHTS_FILE, build_context, read_json  # noqa: E402

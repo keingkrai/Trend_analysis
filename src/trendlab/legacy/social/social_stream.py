@@ -30,6 +30,7 @@ Louvain clustering แบบเดียวกับสาย Paper (Phase 1)
 - Pantip: ยังไม่เก็บวันที่กระทู้ (TODO เล็กแยก) - เอาทั้งหมด
 """
 import sys
+from trendlab.core import artifacts  # noqa: E402
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -261,7 +262,7 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"⚠️ verification ล้มเหลว (ไม่กระทบผลหลัก): {e}")
 
-    out_path = OUTPUTS / "phase2_social_stream_result.json"
+    out_path = OUTPUTS / artifacts.SOCIAL_STREAM
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "_model_used": f"{use_bedrock.MODEL_ID} (AWS Bedrock) — single-shot report",

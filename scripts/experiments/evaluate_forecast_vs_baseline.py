@@ -23,6 +23,7 @@ Usage:
     python evaluate_forecast_vs_baseline.py
 """
 import sys
+from trendlab.core import artifacts  # noqa: E402
 from pathlib import Path
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
@@ -39,8 +40,8 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 FEATURE_COLS = ["lag_1", "lag_3", "lag_12", "rolling_mean_3m", "z_volatility_3m", "z_velocity"]
 HORIZONS = [3, 6, 12]
 # 🆕 (2026-09-16) ย้ายตามชุด legacy ที่ถูกจัดเข้าโฟลเดอร์เดียว (เดิมอยู่แบนๆ ที่ output/ ตรงๆ)
-DATA_PATH = (PROJECT_ROOT / "output" / "legacy_flat_before_run_ids" / "serpapi_forecast_run"
-             / "step5b_df_keyword_processed.xlsx")
+DATA_PATH = (PROJECT_ROOT / "output" / "legacy_flat_before_run_ids" / artifacts.FORECAST_DIR
+             / artifacts.FORECAST_KEYWORDS)
 
 
 def _recursive_forecast(model, seed_df, horizon, future_dates):

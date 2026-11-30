@@ -31,6 +31,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 
@@ -48,7 +49,7 @@ def translate_reasons(bctx_en, run_dir, bs, use_llm, refresh):
     """เหตุผลจับคู่สินค้าของแบรนด์ -> ภาษาไทย (cache ต่อแบรนด์) คืน ({ชื่อเทรนด์: [คำแปล]}, สรุปจำนวน)"""
     from trendlab.reports.enrich import translate_items_th
 
-    path = run_dir / f"phase6_brand_enrichment_{safe_file_part(bctx_en['brand'])}_TH.json"
+    path = run_dir / artifacts.brand_enrichment_th(safe_file_part(bctx_en['brand']))
     cache = read_json(path) or {}
     groups = brand_reason_groups(bctx_en)
     kwargs = {"refresh": refresh, "label": "เหตุผลจับคู่สินค้า"}
@@ -161,7 +162,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args,
     if "th" in langs:
         translations, counts = translate_reasons(bctx_en, run_dir, bs, not args.no_llm, args.refresh_llm)
         print(f"  คำแปลเหตุผลจับคู่สินค้า: {trend_report._fmt_counts(counts) or '-'}")
-    with open(run_dir / f"phase6_brand_context_{safe}.json", "w", encoding="utf-8") as f:
+    with open(run_dir / artifacts.brand_context(safe), "w", encoding="utf-8") as f:
         json.dump({**_for_json(bctx_en), "reasons_th": translations}, f, ensure_ascii=False, indent=2)
 
     run_date = datetime.fromisoformat(ctx["meta"]["run_date"])
@@ -182,7 +183,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args,
         charts = {}   # 🆕 (2026-10-07) ไม่มีหน้า Trend Fit Matrix แล้ว (ผู้ใช้ให้เอาออก)
         title = L["cover_title"].format(brand=brand, title=ctx["meta"]["title"])
         html = render_brand_html(lctx, b, style, charts, title, run_date, lang=lang, cat=cat)
-        pdf_path = run_dir / f"phase6_brand_report_{safe}{LANG_SUFFIX[lang]}.pdf"
+        pdf_path = run_dir / artifacts.brand_report_pdf(safe, LANG_SUFFIX[lang])
         if args.keep_html:
             pdf_path.with_suffix(".html").write_text(html, encoding="utf-8")
         try:

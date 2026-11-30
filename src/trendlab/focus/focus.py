@@ -25,6 +25,7 @@
 quota SerpAPI ~2 + จำนวนหัวข้อ + 1 search ต่อเรื่องต่อเดือน (รันซ้ำในเดือนเดียวกัน = ใช้ cache)
 """
 from __future__ import annotations
+from trendlab.core import artifacts  # noqa: E402
 
 import argparse
 import asyncio
@@ -54,7 +55,7 @@ CACHE_ROOT = MAIN_DIR / "output" / "_checkpoints" / "focus"
 SCRAPER_DIR = Path(os.getenv("TREND_SCRAPER_CODE") or MAIN_DIR.parent.parent / "Web_Scraping" / "scrapers")
 FDA_XLSX = PRODUCT_DIR / "FDA.xlsx"
 KONVY_CSV = PRODUCT_DIR / "market" / "konvy_product.csv"
-RESULT_FILE, EXCEL_FILE = "focus_result.json", "focus.xlsx"
+RESULT_FILE, EXCEL_FILE = artifacts.FOCUS_RESULT, artifacts.FOCUS_XLSX
 
 MAX_SUB = 12              # หัวข้อย่อยสูงสุด
 SCAN_KEYWORDS = 8         # คำที่ค้นใน Lemon8 (แฮชแท็ก + หน้าค้นหา)

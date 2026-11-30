@@ -20,6 +20,7 @@ Usage:
     python -m trendlab.reports.build_category_dive --run <ชื่อรอบ> --no-llm      # ไม่เรียก LLM - ใช้ cache เดิม หัวข้อที่ไม่มี cache แสดงเฉพาะตัวอย่างคำค้น
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import sys
@@ -30,8 +31,8 @@ from pathlib import Path
 from trendlab.reports import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/LLM ใช้ร่วมกับ ⑯)
 from trendlab.reports.report_data import build_context, read_json  # noqa: E402
 
-PDF_FILES = {"en": "phase6_category_dive.pdf", "th": "phase6_category_dive_TH.pdf"}
-CONTEXT_FILE = "phase6_category_dive_context.json"
+PDF_FILES = {"en": artifacts.CATEGORY_DIVE_PDF, "th": artifacts.CATEGORY_DIVE_PDF_TH}
+CONTEXT_FILE = artifacts.CATEGORY_DIVE_CONTEXT
 
 
 def place_text(codes, lang):

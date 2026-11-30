@@ -15,6 +15,7 @@ rank_trends.py ใช้ทำ Stream_Count) — เทรนด์ที่ย�
 (Stream_Count>1 แสดงเป็นแถวแยกของแต่ละสายเหมือนกัน ไม่ dedupe ทิ้ง)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -78,7 +79,7 @@ if __name__ == "__main__":
     print("Phase 2 ⑧ — เชื่อมชั้น 3-4 (ต่อหมวด + ภาพรวม) กับ Z_Delta จริง")
     print("=" * 70)
 
-    zd_path = OUTPUTS / "phase2_paper_social_z_delta_result.json"
+    zd_path = OUTPUTS / artifacts.FORECAST
     if not zd_path.exists():
         print(f"❌ ไม่มี {zd_path.name} - ต้องรัน fetch_trends_worldwide_serpapi.py ก่อน")
         sys.exit(1)
@@ -109,7 +110,7 @@ if __name__ == "__main__":
     for k, v in overall.items():
         print(f"  {k}: {v}")
 
-    out_path = OUTPUTS / "phase2_category_overall_result.json"
+    out_path = OUTPUTS / artifacts.CATEGORY_OVERALL
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "_note": "⑧ ชั้น 3-4 เชื่อมข้อมูลจริงครั้งแรก - ดู run_category_aggregation.py",

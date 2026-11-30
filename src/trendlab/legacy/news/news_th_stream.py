@@ -13,6 +13,7 @@ brandinside.asia จากกลุ่ม Market เดิม + Google News doma
 ตัด mdpi.com ออกจาก google_news_domains เดิม (เป็นของสาย Paper แล้ว) เหลือแค่โดเมนข่าว/ไลฟ์สไตล์ไทย
 """
 import sys
+from trendlab.core import artifacts  # noqa: E402
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
@@ -208,7 +209,7 @@ if __name__ == "__main__":
     if result is None:
         raise SystemExit(1)
 
-    out_path = OUTPUTS / "phase2_news_th_stream_result.json"
+    out_path = OUTPUTS / artifacts.NEWS_TH_STREAM
     import json
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({

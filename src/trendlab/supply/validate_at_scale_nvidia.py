@@ -17,6 +17,7 @@ Gemini pacing ~85/นาทีเดิมมาก)
 **ไม่ต้องรอเครดิต OpenRouter เลย** - NVIDIA_API key เดิมที่มีอยู่แล้ว
 """
 import hashlib
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import pickle
@@ -61,7 +62,7 @@ PREVIOUS_MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2"   # ผลของร�
 # เปลี่ยนชื่อโฟลเดอร์ เพราะไม่ได้ผ่าน OUTPUTS export - เปลี่ยนมาใช้ OUTPUTS ตรงๆ แทน (ที่ๆ ผลลัพธ์จริง
 # มีอยู่แล้วในนี้พอดี)
 CHECKPOINT_PATH = CHECKPOINTS / "phase3_product_embeddings_checkpoint_nemotron3.pkl"   # เดิม ..._checkpoint_nvidia.pkl (โมเดลเก่า)
-RESULT_PATH = OUTPUTS / "phase3_scale_validation_nvidia_result.json"
+RESULT_PATH = OUTPUTS / artifacts.SUPPLY_MATCH
 # 🆕 (2026-10-08) คำตัดสินหมวดหลักของเทรนด์ (LLM - trend_category.py) แชร์ทุกรอบ/ทุกขั้น (⑫ ⑬) นอกโฟลเดอร์รอบ เหมือน checkpoint
 MAIN_CATEGORY_LABELS = CHECKPOINTS / "trend_main_category_labels.jsonl"
 CHECKPOINT_EVERY = 1000   # บันทึก checkpoint ทุกกี่ชิ้น (ไฟล์รวมหลายร้อย MB เขียนทั้งก้อน จึงไม่ถี่เท่าตอนยิงทีละชิ้น)
@@ -189,7 +190,7 @@ def embed_all_products(df, workers=EMBED_WORKERS):
 def load_real_trend_profiles():
     """🆕 (2026-09-11) 15 profile จริงจาก extract_trend_highlights.py (Typhoon, ⑪) - แทนที่
     match_supply.py's TREND_PROFILES (5 ตัว, manual ล้วน) ที่ใช้ทดสอบกลไกมาตลอด"""
-    path = OUTPUTS / "phase3_trend_highlights_result.json"
+    path = OUTPUTS / artifacts.HIGHLIGHTS
     if not path.exists():
         raise SystemExit(f"❌ ไม่มี {path.name} - รัน extract_trend_highlights.py (⑪) ก่อน")
     with open(path, encoding="utf-8") as f:
@@ -255,7 +256,7 @@ def load_reusable_reasons(source_dir):
     สินค้าที่ไม่เคยได้เหตุผล (เพิ่งเข้า top 5) ให้ LLM เขียนตามปกติ / source_dir None หรือไฟล์ไม่ครบ = {}"""
     if not source_dir:
         return {}
-    match_path, highlights_path = source_dir / RESULT_PATH.name, source_dir / "phase3_trend_highlights_result.json"
+    match_path, highlights_path = source_dir / RESULT_PATH.name, source_dir / artifacts.HIGHLIGHTS
     if not (match_path.exists() and highlights_path.exists()):
         return {}
     with open(match_path, encoding="utf-8") as f:
@@ -589,7 +590,7 @@ if __name__ == "__main__":
     parser.add_argument("--price-tiers-only", action="store_true",
                         help="🆕 เติม/คำนวณใหม่ช่วงราคาตลาด (ต่ำ/กลาง/สูง - ราคาขายหรือราคาต่อปริมาณตาม config/market_tiers.json) ให้คอลัมน์หมวดของผล ⑫ ที่มีอยู่ - ไม่เรียก LLM ไม่แตะผลเดิม")
     parser.add_argument("--l2-map-only", action="store_true",
-                        help="🆕 (2026-10-21) เขียน phase3_l2_market_map.json.gz (แผนที่ตลาดระดับหมวด L2 - ความใกล้เทรนด์ + ยอดขายต่อสินค้า) ให้ผล ⑫ ที่มีอยู่ "
+                        help=f"🆕 (2026-10-21) เขียน {artifacts.L2_MARKET_MAP} (แผนที่ตลาดระดับหมวด L2 - ความใกล้เทรนด์ + ยอดขายต่อสินค้า) ให้ผล ⑫ ที่มีอยู่ "
                              "- embed เฉพาะเทรนด์ ไม่เรียก LLM ไม่แตะผลเดิม")
     args = parser.parse_args()
     if args.workers < 1:
@@ -684,10 +685,10 @@ if __name__ == "__main__":
     source_dir = refresh_source_dir()
     # 🆕 (2026-11-18) ใช้หมวดของรอบต้นทางซ้ำเฉพาะวิธี llm (LLM ตอบสลับหมวดได้) - วิธี similarity คำนวณซ้ำได้ผลเดิมเสมอ
     if category_method() == "llm" and source_dir and (source_dir / RESULT_PATH.name).exists() \
-            and (source_dir / "phase3_trend_highlights_result.json").exists():
+            and (source_dir / artifacts.HIGHLIGHTS).exists():
         with open(source_dir / RESULT_PATH.name, encoding="utf-8") as f:
             source_results = json.load(f).get("results") or {}
-        with open(source_dir / "phase3_trend_highlights_result.json", encoding="utf-8") as f:
+        with open(source_dir / artifacts.HIGHLIGHTS, encoding="utf-8") as f:
             source_highlights = json.load(f)
         source_texts = {(p.get("stream"), p["trend"]): build_trend_matchable_text(p)
                         for p in (source_highlights.get("profiles") or []) + (source_highlights.get("extra_profiles") or [])}

@@ -7,6 +7,7 @@ Phase 2 — เทียบคลัสเตอร์สาย Social กับ
 ไม่ใช้ LLM)
 """
 import csv
+from trendlab.core import artifacts  # noqa: E402
 import json
 import re
 import sys
@@ -17,8 +18,8 @@ from trendlab.common.bootstrap import PROJECT_ROOT, OUTPUTS  # noqa: E402
 BASELINE_CSV = (PROJECT_ROOT / "memory" / "analysis_logs" /
                  "trend_result_Trend_Body_Wash_Thailand_2030_20260818_132149" /
                  "step3_kg_strategic_keywords.csv")
-SOCIAL_JSON = OUTPUTS / "phase2_social_stream_result.json"
-PAPER_JSON = OUTPUTS / "phase1_paper_stream_result.json"
+SOCIAL_JSON = OUTPUTS / artifacts.SOCIAL_STREAM
+PAPER_JSON = OUTPUTS / artifacts.PAPER_STREAM
 
 STOPWORDS = {"and", "or", "for", "with", "the", "a", "an", "of", "to", "in", "on", "body", "skin"}
 
@@ -89,7 +90,7 @@ if __name__ == "__main__":
     verdict = "✅ ต่างกันชัดเจนทั้งคู่" if max(r1["max"], r2["max"]) < 0.2 else "🟡 มีความคล้ายบางส่วน"
     print(f"ข้อสรุป: {verdict}")
 
-    out_path = OUTPUTS / "phase2_social_vs_others_comparison.json"
+    out_path = OUTPUTS / artifacts.SOCIAL_VS_OTHERS
     out_path.write_text(json.dumps({
         "social_vs_paper": r1, "social_vs_baseline": r2, "verdict": verdict,
     }, ensure_ascii=False, indent=2), encoding="utf-8")

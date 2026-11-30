@@ -1,7 +1,7 @@
 # แผนปรับโครงสร้าง repo (เริ่ม 2026-11-30)
 
 branch `restructure` · จุดย้อนกลับ = tag `pre-restructure`
-กติกา: ทุก Phase ต้องผ่านเทสต์ครบ (ฐาน = 963 passed, 1 skipped ; `python -m pytest -q`) ก่อนไปต่อ, 1 Phase = 1+ commit
+กติกา: ทุก Phase ต้องผ่านเทสต์ครบ (ฐาน = 966 passed, 1 skipped ; `python -m pytest -q`) ก่อนไปต่อ, 1 Phase = 1+ commit
 
 ## การตัดสินใจของเจ้าของงาน (2026-11-30)
 
@@ -41,7 +41,7 @@ main/
 |---|---|---|
 | 0 | commit งานค้าง + tag + เทสต์ฐาน + smoke test เมนู/โหมด | ✅ 2026-11-30 |
 | 1 | `pyproject.toml` + ย้าย `tool/*` -> `src/trendlab/` (git mv) + เลิก `sys.path.insert` (~170 จุด) + `core/paths.py` + ข้อมูล `tool/product` -> `data/product` + legacy เข้า `trendlab/legacy/` เลย (ไม่ย้าย 2 รอบ) | ✅ 2026-11-30 |
-| 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ 54 ชื่อที่เดียว (ชื่อยังเดิม) | |
+| 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ของรอบทั้งหมด (~75 ชื่อ + ตัวสร้างชื่อต่อแบรนด์) ที่เดียว ชื่อยังเดิม ; แทน 260+ จุดในโค้ด ; `tests/test_artifacts.py` กันพิมพ์ชื่อตรงๆ (เทสต์อื่นยังใช้ชื่อตรงๆ = ตัวยืนยันว่าชื่อไม่เปลี่ยน -> ย้ายไปใช้ artifacts ใน Phase 5) | ✅ 2026-11-30 |
 | 3 | แตก `common/bootstrap.py` (2,848 บรรทัด) -> `core/*` (bootstrap เหลือ re-export ชั่วคราว) | |
 | 4 | ~~ย้ายข้อมูลออกจาก `tool/product`~~ (ทำแล้วใน Phase 1 -> `data/product/`) ; แยก `data/product` เป็น reference / catalogs ; `output/` -> runs / cache / scratch (แคช embedding ต้องตามไปถูกที่) | |
 | 5 | ชื่อไฟล์ผลลัพธ์ใหม่ + `scripts/migrate_runs.py` แปลงรอบเก่า 31 รอบ | |

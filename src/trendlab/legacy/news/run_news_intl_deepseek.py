@@ -17,6 +17,7 @@ cluster naming/Longevity, keyword extraction) ไม่ใช่งานสั�
 report generation จึงไม่มีเหตุผลให้เชื่อว่าเสี่ยงหลอนแบบเดียวกัน - รันผ่าน DeepSeek เดียวกันทั้งหมด
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 import time
 from pathlib import Path
@@ -65,7 +66,7 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"⚠️ verification ล้มเหลว (ไม่กระทบผลลัพธ์หลัก): {e}")
 
-    out_path = OUTPUTS / "phase2_news_intl_stream_result.json"
+    out_path = OUTPUTS / artifacts.NEWS_INTL_STREAM
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "_model_used": MODEL_USED,

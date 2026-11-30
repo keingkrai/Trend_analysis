@@ -28,6 +28,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 
@@ -75,7 +76,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, style, langs, args, cfg=None
     if b_en["missing_tiers"]:
         print(f"  ⚠️ ผล ⑬ ของ {brand} ไม่มี category_fit {len(b_en['missing_tiers'])} เทรนด์ - รัน "
               f"run_brand_coverage.py --category-fit-only --brand {brand} (หรือรันค้นหาแบรนด์ใหม่) แล้วสร้างรายงานซ้ำ")
-    with open(run_dir / f"phase6_brand_category_context_{safe}.json", "w", encoding="utf-8") as f:
+    with open(run_dir / artifacts.brand_category_context(safe), "w", encoding="utf-8") as f:
         json.dump(_for_json(b_en), f, ensure_ascii=False, indent=2)
 
     run_date = datetime.fromisoformat(ctx["meta"]["run_date"])
@@ -89,7 +90,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, style, langs, args, cfg=None
         attach_images(b)
         title = L["cat_cover_title"].format(brand=brand, title=ctx["meta"]["title"])
         html = render_brand_category_html(lctx, b, style, {}, title, run_date, lang=lang)
-        pdf_path = run_dir / f"phase6_brand_category_report_{safe}{LANG_SUFFIX[lang]}.pdf"
+        pdf_path = run_dir / artifacts.brand_category_report_pdf(safe, LANG_SUFFIX[lang])
         if args.keep_html:
             pdf_path.with_suffix(".html").write_text(html, encoding="utf-8")
         try:

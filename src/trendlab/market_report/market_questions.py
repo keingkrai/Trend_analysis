@@ -26,6 +26,7 @@ Usage:
     python -m trendlab.market_report.market_questions --run <ชื่อรอบ>
 """
 import argparse
+from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 from datetime import datetime
@@ -36,7 +37,7 @@ from trendlab.market_report.factors import FACTORS, WEB_FACTORS  # noqa: E402
 from trendlab.market_report.market_data import TOTAL_CATEGORY  # noqa: E402
 from trendlab.market_report.market_facts import ECOMMERCE, FACTS_FILE, OUTPUT_ROOT, load_config  # noqa: E402
 
-QUESTIONS_FILE = "phase7_market_questions.json"
+QUESTIONS_FILE = artifacts.MARKET_QUESTIONS
 QUESTION_DEFAULTS = {"min_category_share": 2.0, "focus_categories": 6, "brand_stories_per_category": 3,
                      "max_brand_stories": 18, "channel_story_min_pp": 3.0, "concentration_story_min_pp": 5.0,
                      "premium_story_min_pp": 2.0, "import_story_min_pp": 10.0}

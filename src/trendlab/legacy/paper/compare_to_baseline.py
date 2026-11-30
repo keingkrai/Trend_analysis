@@ -13,6 +13,7 @@ baseline มาจาก: memory/analysis_logs/trend_result_Trend_Body_Wash_Thai
 (ผลรันเต็ม pipeline ล่าสุดของหัวข้อเดียวกัน - ใช้ของที่มีอยู่แล้วแทนรันใหม่ทั้ง pipeline ซึ่งแพงกว่ามาก)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import re
 import sys
 from pathlib import Path
@@ -24,7 +25,7 @@ import pandas as pd  # noqa: E402
 BASELINE_CSV = (PROJECT_ROOT / "memory" / "analysis_logs" /
                  "trend_result_Trend_Body_Wash_Thailand_2030_20260818_132149" /
                  "step3_kg_strategic_keywords.csv")
-PHASE1_RESULT = OUTPUTS / "phase1_paper_stream_result.json"
+PHASE1_RESULT = OUTPUTS / artifacts.PAPER_STREAM
 
 STOPWORDS = {"and", "or", "for", "with", "the", "a", "an", "of", "to", "in", "on", "body", "skin"}
 
@@ -106,7 +107,7 @@ if __name__ == "__main__":
         verdict = "🔴 ใกล้เคียง baseline มาก (overlap สูง) - การแยกสายอาจไม่ได้ประโยชน์เพิ่มมากนัก"
     print(f"ข้อสรุป (deterministic): {verdict}")
 
-    out_path = OUTPUTS / "phase1_vs_baseline_comparison.json"
+    out_path = OUTPUTS / artifacts.PAPER_VS_BASELINE
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"baseline_n": len(baseline), "paper_n": len(paper),
                     "comparison": rows, "avg_overlap": avg, "max_overlap": max_score,

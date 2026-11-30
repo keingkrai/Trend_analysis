@@ -47,6 +47,7 @@ subprocess ใช้ค่าเดียวกัน (เหมือน `TREND
     from trendlab.common.bootstrap import PROJECT_ROOT, TOOL_DIR, OUTPUTS, CHECKPOINTS, tf
 """
 import atexit
+from trendlab.core import artifacts  # noqa: E402
 import hashlib
 import json
 import os
@@ -168,84 +169,84 @@ def check_minimum_evidence(stream_name, n_scraped, n_triplets, n_clusters):
 # STAGE_IO_MAP คือ source of truth เดียวว่า "สคริปต์ไหนอ่าน/เขียนไฟล์อะไรจริง" (ตรวจจาก grep "OUTPUTS /"
 # ทั้งโปรเจกต์ 2026-09-12 ไม่ได้เดา) - ต้องแก้ตรงนี้จุดเดียวถ้าขั้นไหนเปลี่ยนไฟล์ input/output จริง
 STAGE_IO_MAP = {
-    "paper_stream": {"inputs": [], "outputs": ["phase1_paper_stream_result.json"]},
-    "social_stream": {"inputs": [], "outputs": ["phase2_social_stream_result.json"]},
-    "news_stream": {"inputs": [], "outputs": ["phase2_news_stream_result.json"]},
+    "paper_stream": {"inputs": [], "outputs": [artifacts.PAPER_STREAM]},
+    "social_stream": {"inputs": [], "outputs": [artifacts.SOCIAL_STREAM]},
+    "news_stream": {"inputs": [], "outputs": [artifacts.NEWS_STREAM]},
     # 🆕 (2026-10-27) สาย Search (Google Trends คำค้นกำลังขึ้นรายหมวด) ใช้แทน 3 สายด้านบนในรอบใหม่ - src/trendlab/streams/search/
-    "search_stream": {"inputs": [], "outputs": ["phase2_search_stream_result.json", "phase2_search_candidates.csv"]},
+    "search_stream": {"inputs": [], "outputs": [artifacts.SEARCH_STREAM, artifacts.SEARCH_CANDIDATES]},
     "fetch_trends_worldwide_serpapi": {
-        "inputs": ["phase1_paper_stream_result.json", "phase2_social_stream_result.json",
-                   "phase2_news_stream_result.json", "phase2_search_stream_result.json"],
-        "outputs": ["phase2_paper_social_z_delta_result.json"],
+        "inputs": [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM,
+                   artifacts.NEWS_STREAM, artifacts.SEARCH_STREAM],
+        "outputs": [artifacts.FORECAST],
     },
     "run_category_aggregation": {
-        "inputs": ["phase2_paper_social_z_delta_result.json"],
-        "outputs": ["phase2_category_overall_result.json"],
+        "inputs": [artifacts.FORECAST],
+        "outputs": [artifacts.CATEGORY_OVERALL],
     },
     "rank_trends": {
         # 🆕 (2026-09-30) + ค่าการค้นหารายเดือนของ ⑦ ใช้คำนวณคะแนนการเติบโต (growth_score.py) แทน Z_Delta
-        "inputs": ["phase1_paper_stream_result.json",
-                   "phase2_social_stream_result.json", "phase2_news_stream_result.json",
-                   "phase2_search_stream_result.json",
-                   "serpapi_forecast_run/step5a_monthly_trends.xlsx",
-                   "serpapi_forecast_run/step5b_df_keyword_processed.xlsx"],
-        "outputs": ["phase2_rank_score_final_mode_result.json", "phase2_longevity_cross_source_result.json",
-                    "phase2_growth_score_result.json"],
+        "inputs": [artifacts.PAPER_STREAM,
+                   artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM,
+                   artifacts.SEARCH_STREAM,
+                   artifacts.FORECAST_MONTHLY_PATH,
+                   artifacts.FORECAST_KEYWORDS_PATH],
+        "outputs": [artifacts.RANK_SCORE, artifacts.LONGEVITY,
+                    artifacts.GROWTH_SCORE],
     },
     "extract_trend_highlights": {
         # 🆕 (2026-09-16) + ผล ⑥ ใช้คัด Top N เทรนด์ + ผลพยากรณ์ของ ⑦ ใช้ทำสำเนา step5c_..._top{N}.xlsx
         # (ไฟล์สำเนาชื่อเปลี่ยนตาม N จึงไม่ได้ใส่ใน outputs ที่ต้องเป็นชื่อตายตัว)
-        "inputs": ["phase1_paper_stream_result.json", "phase2_social_stream_result.json",
-                   "phase2_news_stream_result.json", "phase2_search_stream_result.json",
-                   "phase2_rank_score_final_mode_result.json",
-                   "serpapi_forecast_run/step5c_df_cluster_forecast.xlsx"],
-        "outputs": ["phase3_trend_highlights_result.json"],
+        "inputs": [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM,
+                   artifacts.NEWS_STREAM, artifacts.SEARCH_STREAM,
+                   artifacts.RANK_SCORE,
+                   artifacts.FORECAST_CLUSTERS_PATH],
+        "outputs": [artifacts.HIGHLIGHTS],
     },
     "validate_at_scale_nvidia": {
-        "inputs": ["phase3_trend_highlights_result.json"],
-        "outputs": ["phase3_scale_validation_nvidia_result.json"],
+        "inputs": [artifacts.HIGHLIGHTS],
+        "outputs": [artifacts.SUPPLY_MATCH],
     },
     "cross_category_discovery": {
         "inputs": [],
-        "outputs": ["phase2_cross_category_discovery_result.json"],
+        "outputs": [artifacts.CROSS_CATEGORY_DISCOVERY],
     },
     "run_stepic_report": {
         # 🆕 (2026-09-16) + ผล ⑪ ใช้อ่านชุด Top N ที่คัดไว้ (selected_trends) ให้รายงานตรงกับ ⑪-⑫
-        "inputs": ["phase1_paper_stream_result.json", "phase2_social_stream_result.json",
-                   "phase2_news_stream_result.json", "phase2_search_stream_result.json",
-                   "phase3_scale_validation_nvidia_result.json",
-                   "phase2_paper_social_z_delta_result.json", "phase2_longevity_cross_source_result.json",
-                   "phase3_trend_highlights_result.json",
+        "inputs": [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM,
+                   artifacts.NEWS_STREAM, artifacts.SEARCH_STREAM,
+                   artifacts.SUPPLY_MATCH,
+                   artifacts.FORECAST, artifacts.LONGEVITY,
+                   artifacts.HIGHLIGHTS,
                    # 🆕 (2026-10-01) + คะแนนการเติบโตของ ⑥ ใช้ทำข้อมูลพยากรณ์เข้า STEPIC และภาพรวมตลาด
-                   "phase2_growth_score_result.json", "phase2_rank_score_final_mode_result.json"],
-        "outputs": ["phase4_master_trend_report.md", "phase4_stepic_raw_analysis.json",
-                    "phase4_stepic_final_insight.json", "phase4_market_overview.json",
-                    "phase4_trend_analysis.json"],
+                   artifacts.GROWTH_SCORE, artifacts.RANK_SCORE],
+        "outputs": [artifacts.MASTER_REPORT, artifacts.STEPIC_RAW,
+                    artifacts.STEPIC_FINAL, artifacts.MARKET_OVERVIEW,
+                    artifacts.TREND_ANALYSIS],
     },
     "build_pdf_report": {
         # 🆕 (2026-09-25) ⑯ รายงาน PDF ภาษาอังกฤษ - อ่านผลของขั้นเทรนด์มาจัดหน้า (ไม่รวมผล ⑬ แบรนด์)
-        "inputs": ["phase3_trend_highlights_result.json", "phase2_rank_score_final_mode_result.json",
-                   "phase2_paper_social_z_delta_result.json", "phase2_longevity_cross_source_result.json",
-                   "phase2_category_overall_result.json", "phase3_scale_validation_nvidia_result.json",
-                   "phase4_stepic_final_insight.json", "phase4_stepic_raw_analysis.json",
-                   "phase2_growth_score_result.json", "phase4_market_overview.json",
-                   "phase4_trend_analysis.json"],
+        "inputs": [artifacts.HIGHLIGHTS, artifacts.RANK_SCORE,
+                   artifacts.FORECAST, artifacts.LONGEVITY,
+                   artifacts.CATEGORY_OVERALL, artifacts.SUPPLY_MATCH,
+                   artifacts.STEPIC_FINAL, artifacts.STEPIC_RAW,
+                   artifacts.GROWTH_SCORE, artifacts.MARKET_OVERVIEW,
+                   artifacts.TREND_ANALYSIS],
         # 🆕 (2026-09-25) + ฉบับภาษาไทย (_TH) - build_pdf_report.py สร้าง 2 ภาษาในรันเดียว
-        "outputs": ["phase6_trend_report.pdf", "phase6_trend_report_TH.pdf", "phase6_report_context.json",
-                    "phase6_report_enrichment.json", "phase6_report_enrichment_TH.json"],
+        "outputs": [artifacts.TREND_REPORT_PDF, artifacts.TREND_REPORT_PDF_TH, artifacts.REPORT_CONTEXT,
+                    artifacts.REPORT_ENRICHMENT, artifacts.REPORT_ENRICHMENT_TH],
     },
     "build_brand_report": {
         # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ PDF - อ่านผล ⑬ phase3_brand_coverage_<แบรนด์>.json และเขียน
         # phase6_brand_report_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
-        "inputs": ["phase3_trend_highlights_result.json", "phase2_rank_score_final_mode_result.json",
-                   "phase2_paper_social_z_delta_result.json", "phase3_scale_validation_nvidia_result.json"],
+        "inputs": [artifacts.HIGHLIGHTS, artifacts.RANK_SCORE,
+                   artifacts.FORECAST, artifacts.SUPPLY_MATCH],
         "outputs": [],
     },
     "build_brand_category_report": {
         # 🆕 (2026-10-05) ⑱ รายงานหมวด x ระดับราคา PDF - อ่านผล ⑬ (phase3_brand_coverage_<แบรนด์>.json ช่อง price_tiers) และเขียน
         # phase6_brand_category_report_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
-        "inputs": ["phase3_trend_highlights_result.json", "phase2_rank_score_final_mode_result.json",
-                   "phase2_paper_social_z_delta_result.json", "phase3_scale_validation_nvidia_result.json"],
+        "inputs": [artifacts.HIGHLIGHTS, artifacts.RANK_SCORE,
+                   artifacts.FORECAST, artifacts.SUPPLY_MATCH],
         "outputs": [],
     },
 }
@@ -280,7 +281,7 @@ def _write_stage_manifest():
         return
     io = STAGE_IO_MAP[stage]
 
-    manifest_path = OUTPUTS / "_manifest.json"
+    manifest_path = OUTPUTS / artifacts.MANIFEST
     manifest = {}
     if manifest_path.exists():
         try:
@@ -415,7 +416,7 @@ def refresh_source_dir():
 # 6/10 (ตรวจกับรอบ 2026-09-16) เลยต้องมีเกณฑ์คัดเดียวที่ทุกขั้นเรียกใช้ร่วมกัน
 # ---------------------------------------------------------------------------
 TOP_N_TRENDS_DEFAULT = 10
-RANK_SCORE_FILE = "phase2_rank_score_final_mode_result.json"
+RANK_SCORE_FILE = artifacts.RANK_SCORE
 # 🆕 (2026-09-30) เกณฑ์หลักเปลี่ยนจาก Z_Delta เป็นคะแนนการเติบโต (rank_trends.py / growth_score.py) และเจ้าของงานตกลง:
 # หน้ารายละเอียดทำเฉพาะเทรนด์ที่คะแนนปีที่ 1 ถึงค่ากลางตลาด (GROWTH_LINE) และจับคู่สินค้าได้ ไม่เกิน N ตัว ส่วนหน้า
 # Top 5 ระยะสั้น/ระยะยาวเลือกจากทุกเทรนด์ที่จับคู่สินค้าได้ (ไม่ใช่แค่ชุดที่มีหน้ารายละเอียด)

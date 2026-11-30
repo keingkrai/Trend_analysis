@@ -16,10 +16,11 @@
 ฟังก์ชันล้วน ไม่ import bootstrap ไม่เรียก API (เทสได้ด้วยข้อมูลปลอม)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import re
 from pathlib import Path
 
-DISPLAY_FILE = "phase6_display_names.json"
+DISPLAY_FILE = artifacts.DISPLAY_NAMES
 # คีย์ที่เป็นตัวระบุ/ค่าที่ไม่ใช่ข้อความ - ไม่แทนชื่อในค่าของคีย์เหล่านี้
 SKIP_KEYS = frozenset({"name", "key", "stream", "display_name", "image", "image_url", "product_url", "url", "input_hash"})
 

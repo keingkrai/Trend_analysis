@@ -10,13 +10,14 @@
 ฟังก์ชันล้วน อ่านไฟล์ได้อย่างเดียว ไม่เรียก API - เส้นตัดอยู่ที่ config จึงปรับได้โดยไม่รัน ⑫ ใหม่
 """
 import gzip
+from trendlab.core import artifacts  # noqa: E402
 import json
 from pathlib import Path
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 from trendlab.reports.brand_data import DEFAULT_CONFIG, FIT_LEVELS, GRID_LEVELS, fit_level, load_config, rank_cut, rank_cuts, sales_view
 
-MAP_FILE = "phase3_l2_market_map.json.gz"
+MAP_FILE = artifacts.L2_MARKET_MAP
 SALES_FIELDS = ("sales_pct", "sales_basis", "soldout", "zero", "sold", "reviews", "retailer")   # ฟิลด์ยอดขายของสินค้าในแผนที่ ⑫
 CONFIG_FILE = PROJECT_ROOT / "config" / "brand_report.json"
 SALES_STATES = ("high", "mid", "low")    # คอลัมน์ของตารางหน้าสินค้า ⑯ ซ้าย -> ขวา: ขายดี / ทั่วไป / ขายน้อย

@@ -38,6 +38,7 @@ category_fit.py) รายงาน ⑰/⑱ ใช้ตัดเกรด - ส
     python -m trendlab.supply.run_brand_coverage --below-line-only [--brand Kindness]
 """
 import difflib
+from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -354,7 +355,7 @@ def no_close_reason(ag):
 def load_no_close_of_run(path=None):
     """{(สาย, เทรนด์): category_agreement} เฉพาะเทรนด์ที่ไม่มีสินค้าที่ใกล้พอ จาก ⑫ ของรอบนี้ (top_matches + main_category) - ไม่มีไฟล์ = {}
     🆕 (2026-11-18) path = ไฟล์ผลแบบ ⑫ อื่น (ผลของเทรนด์นอกรายงานใน phase3_below_line_trends.json มี "results" แบบเดียวกัน)"""
-    path = Path(path) if path else OUTPUTS / "phase3_scale_validation_nvidia_result.json"
+    path = Path(path) if path else OUTPUTS / artifacts.SUPPLY_MATCH
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
@@ -628,7 +629,7 @@ def load_trend_overall_rank():
     ⚠️ ถ้า ⑥ รันกับข้อมูลคนละชุดกับ ⑪/⑫ ที่ ⑬ นี้ใช้อยู่ (ชื่อเทรนด์ไม่ตรงกันเป๊ะ) lookup จะไม่เจอเงียบๆ
     (คืน None ต่อเทรนด์นั้น) ไม่ผิดพลาด แต่ก็ไม่มีอันดับให้เหมือนกัน - ต้องรัน ⑥ ใหม่กับชุดข้อมูลเดียวกัน
     ถึงจะได้อันดับที่ตรงกันจริง"""
-    path = OUTPUTS / "phase2_rank_score_final_mode_result.json"
+    path = OUTPUTS / artifacts.RANK_SCORE
     if not path.exists():
         return {}
     try:
@@ -644,7 +645,7 @@ def load_trend_top_rank():
     1-10 แต่อันดับรวมของ ⑥ จัดกับทุกเทรนด์ พอ ⑪ ข้ามเทรนด์ที่จับคู่สินค้าไม่ได้แล้วดึงอันดับถัดไปขึ้นมา เลขจะกระโดด
     (เจอจริงรอบ 082438: 1, 2, 3, 5, ..., 10, 11) จึงใช้เลขนี้แสดงผลแทน - คืน {(stream, trend): top_rank} หรือ {}
     ถ้าเป็นผลรอบเก่าที่ ⑪ ยังไม่มีค่านี้ (แสดงอันดับของ ⑥ แทน ดู display_trend_rank)"""
-    path = OUTPUTS / "phase3_trend_highlights_result.json"
+    path = OUTPUTS / artifacts.HIGHLIGHTS
     try:
         with open(path, encoding="utf-8") as f:
             selected = json.load(f).get("selected_trends") or []
@@ -994,7 +995,7 @@ def below_line_context(market, all_vecs, log=print):
         log(f"  ⚠️ {BELOW_LINE_FILE} มีจุดเด่นแต่ยังจับคู่สินค้าไม่เสร็จ - ไม่ใส่เทรนด์นอกรายงานใน Excel (รัน below_line_trends.py ใหม่)")
         return None
     try:
-        highlights = json.loads((OUTPUTS / "phase3_trend_highlights_result.json").read_text(encoding="utf-8"))
+        highlights = json.loads((OUTPUTS / artifacts.HIGHLIGHTS).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         highlights = None
     if not below_line_is_current(below, highlights):
@@ -1079,7 +1080,7 @@ def run_l2_reasons_only(wanted_brands, use_llm=True):
 
     l2_data = load_map(OUTPUTS)
     if not l2_data:
-        raise SystemExit("❌ ไม่มีแผนที่ตลาดระดับหมวด L2 ของรอบนี้ (phase3_l2_market_map.json.gz) - รัน validate_at_scale_nvidia.py --l2-map-only ก่อน")
+        raise SystemExit(f"❌ ไม่มีแผนที่ตลาดระดับหมวด L2 ของรอบนี้ ({artifacts.L2_MARKET_MAP}) - รัน python -m trendlab.supply.validate_at_scale_nvidia --l2-map-only ก่อน")
     df = load_catalog()
     profiles = {f"{p.get('stream', '?')}::{p['trend']}": p for p in load_real_trend_profiles()}
     for path in coverage_paths(wanted_brands):
@@ -1156,7 +1157,7 @@ def coverage_paths(wanted_brands):
     """ไฟล์ผล ⑬ ของรอบนี้ (OUTPUTS) เฉพาะแบรนด์ที่ขอ (ไม่สนตัวพิมพ์) - ว่าง = ทุกแบรนด์ ไม่พบเลย -> จบโปรแกรม"""
     wanted = {b.lower() for b in wanted_brands}
     paths = []
-    for path in sorted(OUTPUTS.glob("phase3_brand_coverage_*.json")):
+    for path in sorted(OUTPUTS.glob(artifacts.BRAND_COVERAGE_GLOB)):
         with open(path, encoding="utf-8") as f:
             if not wanted or str(json.load(f).get("brand", "")).lower() in wanted:
                 paths.append(path)
@@ -1169,7 +1170,7 @@ def coverage_paths(wanted_brands):
 def market_size_of_run(xlsx_path=None):
     """จำนวน SKU ของตลาดที่ ⑬ ของรอบนี้เทียบ (ไม่ได้เก็บใน JSON): ⑫ ของรอบเดียวกันใช้ตลาดชุดเดียวกัน (n_products_total) -
     ไม่มีไฟล์ ⑫ ใช้ค่าในชีต "สรุป" ของ Excel เดิม"""
-    path = OUTPUTS / "phase3_scale_validation_nvidia_result.json"
+    path = OUTPUTS / artifacts.SUPPLY_MATCH
     if path.exists():
         with open(path, encoding="utf-8") as f:
             n = json.load(f).get("n_products_total")
@@ -1185,7 +1186,7 @@ def market_size_of_run(xlsx_path=None):
 
 def load_market_tops_of_run(top_n=5):
     """top N สินค้าของตลาดต่อเทรนด์จาก ⑫ ของรอบนี้ (top_matches) - ใช้กับผล ⑬ รอบเก่าที่ยังไม่มี market_top_matches"""
-    path = OUTPUTS / "phase3_scale_validation_nvidia_result.json"
+    path = OUTPUTS / artifacts.SUPPLY_MATCH
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
@@ -1321,7 +1322,7 @@ if __name__ == "__main__":
     sims_by_key = {key: trend_similarities(all_vecs, tvec) for key, tvec in trend_vectors.items()}
     decisions = decide_main_categories(sims_by_key, market_rows, trend_profile_by_key)   # 🆕 (2026-10-08) หมวดหลักที่ LLM เลือก
     # 🆕 (2026-10-19) เหตุผลที่เคยเขียนไว้ในไฟล์เดิมของแบรนด์นี้ (สำรองไฟล์เดิมก่อนรันซ้ำ) - ใช้ซ้ำ เรียก LLM เฉพาะเทรนด์/สินค้าใหม่
-    previous_reasons = load_previous_reasons(OUTPUTS / f"phase3_brand_coverage_{brand.replace(' ', '_')}.json")
+    previous_reasons = load_previous_reasons(OUTPUTS / artifacts.brand_coverage(brand.replace(' ', '_')))
     n_reused = 0
 
     market = {"df": df, "all_idx": all_idx, "pos_of_idx": pos_of_idx, "market_rows": market_rows, "tier_key": tier_key}
@@ -1353,7 +1354,7 @@ if __name__ == "__main__":
         below_cov, _ = below_line_coverage(below_ctx, market, brand, brand_idx, brand_rows, previous_reasons, grading_cfg)
         below_line = below_line_block(below_ctx, below_cov)
 
-    out_path = OUTPUTS / f"phase3_brand_coverage_{brand.replace(' ', '_')}.json"
+    out_path = OUTPUTS / artifacts.brand_coverage(brand.replace(' ', '_'))
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "_note": "⑬ โหมด 1 - แบรนด์บน Konvy vs Top N เทรนด์ของรอบนี้ (embedding เดิมจาก ⑫ ทั้งหมด ไม่ยิง"
@@ -1370,7 +1371,7 @@ if __name__ == "__main__":
     save_coverage_excel(xlsx_path, brand, len(brand_idx), len(all_idx), coverage_report, urls=product_url_index(df),
                         l2=product_l2_index(df), no_close=no_close, below_line=below_line)
 
-    report_path = OUTPUTS / "phase4_master_trend_report.md"
+    report_path = OUTPUTS / artifacts.MASTER_REPORT
     if append_brand_section_to_report(report_path, brand, len(brand_idx), len(all_idx), coverage_report, no_close):
         print(f"✅ ต่อท้ายอันดับ {brand} เข้า {report_path.name} แล้ว")
     else:

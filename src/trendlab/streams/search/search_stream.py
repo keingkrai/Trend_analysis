@@ -14,6 +14,7 @@
 งานกลางทางเก็บที่ <รอบ>/search_stream_work/ (รันซ้ำในรอบเดิมใช้ต่อ ไม่ถาม LLM ซ้ำ)
 ใช้: python -m trendlab.streams.search.search_stream (main.py เรียกเป็นขั้นแรก)"""
 import csv
+from trendlab.core import artifacts  # noqa: E402
 import json
 import os
 import sys
@@ -30,7 +31,7 @@ from trendlab.streams.search import rising  # noqa: E402
 from trendlab.streams.search import themes as th  # noqa: E402
 
 RESULT_FILE = STREAM_FILES[SEARCH_STREAM]
-CANDIDATES_FILE = "phase2_search_candidates.csv"
+CANDIDATES_FILE = artifacts.SEARCH_CANDIDATES
 WORK = OUTPUTS / "search_stream_work"
 GEOS_DEEP = [g for g in (os.getenv("TREND_SEARCH_GEOS") or "TH,WW").split(",") if g.strip()]
 GEOS_TOP = [g for g in (os.getenv("TREND_SEARCH_GEOS_TOP") or "").split(",") if g.strip()]

@@ -17,14 +17,15 @@ Phase 3 — ⑫b เทรนด์ที่ไม่อยู่ในราย
     python -m trendlab.supply.below_line_trends          (เลือกรอบด้วย TREND_RUN_ID)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import os
 import sys
 from pathlib import Path
 
 from trendlab.common.bootstrap import OUTPUTS, GROWTH_LINE, SHORT_YEAR  # noqa: E402
 
-BELOW_LINE_FILE = "phase3_below_line_trends.json"
-BELOW_LINE_MAP_FILE = "phase3_l2_market_map_below_line.json.gz"
+BELOW_LINE_FILE = artifacts.BELOW_LINE_TRENDS
+BELOW_LINE_MAP_FILE = artifacts.L2_MARKET_MAP_BELOW_LINE
 SWITCH_ENV = "TREND_EXCEL_ALL_TRENDS"   # "0" = ไม่ทำ (Excel ⑬ มีแค่เทรนด์ในรายงาน)
 REASON_FAILED = "LLM สกัดจุดเด่นไม่สำเร็จ - รัน below_line_trends.py ใหม่"
 REASON_NO_CLUSTER = "ไม่พบเทรนด์นี้ในไฟล์สายของรอบ"

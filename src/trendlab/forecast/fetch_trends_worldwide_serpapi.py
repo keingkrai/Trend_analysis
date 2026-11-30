@@ -16,6 +16,7 @@ Free Plan 250/เดือน, ใช้ไปแล้ว 152, เหลือ 
 แล้วสลับไป geo="TH" ทันที (บล็อกเนื้อหาสากล ตรงข้ามกับที่ต้องการ) ใช้คำว่า "Global"/"Worldwide" แทน
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ from trendlab.common.bootstrap import OUTPUTS, PROJECT_ROOT, prompt_run_config, 
 # 🆕 (2026-09-22) ส่วนที่ใช้จริงของ trend_final_v2.py คัดลอกตรงตัวไว้ใน main/ (common/trend_final_v2_subset.py)
 from trendlab.common import trend_final_v2_subset as tf2  # noqa: E402
 
-OUTPUT_DIR = str(OUTPUTS / "serpapi_forecast_run")
+OUTPUT_DIR = str(OUTPUTS / artifacts.FORECAST_DIR)
 # default - ผู้ใช้พิมพ์เองตอนรัน (prompt_run_config) - 🔒 คำ thailand/thai/ไทย จะถูกตัดออก + เติม
 # "Global" นำหน้าอัตโนมัติ ก่อนส่งเข้า forecast_trend (กัน _infer_geo_from_query สลับไป geo=TH)
 USER_QUERY = "Global Beauty and Personal Care Trends"
@@ -110,7 +111,7 @@ if __name__ == "__main__":
         print(f"ใช้ quota ไปจริง: {quota_before - quota_after} search")
 
     OUTPUTS.mkdir(exist_ok=True)
-    result_path = OUTPUTS / "phase2_paper_social_z_delta_result.json"
+    result_path = OUTPUTS / artifacts.FORECAST
     with open(result_path, "w", encoding="utf-8") as f:
         json.dump({
             "_note": "Z_Delta จริงตัวแรกของโปรเจกต์ v2 (worldwide, ผ่าน SerpAPI) - ดู Backlog",

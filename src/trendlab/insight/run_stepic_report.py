@@ -29,6 +29,7 @@ input เดิมที่มาจาก pipeline สายเดียวแ�
 ในสคริปต์นี้เท่านั้น (ขอบเขตแคบ ไม่กระทบโค้ดอื่น)
 """
 import json
+from trendlab.core import artifacts  # noqa: E402
 import re
 import os
 import sys
@@ -161,7 +162,7 @@ def load_cross_source_longevity():
         dict {(stream, trend_name): {"Longevity Score":..., "Longevity Band":...}} หรือ {} ถ้ายังไม่มี
         ไฟล์ (เช่น ยังไม่ได้รัน rank_trends.py รอบนี้ - ไม่ error แค่ใช้ค่าจากไฟล์ stream ดิบแทน)
     """
-    path = OUTPUTS / "phase2_longevity_cross_source_result.json"
+    path = OUTPUTS / artifacts.LONGEVITY
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
@@ -181,7 +182,7 @@ def load_selected_trends():
 
     คืน list เรียงตามอันดับ [{"overall_rank", "stream", "trend", ...}] หรือ None ถ้าเป็นรอบเก่าที่ ⑪ ยังไม่ได้
     บันทึกค่านี้ (รายงานใช้ทุกเทรนด์เหมือนเดิม ไม่ error)"""
-    fp = OUTPUTS / "phase3_trend_highlights_result.json"
+    fp = OUTPUTS / artifacts.HIGHLIGHTS
     if not fp.exists():
         return None
     with open(fp, encoding="utf-8") as f:
@@ -325,9 +326,9 @@ def integrate_stepic(stepic_raw, user_query):
 
 # 🆕 (2026-10-01) ภาพรวมตลาด (ป้าย 3 ช่อง + ข้อความสรุป) คิดจากคะแนนการเติบโตของ ⑥ แทนผลตีความ z-score ของ ⑦ - ป้ายมาจากกฎตายตัว
 # (common/market_overview.py) ส่วนข้อความสรุปให้ LLM เรียบเรียงจากตัวเลขชุดเดียวกัน ไม่ได้ก็ใช้ประโยคที่ประกอบจากตัวเลขแทน
-GROWTH_FILE = "phase2_growth_score_result.json"
-RANK_FILE = "phase2_rank_score_final_mode_result.json"
-MARKET_FILE = "phase4_market_overview.json"
+GROWTH_FILE = artifacts.GROWTH_SCORE
+RANK_FILE = artifacts.RANK_SCORE
+MARKET_FILE = artifacts.MARKET_OVERVIEW
 
 
 def write_market_summary(snapshot, user_query):
@@ -349,7 +350,7 @@ def write_market_summary(snapshot, user_query):
     return summary.strip() if isinstance(summary, str) and summary.strip() else None
 
 
-TREND_FILE = "phase4_trend_analysis.json"
+TREND_FILE = artifacts.TREND_ANALYSIS
 
 
 def write_trend_analysis(facts_list, user_query):
@@ -455,7 +456,7 @@ def search_evidence_text(streams, selected, growth_facts, product_context):
     return se.build_evidence(streams.get(SEARCH_STREAM) or streams.get(THAI_STREAM) or {}, names, growth_facts, product_context)
 
 
-WEB_FILE = "phase4_web_evidence.json"   # phase5_report/web_evidence.py (㉒) - quote จากข่าว/เว็บของคำค้นของเทรนด์
+WEB_FILE = artifacts.WEB_EVIDENCE   # phase5_report/web_evidence.py (㉒) - quote จากข่าว/เว็บของคำค้นของเทรนด์
 
 
 def load_web_news(selected=None):
@@ -473,7 +474,7 @@ def load_master_report_json(selected=None):
 
     🆕 (2026-09-16) selected: ชุด Top N จาก load_selected_trends() - ถ้าส่งมา ส่งเข้า STEPIC เฉพาะคลัสเตอร์ใน
     ชุดนั้น (ชื่อคลัสเตอร์ใน master_report = ชื่อเทรนด์ เพราะ ⑦ ใช้ชื่อเทรนด์เป็น key)"""
-    fp = OUTPUTS / "phase2_paper_social_z_delta_result.json"
+    fp = OUTPUTS / artifacts.FORECAST
     if not fp.exists():
         return "[]"
     with open(fp, encoding="utf-8") as f:
@@ -491,7 +492,7 @@ def load_llm_forecast_analysis(selected=None, sort_rank=None):
 
     selected: ชุด Top N - ถ้าส่งมา cluster_analysis เหลือเฉพาะชุดนั้น เรียงตาม sort_rank (ไม่ส่ง = อันดับ Top N) (market_overview คงเดิม
     เพราะ ⑦ เขียนไว้ก่อน ⑥ จะคัด จึงเป็นภาพรวมของทุกคลัสเตอร์ที่พยากรณ์)"""
-    fp = OUTPUTS / "phase2_paper_social_z_delta_result.json"
+    fp = OUTPUTS / artifacts.FORECAST
     if not fp.exists():
         return None
     with open(fp, encoding="utf-8") as f:
@@ -507,7 +508,7 @@ def load_llm_forecast_analysis(selected=None, sort_rank=None):
 def load_supply_layer_results():
     """ผล ⑫ (Watsons 10,622 SKU จริง) - ใช้แทน product_context/product_results ที่เดิมมาจาก Exfac
     pillar match (⑬ ข้ามไปก่อนตามที่สั่ง) คืน (product_context_str, product_results_list, coverage_by_name)"""
-    fp = OUTPUTS / "phase3_scale_validation_nvidia_result.json"
+    fp = OUTPUTS / artifacts.SUPPLY_MATCH
     if not fp.exists():
         return "No supply-layer data available.", [], {}
 
@@ -642,7 +643,7 @@ if __name__ == "__main__":
         print("\n♻️ ใช้ผล STEPIC 6 มิติที่บันทึกไว้" + (" + สังเคราะห์รวมใหม่" if REINTEGRATE else
                                                        " (เรียก LLM เฉพาะข้อความต่อเทรนด์)" if NARRATIVE else
                                                        " ไม่เรียก LLM"))
-        with open(out_dir / "phase4_stepic_raw_analysis.json", encoding="utf-8") as f:
+        with open(out_dir / artifacts.STEPIC_RAW, encoding="utf-8") as f:
             stepic_raw_analysis = json.load(f)
         if WEB_DIMS:
             if not SEARCH_ONLY:
@@ -663,7 +664,7 @@ if __name__ == "__main__":
                 else:
                     final_stepic_insight = integrate_stepic(stepic_raw_analysis, USER_QUERY)
         else:
-            with open(out_dir / "phase4_stepic_final_insight.json", encoding="utf-8") as f:
+            with open(out_dir / artifacts.STEPIC_FINAL, encoding="utf-8") as f:
                 final_stepic_insight = json.load(f)
     elif SEARCH_ONLY:
         # 🆕 (2026-10-27) สาย Search: ชุดหลักฐานชุดเดียว + บังคับอ้างข้อความจริง (ตรวจด้วยโค้ด) - มิติที่ไม่มีหลักฐาน = "No data"
@@ -756,9 +757,9 @@ if __name__ == "__main__":
         master_report_dict=None,
     )
 
-    with open(out_dir / "phase4_stepic_raw_analysis.json", "w", encoding="utf-8") as f:
+    with open(out_dir / artifacts.STEPIC_RAW, "w", encoding="utf-8") as f:
         json.dump(stepic_raw_analysis, f, ensure_ascii=False, indent=2)
-    with open(out_dir / "phase4_stepic_final_insight.json", "w", encoding="utf-8") as f:
+    with open(out_dir / artifacts.STEPIC_FINAL, "w", encoding="utf-8") as f:
         json.dump(final_stepic_insight, f, ensure_ascii=False, indent=2)
     if market_overview:
         with open(out_dir / MARKET_FILE, "w", encoding="utf-8") as f:
@@ -766,7 +767,7 @@ if __name__ == "__main__":
     if trend_analysis:
         with open(out_dir / TREND_FILE, "w", encoding="utf-8") as f:
             json.dump(trend_analysis, f, ensure_ascii=False, indent=2)
-    report_path = out_dir / "phase4_master_trend_report.md"
+    report_path = out_dir / artifacts.MASTER_REPORT
     brand_tail = ""
     if WEB_DIMS and report_path.exists():   # ⑬ ต่อท้ายหัวข้อ "Brand Coverage" ไว้ในไฟล์ - เขียนทับแล้วต้องไม่ทำให้หาย
         old_md = report_path.read_text(encoding="utf-8")
@@ -781,8 +782,8 @@ if __name__ == "__main__":
         print(f"  {k}: {str(v)[:150]}")
 
     print(f"\n✅ Saved -> {report_path}")
-    print(f"✅ Saved -> {out_dir / 'phase4_stepic_raw_analysis.json'}")
-    print(f"✅ Saved -> {out_dir / 'phase4_stepic_final_insight.json'}")
+    print(f"✅ Saved -> {out_dir / artifacts.STEPIC_RAW}")
+    print(f"✅ Saved -> {out_dir / artifacts.STEPIC_FINAL}")
     if market_overview:
         print(f"✅ Saved -> {out_dir / MARKET_FILE}")
     if trend_analysis:
