@@ -19,6 +19,7 @@ import main as pipeline  # noqa: E402  (main/main.py)
 from trendlab.supply import extract_trend_highlights as eth  # noqa: E402
 from trendlab.supply import validate_at_scale_nvidia as vsn  # noqa: E402
 from trendlab.common import bootstrap  # noqa: E402
+from trendlab.core import run_context  # noqa: E402
 from trendlab.supply.match_supply import build_trend_matchable_text  # noqa: E402
 from trendlab.reports.report_data import _models_used, _run_date  # noqa: E402
 
@@ -183,11 +184,11 @@ def test_refresh_starts_at_google_trends_stage():
 
 
 # ---------------------------------------------------------------------------
-# bootstrap.refresh_source_dir
+# core.run_context.refresh_source_dir (re-export ผ่าน bootstrap)
 # ---------------------------------------------------------------------------
 
 def test_refresh_source_dir_none_when_env_unset_and_stops_when_folder_missing(tmp_path, monkeypatch):
-    monkeypatch.setattr(bootstrap, "_OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(run_context, "_OUTPUT_ROOT", tmp_path)   # ฟังก์ชันอยู่ที่ core.run_context ตั้งแต่ restructure Phase 3
     monkeypatch.delenv(bootstrap.REFRESH_ENV, raising=False)
     assert bootstrap.refresh_source_dir() is None
     (tmp_path / "old_run").mkdir()

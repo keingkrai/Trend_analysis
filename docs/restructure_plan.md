@@ -42,7 +42,7 @@ main/
 | 0 | commit งานค้าง + tag + เทสต์ฐาน + smoke test เมนู/โหมด | ✅ 2026-11-30 |
 | 1 | `pyproject.toml` + ย้าย `tool/*` -> `src/trendlab/` (git mv) + เลิก `sys.path.insert` (~170 จุด) + `core/paths.py` + ข้อมูล `tool/product` -> `data/product` + legacy เข้า `trendlab/legacy/` เลย (ไม่ย้าย 2 รอบ) | ✅ 2026-11-30 |
 | 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ของรอบทั้งหมด (~75 ชื่อ + ตัวสร้างชื่อต่อแบรนด์) ที่เดียว ชื่อยังเดิม ; แทน 260+ จุดในโค้ด ; `tests/test_artifacts.py` กันพิมพ์ชื่อตรงๆ (เทสต์อื่นยังใช้ชื่อตรงๆ = ตัวยืนยันว่าชื่อไม่เปลี่ยน -> ย้ายไปใช้ artifacts ใน Phase 5) | ✅ 2026-11-30 |
-| 3 | แตก `common/bootstrap.py` (2,848 บรรทัด) -> `core/*` (bootstrap เหลือ re-export ชั่วคราว) | |
+| 3 | แตก `common/bootstrap.py` (2,848 -> 87 บรรทัด re-export) -> `core/env` `core/run_context` `core/manifest` `core/trend_selection` `core/llm` + `common/trend_graph` + `forecast/longevity` + `legacy/stream_steps` (ย้ายโค้ดตรงตัว ลำดับ import เดิม) ; โค้ดที่ import จาก bootstrap ยังไม่แก้ (ทยอยเปลี่ยนเป็น import จากโมดูลจริงทีหลัง) | ✅ 2026-11-30 |
 | 4 | ~~ย้ายข้อมูลออกจาก `tool/product`~~ (ทำแล้วใน Phase 1 -> `data/product/`) ; แยก `data/product` เป็น reference / catalogs ; `output/` -> runs / cache / scratch (แคช embedding ต้องตามไปถูกที่) | |
 | 5 | ชื่อไฟล์ผลลัพธ์ใหม่ + `scripts/migrate_runs.py` แปลงรอบเก่า 31 รอบ | |
 | 6 | ~~ย้ายโค้ดสายเดิมเข้า legacy + งานทดลองเข้า scripts~~ (ทำแล้วใน Phase 1) ; ตัด dependency ไม่ใช้ ; แตก `reports/` (37 ไฟล์) เป็น common / trend / brand | |
