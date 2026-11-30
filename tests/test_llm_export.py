@@ -9,7 +9,6 @@ Unit test ของ ⑳ ส่งออกให้ LLM (export_llm_data.py, �
 import csv
 import json
 import sqlite3
-import sys
 from pathlib import Path
 
 import pytest

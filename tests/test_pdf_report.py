@@ -10,8 +10,6 @@ import html
 import json
 import math
 import re
-import sys
-from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
@@ -1926,7 +1924,7 @@ def test_no_product_trend_pages_in_report_en_th(run_dir, monkeypatch):
 # ============================================================================
 # 🆕 (2026-10-14) หน้าภาคผนวก "ภาพรวมทุกเทรนด์ - CAGR" (ค่าเดียวกับหน้าภาพรวม แปลงเป็นอัตราเติบโตเฉลี่ยต่อปีแบบทบต้น - ไว้ดูเทียบ)
 # ============================================================================
-from trendlab.reports.trend.report_data import cagr_pct, cagr_view  # noqa: E402
+from trendlab.reports.trend.report_data import cagr_view  # noqa: E402
 
 
 @pytest.fixture
@@ -1995,7 +1993,7 @@ def test_cagr_page_uses_display_names(run_dir, legacy_pages):
 # ============================================================================
 # 🆕 (2026-10-14) หน้าภาคผนวก "ภาพรวมทุกเทรนด์ - YoY" (เทียบปีก่อนหน้า - ไว้ดูเทียบ)
 # ============================================================================
-from trendlab.reports.trend.report_data import yoy_series, yoy_view  # noqa: E402
+from trendlab.reports.trend.report_data import yoy_series  # noqa: E402
 
 
 def test_yoy_series_values_and_gaps():
@@ -2057,7 +2055,7 @@ def test_cumulative_overview_page_is_off_by_default_and_switchable(run_dir, lega
 # ============================================================================
 # 🆕 (2026-10-19) หน้าเดียวที่มีทั้ง CAGR (แท่ง) และ YoY (ตัวเลข) ต่อปี - แทนหน้า CAGR + หน้า YoY แยก
 # ============================================================================
-from trendlab.reports.trend.report_data import combined_view, scatter_view  # noqa: E402
+from trendlab.reports.trend.report_data import combined_view  # noqa: E402
 
 
 @pytest.fixture

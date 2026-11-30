@@ -503,7 +503,7 @@ def render_result(result, rows, lang="th"):
         for rep, pct in v["by_report"].items():
             lines.append(f"| {REPORT_NAMES[rep][lang]} | {fmt(pct)} |")
         lines.append("")
-    lines += [f"| ข้อ | หัวข้อ | ตอบถูก | ไม่แน่ใจ | ตัวลวงที่คนเลือกมากสุด | ผล |", "|---|---|---:|---:|---|---|"]
+    lines += ["| ข้อ | หัวข้อ | ตอบถูก | ไม่แน่ใจ | ตัวลวงที่คนเลือกมากสุด | ผล |", "|---|---|---:|---:|---|---|"]
     for p in result["questions"]:
         wrong = f"({p['top_wrong']['letter']}) {p['top_wrong']['text']} ×{p['top_wrong']['count']}" if p["top_wrong"] else "-"
         status = "ไม่มีคำตอบ" if p["pct"] is None else ("ผ่าน" if p["pass"] else "**ต้องเขียนใหม่**")

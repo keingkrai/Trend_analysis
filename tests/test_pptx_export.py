@@ -10,7 +10,6 @@ import base64
 import os
 import io
 import sys
-from pathlib import Path
 
 
 import pytest  # noqa: E402

@@ -6,9 +6,7 @@ build_source_links.py (ตัวหาลิงก์ย้อนหลังข
 รัน: pytest main/tests/test_source_links.py -v
 """
 import json
-import sys
 from datetime import datetime
-from pathlib import Path
 
 
 import pytest  # noqa: E402

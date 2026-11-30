@@ -14,8 +14,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import sys
-from pathlib import Path
 from trendlab.core.paths import CACHE_DIR, PROJECT_ROOT  # noqa: E402
 
 import numpy as np

@@ -30,7 +30,6 @@ from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 from datetime import datetime
-from pathlib import Path
 
 
 from trendlab.market_report.factors import FACTORS, WEB_FACTORS  # noqa: E402

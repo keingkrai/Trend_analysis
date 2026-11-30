@@ -90,7 +90,6 @@ import shutil
 import subprocess
 import sys
 from datetime import date, datetime, timedelta
-from pathlib import Path
 
 from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT  # noqa: E402
 

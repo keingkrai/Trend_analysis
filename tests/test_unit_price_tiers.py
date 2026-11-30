@@ -6,8 +6,6 @@ category_fit / category_breakdown - ข้อมูลปลอมทั้ง�
 รัน: pytest main/tests/test_unit_price_tiers.py -v
 """
 import json
-import sys
-from pathlib import Path
 
 import pandas as pd
 import pytest

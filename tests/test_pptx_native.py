@@ -8,15 +8,12 @@
 import html
 import json
 import re
-import sys
-from pathlib import Path
 
 
 import pytest  # noqa: E402
 from pptx import Presentation  # noqa: E402
 from pptx.oxml.ns import qn  # noqa: E402
 
-from trendlab.reports.shared import pptx_charts  # noqa: E402
 from trendlab.reports.shared import pptx_export as X  # noqa: E402
 
 

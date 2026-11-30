@@ -19,11 +19,9 @@ import argparse
 from trendlab.core import artifacts  # noqa: E402
 import json
 import os
-import sys
 import time
 from collections import Counter
 from datetime import datetime
-from pathlib import Path
 from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 from trendlab.reports.shared.display_names import DISPLAY_FILE  # noqa: E402

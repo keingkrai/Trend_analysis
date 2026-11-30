@@ -10,9 +10,7 @@
 """
 import copy
 import re
-import sys
 from datetime import date
-from pathlib import Path
 from urllib.parse import unquote
 
 # 🆕 (2026-10-19) ปีระยะสั้น/ระยะยาวอ่านจาก common/horizons.py ที่เดียว - ข้อความตายตัวเขียนตัวแทนค่า @S@ (ปีระยะสั้น) @SR@ (ช่วงปี

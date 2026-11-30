@@ -7,7 +7,6 @@
 """
 import json
 import sys
-from pathlib import Path
 from trendlab.core.paths import MARKET_CSV, MARKET_SUMMARY_JSON  # noqa: E402
 
 import pandas as pd

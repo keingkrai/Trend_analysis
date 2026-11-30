@@ -5,8 +5,6 @@
 รัน: pytest main/tests/test_compare_supply_runs.py -v
 """
 import json
-import sys
-from pathlib import Path
 
 
 from trendlab.supply import compare_supply_runs as cs  # noqa: E402

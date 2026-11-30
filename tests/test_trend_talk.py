@@ -6,9 +6,7 @@
 รัน: pytest main/tests/test_trend_talk.py -v
 """
 import json
-import sys
 from pathlib import Path
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 TESTS_DIR = Path(__file__).resolve().parent
 

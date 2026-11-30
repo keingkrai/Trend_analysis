@@ -511,7 +511,6 @@ def build_brief(meta, bctx, cust, ct_rows, trends_by_id, tops_by_id):
 
     checked = [c for c in ct_rows if c["checked"]]
     overall = bctx.get("overall") or {}
-    n = overall.get("n")
     return _compact({
         "schema_version": SCHEMA_VERSION, "run_id": meta["run"]["run_id"], "data_as_of": meta["run"]["data_as_of"],
         "customer": cust["customer"],

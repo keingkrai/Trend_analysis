@@ -37,16 +37,14 @@ import json
 from trendlab.core import artifacts  # noqa: E402
 import os
 import pickle
-import sys
 import time
-from pathlib import Path
 from trendlab.core.paths import WATSONS_CSV  # noqa: E402
 
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-from trendlab.common.bootstrap import ENV_FILE, OUTPUTS, PROJECT_ROOT, TOOL_DIR, CHECKPOINTS
+from trendlab.common.bootstrap import ENV_FILE, OUTPUTS, CHECKPOINTS
 from trendlab.supply.match_supply import TREND_PROFILES, build_trend_matchable_text, cosine_similarity
 
 load_dotenv(dotenv_path=ENV_FILE, override=True)

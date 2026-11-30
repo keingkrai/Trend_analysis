@@ -41,7 +41,6 @@ def terms(row, geo: str) -> list:
 
 def fetch(concepts: pd.DataFrame, geo: str, month: str | None = None, log=print) -> dict:
     """ดึงเฉพาะ concept ที่ยังไม่มีใน cache ของเดือนนี้ คืน {"ok", "empty", "fail", "searches"}"""
-    import sys
     from trendlab.common.serpapi_keys import POOL
 
     out = cache_dir(geo, month)

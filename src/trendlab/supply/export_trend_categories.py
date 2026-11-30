@@ -15,7 +15,6 @@ import argparse
 from trendlab.core import artifacts  # noqa: E402
 import json
 import os
-import sys
 from collections import Counter
 from pathlib import Path
 from trendlab.core.paths import RUNS_DIR  # noqa: E402

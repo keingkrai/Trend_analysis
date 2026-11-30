@@ -6,11 +6,9 @@
 รัน: pytest main/tests/test_refresh_mode.py -v
 """
 import json
-import sys
 from datetime import date, datetime
 from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.core.paths import PROJECT_ROOT, PACKAGE_DIR  # noqa: E402
 
 import pytest
 

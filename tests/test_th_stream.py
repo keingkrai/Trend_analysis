@@ -6,9 +6,6 @@
 รัน: pytest main/tests/test_th_stream.py -v
 """
 import json
-import sys
-from pathlib import Path
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd

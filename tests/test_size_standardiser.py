@@ -7,8 +7,6 @@ size_std ของผู้ให้ข้อมูล - ข้ามถ้า�
 รัน: pytest main/tests/test_size_standardiser.py -v
 """
 import math
-import sys
-from pathlib import Path
 from trendlab.core.paths import KONVY_CSV  # noqa: E402
 
 import pandas as pd

@@ -3,8 +3,6 @@
 เทสร้าน Sasa บน Shopee (2026-11-11): กฎเลือกแบรนด์, ตัวแปลง sasa.csv, และการรวมร้านที่ 3 เข้าตลาด (add_sasa / add_store)
 ไม่เรียก API
 """
-import sys
-from pathlib import Path
 
 import pandas as pd
 import pytest

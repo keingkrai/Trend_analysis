@@ -5,9 +5,7 @@ Unit test ของ ⑲ Phase 4 (market_synthesis.py) - หลักฐานแ
 รัน: pytest main/tests/test_market_synthesis.py -v
 """
 import json
-import sys
 from datetime import date
-from pathlib import Path
 
 import pytest
 

@@ -5,8 +5,6 @@ Unit test ของ ⑲ Phase 2 (market_questions.py + factors.py) - ข้อ�
 รัน: pytest main/tests/test_market_questions.py -v
 """
 import re
-import sys
-from pathlib import Path
 
 
 from trendlab.market_report.factors import DATA_FACTORS, FACTORS, WEB_FACTORS  # noqa: E402

@@ -6,7 +6,6 @@
 
 รัน: pytest main/tests/test_th_concepts.py -v
 """
-import sys
 from pathlib import Path
 
 import pandas as pd

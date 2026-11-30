@@ -23,7 +23,6 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from pathlib import Path
 from trendlab.core.paths import EUROMONITOR_LLM_LABELS, PROJECT_ROOT  # noqa: E402
 
 import pandas as pd

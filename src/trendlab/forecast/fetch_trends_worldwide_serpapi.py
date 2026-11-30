@@ -18,9 +18,8 @@ Free Plan 250/เดือน, ใช้ไปแล้ว 152, เหลือ 
 import json
 from trendlab.core import artifacts  # noqa: E402
 import sys
-from pathlib import Path
 
-from trendlab.common.bootstrap import OUTPUTS, PROJECT_ROOT, prompt_run_config, use_bedrock
+from trendlab.common.bootstrap import OUTPUTS, prompt_run_config, use_bedrock
 
 # 🆕 (2026-09-22) ส่วนที่ใช้จริงของ trend_final_v2.py คัดลอกตรงตัวไว้ใน main/ (common/trend_final_v2_subset.py)
 from trendlab.common import trend_final_v2_subset as tf2  # noqa: E402
@@ -94,8 +93,8 @@ if __name__ == "__main__":
         print(f"❌ quota ไม่พอ ({quota_before} < {len(all_keywords)}) - หยุดก่อนเสียเงิน/โควตาฟรี")
         sys.exit(1)
 
-    print(f"\nกำลังรัน forecast_trend() เต็มรูปแบบ (SerpAPI worldwide -> feature engineering -> "
-          f"4 โมเดล -> ตัวกันโมเดลระเบิด -> E4 data quality)...")
+    print("\nกำลังรัน forecast_trend() เต็มรูปแบบ (SerpAPI worldwide -> feature engineering -> "
+          "4 โมเดล -> ตัวกันโมเดลระเบิด -> E4 data quality)...")
     print(f"user_query = '{user_query}' (ไม่มีคำ Thailand -> geo จะเป็น worldwide) | "
           f"horizon = {horizon_months} เดือน ({horizon_months // 12} ปี)")
 

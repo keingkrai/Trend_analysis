@@ -7,8 +7,6 @@
 
 รัน: pytest main/tests/test_euromonitor_mapping.py -v
 """
-import sys
-from pathlib import Path
 
 
 import pandas as pd

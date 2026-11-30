@@ -22,7 +22,6 @@ import argparse
 import html
 import json
 import re
-import sys
 import time
 from datetime import datetime
 from pathlib import Path

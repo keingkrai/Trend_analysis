@@ -3,8 +3,6 @@
 
 รัน: pytest tests/test_trend_categories_export.py -v
 """
-import sys
-from pathlib import Path
 
 
 import pandas as pd

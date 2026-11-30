@@ -107,7 +107,6 @@ def make_env(lang="en"):
     env.globals.update(SHORT_YEAR=SHORT_YEAR, LONG_YEAR=LONG_YEAR)
     # 🆕 (2026-10-29) กราฟ 2x2 ความคล้ายเทรนด์ x ยอดขาย (หน้า 3 ของเทรนด์ใน ⑰) - SVG สร้างในโค้ด ไม่ escape ซ้ำ
     from trendlab.reports.shared.grade_map import render_svg as _grade_map_svg
-    from markupsafe import Markup
     env.globals["grademap_svg"] = lambda m, L: Markup(_grade_map_svg(m, L))
 
     return env

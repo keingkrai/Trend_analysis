@@ -6,7 +6,6 @@ run_brand_coverage.trend_grade_info - ข้อมูลปลอมทั้ง
 
 รัน: pytest main/tests/test_fit_grading.py -v
 """
-import sys
 from pathlib import Path
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 

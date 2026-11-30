@@ -7,10 +7,8 @@
 รัน: pytest main/tests/test_category_dive.py -v
 """
 import json
-import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 TESTS_DIR = Path(__file__).resolve().parent
 

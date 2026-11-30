@@ -6,8 +6,6 @@
 รัน: pytest main/tests/test_lint_report_language.py -v
 """
 import json
-import sys
-from pathlib import Path
 
 
 from trendlab.core import artifacts  # noqa: E402

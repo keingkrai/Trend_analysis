@@ -59,7 +59,6 @@ def group_ranges(rows):
 def load_group_ranges(csv_path):
     """แคตตาล็อกจริง (Konvy) -> group_ranges ของทั้งตลาด (ชุดช่วงราคาเดียวกับที่ ⑫/⑬ ใช้ - unit_price_tiers.catalog_unit_tiers)
     ใช้ไม่ได้ (ไม่มีไฟล์/ไม่มีคอลัมน์ขนาด) -> {} ผู้เรียกแสดงหน้าโดยไม่มีช่วง"""
-    import sys
     from pathlib import Path
 
     if not csv_path or not Path(csv_path).exists():

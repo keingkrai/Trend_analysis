@@ -17,7 +17,6 @@ rank_trends.py ใช้ทำ Stream_Count) — เทรนด์ที่ย�
 import json
 from trendlab.core import artifacts  # noqa: E402
 import sys
-from pathlib import Path
 
 from trendlab.common.bootstrap import OUTPUTS  # noqa: E402
 

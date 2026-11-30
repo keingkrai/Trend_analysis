@@ -13,7 +13,6 @@ import json
 from trendlab.core import artifacts  # noqa: E402
 import math
 import re
-import sys
 from datetime import datetime
 from pathlib import Path
 from statistics import median
@@ -360,7 +359,7 @@ def _place_labels(points, bounds):
         width = 6.2 * len(str(p["rank"])) + 1
         chosen = _LABEL_SLOTS[0]
         for slot in _LABEL_SLOTS:
-            x0, y0, x1, y1 = box = _label_box(p, slot, width)
+            x0, y0, x1, y1 = _label_box(p, slot, width)
             inside = bounds[0] <= x0 and x1 <= bounds[2] and bounds[1] <= y0 and y1 <= bounds[3]
             clear = all(x1 <= b[0] or b[2] <= x0 or y1 <= b[1] or b[3] <= y0 for b in placed)
             dots_clear = all(not (x0 - _DOT_R < q["cx"] < x1 + _DOT_R and y0 - _DOT_R < q["cy"] < y1 + _DOT_R)

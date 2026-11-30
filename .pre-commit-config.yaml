@@ -1,0 +1,16 @@
+# ตรวจโค้ดก่อน commit (restructure Phase 8, 2026-11-30)
+# ติดตั้งครั้งเดียว: pip install -r requirements-dev.txt && pre-commit install
+# รันเองทั้ง repo: pre-commit run --all-files
+# ใช้ ruff ที่ลงไว้ในเครื่อง (language: system) - ไม่ต้องโหลดอะไรเพิ่มตอน commit ; กฎของ ruff อยู่ใน pyproject.toml [tool.ruff]
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: "ruff - ชื่อไม่มีนิยาม / import ไม่ได้ใช้ / key ซ้ำ"
+        entry: python -m ruff check --force-exclude
+        language: system
+        types: [python]
+      - id: no-large-files
+        name: "ไม่ commit ไฟล์ใหญ่เกิน 5MB"
+        entry: python scripts/check_large_files.py
+        language: system

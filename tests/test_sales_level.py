@@ -5,7 +5,6 @@ Unit test ของข้อมูลดิบยอดขาย Konvy ที่
 
 รัน: pytest main/tests/test_sales_level.py -v
 """
-import sys
 from pathlib import Path
 
 import pytest

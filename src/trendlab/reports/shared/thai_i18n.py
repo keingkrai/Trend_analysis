@@ -14,19 +14,6 @@ THAI_STRINGS = {
                          "checked samples of what each topic's words catch (right or wrong), and also named the trends and explained their search "
                          "patterns using only the numbers in this report (see Notes). Every topic is tracked in Google Trends Thailand and worldwide, Thai FDA "
                          "cosmetic notifications, TikTok and Lemon8{total}.",
-        "method_2": "Each topic's Thai and English search terms are fetched together in Google Trends Thailand and added into one monthly "
-                    "series. Expected growth for years 1 to 5 = average search interest expected in that year ÷ the last 12 months, from "
-                    "a random-forest model trained on about 240 Thai beauty topics (inputs: last year's growth, growth against the same "
-                    "months a year earlier, momentum, distance from peak, volatility). Back-tests 2016-2022 with the tested topics "
-                    "left out of training: rankings agreed with actual growth at Spearman 0.51 (year 1), 0.37 (year 2) and 0.32-0.34 "
-                    "(years 3-5), against 0.34, 0.30 and 0.25-0.30 for simply assuming the recent trend continues. The expected level was "
-                    "off by a median 9% (year 1), 18% (year 2), 24% (year 3) and 35% (year 5); the shaded range holds about 80% of "
-                    "outcomes. Years 3-5 have wide ranges and are best read as a direction.",
-        "method_3_search": "Trends are ranked by the average of two ranks: expected Thai search growth in year 1 and worldwide search "
-                           "growth over the last 12 months. In a 2022-2025 test this ranking predicted which topics would get more Thai "
-                           "FDA cosmetic notifications in the next 12 months (Spearman 0.26, positive in all 33 monthly tests, about 8 of "
-                           "the top 10 right); past FDA notifications alone did not. Detail pages cover the top {n} trends that have "
-                           "matching products{np_note} Searches show what people look up, not what they buy.",
         "method_4_need": "For Thai trends the text compared with products is the topic's own search terms from the dictionary.",
         "data_src_search_text": "Google Trends Thailand, monthly - {n} beauty topics",
         "data_src_thai_sales": "Konvy sales",
@@ -111,17 +98,6 @@ THAI_STRINGS = {
                          "ลุค และกลุ่มผู้ใช้ แต่ละหัวข้อมีคำไทยและอังกฤษที่คนใช้จริง AI ตรวจตัวอย่างว่าคำของแต่ละหัวข้อ"
                          "จับถูกหรือผิด และตั้งชื่อเทรนด์กับอธิบายรูปแบบการค้นหาโดยใช้เฉพาะตัวเลขในรายงานนี้ (ดูหน้าหมายเหตุ) ทุกหัวข้อติดตามใน Google Trends ประเทศไทยและทั่วโลก "
                          "การจดแจ้งเครื่องสำอาง อย. TikTok และ Lemon8{total}",
-        "method_2": "ดึงคำค้นภาษาไทยและอังกฤษของแต่ละหัวข้อจาก Google Trends ประเทศไทยในคำขอเดียว แล้วรวมเป็นเส้นรายเดือนเส้นเดียว "
-                    "การเติบโตที่คาดในปีที่ 1 ถึง 5 = ค่าเฉลี่ยการค้นหาที่คาดในปีนั้น ÷ ค่าเฉลี่ย 12 เดือนล่าสุด จากโมเดล random forest "
-                    "ที่ฝึกจาก หัวข้อความงามไทยราว 240 ตัว (ข้อมูลเข้า: การโตปีที่แล้ว การโตเทียบเดือนเดียวกันของปีก่อน แรงส่ง "
-                    "ระยะห่างจากจุดสูงสุด ความผันผวน) ทดสอบย้อนหลังปี 2016-2022 โดยไม่ให้ หัวข้อ ที่ทดสอบอยู่ในชุดฝึก อันดับสอดคล้อง"
-                    "กับการโตจริงที่ Spearman 0.51 (ปีที่ 1) 0.37 (ปีที่ 2) และ 0.32-0.34 (ปีที่ 3-5) เทียบกับ 0.34 0.30 และ 0.25-0.30 "
-                    "ถ้าทายว่าแนวโน้มเดิมต่อไป ระดับที่คาดคลาดจากของจริงเป็นค่ากลาง 9% (ปีที่ 1) 18% (ปีที่ 2) 24% (ปีที่ 3) และ 35% "
-                    "(ปีที่ 5) แถบในกราฟครอบคลุมผลจริงราว 80% ปีที่ 3-5 ช่วงกว้าง ควรอ่านเป็นทิศทาง",
-        "method_3_search": "จัดอันดับด้วยค่าเฉลี่ยของ 2 อันดับ คือ การค้นหาไทยที่คาดว่าจะโตในปีที่ 1 และการค้นหาทั่วโลกที่โตใน 12 เดือนที่ผ่านมา "
-                           "ทดสอบปี 2022-2025 อันดับนี้ทายได้ว่า หัวข้อ ไหนจะมีการจดแจ้งเครื่องสำอางกับ อย. มากขึ้นใน 12 เดือนข้างหน้า "
-                           "(Spearman 0.26 เป็นบวกทั้ง 33 เดือนที่ทดสอบ 10 อันดับแรกถูกราว 8 ตัว) ส่วนการจด อย. ที่ผ่านมาอย่างเดียวทายไม่ได้ "
-                           "หน้ารายละเอียดมี {n} เทรนด์อันดับต้นที่มีสินค้าใกล้เคียง{np_note} การค้นหาบอกว่าคนหาอะไร ไม่ได้บอกว่าซื้ออะไร",
         "method_4_need": "เทรนด์ไทย: ข้อความที่ใช้เทียบกับสินค้าคือคำค้นของหัวข้อจากพจนานุกรม",
         "data_src_search_text": "Google Trends ประเทศไทย รายเดือน - {n} หัวข้อความงาม",
         "data_src_thai_sales": "ยอดขาย Konvy",

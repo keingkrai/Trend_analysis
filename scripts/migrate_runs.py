@@ -13,7 +13,6 @@
 """
 import argparse
 import json
-from pathlib import Path
 
 from trendlab.core import artifacts
 from trendlab.core.paths import RUNS_DIR, SCRATCH_DIR

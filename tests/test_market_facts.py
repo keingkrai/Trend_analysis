@@ -4,8 +4,6 @@ Unit test ของ ⑲ รายงานส่วนแบ่งตลาด P
 
 รัน: pytest main/tests/test_market_facts.py -v
 """
-import sys
-from pathlib import Path
 
 import pandas as pd
 import pytest

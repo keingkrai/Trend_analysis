@@ -35,7 +35,6 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
-from pathlib import Path
 
 
 from trendlab.market_report.factors import FACTORS, WEB_FACTORS  # noqa: E402

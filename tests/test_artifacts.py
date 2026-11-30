@@ -7,7 +7,6 @@
 """
 import ast
 import re
-from pathlib import Path
 
 from trendlab.core import artifacts
 from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT

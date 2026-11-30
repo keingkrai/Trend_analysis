@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
 
-from trendlab.common.bootstrap import ENV_FILE, PROJECT_ROOT, TOOL_DIR, OUTPUTS, CHECKPOINTS, tf, use_bedrock, refresh_source_dir
+from trendlab.common.bootstrap import ENV_FILE, OUTPUTS, CHECKPOINTS, tf, use_bedrock, refresh_source_dir
 from trendlab.supply.category_breakdown import category_breakdown
 from trendlab.supply.l2_market_map import MAP_FILE, build_table, trend_entry, write_map
 from trendlab.supply.unit_price_tiers import market_tiers

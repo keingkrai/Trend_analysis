@@ -4,8 +4,6 @@
 รัน: pytest tests/test_growth_pool.py -v
 """
 import json
-import sys
-from pathlib import Path
 
 
 import numpy as np

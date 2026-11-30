@@ -6,10 +6,7 @@
 รัน: pytest main/tests/test_embed_parallel.py -v
 """
 import pickle
-import sys
 import threading
-from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 import numpy as np
 import pandas as pd

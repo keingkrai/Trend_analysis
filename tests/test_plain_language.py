@@ -6,8 +6,6 @@
 รัน: pytest main/tests/test_plain_language.py -v
 """
 import json
-import sys
-from pathlib import Path
 
 
 from trendlab.reports.shared import enrich  # noqa: E402

@@ -26,7 +26,6 @@ import argparse
 from trendlab.core import artifacts  # noqa: E402
 import json
 import os
-import sys
 from datetime import datetime
 from pathlib import Path
 from trendlab.core.paths import CACHE_DIR, MARKET_CSV, PROJECT_ROOT, RUNS_DIR  # noqa: E402

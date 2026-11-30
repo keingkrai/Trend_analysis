@@ -149,4 +149,4 @@ if __name__ == "__main__":
     assert abs(overall["Z_Delta"] - (paper_z + social_z) / 2) < 1e-9, "equal-weight คำนวณผิด!"
     print("  ✅ ยืนยัน: overall Z_Delta = ค่าเฉลี่ยของ (Paper, Social) เท่านั้น ไม่ถูกดึงเข้าใกล้ Social "
           "ทั้งที่ Social มีกลุ่มเยอะกว่า 2.5 เท่า - equal-weight ทำงานถูกต้อง")
-    print(f"  (เทียบ: flat mean จะเอนเอียงไปทาง Social มากกว่า เพราะมี 5 กลุ่มเทียบ Paper แค่ 2 กลุ่ม)")
+    print("  (เทียบ: flat mean จะเอนเอียงไปทาง Social มากกว่า เพราะมี 5 กลุ่มเทียบ Paper แค่ 2 กลุ่ม)")

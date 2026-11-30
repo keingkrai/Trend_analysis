@@ -3,3 +3,4 @@
 -r requirements.txt
 pytest==8.4.2
 ruff==0.16.6
+pre-commit                    # ตรวจโค้ดก่อน commit (.pre-commit-config.yaml) - ติดตั้งแล้วรัน `pre-commit install` ครั้งเดียว

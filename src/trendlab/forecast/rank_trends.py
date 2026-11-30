@@ -157,11 +157,8 @@ def apply_cross_source_confirmation(df_trends_by_stream, df_keywords_by_stream):
         Breakdown ถูกคำนวณใหม่แล้วสำหรับแถวที่ยืนยันข้ามสายจริง เพิ่มคอลัมน์ "Longevity Cross-Source
         Applied" (bool) ไว้บอกความโปร่งใสว่าแถวไหนถูกปรับ
     """
-    import pandas as pd
 
     # import แบบ local กัน circular import (bootstrap.py ไม่ import rank_trends.py กลับ)
-    import sys
-    from pathlib import Path
 
     from trendlab.common.bootstrap import recompute_longevity_score
 
@@ -370,8 +367,6 @@ if __name__ == "__main__":
 
     # ทดสอบด้วยข้อมูลจริงเท่าที่มี (Paper + Social) ผสมกับข้อมูลสังเคราะห์เฉพาะส่วนที่ยังไม่มีจริง
     # (Cluster Size - ข้อมูลเก่าก่อนแก้ข้อ 30 ไม่มีคอลัมน์นี้, Z_Delta - ยังไม่มีสายไหนยิง Google Trends)
-    import sys
-    from pathlib import Path
     import json
 
     from trendlab.common.bootstrap import OUTPUTS

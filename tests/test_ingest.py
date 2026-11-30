@@ -5,7 +5,6 @@
 
 รัน: pytest main/tests/test_ingest.py -v
 """
-import sys
 from pathlib import Path
 
 import pandas as pd

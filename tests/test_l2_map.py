@@ -6,8 +6,6 @@
 
 รัน: pytest main/tests/test_l2_map.py -v
 """
-import sys
-from pathlib import Path
 
 from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 

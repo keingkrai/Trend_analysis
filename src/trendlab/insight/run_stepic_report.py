@@ -34,10 +34,8 @@ import re
 import os
 import sys
 from contextlib import contextmanager
-from datetime import datetime
-from pathlib import Path
 
-from trendlab.common.bootstrap import OUTPUTS, PROJECT_ROOT, prompt_run_config, record_model_used  # noqa: E402
+from trendlab.common.bootstrap import OUTPUTS, prompt_run_config, record_model_used  # noqa: E402
 
 # 🆕 (2026-09-22) ส่วนที่ใช้จริงของ trend_final_v2.py คัดลอกตรงตัวไว้ใน main/ (common/trend_final_v2_subset.py)
 from trendlab.common import trend_final_v2_subset as tf2  # noqa: E402
@@ -655,7 +653,7 @@ if __name__ == "__main__":
             with use_bedrock_v2():
                 stepic_raw_analysis = se.add_news(_chat_json, stepic_raw_analysis, news)
         if REINTEGRATE:
-            print(f"\n🧠 [Step 9b] สังเคราะห์รวม (integrate_stepic)...")
+            print("\n🧠 [Step 9b] สังเคราะห์รวม (integrate_stepic)...")
             with use_bedrock_v2():
                 if SEARCH_ONLY:
                     final_stepic_insight = se.integrate_evidence(
@@ -672,7 +670,7 @@ if __name__ == "__main__":
         print(f"\n🧠 [Step 9a] STEPIC 6 มิติจากหลักฐานคำค้น (ชุดหลักฐาน {len(evidence_text):,} ตัวอักษร)...")
         with use_bedrock_v2():
             stepic_raw_analysis = se.analyze_dimensions(_chat_json, evidence_text, USER_QUERY, STEPIC_FIELDS)
-        print(f"\n🧠 [Step 9b] สังเคราะห์รวมจากหลักฐาน...")
+        print("\n🧠 [Step 9b] สังเคราะห์รวมจากหลักฐาน...")
         with use_bedrock_v2():
             final_stepic_insight = se.integrate_evidence(_chat_json, evidence_text, stepic_raw_analysis, USER_QUERY)
         # 🆕 (2026-11-02) Phase 3: เติมข่าว (quote ตรงตัว ไม่มีข้อความที่ AI เขียน) ให้ Technology / Environment / Policy หลังสังเคราะห์รวม (Takeaway / Signals จึงมาจากคำค้นอย่างเดียวเหมือนเดิม)
@@ -682,12 +680,12 @@ if __name__ == "__main__":
             with use_bedrock_v2():
                 stepic_raw_analysis = se.add_news(_chat_json, stepic_raw_analysis, news)
     else:
-        print(f"\n🧠 [Step 9a] STEPIC 6 มิติ (Society/Technology/Environment/Policy/Industry/Creativity)...")
+        print("\n🧠 [Step 9a] STEPIC 6 มิติ (Society/Technology/Environment/Policy/Industry/Creativity)...")
         with use_bedrock_v2():
             stepic_raw_analysis = tf2.analyze_trend(final_trend_report, master_report_str, USER_QUERY,
                                                     product_context_str)
 
-        print(f"\n🧠 [Step 9b] สังเคราะห์รวม (integrate_stepic)...")
+        print("\n🧠 [Step 9b] สังเคราะห์รวม (integrate_stepic)...")
         with use_bedrock_v2():
             final_stepic_insight = integrate_stepic(stepic_raw_analysis, USER_QUERY)
     stepic_raw_analysis = normalize_stepic_raw(stepic_raw_analysis)
@@ -700,7 +698,7 @@ if __name__ == "__main__":
         if market_overview is None:
             summary = None
             if not FROM_SAVED:
-                print(f"\n🧠 [Step 9c] ข้อความสรุปตลาดจากคะแนนการเติบโต...")
+                print("\n🧠 [Step 9c] ข้อความสรุปตลาดจากคะแนนการเติบโต...")
                 with use_bedrock_v2():
                     summary = write_market_summary(snapshot, USER_QUERY)
             market_overview = mo.market_overview(snapshot, summary, USER_QUERY)
@@ -743,7 +741,7 @@ if __name__ == "__main__":
         if trend_analysis.get("cluster_analysis"):
             llm_forecast_analysis = {**(llm_forecast_analysis or {}), "cluster_analysis": trend_analysis["cluster_analysis"]}
 
-    print(f"\n📄 [Step 10] ประกอบ Master Report...")
+    print("\n📄 [Step 10] ประกอบ Master Report...")
     master_markdown = tf2.generate_master_markdown_report(
         user_query=USER_QUERY,
         final_trend_report=final_trend_report,

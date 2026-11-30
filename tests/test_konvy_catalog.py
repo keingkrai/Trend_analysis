@@ -5,8 +5,6 @@
 
 รัน: pytest main/tests/test_konvy_catalog.py -v
 """
-import sys
-from pathlib import Path
 
 import pandas as pd
 import pytest

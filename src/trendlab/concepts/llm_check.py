@@ -19,7 +19,6 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from pathlib import Path
 from trendlab.core.paths import CACHE_DIR, PROJECT_ROOT, REVIEW_DIR  # noqa: E402
 
 import pandas as pd

@@ -34,7 +34,6 @@ import hashlib
 import json
 import sys
 import time
-from pathlib import Path
 from trendlab.core.paths import EXPERIMENTS_DIR  # noqa: E402
 
 import numpy as np

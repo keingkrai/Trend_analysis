@@ -11,11 +11,9 @@
 from __future__ import annotations
 
 import hashlib
-import sys
 from pathlib import Path
 from trendlab.core.paths import CACHE_DIR, FDA_XLSX, PROJECT_ROOT  # noqa: E402
 
-import numpy as np
 import pandas as pd
 
 MAIN_DIR = PROJECT_ROOT

@@ -5,8 +5,6 @@
 
 รัน: pytest main/tests/test_reader_test.py -v
 """
-import sys
-from pathlib import Path
 
 import pytest
 

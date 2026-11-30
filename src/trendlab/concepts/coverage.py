@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
 from trendlab.core.paths import CACHE_DIR, FDA_XLSX, MARKET_CSV, PROJECT_ROOT, REVIEW_DIR  # noqa: E402
 
 import pandas as pd

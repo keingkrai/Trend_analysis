@@ -10,7 +10,6 @@ aggregate_forecast (aggregate_to_category_level/aggregate_to_overall_level), com
 รัน: pytest tests/test_pure_functions.py -v
 """
 import sys
-from pathlib import Path
 
 
 import numpy as np
@@ -251,7 +250,6 @@ def test_short_and_long_year_come_from_one_place():
 # ---------------------------------------------------------------------------
 # growth_score.py - คะแนนการเติบโตที่ใช้จัดอันดับแทน Z_Delta (🆕 2026-09-30)
 # ---------------------------------------------------------------------------
-import numpy as np  # noqa: E402
 
 from trendlab.forecast import growth_score as gs  # noqa: E402
 

@@ -31,7 +31,6 @@ import gzip
 import hashlib
 import json
 import pickle
-import sys
 from datetime import date
 from pathlib import Path
 from trendlab.core.paths import CACHE_DIR as CACHE_ROOT, PROJECT_ROOT, RUNS_DIR  # noqa: E402

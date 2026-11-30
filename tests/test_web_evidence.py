@@ -7,7 +7,6 @@
 """
 import hashlib
 import json
-import sys
 from datetime import date
 from pathlib import Path
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402

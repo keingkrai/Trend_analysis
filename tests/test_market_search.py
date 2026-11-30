@@ -4,9 +4,7 @@ Unit test ของ ⑲ Phase 3 (market_search.py) - SerpAPI และหน้�
 
 รัน: pytest main/tests/test_market_search.py -v
 """
-import sys
 from datetime import datetime
-from pathlib import Path
 
 import pytest
 

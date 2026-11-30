@@ -5,8 +5,6 @@
 
 รัน: pytest tests/test_below_line_trends.py -v
 """
-import sys
-from pathlib import Path
 
 
 import numpy as np

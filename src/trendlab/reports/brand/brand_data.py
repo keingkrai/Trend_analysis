@@ -17,7 +17,6 @@ import difflib
 from trendlab.core import artifacts  # noqa: E402
 import re
 import statistics
-import sys
 from pathlib import Path
 
 import pandas as pd

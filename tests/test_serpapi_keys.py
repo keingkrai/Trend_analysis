@@ -5,8 +5,6 @@ Unit test ของ common/serpapi_keys.py (🆕 2026-10-12: SERPAPI_KEY หล�
 
 รัน: pytest main/tests/test_serpapi_keys.py -v
 """
-import sys
-from pathlib import Path
 
 import pytest
 

@@ -127,7 +127,6 @@ def _frame(slide, pr, chart_type, data):
 # ------------------------------------------------------------------ growth: YoY columns + CAGR line
 def growth(slide, pr, spec, fonts):
     cagr, yoy = spec["cagr"], (spec["yoy"] + [None] * len(spec["cagr"]))[:len(spec["cagr"])]
-    n = len(cagr)
     cats = [spec["year_label"].format(n=i + 1) + "\n" + (f"{v:+.0f}%" if v is not None else spec["na"]) for i, v in enumerate(yoy)]
     cd = CategoryChartData(number_format='0.0')
     cd.categories = cats

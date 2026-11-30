@@ -307,9 +307,7 @@ if __name__ == "__main__":
     # ทดสอบจริงด้วย: (1) 5 trend profile ข้างบน (2) ข้อมูลตลาดจริงจาก pilot Watsons + Amazon/Sephora
     # (3) embedding จริงผ่าน Gemini - ทดสอบได้ครบวันนี้ ไม่ติดเครดิต OpenRouter
     import os
-    import sys
     import json
-    from pathlib import Path
     from dotenv import load_dotenv
 
     from trendlab.common.bootstrap import ENV_FILE, PROJECT_ROOT

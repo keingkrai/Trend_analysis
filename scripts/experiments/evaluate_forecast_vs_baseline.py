@@ -22,12 +22,10 @@ trend_final_v2.py ที่แก้ไปแล้ว (ตัดช่องว
 Usage:
     python evaluate_forecast_vs_baseline.py
 """
-import sys
 from trendlab.core import artifacts  # noqa: E402
-from pathlib import Path
 from trendlab.core.paths import EXPERIMENTS_DIR, RUNS_DIR  # noqa: E402
 
-from trendlab.common.bootstrap import TOOL_DIR  # noqa: E402
+from trendlab.common.bootstrap import TOOL_DIR  # noqa: E402,F401  (import bootstrap = โหลด .env + ตั้งโฟลเดอร์รอบ)
 
 import numpy as np
 import pandas as pd

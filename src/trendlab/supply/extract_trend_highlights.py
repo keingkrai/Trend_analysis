@@ -35,7 +35,7 @@ PROFILE_FIELDS = ("attribute", "functional_consequence", "psychosocial_consequen
                   "point_of_difference", "point_of_parity")
 
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (common/streams.py) - รอบใหม่ = สาย Search (Google Trends), รอบเก่า = Paper/Social/News
-from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM, present_streams  # noqa: E402
+from trendlab.common.streams import SEARCH_STREAM, THAI_STREAM, present_streams  # noqa: E402
 # 🆕 (2026-10-27) เทรนด์ของสาย Search: ⑪ อ่านคำค้นจริงและตรวจหลักฐานด้วยโค้ด - ดู highlight_evidence.py
 from trendlab.supply import highlight_evidence as he  # noqa: E402
 
@@ -177,7 +177,7 @@ def extract_highlight_search(cluster):
         if he.parse_usable(parsed):
             profile = he.gate_profile(parsed, user_content)
             if profile["_audit"]:
-                print(f"   🔎 เกตตัดมิติ: " + ", ".join(f"{k} ({v})" for k, v in profile["_audit"].items()))
+                print("   🔎 เกตตัดมิติ: " + ", ".join(f"{k} ({v})" for k, v in profile["_audit"].items()))
             return profile
         print("   ⚠️ คำตอบ LLM ใช้ไม่ได้ - ถามใหม่")
     raise ValueError("คำตอบของ LLM ใช้ไม่ได้ครบ 3 ครั้ง")

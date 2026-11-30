@@ -25,7 +25,6 @@ import json
 import os
 import sys
 from datetime import datetime
-from pathlib import Path
 
 
 from trendlab.reports.trend import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/LLM ใช้ร่วมกับ ⑯)

@@ -14,7 +14,6 @@ import argparse
 from trendlab.core import artifacts  # noqa: E402
 import html
 import json
-import sys
 from pathlib import Path
 from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 

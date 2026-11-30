@@ -21,8 +21,6 @@ import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
-from pathlib import Path
 from urllib.parse import quote
 
 from trendlab.common.bootstrap import CHECKPOINTS, OUTPUTS, PROJECT_ROOT, use_bedrock  # noqa: E402

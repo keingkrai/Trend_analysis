@@ -42,7 +42,7 @@ from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PACKAGE_DIR  # noqa: E402
+from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -51,14 +51,14 @@ from trendlab.common.bootstrap import OUTPUTS, prompt_run_config  # noqa: E402
 from trendlab.common.match_quality import result_agreement  # noqa: E402
 
 from trendlab.supply.validate_at_scale_nvidia import (  # noqa: E402
-    MAIN_CATEGORY_LABELS, embed_trend_texts, generate_match_reason, get_embedding, load_checkpoint, load_real_trend_profiles,
+    MAIN_CATEGORY_LABELS, embed_trend_texts, generate_match_reason, load_checkpoint, load_real_trend_profiles,
 )
 # 🆕 (2026-11-18) เทรนด์ที่ไม่อยู่ในรายงาน (⑫b) - Excel แสดงทุกเทรนด์ของรอบ รายงาน PDF ใช้ชุดเดิม
 from trendlab.supply.below_line_trends import (  # noqa: E402
     BELOW_LINE_FILE, BELOW_LINE_MAP_FILE, enabled as below_line_enabled, is_current as below_line_is_current, load_below_line, trend_key,
 )
 from trendlab.sources.catalogs.euromonitor_mapping import BEAUTY_L1, load_catalog  # noqa: E402
-from trendlab.supply.match_supply import build_trend_matchable_text, cosine_similarity  # noqa: E402
+from trendlab.supply.match_supply import build_trend_matchable_text  # noqa: E402
 from trendlab.supply.price_tiers import N_TIERS, TOP_N, price_tier_breakdown  # noqa: E402
 from trendlab.supply.category_fit import category_fit  # noqa: E402
 from trendlab.supply.sales_level import market_sales  # noqa: E402
@@ -284,7 +284,6 @@ def fit_grading():
     """🆕 (2026-10-07) เกณฑ์เกรดชุดเดียวกับรายงาน ⑰/⑱ (config/brand_report.json ผ่าน brand_data - ไม่เขียนกติกาซ้ำ)
     -> dict: top_pct, level(rank, n) -> "excellent"/.../"below_average", best_in_category(category), best_in_tier(tier)
     🆕 (2026-10-27) เกรดตามความใกล้เทรนด์ล้วน (ตัดยอดขาย Konvy ออก) ใช้ฟังก์ชันของ brand_data ตัวเดียวกับรายงาน ⑰"""
-    report_dir = PACKAGE_DIR / "reports"
     from trendlab.reports.brand.brand_data import best_in_category, best_in_tier, fit_level, grade_product, load_config, rank_cuts, sales_view
 
     cfg = load_config(PROJECT_ROOT / "config" / "brand_report.json")
@@ -316,7 +315,6 @@ def _grading_fns(grading):
     """grading ที่มีแค่ top_pct + level (เช่นในเทสต์) -> เติมฟังก์ชันเกรดจาก brand_data ด้วยเส้นตัดเดียวกัน"""
     if all(k in grading for k in ("best_in_tier", "best_in_category")):
         return grading
-    report_dir = PACKAGE_DIR / "reports"
     from trendlab.reports.brand.brand_data import best_in_category, best_in_tier
 
     top_pct, rule = grading["top_pct"], grading.get("rule")
@@ -708,7 +706,7 @@ def build_brand_section_markdown(brand, n_skus, n_market, coverage_report, no_cl
                   f"> เรียงตามคะแนนความใกล้เคียง (cosine similarity) ภายในเทรนด์ | \"อันดับในตลาด\" = "
                   f"อันดับของสินค้าชิ้นนั้นเทียบสินค้าทั้งตลาด {n_market} SKU | \"เหตุผล\" มาจาก LLM "
                   f"อธิบายรายชิ้น ไม่ได้ตัดสิน (similarity ยังเป็นตัวจัดอันดับ)\n",
-                  f"| เทรนด์ | # | สินค้า | หมวด | คะแนน | อันดับในตลาด | ราคา (฿) | เหตุผล |",
+                  "| เทรนด์ | # | สินค้า | หมวด | คะแนน | อันดับในตลาด | ราคา (฿) | เหตุผล |",
                   "|---|---|---|---|---|---|---|---|"] + detail_rows
     return "\n".join(lines) + "\n"
 

@@ -3,9 +3,6 @@
 เทสร้าน Boots บน Shopee (2026-11-05): ตัวแปลง shopee_boots.csv, ชื่อแบรนด์, การเทียบเฉด, การรวมเข้าตลาด และเปอร์เซ็นไทล์ยอดขายแยกร้าน
 ไม่เรียก API; เทสไฟล์จริงข้ามถ้าไม่มี shopee_boots.csv / boots_product.csv
 """
-import sys
-from pathlib import Path
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 import pandas as pd
 import pytest

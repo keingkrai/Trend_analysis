@@ -6,10 +6,8 @@
 รัน: pytest main/tests/test_search_stream.py -v
 """
 import json
-import sys
 from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 from types import SimpleNamespace
 
 TESTS_DIR = Path(__file__).resolve().parent

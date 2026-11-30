@@ -7,9 +7,7 @@ Unit test ของ ⑲ Phase 5 (market_i18n / market_report_data / market_chart
 """
 import re
 import string
-import sys
 from datetime import date, datetime
-from pathlib import Path
 
 import pytest
 

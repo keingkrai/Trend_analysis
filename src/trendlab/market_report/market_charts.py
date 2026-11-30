@@ -7,9 +7,6 @@
 ปีที่แบรนด์ยังไม่มีชื่อในข้อมูล (None) ไม่วาด
 """
 import io
-import sys
-from pathlib import Path
-from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 
 from trendlab.reports.shared.charts import GRID, SERIES, TEXT_SECONDARY, plt, with_chart_data  # noqa: E402  (ตั้ง rcParams ฟอนต์ไทย/อังกฤษชุดเดียวกับ ⑯)

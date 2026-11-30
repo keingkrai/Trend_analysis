@@ -24,3 +24,20 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = [".", "src"]
 addopts = "-p no:cacheprovider"
+
+# 🆕 (restructure Phase 8) ตรวจโค้ด: `ruff check .` (pre-commit รันให้ก่อน commit - ดู .pre-commit-config.yaml)
+# กฎ: E9 (โค้ดพัง/ไวยากรณ์) + F (pyflakes: ชื่อไม่มีนิยาม, import/ตัวแปรไม่ได้ใช้, key ซ้ำ)
+# ยังไม่เปิด (โค้ดเดิมมีเยอะ ต้องไล่ทีละจุด): B023 ฟังก์ชันในลูปใช้ตัวแปรลูป (33 จุด), B905 zip ไม่ระบุ strict
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+src = ["src", "."]
+extend-exclude = [
+    "src/trendlab/legacy",                          # โค้ดเก่า เก็บไว้ไม่ได้ดูแลต่อ
+    "src/trendlab/common/trend_final_subset.py",    # ต้องตรงต้นฉบับทุกตัวอักษร (tests/test_trend_final_subset.py)
+    "src/trendlab/common/trend_final_v2_subset.py",
+    "notebooks",
+]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
