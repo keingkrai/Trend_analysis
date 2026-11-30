@@ -247,18 +247,24 @@ def test_pipeline_reads_the_market_catalog_everywhere():
 # ---------------------------------------------------------------------------
 
 def test_real_market_catalog_if_built():
-    p = TOOL_DIR / "product" / "market_product.csv"
+    p = TOOL_DIR / "product" / "market" / "market_product.csv"
     if not p.exists():
         pytest.skip("ยังไม่ได้รัน build_market_catalog.py")
     m = pd.read_csv(p, encoding="utf-8-sig", low_memory=False,
                     usecols=["product_id", "retailer", "stock", "is_lens", "size_flag", "brand", "product_name"])
     assert m["product_id"].is_unique
-    summary = json.loads((TOOL_DIR / "product" / "market_product_summary.json").read_text(encoding="utf-8"))
-    oos = m[pd.to_numeric(m["stock"], errors="coerce").fillna(0) <= 0]
+    summary = json.loads((TOOL_DIR / "product" / "market" / "market_product_summary.json").read_text(encoding="utf-8"))
+    konvy = m[m["retailer"] == "Konvy"]   # คอลัมน์ stock ของ Boots คือคลังโปรโมชั่น ไม่ได้กรอง (build_boots_catalog.py)
+    oos = konvy[pd.to_numeric(konvy["stock"], errors="coerce").fillna(0) <= 0]
     if summary.get("stock_filter"):                      # แถวสต็อกหมดต้องเป็นแบรนด์ที่สั่งยกเว้นไว้เท่านั้น
         keep = {bm.norm_brand(b) for b in summary.get("keep_oos_brands", [])}
         assert set(oos["brand"].map(bm.norm_brand)) <= keep
     lens = m.loc[m["retailer"] == "Eve and Boy", "is_lens"].map(lambda v: v is True or str(v).lower() == "true")
     assert not lens.any()
     # 🆕 (2026-10-19) ตลาดจริงเป็น Konvy ล้วน (--no-eve; Eve ไม่มียอดขาย) - ถ้ากลับไปรวม Eve ต้องมีทั้งสองร้าน
-    assert set(m["retailer"]) == ({"Konvy", "Eve and Boy"} if summary.get("include_eve", True) else {"Konvy"})
+    want = {"Konvy", "Eve and Boy"} if summary.get("include_eve", True) else {"Konvy"}
+    if summary.get("boots_rows_in"):
+        want = want | {"Boots"}      # 🆕 (2026-11-05) ตลาดจริง = Konvy + Boots
+    if summary.get("sasa_rows_in"):
+        want = want | {"Sasa"}       # 🆕 (2026-11-12) + Sasa
+    assert set(m["retailer"]) == want

@@ -110,6 +110,7 @@ def main():
     parser.add_argument("--run", default=None, help="ชื่อโฟลเดอร์ใน main/output (ไม่ใส่ = market_share_* ล่าสุด)")
     parser.add_argument("--lang", choices=["both", "en", "th"], default="both")
     parser.add_argument("--keep-html", action="store_true", help="เก็บไฟล์ HTML ไว้ข้าง PDF (ดีบักหน้าตา)")
+    parser.add_argument("--pptx", action="store_true", help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ด้วย (หรือตั้ง env TREND_PPTX=1) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ")
     parser.add_argument("--force", action="store_true", help="สร้าง PDF แม้ตรวจภาษาเจอ ERROR")
     args = parser.parse_args()
     try:
@@ -122,7 +123,7 @@ def main():
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
     import build_pdf_report as trend_report      # branding ชุดเดียวกับ ⑯/⑰/⑱
-    from render import html_to_pdf
+    from render import export_pptx, html_to_pdf, pptx_wanted
     brand = trend_report.load_branding()
     inputs = read_inputs(run_dir)
     extracted = euromonitor_extracted()
@@ -154,6 +155,8 @@ def main():
             print(f"  ⚠️ [{lang}] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
         n_pages = html.count('<section class="page')
         print(f"✅ [{lang}] {pdf_path} ({n_pages} หน้า, แหล่งอ้างอิง {len(c['sources'])})")
+        if pptx_wanted(args.pptx):
+            export_pptx(html, pdf_path, lang)
 
 
 if __name__ == "__main__":

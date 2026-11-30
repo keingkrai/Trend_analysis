@@ -13,10 +13,18 @@
 3. มิติที่ไม่มีหลักฐานที่ตรวจผ่านเลย = status "no_evidence" + ทุกช่องเป็น "No data" (ไม่ปล่อยว่าง/แต่งเติม)
 4. ตัวเลขหลายหลักที่ไม่อยู่ในชุดหลักฐาน -> ช่องนั้นเป็น "No data"
 
+🆕 (2026-11-02, Phase 3) ข่าว/บทความที่หาได้จากคำค้นของเทรนด์ (phase4_web_evidence.json) เสริม 3 มิติ: Technology / Environment / Policy เท่านั้น
+(คำค้นไม่เคยบอกชื่อกฎหมาย/เทคโนโลยี/สภาพอากาศ - ข่าวบอกได้) โดย "ไม่มีข้อความที่ AI เขียน":
+- LLM ทำแค่ "เลือก" quote จากข่าวที่ตรงหัวข้อของมิติ (select_news) - โค้ดตรวจว่าคัดลอกตรงตัวและมีคำหัวข้อของมิตินั้น (NEWS_TOPIC)
+- ผลคือ dimension["news"] = รายการข่าวต้นฉบับ (quote + สำนักข่าว + เดือน + ลิงก์) - รายงานแสดง quote ตรงตัวพร้อมที่มา ไม่มีประโยคสรุป/แปลของ LLM
+- ช่องเดิมของมิติ (จากคำค้น) และ status ไม่เปลี่ยน (Policy ที่คำค้นไม่ยืนยันยังเป็น no_evidence + ข่าว)
+- บทสรุปรวม (integrate_evidence) เห็นมิติแบบไม่มีข่าว (search_view) - ข่าวไม่ไหลเข้า Takeaway / Signals
+
 ไม่ import bootstrap / ไม่เรียก API เอง (รับฟังก์ชัน chat_json เข้ามา) - เทสต์ได้ตรงๆ
 """
 import json
 import re
+from datetime import datetime
 
 # ตัวตรวจที่ใช้ร่วมกับ ⑪ และ ⑯ อยู่ที่ common/evidence_gate.py (เทสต์เดิมยังเรียกผ่านชื่อในไฟล์นี้ได้)
 from common.evidence_gate import (NO_DATA, norm as _norm, numbers_supported, quotes_supported,  # noqa: F401,E402
@@ -53,6 +61,34 @@ DIMENSION_TOPIC = {
         r"license|licence|permit|approved|approval)\b"
         r"|กฎหมาย|กฎ ระเบียบ|ประกาศ|ห้าม|ภาษี|กระทรวง|รัฐบาล|เรียก คืน|ใบอนุญาต|นโยบาย"),
 }
+
+NEWS_DIMS = ("technology", "environment", "policy")   # มิติที่แสดงข่าวเพิ่มได้ (Phase 3)
+MAX_NEWS_PER_DIM = 2
+NEWS_SUBJECT = {
+    "technology": "a technology, device, treatment, drug form or technical ingredient",
+    "environment": "weather, climate, pollution, haze, heat or sustainability",
+    "policy": "a law, rule, regulation, approval, prescription rule, recall, government programme or authority",
+}
+# คำหัวข้อของ quote ข่าว (เข้มกว่าของคำค้นสำหรับ Environment: "ฤดูหนาว / winter / season" ในข่าวกีฬา-ท่องเที่ยวไม่ใช่ข่าวสิ่งแวดล้อม)
+NEWS_TOPIC = {
+    "environment": re.compile(
+        r"\b(weather|climate|pollution|polluted|haze|heat|heatwave|rain|rainy|storm|typhoon|monsoon|flood|drought|humid|humidity|fog|"
+        r"air quality|pm ?2\.5|sustainable|sustainability|recycle|recycled|recycling|plastic|carbon|wildfire|smog)\b"
+        r"|อากาศ|ร้อน|ฝน|ฝุ่น|พายุ|มลพิษ|น้ำท่วม|น้ำ ท่วม|ภัยแล้ง|ความชื้น|ความ ชื้น|รีไซเคิล|ยั่งยืน"),
+    "policy": re.compile(
+        r"\b(law|laws|regulation|regulations|regulatory|ban|banned|rule|rules|recall|government|ministry|fda|authority|tax|tariff|policy|legal|"
+        r"license|licence|permit|approved|approval|approves|authorised|authorized|prescription|controlled|restricted|restriction|agency|administration)\b"
+        r"|กฎหมาย|กฎ ระเบียบ|ประกาศ|ห้าม|ภาษี|กระทรวง|รัฐบาล|เรียก คืน|ใบอนุญาต|นโยบาย|ควบคุม|อนุมัติ|ใบสั่งแพทย์|กรมควบคุมโรค|สำนักงานคณะกรรมการอาหารและยา"),
+}
+NEWS_KEYS = ("quote", "source", "title", "url", "date", "query", "trend")
+
+SYSTEM_NEWS = """You pick quotes from news and web results for one dimension of a trend report, using ONLY the NEWS block. You write no sentences of your own.
+
+Rules:
+1. Pick up to 2 quotes in which a result itself names the dimension's subject (given in the request). Prefer quotes from different publishers.
+2. Copy each quote exactly, character for character, from the text after the last colon of one line: at most 15 words, one line, never a double quote character.
+3. If no quote names the subject, return {"quotes": []}. Do not stretch a quote to fit.
+Return VALID JSON only: {"quotes": ["..."]}"""
 
 SYSTEM_DIMENSION = """You write one section of a trend report using ONLY the EVIDENCE block you are given.
 The evidence is: rising Google searches from the last 12 months with the places they rise in, growth numbers from a
@@ -112,11 +148,34 @@ INTEGRATE_SCHEMA = """Provide one JSON object with exactly this structure (all v
 }"""
 
 
+def month_label(iso):
+    """"2026-06-17" -> "Jun 2026" (ไม่มีวันที่ = "date unknown")"""
+    try:
+        return datetime.fromisoformat(str(iso)[:10]).strftime("%b %Y")
+    except ValueError:
+        return "date unknown"
+
+
+def news_block(news):
+    """ข่าวของเทรนด์ (รายการ {trend, quote, source, date, query, ...}) -> ข้อความหลักฐาน 1 บล็อก ('' ถ้าไม่มี) - quote อยู่ท้ายบรรทัดให้คัดลอกตรงตัว"""
+    if not news:
+        return ""
+    lines = ["NEWS AND WEB ARTICLES",
+             "Found by searching Google News for each trend's searches. Each line: [trend] publisher, month (search used): quote copied from the article."]
+    for it in news:
+        lines.append(f"[{it['trend']}] {it['source']}, {month_label(it.get('date'))} (search: {it.get('query') or ''}): {it['quote']}")
+    return sanitize("\n".join(lines))
+
+
 def build_evidence(stream_data, selected_names, growth_facts, product_context):
     """ชุดหลักฐานชุดเดียวของรอบ -> ข้อความ: ขอบเขตข้อมูล + ต่อเทรนด์ (พื้นที่ + หมวด Google + คำค้นจริง) + ตัวเลขการเติบโต + สินค้าจริง
     selected_names = ชื่อเทรนด์ที่ ⑪ คัด (None = ทุกเทรนด์) / ไม่ใส่ข้อความที่ LLM เขียนเองในสาย (outlook/ความต้องการ) - เป็นการตีความ ไม่ใช่ข้อมูล"""
     meta = stream_data.get("search_meta") or {}
+    thai = stream_data.get("stream") == "Thai"   # 🆕 (2026-11-25) สายเทรนด์ไทย
     lines = ["EVIDENCE",
+             ("Scope: Thai beauty concepts (ingredients, product formats, concerns, claims, looks) from a fixed dictionary; "
+              "monthly Google Trends Thailand of each concept's Thai and English terms, Konvy shop products and sales counts, "
+              "Thai FDA cosmetic notifications, TikTok and Lemon8 mentions.") if thai else
              f"Scope: rising Google searches over the last 12 months, {meta.get('n_queries', '?')} searches in "
              f"{meta.get('n_categories', '?')} Google categories, places: {', '.join(meta.get('places') or [])} "
              "(TH = Thailand, WW = worldwide)."]
@@ -124,7 +183,8 @@ def build_evidence(stream_data, selected_names, growth_facts, product_context):
         if selected_names is not None and t.get("Trend Name") not in selected_names:
             continue
         lines += [""] + trend_evidence_lines(t)
-    lines += ["", "Growth numbers (forecast model, worldwide Google Trends):", growth_facts_text(growth_facts),
+    lines += ["", "Growth numbers (forecast model, " + ("Google Trends Thailand" if thai else "worldwide Google Trends") + "):",
+              growth_facts_text(growth_facts),
               "", "Real products from the shop catalogue closest to each trend:", str(product_context or "")]
     return sanitize("\n".join(lines))
 
@@ -169,6 +229,11 @@ def _clean_field(value, evidence_norm):
 def no_evidence_dimension(fields, note=None):
     """มิติที่ไม่มีหลักฐาน: ทุกช่อง "No data" (ตัวเขียน md ต้นฉบับอ่านช่องเหล่านี้ - ไม่ปล่อยให้ได้ N/A) + status/note ให้รายงาน PDF ใช้"""
     return {"status": "no_evidence", "note": note or NO_DATA_NOTE, **{f: NO_DATA for f in fields}}
+
+
+def _same_quote(a, b):
+    a, b = _norm(a), _norm(b)
+    return bool(a) and bool(b) and (a in b or b in a)
 
 
 def build_dimension(parsed, fields, evidence_norm, topic=None):
@@ -257,6 +322,54 @@ def analyze_dimensions(chat_json, evidence_text, user_query, stepic_fields, log=
     return out
 
 
+def search_view(raw_dims):
+    """ผล 6 มิติ -> ฉบับที่คำค้นอย่างเดียวยืนยัน (ตัดช่อง "news" ที่ add_news เติมออก) - ใช้กับบทสรุปรวม (Takeaway / Signals) และเป็นฐานของการเติมข่าวซ้ำ"""
+    return {d: ({k: x for k, x in v.items() if k != "news"} if isinstance(v, dict) else v)
+            for d, v in (raw_dims or {}).items() if not d.startswith("_")}
+
+
+def select_news(chat_json, dim, news, log=print):
+    """LLM เลือก quote จากข่าวที่ตรงหัวข้อของมิติ (ไม่เขียนประโยคเอง) -> ข่าวต้นฉบับ (NEWS_KEYS) ≤ MAX_NEWS_PER_DIM รายการที่โค้ดตรวจแล้ว:
+    quote ที่เลือกต้องคัดลอกตรงตัวจากบล็อกข่าว และ quote ของข่าวนั้นต้องมีคำหัวข้อของมิติ (NEWS_TOPIC) - แสดง quote ของไฟล์ข่าว ไม่ใช่ที่ LLM พิมพ์"""
+    block = news_block(news)
+    parsed = ask_json(chat_json, SYSTEM_NEWS, f"Dimension: {dim.upper()}. Subject: {NEWS_SUBJECT[dim]}\n\n{block}", f"STEPIC news {dim}",
+                      lambda d: isinstance(d.get("quotes"), list), log=log)
+    topic = NEWS_TOPIC.get(dim)
+    cited, seen = [], set()
+    for q in verify_snippets([x for x in parsed["quotes"] if isinstance(x, str)], _norm(block)):
+        for it in news:
+            key = (it.get("url"), it["quote"])
+            if key in seen or not _same_quote(q, it["quote"]) or (topic is not None and not topic.search(_norm(it["quote"]))):
+                continue
+            seen.add(key)
+            cited.append({k: it.get(k) for k in NEWS_KEYS})
+            break
+        if len(cited) >= MAX_NEWS_PER_DIM:
+            break
+    log(f"  {dim:12} -> news {len(cited)}")
+    return cited
+
+
+def add_news(chat_json, raw_dims, news, log=print):
+    """เติมข่าว (dim["news"]) ให้ 3 มิติ (NEWS_DIMS) - ช่องอื่นและ status ของมิติคงเดิมทุกตัวอักษร | ไม่มีข่าว = คืนฉบับคำค้นอย่างเดียว
+    รันซ้ำได้ (เริ่มจาก search_view เสมอ) | LLM ใช้ไม่ได้ในมิติหนึ่ง = ไม่มีข่าวของมิตินั้น (บอกใน log) ไม่ทำให้ทั้งขั้นพัง"""
+    base = search_view(raw_dims)
+    if not news:
+        return base
+    out = dict(base)
+    for dim in NEWS_DIMS:
+        if not isinstance(base.get(dim), dict):
+            continue
+        try:
+            cited = select_news(chat_json, dim, news, log=log)
+        except RuntimeError as e:
+            log(f"  ⚠️ {dim}: เลือกข่าวไม่สำเร็จ - ไม่มีข่าวของมิตินี้ ({str(e)[:100]})")
+            continue
+        if cited:
+            out[dim] = {**base[dim], "news": cited}
+    return out
+
+
 def _dims_text(raw):
     return json.dumps({d: v for d, v in raw.items()}, ensure_ascii=False, indent=1)
 
@@ -314,6 +427,7 @@ def build_final(parsed, raw_dims, evidence_norm):
 
 def integrate_evidence(chat_json, evidence_text, raw_dims, user_query):
     """สังเคราะห์รวมจากหลักฐาน + มิติที่ตรวจแล้ว (เรียก LLM 1 ครั้ง) -> final ที่ผ่านการตรวจ"""
+    raw_dims = search_view(raw_dims)   # ข่าวไม่ไหลเข้า Takeaway / Signals (เห็นเฉพาะฉบับคำค้นอย่างเดียวของมิติ)
     system = SYSTEM_INTEGRATE + f"\n\nFocus trend: {user_query}"
     quotes = "\n".join(f"{d}: {s['proof_point']}" for d, s in raw_dims.items() if s.get("status") == "evidence" and s.get("proof_point"))
     prompt = (f"{evidence_text}\n\nVerified quotes by dimension (each is copied from the evidence; you may use them as quotes):\n"

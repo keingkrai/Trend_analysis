@@ -38,7 +38,7 @@ from common.bootstrap import ENV_FILE, PROJECT_ROOT, TOOL_DIR, OUTPUTS, CHECKPOI
 from category_breakdown import category_breakdown
 from l2_market_map import MAP_FILE, build_table, trend_entry, write_map
 from unit_price_tiers import market_tiers
-from trend_category import main_categories
+from trend_category import category_method, keep_source_categories, main_categories
 from product.euromonitor_mapping import BEAUTY_L1, load_catalog
 from match_supply import build_trend_matchable_text, cosine_similarity
 from common.match_quality import match_basis, need_text
@@ -50,12 +50,21 @@ from openai import OpenAI
 # 🆕 (2026-09-26) NVIDIA_EMBED_API_KEY ก่อน - .env ของ GI_CH มี NVIDIA_API อีกตัวที่ไม่มีสิทธิ์ใช้โมเดล embedding นี้ (ได้ 403)
 client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
                 api_key=os.getenv("NVIDIA_EMBED_API_KEY") or os.getenv("NVIDIA_API"))
-MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2"
+# 🆕 (2026-11-18) เปลี่ยนจาก nvidia/llama-nemotron-embed-vl-1b-v2 (NVIDIA ปิดโมเดล 2026-11-16 - ตอบ 410 Gone) เป็น Nemotron-3-Embed-1B
+# (เจ้าของงานเลือก หลังทดสอบตัวอย่างบนรอบ 164405: output/_experiments/embed_model_test_20261118) - 2048 มิติเท่าเดิมแต่คนละพื้นที่เวกเตอร์
+# จึงใช้ไฟล์ cache ชื่อใหม่ทั้งฝั่งสินค้าและเทรนด์ (ของเดิมยังอยู่ที่ชื่อเดิม ไม่ถูกอ่าน) - ต้องส่ง input_type ทุกครั้งเหมือนเดิม
+# (ไม่ส่ง = เวกเตอร์ต่างไปมาก วัดได้ cos 0.28) และ truncate END (API รับไม่เกิน 4,096 token ต่อข้อความ ไม่งั้น error)
+# 🆕 (2026-11-24, เจ้าของงานเลือก) NVIDIA ปิด nemotron-3-embed-1b อีกตัว 2026-11-23T09:00Z (410 Gone; ตัวบน OpenRouter ก็ปิด) -> nemotron-3.5-embed-1b
+# ให้เวกเตอร์แทบเหมือนเดิม (วัด 2026-11-24: cos >= 0.99995 กับ cache ทั้งเทรนด์ 7 ข้อความ query และสินค้าสุ่ม 40 ชิ้น passage; เทียบทั้งตลาด
+# 22,392 ชิ้น: อันดับ 1 + top 5 ตรง 7/7 เทรนด์, top 20 ตรง 19-20, Spearman 0.99999) จึงใช้ไฟล์ cache ชุด *_nemotron3 ต่อ ไม่ embed ใหม่
+MODEL = "nvidia/nemotron-3.5-embed-1b"
+EMBED_SPACE_SINCE = "nvidia/nemotron-3-embed-1b"   # เวกเตอร์ใน cache *_nemotron3 มาจากตัวนี้ (2026-11-18..23) - พื้นที่เวกเตอร์เดียวกับ MODEL
+PREVIOUS_MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2"   # ผลของรอบที่รันก่อน 2026-11-18 มาจากโมเดลนี้
 
 # 🆕 (2026-09-11) เดิม hardcode "workspace"/"outputs" ตรงๆ (ชื่อก่อนเปลี่ยนเป็น tool/+output/) พังไปตอน
 # เปลี่ยนชื่อโฟลเดอร์ เพราะไม่ได้ผ่าน OUTPUTS export - เปลี่ยนมาใช้ OUTPUTS ตรงๆ แทน (ที่ๆ ผลลัพธ์จริง
 # มีอยู่แล้วในนี้พอดี)
-CHECKPOINT_PATH = CHECKPOINTS / "phase3_product_embeddings_checkpoint_nvidia.pkl"
+CHECKPOINT_PATH = CHECKPOINTS / "phase3_product_embeddings_checkpoint_nemotron3.pkl"   # เดิม ..._checkpoint_nvidia.pkl (โมเดลเก่า)
 RESULT_PATH = OUTPUTS / "phase3_scale_validation_nvidia_result.json"
 # 🆕 (2026-10-08) คำตัดสินหมวดหลักของเทรนด์ (LLM - trend_category.py) แชร์ทุกรอบ/ทุกขั้น (⑫ ⑬) นอกโฟลเดอร์รอบ เหมือน checkpoint
 MAIN_CATEGORY_LABELS = CHECKPOINTS / "trend_main_category_labels.jsonl"
@@ -63,6 +72,9 @@ CHECKPOINT_EVERY = 1000   # บันทึก checkpoint ทุกกี่ช�
 PROGRESS_EVERY = 500
 EMBED_WORKERS = 6         # ยิงขนานกี่ตัว (วัด 2026-10-11: 4 ตัว ~10 ชิ้น/s, 8 ตัว ~19 ชิ้น/s ไม่มี 429 ในตัวอย่าง 16 ชิ้น) - ปรับด้วย --workers
 EMBED_MAX_FAILURES = 20   # ล้มเหลวสะสมถึงเท่านี้ = หยุดทั้งรอบ
+# 🆕 (2026-11-11) timeout ต่อคำขอ: วัดวันนี้ NVIDIA ตอบคำขอที่ผ่านใน 0.2-0.9s แต่ราว 1 ใน 3 ค้างจนหมดเวลา และค่าตั้งต้นของ SDK คือ 10 นาที
+# worker ทั้ง 6 ตัวจึงค้างหมด (30 นาที embed ได้ 0 ชิ้น) - ตั้งสั้นให้คำขอที่ค้างล้มเร็วแล้วลองใหม่ (get_embedding retry ให้เอง)
+EMBED_TIMEOUT_S = 10.0
 TOP_K = 15
 # 🆕 (2026-09-14) เหตุผลข้อความต้องยิง LLM จริง (เสีย credit) ต่างจาก similarity ที่คำนวณเองแบบ
 # deterministic - จำกัดไว้แค่ top 5 ที่ report ใช้จริง (ดู run_stepic_report.py's
@@ -79,7 +91,8 @@ def get_embedding(text, input_type, max_retries=5):
         raise ValueError("get_embedding: ข้อความว่าง - ผู้เรียกต้องกรองทิ้งก่อนเรียก (ดูจุดข้ามเทรนด์ใน __main__)")
     for attempt in range(max_retries):
         try:
-            resp = client.embeddings.create(model=MODEL, input=[text], extra_body={"input_type": input_type})
+            resp = client.embeddings.create(model=MODEL, input=[text], extra_body={"input_type": input_type, "truncate": "END"},
+                                            timeout=EMBED_TIMEOUT_S)
             return np.array(resp.data[0].embedding)
         except Exception as e:
             msg = str(e)
@@ -222,6 +235,7 @@ def score_products(tvec, df, product_embeddings, groups, tier_records=None):
             price_val = None
         scored.append({
             "product_name": row["product_name"], "brand": row["brand"],
+            "retailer": row.get("retailer") if isinstance(row.get("retailer"), str) else None,
             "category": row.get("EM_L2", ""), "group": groups[idx], "subgroup": row.get("EM_L4") or None,
             "similarity": round(sim, 4),
             "sale_price_thb": price_val,
@@ -272,19 +286,20 @@ def apply_main_category(r, decision, scored, group_sizes, sub_sizes, tier_key=No
                                           tier_key=tier_key)
 
 
-def write_l2_map(df, groups, tier_recs, entries, decisions):
+def write_l2_map(df, groups, tier_recs, entries, decisions, path=None):
     """🆕 (2026-10-21) แผนที่ตลาดระดับหมวด L2 ของรอบนี้ (l2_market_map.py) -> OUTPUTS/phase3_l2_market_map.json.gz
-    entries = {คีย์: (profile, scored)}, decisions = {คีย์: {"category": หมวดหลักของเทรนด์}} - รายงาน ⑯ ⑰ ใช้เทียบความใกล้เทรนด์ x ยอดขายในหมวด"""
+    entries = {คีย์: (profile, scored)}, decisions = {คีย์: {"category": หมวดหลักของเทรนด์}} - รายงาน ⑯ ⑰ ใช้เทียบความใกล้เทรนด์ x ยอดขายในหมวด
+    🆕 (2026-11-18) path = ไฟล์อื่น (⑫b เทรนด์ใต้ค่ากลางตลาดเขียนแยก ไม่ปนกับไฟล์ที่รายงานอ่าน)"""
     wanted = {d["category"] for key, d in decisions.items() if key in entries and d.get("category")}
     table, index_by_idx = build_table(df, groups, tier_recs, wanted)
     trends = {key: trend_entry(scored, decisions[key]["category"], index_by_idx, profile.get("stream", "?"), profile["trend"])
               for key, (profile, scored) in entries.items() if decisions.get(key, {}).get("category")}
-    path = OUTPUTS / MAP_FILE
+    path = Path(path) if path else OUTPUTS / MAP_FILE
     write_map(path, len(df), table, trends)
     print(f"🗺️ แผนที่ตลาดระดับหมวด L2: {len(trends)} เทรนด์, สินค้า {len(table):,} ชิ้นใน {len(wanted)} หมวด -> {path.name} ({path.stat().st_size / 1e6:.1f} MB)")
 
 
-TREND_VECTOR_CACHE = CHECKPOINTS / "trend_query_vectors.pkl"   # {sha256(ข้อความเทรนด์): เวกเตอร์ query} ใช้ซ้ำข้ามรอบที่ profile เหมือนกัน
+TREND_VECTOR_CACHE = CHECKPOINTS / "trend_query_vectors_nemotron3.pkl"   # {sha256(ข้อความเทรนด์): เวกเตอร์ query} ใช้ซ้ำข้ามรอบที่ profile เหมือนกัน (เดิม trend_query_vectors.pkl = โมเดลเก่า)
 
 
 def embed_trend_texts(texts, workers=EMBED_WORKERS, refresh=False):
@@ -567,7 +582,7 @@ Description: {str(product_row.get('Product_Insights', ''))[:400]}"""
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="⑫ จับคู่เทรนด์ Top N กับสินค้า Konvy ทั้งร้าน")
+    parser = argparse.ArgumentParser(description="⑫ จับคู่เทรนด์ Top N กับสินค้าทั้งตลาด (Konvy)")
     parser.add_argument("--embed-only", action="store_true",
                         help="🆕 embed สินค้าในแคตตาล็อกลง checkpoint อย่างเดียวแล้วจบ - ไม่อ่าน ⑪ ไม่เรียก LLM ไม่แตะผล ⑫ ของรอบไหน "
                              "(รันต่อจากที่ค้างได้; ⑫ รอบถัดไปจะใช้ cache นี้ ไม่ embed ซ้ำ)")
@@ -632,7 +647,9 @@ if __name__ == "__main__":
             skipped_trends.append({"trend": profile["trend"], "stream": stream,
                                    "reason": "ไม่มีข้อความจับคู่ - ⑪ ตอบ 'ข้อมูลไม่พอ' ครบทั้ง 4 ฟิลด์"})
             continue
-        trend_vectors[key] = get_embedding(text, "query")
+        # 🆕 (2026-11-24) ผ่าน cache ตามเนื้อหาข้อความ (TREND_VECTOR_CACHE เดียวกับ ⑫b/⑬) - ข้อความเดิมไม่ยิง NVIDIA ซ้ำ
+        # (เวกเตอร์เดิมของรอบที่สร้างใหม่ไม่ขยับ; ข้อความใหม่ embed ด้วย MODEL)
+        trend_vectors[key] = embed_trend_texts([text])[text]
         trend_names[key] = profile["trend"]
         trend_streams[key] = stream
         trend_profile_by_key[key] = profile
@@ -666,7 +683,21 @@ if __name__ == "__main__":
 
     # 🆕 (2026-10-08) หมวดหลักของแต่ละเทรนด์ให้ LLM เลือก (trend_category.py) แล้วแยกสินค้าที่ใกล้เทรนด์ตามหมวดนั้น
     # (by_category - หน้าสินค้าของรายงาน ⑯ ใช้ตัวนี้แทน top_matches; 🆕 2026-09-28)
-    print("\nกำลังให้ LLM เลือกหมวดหลัก (L2) ของแต่ละเทรนด์ (คำตัดสินเดิมที่เคยเลือกไว้ใช้ซ้ำ)...")
+    print(f"\nเลือกหมวดหลัก (L2) ของแต่ละเทรนด์ - วิธี: {category_method()} "
+          "(similarity = หมวดที่มีสินค้าใกล้เทรนด์ที่สุดอยู่มากที่สุด / llm = LLM เลือก ใช้คำตัดสินเดิมซ้ำ)...")
+    source_dir = refresh_source_dir()
+    # 🆕 (2026-11-18) ใช้หมวดของรอบต้นทางซ้ำเฉพาะวิธี llm (LLM ตอบสลับหมวดได้) - วิธี similarity คำนวณซ้ำได้ผลเดิมเสมอ
+    if category_method() == "llm" and source_dir and (source_dir / RESULT_PATH.name).exists() \
+            and (source_dir / "phase3_trend_highlights_result.json").exists():
+        with open(source_dir / RESULT_PATH.name, encoding="utf-8") as f:
+            source_results = json.load(f).get("results") or {}
+        with open(source_dir / "phase3_trend_highlights_result.json", encoding="utf-8") as f:
+            source_highlights = json.load(f)
+        source_texts = {(p.get("stream"), p["trend"]): build_trend_matchable_text(p)
+                        for p in (source_highlights.get("profiles") or []) + (source_highlights.get("extra_profiles") or [])}
+        n_kept = keep_source_categories(source_results, {k: trend_profile_by_key[k] for k in entries}, source_texts, build_trend_matchable_text, len(df), MAIN_CATEGORY_LABELS)
+        if n_kept:
+            print(f"  ใช้หมวดหลักเดิมจากรอบ {source_dir.name} {n_kept} เทรนด์ (ขนาดตลาดเปลี่ยน แต่ข้อความเทรนด์เหมือนเดิม)")
     decisions = main_categories(entries, MAIN_CATEGORY_LABELS)
     for key, (profile, scored) in entries.items():
         apply_main_category(all_results[key], decisions[key], scored, group_sizes, sub_sizes, tier_key)

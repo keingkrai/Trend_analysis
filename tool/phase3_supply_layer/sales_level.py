@@ -13,6 +13,8 @@
   - ยอดขาย 0 ที่ **ยังมีของ** = ขายไม่ได้จริง (มีรีวิวแค่ 0.4%) -> zero = True
   - ร้านที่ไม่มีตัวนับยอดขาย (Eve and Boy - ถอดออกจากตลาดแล้วตั้งแต่ 2026-10-19) / กลุ่มที่มีสินค้ามียอดขาย < MIN_POOL ชิ้น = ไม่ทราบ
 
+🆕 (2026-11-05) เปอร์เซ็นไทล์คิดแยกร้าน (คอลัมน์ retailer ของแถว): สินค้าตัวเดียวกันขายบน Konvy มากกว่า Boots ค่ากลาง 10 เท่า
+(ทดสอบ 401 ชิ้นที่มีขายทั้งสองร้าน) จึงเทียบยอดดิบข้ามร้านไม่ได้ - "ขายดี" = ขายดีเมื่อเทียบในร้านของตัวเอง; แถวของ Konvy ได้ค่าเดิมทุกชิ้น
 คืนต่อสินค้า: {"pct" (0-1 หรือ None), "basis" ("sales" | "reviews" | "none"), "soldout", "zero", "sold", "value", "reviews"}
 """
 import numpy as np
@@ -30,13 +32,14 @@ def _num(v):
 
 
 def market_sales(rows, tier_key=None, min_pool=MIN_POOL):
-    """rows = สินค้าของตลาด (build_market_rows) แต่ละชิ้นมี group (หมวด L2), sale_price_thb, sold_count, stock, review_count และเลขช่วง
+    """rows = สินค้าของตลาด (build_market_rows) แต่ละชิ้นมี group (หมวด L2), retailer (ไม่มี = ร้านเดียวกันหมด), sale_price_thb, sold_count, stock, review_count และเลขช่วง
     ราคา r[tier_key] (ถ้า tier_key ไม่ใช่ None) -> list ของ dict ยอดขาย เรียงตรงกับ rows"""
     n = len(rows)
     if not n:
         return []
     d = pd.DataFrame({
         "g": [r.get("group") for r in rows],
+        "store": [r.get("retailer") or "" for r in rows],
         "t": [(_num(r.get(tier_key)) if tier_key else 0.0) for r in rows],
         "sold": [_num(r.get("sold_count")) for r in rows],
         "stock": [_num(r.get("stock")) for r in rows],
@@ -51,7 +54,7 @@ def market_sales(rows, tier_key=None, min_pool=MIN_POOL):
     # sold = 0 แต่ไม่รู้สต็อก -> แยกไม่ออกว่าหมดหรือขายไม่ได้ -> ไม่ทราบ
     has &= ~(sold0 & d["stock"].isna())
     pool = has & ~d["soldout"]
-    keys = ["g", "t"]
+    keys = ["g", "t", "store"]
     d["sp"] = np.nan
     d["pool_n"] = np.nan
     if pool.any():
@@ -70,7 +73,7 @@ def market_sales(rows, tier_key=None, min_pool=MIN_POOL):
         rec = {"pct": None, "basis": "none", "soldout": bool(x["soldout"]), "zero": bool(x["zero"]),
                "sold": int(x["sold"]), "value": round(float(x["value"])), "reviews": None if pd.isna(x["rev"]) else int(x["rev"])}
         if x["soldout"]:
-            arr = rev_pool.get((x["g"], x["t"]))
+            arr = rev_pool.get((x["g"], x["t"], x["store"]))
             if arr is not None and len(arr) >= min_pool and not pd.isna(x["rev"]):
                 rec["pct"] = round(float((np.searchsorted(arr, x["rev"], "left") + np.searchsorted(arr, x["rev"], "right")) / 2 / len(arr)), 4)
                 rec["basis"] = "reviews"

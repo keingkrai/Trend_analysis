@@ -79,6 +79,24 @@ STRINGS = {
         "trend_talk_title": "What people are searching",
         "trend_talk_sub": "{n} rising searches in {cats}",
         "trend_talk_examples": "Example searches",
+        # 🆕 (2026-11-02) กล่อง "ข่าวและบทความที่พบ" ในหน้าเทรนด์ (quote จากข่าวของคำค้นของเทรนด์ - อ้างอิงอย่างเดียว) + แถว/หน้ารายการแหล่งข้อมูล
+        "web_title": "In the news",
+        "news_label": "From the news:",
+        "dr_sig_title": "Happening together",
+        "web_note": "Articles found for these searches. They show what is being reported, not why people search.",
+        "web_search": "from search: {q}",
+        "data_src_web": "News and web articles",
+        "data_src_web_text": "{n} articles from {k} news sites and web pages, found by searching Google News for each trend's searches - quoted on the trend pages",
+        "data_docs_header_web": "Appendix | Source list - news and web articles",
+        # 🆕 (2026-11-03) หน้าเวอร์ชันหัวข้อ: "What People Are Talking About" - ฐานข้อมูลคือคำค้นที่กำลังขึ้น ไม่ใช่บทสนทนา (บอกไว้ในบรรทัดท้ายหน้า)
+        "talk2_header": "What People Are Talking About",
+        "talk2_intro": "The biggest subjects among the Google searches that rose over the last 12 months ({places}), grouped across Google's own categories.",
+        "talk2_n": "{n} searches", "talk2_eg": "e.g.",
+        "talk2_cover": "These {k} subjects hold {n} of the {total} rising searches ({pct}%). The rest are smaller subjects or searches that could not be "
+                       "grouped ({po}% of all).",
+        "talk2_part2_b": "and shows each Google category with its own subjects.",
+        "talk2_caveat": "Based on searches that rose on Google, not on conversations. Counts are entries on Google's rising lists, not search volume; a search "
+                        "filed in several categories is counted once. An AI grouped the subjects from topic labels; examples are searches as people typed them.",
         "talk_header": "What People Are Searching For",
         "talk_intro": "Searches that rose on Google over the last 12 months ({places}), grouped by Google's own categories. "
                       "This shows what is rising, not what is searched most.",
@@ -155,7 +173,7 @@ STRINGS = {
                        "keywords are expected to rise more, half less); bar colour = above / below the market level of that year. "
                        "Detail pages cover trends above the dashed line in year @S@ that have matching products.",
         # 🆕 (2026-10-19) หน้าเดียวที่มีทั้ง CAGR และ YoY (แทนหน้า m_cagr_* + m_yoy_* แยก)
-        "m_both_header": "All Trends | CAGR and YoY",
+        "m_both_header": "All Trends",   # 🆕 (2026-11-25 เจ้าของงานสั่ง) เดิม "All Trends | CAGR and YoY"
         "m_both_intro": "All {n} trends in this run. Each year: bar = CAGR (average growth per year, compounded), "
                         "number beside it = YoY (change vs the year before).",
         "m_both_y1": "CAGR = YoY",
@@ -200,11 +218,11 @@ STRINGS = {
         "personas_header": "Emerging Consumer Personas",
         "value_driver": "Value driver",
         "preferred_channels": "Preferred channels",
-        "signals_header": "Cross-Dimensional Signals & Outlook",
+        "signals_header": "Happening Together & Outlook",
         "mf_header": "Macro Forces & Trend Drivers",
         "mf_intro": "The macro forces that the rising searches support, the trends behind each one, and the signals that cut across them.",
         "mf_none": "No evidence in this run's searches for: {names}.",
-        "mf_signals": "Signals & outlook",
+        "mf_signals": "Happening together & outlook",
         "next_3_months": "NEXT 3 MONTHS",
         "consumer_insights": "Consumer Insights",
         "divider_sub": "Top {n} Trends & Overlooked Opportunities",
@@ -293,12 +311,11 @@ STRINGS = {
                           "best match in that tier. Bar = match strength vs the best match shown; # = place"
                           " among all {n} products. 'Match' = the product description is close to the "
                           "trend; not confirmed to deliver it.",
-        "cat_note_main": "Main category ({category}) is chosen by AI from what the trend means, using the categories of "
-                         "the best-matching products as evidence. Columns = product types of that category with the most "
-                         "matches (at least 3). Price tiers = thirds of that type's store prices, the same for every "
-                         "trend; each row = best match in that tier. Bar = match strength vs the best match shown; # = "
-                         "place among all {n} products. 'Match' = the product description is close to the trend; not "
-                         "confirmed to deliver it.",
+        "cat_note_main": "Main category ({category}) = the category holding the most of the products closest to the trend (the "
+                         "closest 1% of the store). Columns = product types of that category with the most matches (at least "
+                         "3). Price tiers = thirds of that type's store prices, the same for every trend; each row = best "
+                         "match in that tier. Bar = match strength vs the best match shown; # = place among all {n} products. "
+                         "'Match' = the product description is close to the trend; not confirmed to deliver it.",
         "cat_other_main": "Other product types",
         "cat_note": "Categories are standard product categories (Euromonitor Level 2, Beauty and Personal "
                     "Care only), ordered by how many of the best matches they hold. Categories with fewer "
@@ -352,12 +369,12 @@ STRINGS = {
                         "products each) are listed with their three best matches each; when fewer than four qualify, the "
                         "largest category is split by product type.",
         "method_4_main": "Each trend's profile (benefits, job-to-be-done, point of difference) is turned into numbers that "
-                         "capture its meaning (a text embedding) and compared with the descriptions of {n} Konvy products "
-                         "- the closer the meaning, the better the match. An AI then chooses the one main category "
-                         "(Euromonitor Level 2) the trend belongs to, from the trend's meaning and the categories of the "
-                         "best matches; complementary categories are not counted. The product types of that category with "
-                         "the most matches are shown by price tier - low, mid and high thirds of that product type's "
-                         "prices in the store - with the best match in each tier.",
+                         "capture its meaning (a text embedding) and compared with the descriptions of {n} Konvy "
+                         "products - the closer the meaning, the better the match. The trend's one main category "
+                         "(Euromonitor Level 2) is the category holding the most of the closest 1% of products; complementary "
+                         "categories are not counted. The product types of that category with the most matches are shown by "
+                         "price tier - low, mid and high thirds of that product type's prices in the store - with the best "
+                         "match in each tier.",
         "method_4_tiers": "Each trend's profile (benefits, job-to-be-done, point of difference) is turned into numbers that "
                           "capture its meaning (a text embedding) and compared with the descriptions of {n} Konvy products "
                           "- the closer the meaning, the better the match. The top 1% of matches show which categories the "
@@ -370,22 +387,35 @@ STRINGS = {
         "l2_basis": "Products are matched to the beauty need an AI inferred from this trend's searches ({kw}) together with what the searches say - not to the searches alone.",
         "method_4_need": "For trends from searches, the text compared with products starts from the beauty need an AI inferred from the searches (product types and benefits), "
                          "followed by what the searches show. Each trend page marks this.",
-        "l2_sub": "Market evidence - how closely the {n} {category} products at Konvy match this trend",
+        "l2_sub": "Market evidence - the {n} {category} products at Konvy by closeness to this trend and by sales",
         "l2_lv_excellent": "Excellent", "l2_lv_good": "Good", "l2_lv_average": "Average", "l2_lv_below_average": "Below average",
-        "l2_x_first": "top {p}% of the category", "l2_x_mid": "{a}-{b}% of the category", "l2_x_last": "beyond {p}%",
+        # 🆕 (2026-11-03) แกน y (แถว) = ความคล้ายกับเทรนด์, แกน x (คอลัมน์) = ยอดขายในหมวด; ชื่อเกรดเป็นผลของการไขว้สองแกน จึงอยู่ที่สีช่อง + คำอธิบายสีเท่านั้น
+        "l2_axis_y": "Closeness to the trend", "l2_axis_x": "Sales in the category",
+        "l2_row_first": "Top {p}%", "l2_row_mid": "{a}-{b}%", "l2_row_last": "Beyond {p}%", "l2_row_unit": "of the category",
+        "l2_col_high": "Sells well", "l2_col_high_sub": "top {p}% of the category",
+        "l2_col_mid": "In between", "l2_col_mid_sub": "the middle {p}%",
+        "l2_col_low": "Sells less", "l2_col_low_sub": "lowest {p}% of the category",
+        "l2_legend": "Box colour = level:",
+        "l2_lg_excellent": "Excellent = close + sells well", "l2_lg_good": "Good = sells well, less close",
+        "l2_lg_average": "Average = close, sells less", "l2_lg_below_average": "Below average = neither",
         "l2_empty": "no products",
         "l2_card_match": "Match #{rank}",
-        "l2_take": "Close matches (top {p}% of the category): {k} of the {total} {category} products.",
-        "l2_note": "Each product of {category} (the trend's main category) is ranked by how close its description is to the trend; "
-                   "the four levels are positions among the category's {total} products (top {p1}% = Excellent). The product shown = "
-                   "the closest match in that level.",
+        "l2_sales_top": "Sales: top {p}%", "l2_sales_bottom": "Sales: lowest {p}%", "l2_sold": "{n} sold",
+        "l2_soldout": "Out of stock", "l2_review1": "1 review", "l2_reviews": "{n} reviews", "l2_zero": "No sales yet",
+        "l2_take": "Close matches (top {p}% of the category): {k} of the {total} {category} products - {h} sell well, {l} sell less.",
+        "l2_note": "Rows: each product of {category} (the trend's main category) is ranked by how close its description is to the trend, among the "
+                   "category's {total} products. Columns: sales at Konvy (units sold to date x current price, so older products are favoured), ranked "
+                   "in the same category. Each box shows its closest match. Colour follows the brand report: close (top {ps}%) and sells well "
+                   "(top {s}%) = Excellent.{nos}",
+        "l2_note_nos": " {k} products without sales data are not shown.", "l2_note_nos1": " 1 product without sales data is not shown.",
         "method_4_l2": "Each trend's profile (benefits, job-to-be-done, point of difference) is turned into numbers that "
-                       "capture its meaning (a text embedding) and compared with the descriptions of {n} Konvy products "
-                       "- the closer the meaning, the better the match. An AI then chooses the one main category "
-                       "(Euromonitor Level 2) the trend belongs to, from the trend's meaning and the categories of the "
-                       "best matches; complementary categories are not counted. Every product of that category is placed by "
-                       "how close it is to the trend (top {p1}%, {p1}-{p2}%, {p2}-{p3}% of the category, then the rest). "
-                       "The closest match in each level is shown.",
+                       "capture its meaning (a text embedding) and compared with the descriptions of {n} Konvy "
+                       "products - the closer the meaning, the better the match. The trend's one main category "
+                       "(Euromonitor Level 2) is the category holding the most of the closest 1% of products; complementary "
+                       "categories are not counted. Every product of that category is placed by how close it is to the trend "
+                       "(rows: top {p1}%, {p1}-{p2}%, {p2}-{p3}% of the category, then the rest) and by its sales at "
+                       "Konvy (columns: top {s}%, the middle, lowest {sl}% of the category). The closest match in each box "
+                       "is shown; products without sales data are left out.",
         "notes_header": "Appendix | Notes & Data",
         "run_details": "Run details",
         "topic": "Topic",
@@ -512,6 +542,21 @@ STRINGS = {
         "trend_talk_title": "คนกำลังค้นหาอะไร",
         "trend_talk_sub": "{n} คำค้นที่กำลังขึ้นในหมวด {cats}",
         "trend_talk_examples": "ตัวอย่างคำค้น",
+        "web_title": "ข่าวและบทความที่พบ",
+        "news_label": "จากข่าว:",
+        "dr_sig_title": "เรื่องที่เกิดคู่กัน",
+        "web_note": "บทความที่พบจากคำค้นเหล่านี้ บอกว่ามีการรายงานเรื่องอะไร ไม่ได้บอกว่าทำไมคนค้นหา",
+        "web_search": "จากคำค้น: {q}",
+        "data_src_web": "ข่าวและบทความบนเว็บ",
+        "data_src_web_text": "{n} บทความจากเว็บข่าวและเว็บไซต์ {k} แห่ง ค้นหาจาก Google News ด้วยคำค้นของแต่ละเทรนด์ - ยกข้อความมาแสดงในหน้าเทรนด์",
+        "data_docs_header_web": "ภาคผนวก | รายการแหล่งข้อมูล - ข่าวและบทความบนเว็บ",
+        "talk2_header": "ผู้คนกำลังพูดถึงอะไรบ้าง",
+        "talk2_intro": "หัวข้อใหญ่ที่สุดจากคำค้นที่กำลังขึ้นบน Google ในรอบ 12 เดือนล่าสุด ({places}) รวมข้ามหมวดของ Google เอง",
+        "talk2_n": "{n} คำค้น", "talk2_eg": "เช่น",
+        "talk2_cover": "{k} หัวข้อนี้รวมคำค้น {n} จาก {total} คำที่กำลังขึ้น ({pct}%) ที่เหลือเป็นหัวข้อเล็กกว่าหรือคำค้นที่จัดเป็นหัวข้อไม่ได้ ({po}% ของทั้งหมด)",
+        "talk2_part2_b": "เป็นต้นไป แสดงทีละหมวดของ Google พร้อมหัวข้อของแต่ละหมวด",
+        "talk2_caveat": "อิงจากคำค้นที่กำลังขึ้นบน Google ไม่ใช่บทสนทนา ตัวเลขนับรายการในรายการ \"กำลังขึ้น\" ไม่ใช่ปริมาณการค้นหา คำค้นที่อยู่หลายหมวดนับครั้งเดียว "
+                        "AI จัดหัวข้อจากป้ายหัวข้อของคำค้น ตัวอย่างคือคำค้นตามที่คนพิมพ์จริง",
         "talk_header": "คนกำลังค้นหาอะไรมากขึ้น",
         "talk_intro": "คำค้นที่กำลังขึ้นบน Google ในรอบ 12 เดือนล่าสุด ({places}) จัดตามหมวดของ Google เอง "
                       "แสดงสิ่งที่กำลังขึ้น ไม่ใช่สิ่งที่ถูกค้นมากที่สุด",
@@ -584,7 +629,7 @@ STRINGS = {
                        "เฉพาะในคอลัมน์เดียวกัน · เส้นประ = ระดับตลาดโดยรวม (คีย์เวิร์ดครึ่งหนึ่งคาดว่าเพิ่มมากกว่านี้ อีกครึ่งน้อยกว่า) "
                        "สีแท่ง = สูงกว่า/ต่ำกว่าระดับตลาดของปีนั้น · หน้ารายละเอียดทำเฉพาะเทรนด์เหนือเส้นประในปีที่ @S@ ที่จับคู่สินค้าได้",
         # 🆕 (2026-10-19) หน้าเดียวที่มีทั้ง CAGR และ YoY (แทนหน้า m_cagr_* + m_yoy_* แยก)
-        "m_both_header": "ภาพรวมทุกเทรนด์ | CAGR และ YoY",
+        "m_both_header": "ภาพรวมทุกเทรนด์",   # 🆕 (2026-11-25 เจ้าของงานสั่ง) เดิม "... | CAGR และ YoY"
         "m_both_intro": "{n} เทรนด์ที่พบในรอบนี้ แต่ละปี: แท่งกราฟ = CAGR (เติบโตเฉลี่ยต่อปีแบบทบต้น) "
                         "ตัวเลขข้างกัน = YoY (เปลี่ยนเทียบปีก่อนหน้า)",
         "m_both_y1": "CAGR = YoY",
@@ -626,11 +671,11 @@ STRINGS = {
         "personas_header": "กลุ่มผู้บริโภคที่กำลังเกิดขึ้น",
         "value_driver": "สิ่งที่ให้คุณค่า",
         "preferred_channels": "ช่องทางที่ใช้",
-        "signals_header": "สัญญาณข้ามมิติและแนวโน้มข้างหน้า",
+        "signals_header": "เรื่องที่เกิดคู่กันและแนวโน้มข้างหน้า",
         "mf_header": "แรงขับมหภาคและแรงขับของเทรนด์",
         "mf_intro": "แรงขับมหภาคที่คำค้นที่กำลังขึ้นยืนยัน เทรนด์ที่อยู่เบื้องหลังแต่ละแรงขับ และสัญญาณที่ตัดข้ามแรงขับ",
         "mf_none": "คำค้นรอบนี้ไม่มีหลักฐานเกี่ยวกับ: {names}",
-        "mf_signals": "สัญญาณและแนวโน้ม",
+        "mf_signals": "เรื่องที่เกิดคู่กันและแนวโน้ม",
         "next_3_months": "3 เดือนข้างหน้า",
         "consumer_insights": "อินไซต์ผู้บริโภค",
         "divider_sub": "{n} เทรนด์อันดับต้นและโอกาสที่ถูกมองข้าม",
@@ -711,8 +756,7 @@ STRINGS = {
                           "กลุ่มเท่ากันตามราคา ทุกเทรนด์ใช้ช่วงเดียวกัน แต่ละแถว = ชิ้นที่ตรงเทรนด์ที่สุดในช่วงนั้น แถบ = "
                           "ความตรงเทียบชิ้นที่ตรงที่สุดในหน้านี้ อันดับ = ลำดับเมื่อเทียบสินค้าทั้งร้าน {n} ชิ้น ตรงเทรนด์ "
                           "= คำอธิบายสินค้าใกล้กับเทรนด์ ยังไม่ได้ยืนยันว่าตอบเทรนด์จริง",
-        "cat_note_main": "หมวดหลัก ({category}) ให้ AI เลือกจากความหมายของเทรนด์ "
-                         "โดยใช้หมวดของสินค้าที่ตรงเทรนด์ที่สุดเป็นหลักฐาน คอลัมน์ = "
+        "cat_note_main": "หมวดหลัก ({category}) = หมวดที่มีสินค้าใกล้เทรนด์ที่สุด (1% แรกของร้าน) อยู่มากที่สุด คอลัมน์ = "
                          "ชนิดสินค้าของหมวดนั้นที่มีสินค้าตรงเทรนด์มากที่สุด (อย่างน้อยชนิดละ 3 ชิ้น) ช่วงราคา = 3 "
                          "กลุ่มเท่ากันตามราคาสินค้าทั้งร้านของชนิดนั้น ทุกเทรนด์ใช้ช่วงเดียวกัน แต่ละแถว = "
                          "ชิ้นที่ตรงเทรนด์ที่สุดในช่วงนั้น แถบ = ความตรงเทียบชิ้นที่ตรงที่สุดในหน้านี้ อันดับ = "
@@ -765,12 +809,11 @@ STRINGS = {
                         "หมวดที่มีสินค้ากลุ่มนี้มากที่สุด (หมวด Euromonitor Level 2 อย่างน้อยหมวดละ 3 ชิ้น) หมวดละ 3 "
                         "ชิ้นที่ตรงที่สุด ถ้ามีไม่ถึง 4 หมวด หมวดที่ใหญ่ที่สุดจะแตกตามชนิดสินค้า",
         "method_4_main": "แปลงโปรไฟล์ของแต่ละเทรนด์ (ประโยชน์ งานที่ผู้บริโภคต้องการให้สำเร็จ จุดต่าง) "
-                         "เป็นตัวเลขที่แทนความหมาย (text embedding) แล้วเทียบกับคำอธิบายของสินค้า Konvy {n} ชิ้น "
-                         "ยิ่งความหมายใกล้กัน ยิ่งตรงกับเทรนด์ จากนั้นให้ AI เลือกหมวดหลักหมวดเดียว (Euromonitor Level 2) "
-                         "ที่เทรนด์นี้อยู่ จากความหมายของเทรนด์และหมวดของสินค้าที่ตรงที่สุด ไม่นับหมวดควบคู่ "
+                         "เป็นตัวเลขที่แทนความหมาย (text embedding) แล้วเทียบกับคำอธิบายของสินค้า Konvy {n} "
+                         "ชิ้น ยิ่งความหมายใกล้กัน ยิ่งตรงกับเทรนด์ หมวดหลักหมวดเดียวของเทรนด์ (Euromonitor Level 2) "
+                         "คือหมวดที่มีสินค้าใกล้เทรนด์ที่สุด (1% แรก) อยู่มากที่สุด ไม่นับหมวดควบคู่ "
                          "แล้วแสดงชนิดสินค้าของหมวดนั้นที่มีสินค้าตรงเทรนด์มากที่สุด แยกเป็นช่วงราคาต่ำ/กลาง/สูง "
-                         "(แบ่งราคาสินค้าทั้งร้านของชนิดสินค้านั้นเป็น 3 กลุ่มเท่ากัน) "
-                         "พร้อมชิ้นที่ตรงเทรนด์ที่สุดในแต่ละช่วง",
+                         "(แบ่งราคาสินค้าทั้งร้านของชนิดสินค้านั้นเป็น 3 กลุ่มเท่ากัน) พร้อมชิ้นที่ตรงเทรนด์ที่สุดในแต่ละช่วง",
         "method_4_tiers": "แปลงโปรไฟล์ของแต่ละเทรนด์ (ประโยชน์ งานที่ผู้บริโภคต้องการให้สำเร็จ จุดต่าง) "
                           "เป็นตัวเลขที่แทนความหมาย (text embedding) แล้วเทียบกับคำอธิบายของสินค้า Konvy {n} ชิ้น "
                           "ยิ่งความหมายใกล้กัน ยิ่งตรงกับเทรนด์ สินค้า 1% แรกที่ตรงที่สุดบอกว่าเทรนด์แตะหมวดไหนบ้าง แสดง 4 "
@@ -782,20 +825,32 @@ STRINGS = {
         "l2_basis": "สินค้าถูกจับคู่กับความต้องการความงามที่ AI อนุมานจากคำค้นของเทรนด์นี้ ({kw}) ร่วมกับสิ่งที่คำค้นบอก ไม่ได้จับคู่กับคำค้นอย่างเดียว",
         "method_4_need": "เทรนด์ที่มาจากคำค้น: ข้อความที่ใช้เทียบกับสินค้าเริ่มจากความต้องการความงามที่ AI อนุมานจากคำค้น (ชนิดสินค้าและประโยชน์) "
                          "ตามด้วยสิ่งที่คำค้นบอก หน้าเทรนด์แต่ละหน้ามีป้ายบอกเรื่องนี้",
-        "l2_sub": "หลักฐานจากตลาด - สินค้า {category} {n} ชิ้นบน Konvy ตรงกับเทรนด์แค่ไหน",
+        "l2_sub": "หลักฐานจากตลาด - สินค้า {category} {n} ชิ้นบน Konvy แบ่งตามความคล้ายกับเทรนด์และยอดขาย",
         "l2_lv_excellent": "Excellent", "l2_lv_good": "Good", "l2_lv_average": "Average", "l2_lv_below_average": "Below average",
-        "l2_x_first": "{p}% แรกของหมวด", "l2_x_mid": "{a}-{b}% แรกของหมวด", "l2_x_last": "ไม่ถึง {p}% แรก",
+        "l2_axis_y": "ความคล้ายกับเทรนด์", "l2_axis_x": "ยอดขายในหมวด",
+        "l2_row_first": "{p}% แรก", "l2_row_mid": "{a}-{b}%", "l2_row_last": "ไม่ถึง {p}% แรก", "l2_row_unit": "ของหมวด",
+        "l2_col_high": "ขายดี", "l2_col_high_sub": "{p}% แรกของหมวด",
+        "l2_col_mid": "ทั่วไป", "l2_col_mid_sub": "ช่วงกลาง {p}%",
+        "l2_col_low": "ขายน้อย", "l2_col_low_sub": "{p}% ท้ายของหมวด",
+        "l2_legend": "สีของช่อง = ระดับ:",
+        "l2_lg_excellent": "Excellent = คล้ายเทรนด์ + ขายดี", "l2_lg_good": "Good = ขายดี แต่คล้ายน้อยกว่า",
+        "l2_lg_average": "Average = คล้ายเทรนด์ แต่ขายน้อยกว่า", "l2_lg_below_average": "Below average = ไม่เข้าทั้งสองข้อ",
         "l2_empty": "ไม่มีสินค้า",
         "l2_card_match": "ตรงเทรนด์อันดับ {rank}",
-        "l2_take": "สินค้าที่ตรงเทรนด์มาก ({p}% แรกของหมวด): {k} จาก {total} ชิ้นของ {category}",
-        "l2_note": "สินค้า {category} (หมวดหลักของเทรนด์) แต่ละชิ้นถูกจัดอันดับตามความใกล้เทรนด์ของคำอธิบายสินค้า 4 ระดับคือตำแหน่งในสินค้า "
-                   "ทั้ง {total} ชิ้นของหมวด ({p1}% แรก = Excellent) · สินค้าที่แสดง = ชิ้นที่ใกล้เทรนด์ที่สุดในระดับนั้น",
+        "l2_sales_top": "ยอดขาย: {p}% แรก", "l2_sales_bottom": "ยอดขาย: {p}% ท้าย", "l2_sold": "ขายแล้ว {n} ชิ้น",
+        "l2_soldout": "ของหมด", "l2_review1": "รีวิว 1 รายการ", "l2_reviews": "รีวิว {n} รายการ", "l2_zero": "ยังไม่มียอดขาย",
+        "l2_take": "สินค้าที่ตรงเทรนด์มาก ({p}% แรกของหมวด): {k} จาก {total} ชิ้นของ {category} - ขายดี {h} ชิ้น ขายน้อย {l} ชิ้น",
+        "l2_note": "แถว: สินค้า {category} (หมวดหลักของเทรนด์) แต่ละชิ้นถูกจัดอันดับตามความใกล้เทรนด์ของคำอธิบายสินค้า ในสินค้าทั้ง {total} ชิ้นของหมวด "
+                   "คอลัมน์: ยอดขายบน Konvy (จำนวนที่ขายแล้วสะสม x ราคาปัจจุบัน สินค้าที่วางขายมานานจึงได้เปรียบ) จัดอันดับในหมวดเดียวกัน "
+                   "แต่ละช่องแสดงชิ้นที่ใกล้เทรนด์ที่สุด สีช่องใช้กฎเดียวกับรายงานแบรนด์: คล้ายเทรนด์ ({ps}% แรก) และขายดี ({s}% แรก) = Excellent{nos}",
+        "l2_note_nos": " · สินค้าที่ไม่มีข้อมูลยอดขาย {k} ชิ้นไม่แสดง", "l2_note_nos1": " · สินค้าที่ไม่มีข้อมูลยอดขาย 1 ชิ้นไม่แสดง",
         "method_4_l2": "แปลงโปรไฟล์ของแต่ละเทรนด์ (ประโยชน์ งานที่ผู้บริโภคต้องการให้สำเร็จ จุดต่าง) "
-                       "เป็นตัวเลขที่แทนความหมาย (text embedding) แล้วเทียบกับคำอธิบายของสินค้า Konvy {n} ชิ้น "
-                       "ยิ่งความหมายใกล้กัน ยิ่งตรงกับเทรนด์ จากนั้นให้ AI เลือกหมวดหลักหมวดเดียว (Euromonitor Level 2) "
-                       "ที่เทรนด์นี้อยู่ จากความหมายของเทรนด์และหมวดของสินค้าที่ตรงที่สุด ไม่นับหมวดควบคู่ "
-                       "สินค้าทุกชิ้นของหมวดนั้นถูกวางตามความใกล้เทรนด์ ({p1}% แรก, {p1}-{p2}%, {p2}-{p3}% ของหมวด แล้วที่เหลือ) "
-                       "แล้วแสดงชิ้นที่ตรงเทรนด์ที่สุดในแต่ละระดับ",
+                       "เป็นตัวเลขที่แทนความหมาย (text embedding) แล้วเทียบกับคำอธิบายของสินค้า Konvy {n} "
+                       "ชิ้น ยิ่งความหมายใกล้กัน ยิ่งตรงกับเทรนด์ หมวดหลักหมวดเดียวของเทรนด์ (Euromonitor Level 2) "
+                       "คือหมวดที่มีสินค้าใกล้เทรนด์ที่สุด (1% แรก) อยู่มากที่สุด ไม่นับหมวดควบคู่ "
+                       "สินค้าทุกชิ้นของหมวดนั้นถูกวางตามความใกล้เทรนด์ (แถว: {p1}% แรก, {p1}-{p2}%, {p2}-{p3}% ของหมวด "
+                       "แล้วที่เหลือ) และตามยอดขายบน Konvy (คอลัมน์: {s}% แรก, ช่วงกลาง, {sl}% ท้ายของหมวด) "
+                       "แล้วแสดงชิ้นที่ตรงเทรนด์ที่สุดในแต่ละช่อง สินค้าที่ไม่มีข้อมูลยอดขายไม่แสดง",
         "notes_header": "ภาคผนวก | หมายเหตุและข้อมูล",
         "run_details": "รายละเอียดรอบรัน",
         "topic": "หัวข้อ",
@@ -985,9 +1040,17 @@ def source_rows(meta, lang):
         rows.append((s["data_src_rising"], s["data_src_rising_text"].format(
             n=f"{r['n_queries']:,}", lists=f"{r.get('n_lists') or 0:,}", places=places, k=r.get("n_trends") or 0)))
 
+    w = src.get("web") or {}
+    if w.get("n_articles"):
+        rows.append((s["data_src_web"], s["data_src_web_text"].format(n=f"{w['n_articles']:,}", k=f"{w.get('n_publishers') or 0:,}")))
+
     q = src.get("search") or {}
     if q.get("n_keywords"):
-        parts = [s["data_src_search_text"].format(n=f"{q['n_keywords']:,}")]
+        text = s["data_src_search_text"]
+        if (meta or {}).get("thai_stream"):   # 🆕 (2026-11-25) รอบไทย
+            from thai_i18n import THAI_STRINGS
+            text = THAI_STRINGS[lang]["data_src_search_text"]
+        parts = [text.format(n=f"{q['n_keywords']:,}")]
         if (meta or {}).get("data_as_of"):
             parts.append(s["data_src_search_asof"].format(month=meta["data_as_of"]))
         rows.append((s["data_src_search"], " - ".join(parts)))
@@ -1022,6 +1085,14 @@ def source_doc_groups(meta, lang):
     return groups
 
 
+def source_web_group(meta, lang):
+    """meta["web_docs"] (report_data: ข่าว/บทความที่ยกข้อความมาแสดง) -> {"label", "docs": [{"name", "platform", "url", "shown"}]} ของหน้ารายการบทความข่าว/เว็บที่ยกข้อความมาแสดง
+    ไม่มีบทความ = None (ไม่มีหน้า) | platform = ชื่อสำนักข่าว/เว็บ แสดงนำหน้าชื่อบทความ"""
+    items = [{"name": d["title"], "platform": d.get("platform"), "url": d["url"], "shown": unquote(d["url"])}
+             for d in (meta or {}).get("web_docs") or [] if d.get("url") and d.get("title")]
+    return {"label": STRINGS[lang]["data_src_web"], "docs": items} if items else None
+
+
 def dimensions(text, lang):
     """"SOCIETY + INDUSTRY" -> "สังคม + อุตสาหกรรม" """
     if lang != "th" or not isinstance(text, str):
@@ -1051,7 +1122,14 @@ def localize(ctx, lang):
     for t in out.get("trends") or []:   # 🆕 (2026-10-28) กล่อง "คนกำลังค้นหาอะไร": หัวข้อฉบับไทย (คำค้นคงตามต้นฉบับ)
         for p in (t.get("talk") or {}).get("points") or []:
             p["topic"] = p.get("topic_th") or p["topic"]
+        for it in (t.get("web") or {}).get("quotes") or []:   # 🆕 (2026-11-02) กล่องข่าว: เดือนฉบับไทย (quote/สำนักข่าว/คำค้นคงตามต้นฉบับ)
+            it["when"] = month_year(it.get("when"), lang)
+    for tile in out.get("stepic") or []:   # 🆕 (2026-11-02) ที่มาข่าวใต้กล่อง STEPIC: เดือนฉบับไทย
+        for n in tile.get("news") or []:
+            n["when"] = month_year(n.get("when"), lang)
     if out.get("talk"):   # 🆕 (2026-10-28) หน้า "คนกำลังค้นหาอะไรมากขึ้น": ชื่อพื้นที่ฉบับไทย (หมวดของ Google กับคำค้นคงตามต้นฉบับ)
+        for tp in out["talk"].get("topics") or []:   # 🆕 (2026-11-03) หัวข้อใหญ่ฉบับไทย (คำค้นตัวอย่างคงตามต้นฉบับ)
+            tp["topic"] = tp.get("topic_th") or tp["topic"]
         names = [PLACE_NAMES.get(p, (p, p))[1] for p in out["talk"].get("places") or []]
         out["talk"]["places_text"] = (", ".join(names[:-1]) + "และ" + names[-1]) if len(names) > 1 else (names[0] if names else "")
     if out.get("dive"):   # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google: ประโยคหัวข้อและชื่อพื้นที่ฉบับไทย (คำค้นคงตามต้นฉบับ)
@@ -1113,9 +1191,10 @@ def localize(ctx, lang):
         for c in (t.get("categories") or {}).get("categories", []):
             for p in c["products"] + [x["product"] for x in c.get("price_tiers") or [] if x.get("product")]:
                 p["name"] = p.get("name_full") or p.get("name")
-        for c in (t.get("l2") or {}).get("cols") or []:   # 🆕 (2026-10-21) สินค้าตัวแทนของหน้าหมวด L2 (🆕 2026-10-27 แถวเดียว = cols)
-            if c.get("product"):
-                c["product"]["name"] = c["product"].get("name_full") or c["product"].get("name")
+        for r in (t.get("l2") or {}).get("rows") or []:   # 🆕 (2026-10-21) สินค้าตัวแทนของหน้าหมวด L2 (🆕 2026-11-03 ตาราง 4 แถว x 3 คอลัมน์ = rows[i]["cells"])
+            for c in r["cells"]:
+                if c.get("product"):
+                    c["product"]["name"] = c["product"].get("name_full") or c["product"].get("name")
 
     for e in out["excluded"]:
         e["reason"] = e.get("reason_th") or e["reason"]

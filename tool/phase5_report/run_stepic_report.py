@@ -57,7 +57,8 @@ from openai import OpenAI  # noqa: E402
 DEFAULT_USER_QUERY = "Global beauty and personal care trends"
 REPORT_CHAR_LIMIT = 8000  # ต่อสาย - เหตุผลเดียวกับ CONTENT_CHAR_LIMIT ที่ใช้ทุกจุดในโปรเจกต์นี้
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (common/streams.py) - รอบใหม่ = สาย Search (Google Trends), รอบเก่า = Paper/Social/News
-from common.streams import SEARCH_STREAM, STREAM_FILES  # noqa: E402
+from common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM  # noqa: E402
+EVIDENCE_STREAMS = {SEARCH_STREAM, THAI_STREAM}   # 🆕 (2026-11-25) สายที่ข้อความต้องผ่านเกตหลักฐาน (Search + ไทย)
 from common.match_quality import no_close_product  # noqa: E402
 # 🆕 (2026-10-27) รอบที่มีแต่สาย Search (Google Trends คำค้นกำลังขึ้น): STEPIC ใช้เฉพาะสิ่งที่คำค้นยืนยัน - ดู stepic_evidence.py
 import stepic_evidence as se  # noqa: E402
@@ -428,7 +429,7 @@ def build_strategix_context(streams, selected=None):
     อันดับในบรรทัดนั้นชวนสับสนกับอันดับเทรนด์ ข้อมูลสินค้ายังอยู่ครบในหัวข้อ 5"""
     longevity_override = load_cross_source_longevity()
     pairs = [(stream, t) for stream, data in streams.items() for t in data.get("trends", [])]
-    search_only = set(streams) == {SEARCH_STREAM}   # 🆕 (2026-10-27) รอบสาย Search: ไม่มีคะแนน Longevity (ไม่มีการยืนยันข้ามสาย)
+    search_only = set(streams) <= EVIDENCE_STREAMS   # 🆕 (2026-10-27) รอบสาย Search: ไม่มีคะแนน Longevity (ไม่มีการยืนยันข้ามสาย)
     lines = ["# Top Trend Clusters (Google Trends rising searches)\n" if search_only else "# Top Trend Clusters (Paper + Social + News)\n"]
     rank_line = {}
     if selected is not None:
@@ -455,7 +456,20 @@ def build_strategix_context(streams, selected=None):
 def search_evidence_text(streams, selected, growth_facts, product_context):
     """ชุดหลักฐานของรอบสาย Search (คำค้นจริง + พื้นที่ + ตัวเลขการเติบโต + สินค้าจริง) - ดู stepic_evidence.build_evidence"""
     names = {s["trend"] for s in selected} if selected is not None else None
-    return se.build_evidence(streams.get(SEARCH_STREAM) or {}, names, growth_facts, product_context)
+    return se.build_evidence(streams.get(SEARCH_STREAM) or streams.get(THAI_STREAM) or {}, names, growth_facts, product_context)
+
+
+WEB_FILE = "phase4_web_evidence.json"   # phase5_report/web_evidence.py (㉒) - quote จากข่าว/เว็บของคำค้นของเทรนด์
+
+
+def load_web_news(selected=None):
+    """🆕 (2026-11-02, Phase 3) ข่าว/บทความของเทรนด์ที่คัด -> รายการ {trend, quote, source, title, url, date, query} (ว่าง = ไม่มีไฟล์/ไม่มีข่าว)
+    ใช้เป็นหลักฐานเพิ่มของ 3 มิติ (stepic_evidence.NEWS_DIMS) เท่านั้น - ผู้เรียกต้องไม่ส่งเข้าบทสรุปรวม"""
+    data = load_json_file(WEB_FILE) or {}
+    names = {s["trend"] for s in selected} if selected is not None else None
+    return [{"trend": name, **{k: it.get(k) for k in se.NEWS_KEYS if k != "trend"}}
+            for name, t in (data.get("trends") or {}).items() if names is None or name in names
+            for it in t.get("items") or [] if it.get("quote") and it.get("url") and it.get("source")]
 
 
 def load_master_report_json(selected=None):
@@ -563,8 +577,9 @@ def load_supply_layer_results():
 if __name__ == "__main__":
     FROM_SAVED = "--from-saved" in sys.argv
     REINTEGRATE = "--reintegrate" in sys.argv
+    WEB_DIMS = "--web-dims" in sys.argv     # 🆕 (2026-11-02) เติมข่าวให้ 3 มิติของรอบที่รันไปแล้ว (ดู stepic_evidence.add_news)
     NARRATIVE = "--narrative" in sys.argv   # ใช้ผล STEPIC ที่บันทึกไว้ทั้งชุด เรียก LLM เฉพาะข้อความวิเคราะห์ต่อเทรนด์ใหม่
-    for flag in ("--from-saved", "--reintegrate", "--narrative"):
+    for flag in ("--from-saved", "--reintegrate", "--narrative", "--web-dims"):
         if flag in sys.argv:
             sys.argv.remove(flag)
     print("=" * 70)
@@ -578,7 +593,7 @@ if __name__ == "__main__":
         print("❌ ไม่มีผลลัพธ์สายไหนเลย")
         sys.exit(1)
     print(f"โหลด {len(streams)} สาย: {list(streams.keys())}")
-    SEARCH_ONLY = set(streams) == {SEARCH_STREAM}
+    SEARCH_ONLY = set(streams) <= EVIDENCE_STREAMS
     if SEARCH_ONLY:
         print("ℹ️ รอบนี้มีแต่สาย Search (Google Trends) - STEPIC ใช้เฉพาะสิ่งที่คำค้นยืนยัน (ไม่มี = \"No data\")")
 
@@ -622,7 +637,9 @@ if __name__ == "__main__":
     else:
         master_report_str = load_master_report_json(selected_trends)
         print(f"⚠️ ไม่พบ {GROWTH_FILE} (รอบเก่า) - ส่งผลพยากรณ์ z-score ของ ⑦ เข้า STEPIC และใช้ภาพรวมตลาดของ ⑦ เหมือนเดิม")
-    if FROM_SAVED or REINTEGRATE or NARRATIVE:
+    if FROM_SAVED or REINTEGRATE or NARRATIVE or WEB_DIMS:
+        # 🆕 (2026-11-02) --web-dims: ใช้ผล STEPIC ที่บันทึกไว้ทั้งชุด เรียก LLM แค่เลือก quote ข่าวให้ 3 มิติ (Technology / Environment / Policy) - Takeaway / Signals /
+        # ภาพรวมตลาด / ข้อความต่อเทรนด์ / ช่องเดิมของทุกมิติคงเดิมทุกตัวอักษร
         # 🆕 (2026-10-01) --from-saved: ใช้ผล STEPIC ที่บันทึกไว้แล้วของรอบนี้ ไม่เรียก LLM ซ้ำ (ประกอบรายงาน md ใหม่อย่างเดียว)
         # --reintegrate: ใช้ผล 6 มิติ (9a) ที่บันทึกไว้ แต่เรียก LLM สังเคราะห์รวม (9b) ใหม่ 1 ครั้ง
         # --narrative: ใช้ผล STEPIC ทั้งชุดที่บันทึกไว้ (9a + 9b) เรียก LLM เฉพาะข้อความวิเคราะห์ต่อเทรนด์ (9d)
@@ -631,6 +648,15 @@ if __name__ == "__main__":
                                                        " ไม่เรียก LLM"))
         with open(out_dir / "phase4_stepic_raw_analysis.json", encoding="utf-8") as f:
             stepic_raw_analysis = json.load(f)
+        if WEB_DIMS:
+            if not SEARCH_ONLY:
+                sys.exit("❌ --web-dims ใช้กับรอบสาย Search เท่านั้น")
+            news = load_web_news(selected_trends)
+            if not news:
+                sys.exit(f"❌ ไม่มีข่าวใน {WEB_FILE} (รัน phase5_report/web_evidence.py ก่อน) - ไม่มีอะไรให้เติม")
+            print(f"\n🧠 เติมข่าว {len(news)} รายการให้ {', '.join(se.NEWS_DIMS)} (ช่องเดิมของมิติและบทสรุปรวมคงเดิม)...")
+            with use_bedrock_v2():
+                stepic_raw_analysis = se.add_news(_chat_json, stepic_raw_analysis, news)
         if REINTEGRATE:
             print(f"\n🧠 [Step 9b] สังเคราะห์รวม (integrate_stepic)...")
             with use_bedrock_v2():
@@ -652,6 +678,12 @@ if __name__ == "__main__":
         print(f"\n🧠 [Step 9b] สังเคราะห์รวมจากหลักฐาน...")
         with use_bedrock_v2():
             final_stepic_insight = se.integrate_evidence(_chat_json, evidence_text, stepic_raw_analysis, USER_QUERY)
+        # 🆕 (2026-11-02) Phase 3: เติมข่าว (quote ตรงตัว ไม่มีข้อความที่ AI เขียน) ให้ Technology / Environment / Policy หลังสังเคราะห์รวม (Takeaway / Signals จึงมาจากคำค้นอย่างเดียวเหมือนเดิม)
+        news = load_web_news(selected_trends)
+        if news:
+            print(f"\n🧠 [Step 9a+] เติมข่าว {len(news)} รายการให้ {', '.join(se.NEWS_DIMS)}...")
+            with use_bedrock_v2():
+                stepic_raw_analysis = se.add_news(_chat_json, stepic_raw_analysis, news)
     else:
         print(f"\n🧠 [Step 9a] STEPIC 6 มิติ (Society/Technology/Environment/Policy/Industry/Creativity)...")
         with use_bedrock_v2():
@@ -667,7 +699,7 @@ if __name__ == "__main__":
     market_overview = None
     if snapshot:
         # --from-saved / --reintegrate ใช้ภาพรวมตลาดที่บันทึกไว้ถ้ามี (--from-saved ไม่เรียก LLM เลย: ไม่มีไฟล์ = ประโยคจากตัวเลข)
-        market_overview = load_json_file(MARKET_FILE) if (FROM_SAVED or REINTEGRATE or NARRATIVE) else None
+        market_overview = load_json_file(MARKET_FILE) if (FROM_SAVED or REINTEGRATE or NARRATIVE or WEB_DIMS) else None
         if market_overview is None:
             summary = None
             if not FROM_SAVED:
@@ -681,7 +713,7 @@ if __name__ == "__main__":
     # แทน Step 6-7 ของ ⑦ - ป้ายตามกฎ (common/trend_analysis.py) ข้อความให้ LLM เรียบเรียงจากข้อเท็จจริงของเทรนด์นั้น
     trend_analysis = None
     if growth:
-        trend_analysis = load_json_file(TREND_FILE) if (FROM_SAVED or REINTEGRATE) else None
+        trend_analysis = load_json_file(TREND_FILE) if (FROM_SAVED or REINTEGRATE or WEB_DIMS) else None
         if trend_analysis is None:
             by_trend = {c["trend"]: c for c in growth["clusters"]}
             words = {}
@@ -695,7 +727,7 @@ if __name__ == "__main__":
             if SEARCH_ONLY:
                 # 🆕 (2026-10-28) รอบสาย Search: LLM เขียนได้เฉพาะประโยคว่าคนค้นหาอะไร (คำค้นจริงของเทรนด์ + ข้อความที่คัดลอกต้องตรงหลักฐาน - stepic_evidence.write_intents)
                 # ส่วนสรุป / คำอธิบายแรงขับ / ความเสี่ยงประกอบจากตัวเลขของโมเดลล้วน - ไม่ส่งส่วนผสม/ประโยชน์/กลุ่มเป้าหมายที่ LLM เขียนไว้ในขั้นสายหลักฐานให้เขียนต่อ
-                search_rows = {r_.get("Trend Name"): r_ for r_ in (streams.get(SEARCH_STREAM) or {}).get("trends") or []}
+                search_rows = {r_.get("Trend Name"): r_ for r_ in (streams.get(SEARCH_STREAM) or streams.get(THAI_STREAM) or {}).get("trends") or []}
                 intents = {}
                 if facts_list and not FROM_SAVED:
                     print(f"\n🧠 [Step 9d] ประโยค consumer intent ต่อเทรนด์ {len(facts_list)} เทรนด์จากคำค้นจริง (ส่วนที่เหลือประกอบจากตัวเลขของโมเดล)...")
@@ -739,8 +771,12 @@ if __name__ == "__main__":
         with open(out_dir / TREND_FILE, "w", encoding="utf-8") as f:
             json.dump(trend_analysis, f, ensure_ascii=False, indent=2)
     report_path = out_dir / "phase4_master_trend_report.md"
+    brand_tail = ""
+    if WEB_DIMS and report_path.exists():   # ⑬ ต่อท้ายหัวข้อ "Brand Coverage" ไว้ในไฟล์ - เขียนทับแล้วต้องไม่ทำให้หาย
+        old_md = report_path.read_text(encoding="utf-8")
+        brand_tail = old_md[old_md.index("\n## Brand Coverage"):] if "\n## Brand Coverage" in old_md else ""
     with open(report_path, "w", encoding="utf-8") as f:
-        f.write(strip_z_delta_signals(master_markdown))
+        f.write(strip_z_delta_signals(master_markdown) + brand_tail)
 
     print("\n" + "=" * 70)
     print("STEPIC สรุป (final_stepic_insight):")

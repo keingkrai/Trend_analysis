@@ -101,6 +101,15 @@ those searches; a field that says ข้อมูลไม่พอ has no suppo
   expected_search_growth_pct_vs_last_12_months."""
 
 
+# 🆕 (2026-11-25) รอบเทรนด์ไทย: "rising_searches" = คำค้นของ concept จากพจนานุกรม (ไม่ใช่รายการคำค้นที่กำลังขึ้น) + ตัวเลขยืนยันจาก Konvy / อย.
+THAI_NOTE = """
+Thai trend note: this trend is a fixed Thai beauty concept from a dictionary. "rising_searches" here are the concept's own Thai and
+English search terms tracked in Google Trends Thailand (not a list of rising queries), so write "searches for <terms> in Thailand".
+You may use the concept name in "thai_concept" and its numbers (Konvy sales speed vs market = 100, share of new products,
+Thai FDA notifications) exactly as given; do not add other facts. In Thai text call Thai FDA notifications "การจดแจ้ง อย."
+(never แจ้งเตือน)."""
+
+
 def is_search_trend(payload):
     """เทรนด์ของสาย Search = payload มีคำค้นจริง (rising_searches) - ใช้กติกา/การตรวจหลักฐานชุดนี้แทน"""
     return bool(payload.get("rising_searches"))
@@ -162,7 +171,12 @@ def build_input(trend):
         # 🆕 (2026-10-27) เทรนด์ของสาย Search: คำค้นจริง + โปรไฟล์ที่ผ่านเกตหลักฐานแล้ว (⑪) + ตัวเลขการเติบโตจากโมเดลเท่านั้น
         # ไม่ส่งข้อความตีความของ LLM ที่อื่น (ส่วนผสม/ประโยชน์/กลุ่มเป้าหมายของสาย, executive_summary / consumer_intent_signal ของ ⑭-⑮)
         # ไม่ส่งชื่อเทรนด์ (ป้ายที่ไปป์ไลน์ตั้ง เช่น "Long-Wear Occasion Beauty") - ชื่อทำให้ LLM เติมคำว่าความงาม/แต่งหน้าที่คำค้นไม่ได้พูดถึง
+        # 🆕 (2026-11-30) ส่งเฉพาะตัวเลขที่มี - สัญญาณ Konvy ถูกตัดออกจากสายไทย จึงไม่ส่งช่อง Konvy ที่ว่างให้ LLM
+        thai = {"thai_concept": {"name": trend["name"],
+                                 **{k: v for k in ("konvy_speed", "konvy_new_share", "fda_last12", "fda_growth_pct")
+                                    if (v := (trend.get("th_signals") or {}).get(k)) is not None}}} if trend.get("is_thai") else {}
         return {
+            **thai,
             "rising_searches": trend["rising_searches"],
             "context_en": {"expected_search_growth_pct_vs_last_12_months": a.get("expected_search_growth_pct") or {},
                            "target_consumer": _clean(trend.get("target"))},
@@ -242,6 +256,9 @@ def fallback_texts(trend):
     if trend.get("rising_searches"):
         # 🆕 (2026-10-27) เทรนด์ของสาย Search: สำรองจากคำค้นจริงล้วน (ไม่ใช้ข้อความตีความของ ⑭-⑮)
         searches = ", ".join(trend["rising_searches"][:5])
+        if trend.get("is_thai"):   # 🆕 (2026-11-25) รอบไทย ; 🆕 (2026-11-27) ไม่มีระดับแล้ว - insight จากคำค้นจริงเหมือนสาย Search
+            return {"headline": trend["name"], "trend": f"Searches in Thailand tracked for this trend: {searches}.",
+                    "insight": f"{trend['name']} is tracked in Google searches in Thailand."}
         return {"headline": trend["name"], "trend": f"Rising searches in this trend include: {searches}.",
                 "insight": _sentence(_clean(trend.get("target"))) or f"{trend['name']} is rising in Google searches."}
     a = trend.get("analysis") or {}
@@ -350,7 +367,8 @@ def enrich_trends(trends, cache, llm_call=None, parse=json.loads, refresh=False,
         err, partial = None, None
         for attempt in range(2 if search else 1):   # 🆕 (2026-10-28) เทรนด์ของสาย Search ถามซ้ำ 1 ครั้งพร้อมบอกเหตุที่ถูกปฏิเสธ (ข้อความมีคำบอกเหตุผล/ตัวเลขที่ไม่มีในข้อมูล)
             try:
-                prompt = _with_rules(spec["prompt"], SEARCH_RULES) if search else spec["prompt"]
+                rules = SEARCH_RULES + (THAI_NOTE if payload.get("thai_concept") else "")
+                prompt = _with_rules(spec["prompt"], rules) if search else spec["prompt"]
                 content = _call(llm_call, prompt + (SEARCH_RETRY if attempt else ""), json.dumps(payload, ensure_ascii=False, indent=1),
                                 spec["max_tokens"])
                 if not search:

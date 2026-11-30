@@ -422,10 +422,11 @@ def test_render_category_page_with_llm_main_category(run_dir):
     assert "in its main category: Skin Care" in html
     assert "Which Skin Care product types the top 10 matches for this trend belong to" in html and "this category has 3,231 products" in html
     assert '<span class="pa">Skin Care</span>Serum' in html and '<span class="pa">Skin Care</span>Cream' in html
-    assert html.count('class="cp tiered"') == 6 and "chosen by AI" in html and "An AI then chooses" in html
+    assert html.count('class="cp tiered"') == 6 and "the category holding the most of the products closest to the trend" in html
+    assert "chosen by AI" not in html and "An AI then chooses" not in html   # 🆕 (2026-11-18) หมวดหลักเลือกด้วยความคล้าย ไม่ใช่ AI
     assert "Which categories hold" not in html
     th = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
-    assert "หมวดหลักของเทรนด์: Skin Care" in th and "ในหมวด Skin Care เป็นสินค้าชนิดไหนบ้าง" in th and "ให้ AI เลือก" in th
+    assert "หมวดหลักของเทรนด์: Skin Care" in th and "ในหมวด Skin Care เป็นสินค้าชนิดไหนบ้าง" in th and "หมวดที่มีสินค้าใกล้เทรนด์ที่สุด" in th and "ให้ AI เลือก" not in th
 
 
 # ============================================================================
@@ -1038,7 +1039,7 @@ def test_render_brand_trend_page_variants(run_dir):
     det = en_cat[en_cat.index('data-label="Brand Trend 1 Detail"'):]
     det = det[:det.index("</section>")]
     assert "Zenith has no product in Skin Care" in det and det.count("No Zenith product in this tier") == 3
-    assert "Category = the main product category an AI chose for the trend" in en
+    assert "Category = the trend&#39;s main product category: the category holding the most of the products closest to the trend" in en
     assert "Skin Care · All prices" in en                       # หน้าเทียบคู่แข่ง: ไม่มีสินค้าในหมวดของเทรนด์ -> top 5 ทั้งหมวด
     assert "Average or better in only 0 of 1 trends - most trends have no product in the top 20%" in en
     assert "and Zenith has no product in its category (Skin Care)." in en       # ประเด็นสำคัญ: โอกาสใหญ่ที่สุด
@@ -1580,6 +1581,169 @@ def test_notes_page_lists_data_sources(run_dir, tmp_path):
 
 
 # ============================================================================
+# 🆕 (2026-11-02) กล่อง "ข่าวและบทความที่พบ" (phase5_report/web_evidence.py -> t["web"]) - quote จากข่าว อ้างอิงอย่างเดียว ไม่กระทบตัวเลข/อันดับ/เกรด
+# ============================================================================
+import report_data  # noqa: E402
+
+
+def _web_item(quote, url, source="BBC", query="wegovy pill", date="2026-06-17", title=None):
+    return {"query": query, "quote": quote, "basis": "title", "source": source, "title": title or quote, "url": url, "domain": "x",
+            "date": date, "date_approx": False, "date_raw": "Jun 17, 2026"}
+
+
+def _write_web(run_dir, trends):
+    _write(run_dir, report_data.WEB_FILE, {"meta": {"window": ["10/27/2025", "10/27/2026"]}, "trends": trends})
+
+
+def _drop_web(ctx):
+    """ctx ที่ตัดช่องของกล่องข่าวทั้งหมดออก - ที่เหลือต้องเหมือนรอบที่ไม่มีไฟล์ข่าวทุกประการ"""
+    out = json.loads(json.dumps(ctx))
+    for t in out["trends"]:
+        t.pop("web", None)
+    out["meta"].pop("web_docs", None)
+    out["meta"]["sources"].pop("web", None)
+    return out
+
+
+def test_web_evidence_is_attached_to_trends_and_changes_nothing_else(run_dir):
+    base, _ = build_context(run_dir)
+    assert all(t["web"] is None for t in base["trends"]) and base["meta"]["web_docs"] == [] and "web" not in base["meta"]["sources"]
+    _write_web(run_dir, {
+        "Barrier Care": {"items": [_web_item(f"Quote {i}", f"https://pub{i % 2}.example/a{i}", source=f"Pub{i % 2}") for i in range(5)]
+                         + [_web_item("No url", None)]},
+        "Not In Report": {"items": [_web_item("Other trend", "https://other.example/x")]}})
+    ctx, _ = build_context(run_dir)
+    barrier, retinol = ctx["trends"]
+    assert [q["quote"] for q in barrier["web"]["quotes"]] == ["Quote 0", "Quote 1", "Quote 2"]            # แสดงไม่เกิน WEB_SHOWN
+    assert barrier["web"]["quotes"][0] == {"quote": "Quote 0", "source": "Pub0", "url": "https://pub0.example/a0",
+                                           "query": "wegovy pill", "title": "Quote 0", "when": "Jun 2026"}
+    assert retinol["web"] is None                                                                          # ไม่มีข่าว = ไม่มีกล่อง
+    assert [d["url"] for d in ctx["meta"]["web_docs"]] == ["https://pub0.example/a0", "https://pub1.example/a1", "https://pub0.example/a2"]
+    assert ctx["meta"]["sources"]["web"] == {"n_articles": 3, "n_publishers": 2}
+    # ข่าวไม่กระทบอะไรนอกช่องของมันเอง: ตัวเลข อันดับ เกรด ข้อความ ฯลฯ เหมือนรอบที่ไม่มีไฟล์ข่าวทุกประการ
+    assert _drop_web(ctx) == _drop_web(base)
+
+
+def test_web_boxes_render_in_both_languages_and_only_when_there_is_evidence(run_dir):
+    from i18n import localize, source_rows, source_web_group
+    _write_web(run_dir, {"Barrier Care": {"items": [
+        _web_item("Wegovy pill now available at pharmacies", "https://www.npr.org/a", source="NPR"),
+        _web_item("ปากกาลดน้ำหนักถูกกำหนดเป็นยาควบคุมพิเศษ", "https://www.thaipbs.or.th/b", source="Thai PBS", query="ปากกา ลด น้ำหนัก", date="2026-03-15")]}})
+    ctx, _ = build_context(run_dir)
+    enrich_trends(ctx["trends"], {}, llm_call=None, log=lambda *_: None)
+    en = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    assert "In the news" in en and "“Wegovy pill now available at pharmacies”" in en and 'href="https://www.npr.org/a"' in en
+    assert "from search: ปากกา ลด น้ำหนัก" in en and "Jun 2026" in en and "not why people search" in en
+    assert "Appendix | Source list - news and web articles" in en and "News and web articles" in en
+    assert "2 articles from 2 news sites and web pages" in en
+    th_ctx = localize(ctx, "th")
+    th = render_html(th_ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
+    assert "ข่าวและบทความที่พบ" in th and "มี.ค. 2026" in th and "จากคำค้น: ปากกา ลด น้ำหนัก" in th        # เดือนเป็นไทย quote/คำค้นคงเดิม
+    assert "ภาคผนวก | รายการแหล่งข้อมูล - ข่าวและบทความบนเว็บ" in th
+    assert dict(source_rows(th_ctx["meta"], "th"))["ข่าวและบทความบนเว็บ"].startswith("2 บทความจากเว็บข่าวและเว็บไซต์ 2 แห่ง")
+    group = source_web_group(ctx["meta"], "en")
+    assert group["label"] == "News and web articles" and [d["platform"] for d in group["docs"]] == ["NPR", "Thai PBS"]
+    # ไม่มีข่าว: ไม่มีกล่อง ไม่มีแถว ไม่มีหน้า
+    (run_dir / report_data.WEB_FILE).unlink()
+    ctx2, _ = build_context(run_dir)
+    enrich_trends(ctx2["trends"], {}, llm_call=None, log=lambda *_: None)
+    plain = render_html(ctx2, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    assert "In the news" not in plain and "news and web articles" not in plain.lower() and source_web_group(ctx2["meta"], "en") is None
+
+
+# 🆕 (2026-11-02, Phase 3) กล่อง STEPIC ที่ใช้ quote จากข่าว: ที่มา (สำนักข่าว · เดือน · ลิงก์) สร้างด้วยโค้ดจาก dimension["news"] ของ ⑭-⑮
+STEPIC_NEWS = [{"quote": "ปากกาลดน้ำหนัก ถูกกำหนดเป็น ยาควบคุมพิเศษ", "source": "Anti-Fake News Center", "title": "ยาควบคุมพิเศษ",
+                "url": "https://afn.example/b", "date": "2026-10-03", "query": "ปากกา ลด น้ำหนัก", "trend": "Barrier Care"}]
+STEPIC_RAW = {
+    "society": {"status": "evidence", "concept": "People look up haze readings.", "behavioral_shift": "More searches for haze."},
+    "technology": {"status": "no_evidence", "note": "n/a"},
+    "environment": {"status": "no_evidence", "note": "n/a"},
+    "policy": {"status": "no_evidence", "note": "n/a", "news": STEPIC_NEWS},
+    "industry": {"status": "no_evidence", "note": "n/a"}, "creativity": {"status": "no_evidence", "note": "n/a"},
+}
+
+
+def test_stepic_tiles_carry_code_built_news_attribution_and_feed_the_source_list(run_dir):
+    from i18n import localize
+    _write(run_dir, report_data.STEPIC_RAW_FILE, STEPIC_RAW)
+    _write_web(run_dir, {"Barrier Care": {"items": [_web_item("Quote", "https://pub.example/a", source="BBC")]}})
+    ctx, _ = build_context(run_dir)
+    tiles = {t["dimension"]: t for t in ctx["stepic"]}
+    assert tiles["Policy"]["news"] == [{"quote": "ปากกาลดน้ำหนัก ถูกกำหนดเป็น ยาควบคุมพิเศษ", "source": "Anti-Fake News Center",
+                                        "url": "https://afn.example/b", "title": "ยาควบคุมพิเศษ", "when": "Oct 2026"}]
+    assert tiles["Policy"]["no_data"] is True                                                           # คำค้นไม่ยืนยัน = ยังเป็น No data (ข่าวแสดงเพิ่มใต้กล่อง)
+    assert tiles["Society"]["news"] == [] and tiles["Technology"]["news"] == []                  # ไม่ได้ใช้ข่าว / ไม่มีข้อมูล = ไม่มีที่มาข่าว
+    # บทความที่ STEPIC อ้างอยู่ในหน้ารายการแหล่งข้อมูลด้วย (ไม่ซ้ำกับของกล่องเทรนด์)
+    assert [d["url"] for d in ctx["meta"]["web_docs"]] == ["https://pub.example/a", "https://afn.example/b"]
+    assert ctx["meta"]["sources"]["web"] == {"n_articles": 2, "n_publishers": 2}
+    enrich_trends(ctx["trends"], {}, llm_call=None, log=lambda *_: None)
+    en = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    assert "From the news:" in en and 'href="https://afn.example/b"' in en and "Anti-Fake News Center</a> · Oct 2026" in en
+    assert "“ปากกาลดน้ำหนัก ถูกกำหนดเป็น ยาควบคุมพิเศษ”" in en                                                  # quote ตรงตัวจากข่าว ไม่มีประโยคของ AI
+    th_html = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
+    assert "จากข่าว:" in th_html and "ต.ค. 2026" in th_html
+    # ไม่มีข่าวใน STEPIC: ไม่มีบรรทัดที่มา
+    plain = json.loads(json.dumps(STEPIC_RAW))
+    plain["policy"].pop("news")
+    _write(run_dir, report_data.STEPIC_RAW_FILE, plain)
+    (run_dir / report_data.WEB_FILE).unlink()
+    ctx2, _ = build_context(run_dir)
+    enrich_trends(ctx2["trends"], {}, llm_call=None, log=lambda *_: None)
+    assert "From the news:" not in render_html(ctx2, BRAND, {}, "T", datetime(2026, 1, 1), "x") and ctx2["meta"]["web_docs"] == []
+
+
+def test_stepic_news_does_not_change_the_rest_of_the_report_data(run_dir):
+    plain = json.loads(json.dumps(STEPIC_RAW))
+    plain["policy"].pop("news")
+    _write(run_dir, report_data.STEPIC_RAW_FILE, plain)
+    base, _ = build_context(run_dir)
+    _write(run_dir, report_data.STEPIC_RAW_FILE, STEPIC_RAW)
+    ctx, _ = build_context(run_dir)
+    for c in (base, ctx):                                                                             # ตัดช่องที่มาข่าวออก: ที่เหลือต้องเท่ากัน
+        for t in c["stepic"]:
+            t.pop("news", None)
+        c["meta"].pop("web_docs", None)
+        c["meta"]["sources"].pop("web", None)
+    assert base == ctx
+
+
+# 🆕 (2026-11-02) รอบสาย Search ที่มีสัญญาณข้ามมิติแค่ 1-3 ข้อ: รวมเป็นกล่องใต้ heatmap ของหน้า Trend Drivers แทนหน้า Signals ที่เกือบว่าง
+def _signals_ctx(run_dir, n_signals=3, projection="", n_trends=2):
+    ctx, _ = build_context(run_dir)
+    ctx["meta"]["search_stream"] = True
+    dims = ("Society", "Technology", "Industry", "Creativity")                 # มีข้อมูล > 3 ช่อง = ไม่ใช้หน้า Macro Forces รวมหน้าเดียว
+    ctx["stepic"] = [{"dimension": d, "headline": "People search", "body": "More searches.", "news": []} for d in dims]
+    ctx["trends"] = (ctx["trends"] * n_trends)[:n_trends]
+    for t in ctx["trends"]:
+        t["links"] = {"stepic": {d: {"level": 2} for d in dims}, "personas": []}
+    ctx["links_summary"] = {"stepic": {d: {"main": n_trends} for d in dims}, "personas": []}
+    ctx["signals"] = [{"dimensions": f"SOCIETY + TECHNOLOGY {i}", "signal": f"Signal sentence number {i}.", "implication": ""} for i in range(1, n_signals + 1)]
+    ctx["takeaway"]["projection"] = projection
+    enrich_trends(ctx["trends"], {}, llm_call=None, log=lambda *_: None)
+    return ctx
+
+
+def test_few_signals_move_under_the_heatmap_and_the_signals_page_is_dropped(run_dir):
+    from i18n import localize
+    ctx = _signals_ctx(run_dir)
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    assert 'data-label="Trend Drivers"' in html and 'data-label="Signals"' not in html
+    assert "Happening together" in html and "Signal sentence number 3." in html and html.index("Signal sentence number 1.") > html.index('class="hm"')
+    th = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
+    assert "เรื่องที่เกิดคู่กัน" in th and 'data-label="Signals"' not in th
+
+
+def test_signals_keep_their_own_page_when_there_is_an_outlook_many_signals_or_a_tall_heatmap(run_dir):
+    for kwargs in ({"projection": "Searches should keep rising over the next months."}, {"n_signals": 4}, {"n_trends": 8}):
+        html = render_html(_signals_ctx(run_dir, **kwargs), BRAND, {}, "T", datetime(2026, 1, 1), "x")
+        assert 'data-label="Signals"' in html and 'class="dr-sig' not in html, kwargs
+    old = build_context(run_dir)[0]                                                                  # รอบ 3 สายเดิม (ไม่ใช่สาย Search): หน้า Signals เหมือนเดิม
+    old["signals"] = [{"dimensions": "SOCIETY + TECHNOLOGY", "signal": "A signal.", "implication": "Why it matters."}]
+    enrich_trends(old["trends"], {}, llm_call=None, log=lambda *_: None)
+    assert 'data-label="Signals"' in render_html(old, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+
+
+# ============================================================================
 # 🆕 (2026-10-14) หน้าสินค้าของ ⑰: ช่วง ฿/หน่วยของแต่ละกลุ่มราคา (ที่สินค้า 80% ของกลุ่มอยู่ + ค่ากลาง)
 # ============================================================================
 from brand_category_data import group_ranges  # noqa: E402
@@ -1950,7 +2114,7 @@ def test_combined_page_renders_both_numbers_en_th(run_dir, combined_table):
     ctx = {**ctx, "growth": {**ctx["growth"], "combined_view": combined_view(ctx["growth"])}}
     en = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     page = _both_page(en)
-    assert "All Trends | CAGR and YoY" in page and "compounded" in page and "YoY (change vs the year before)" in page
+    assert "All Trends" in page and "compounded" in page and "YoY (change vs the year before)" in page
     assert "CAGR = YoY" in page and page.count('<th class="ctr">YoY</th>') == 4                 # ปีที่ 1 ช่องเดียว ปีที่ 2-5 มี CAGR | YoY
     assert ">+14%</span>" in page                                                               # Barrier Care ปีที่ 1 (CAGR = YoY)
     expected = [f"{round(v):+d}%" for v in yoy_series([13.6, 28.2, 40.0, 47.7, 60.2])[1:]]
@@ -1966,7 +2130,7 @@ def test_combined_page_renders_both_numbers_en_th(run_dir, combined_table):
     assert "8 times in 10 the actual search level was within -21% to +26% of the forecast for year 3" in page
     assert en.index('data-label="Top 5 Short vs Long"') < en.index('data-label="All Trends CAGR and YoY Table"') < en.index('data-label="Trend 1"')
     th = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
-    assert "ภาพรวมทุกเทรนด์ | CAGR และ YoY" in th and "ตัวเลข YoY: สีเข้ม" in th
+    assert "ภาพรวมทุกเทรนด์<" in th and "ตัวเลข YoY: สีเข้ม" in th
     assert th.count('<section class="page') == en.count('<section class="page')
 
 
@@ -2042,7 +2206,7 @@ def test_scatter_page_renders_en_th_and_replaces_table(run_dir):
     en = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     page = _scatter_page(en)
     assert 'data-label="All Trends CAGR and YoY Table"' not in en                                  # ตารางปิด
-    assert "All Trends | CAGR and YoY" in page and page.count('<svg class="sc"') == 2 and page.count("<circle") == 2
+    assert "<h2>All Trends<" in page and page.count('<svg class="sc"') == 2 and page.count("<circle") == 2
     assert "Short term · Year 3 · Sep 2028 - Aug 2029" in page and "Long term · Year 5 · Sep 2030 - Aug 2031" in page
     assert "CAGR (average growth per year)" in page and "YoY (change vs the year before)" in page
     assert 'class="dg"' not in page and "Dotted line" not in page and "speeding up" not in page       # ไม่มีเส้นทแยง/คำอธิบายเส้น
@@ -2154,6 +2318,31 @@ def test_search_run_has_talk_pages_and_no_personas_page(run_dir):
     assert th.count('<section class="page') == html.count('<section class="page')
 
 
+def test_talk_page_lists_the_big_subjects_without_beauty_link_tags_when_the_run_has_them(run_dir):
+    """🆕 (2026-11-03) หน้า "ผู้คนกำลังพูดถึงอะไรบ้าง": การ์ดหัวข้อใหญ่ข้ามหมวด (ทุกหัวข้อ ไม่มีป้ายโยงความงาม/แถบ "เป็นที่มาของเทรนด์") ฐานข้อมูลบอกว่าเป็นคำค้น
+    ฉบับไทยใช้ชื่อหัวข้อภาษาไทย (คำค้นตัวอย่างคงตามต้นฉบับ); ไม่มี topics = หน้าเดิม (ทดสอบใน test_search_run_has_talk_pages_and_no_personas_page)"""
+    ctx = _rendered_ctx(run_dir)
+    topics = [{"rank": 1, "topic": "Football matches", "topic_th": "การแข่งขันฟุตบอล", "n": 670, "th": 231, "ww": 405, "both": 34, "n_groups": 35,
+               "n_categories": 18, "examples": ["fifa world cup 2026", "บอล โลก 2026"]},
+              {"rank": 2, "topic": "Thai TV dramas", "topic_th": "ละครไทย", "n": 342, "th": 339, "ww": 0, "both": 3, "n_groups": 21, "n_categories": 13,
+               "examples": ["สกุณา ซ่อน รัก ตอน ที่ 1"]}]
+    ctx["stepic"], ctx["personas"] = STEPIC, []
+    ctx["talk"] = {**TALK, "topics": topics, "topics_meta": {"n_in_topics": 2151, "pct_in_topics": 20.1, "n_other": 4089, "pct_other": 38.2}}
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    page = html[html.index('data-label="Search Talk"'):]
+    page = page[:page.index("</section>")]
+    assert "What People Are Talking About" in page and "What People Are Searching For" not in page and page.count('class="tp-card"') == 2
+    assert "670 searches" in page and "e.g." in page and "fifa world cup 2026 · บอล โลก 2026" in page and "(Thailand and worldwide)" in page
+    assert "These 2 subjects hold 2,151 of the 10,701 rising searches (20.1%)" in page and "38.2% of all" in page and "not on conversations" in page
+    assert 'class="talk-row' not in page and 'class="fed"' not in page and "Behind this report" not in page and "link check" not in page   # ไม่มีป้ายโยง
+    th = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
+    th_page = th[th.index('data-label="Search Talk"'):]
+    th_page = th_page[:th_page.index("</section>")]
+    assert "ผู้คนกำลังพูดถึงอะไรบ้าง" in th_page and "การแข่งขันฟุตบอล" in th_page and "Football matches" not in th_page and "670 คำค้น" in th_page
+    assert "ไม่ใช่บทสนทนา" in th_page and "fifa world cup 2026" in th_page                         # คำค้นตัวอย่างคงตามต้นฉบับ
+    assert th.count('<section class="page') == html.count('<section class="page')
+
+
 def _dive():
     """🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google (category_dive.py) - ข้อมูลทำมือ: 1 หมวดใหญ่ (หน้าเต็ม) + 1 หมวดเล็ก + 1 หมวดไม่มีหัวข้อโยง"""
     def card(key, **kw):
@@ -2222,14 +2411,68 @@ def test_search_run_merges_forces_heatmap_and_signals_into_one_page_when_at_most
     page = page[:page.index("</section>")]
     assert page.count('class="st-tile') == 3 and "No evidence in this run&#39;s searches for: Technology, Environment, Policy." in page
     assert page.count("<tr>") == len(few["trends"]) + 1 and "Searches for hair styling show high expected growth." in page   # แถวเทรนด์ + แถวรวม (แถวหัวตารางมี class)
-    assert page.count('<th class="f">') == 3 and "Signals &amp; outlook" in page                  # heatmap เฉพาะแรงขับที่มีข้อมูล
+    assert page.count('<th class="f">') == 3 and "Happening together &amp; outlook" in page                  # heatmap เฉพาะแรงขับที่มีข้อมูล
     th = render_html(localize(few, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
     assert th.count('<section class="page') == html.count('<section class="page') and "คำค้นรอบนี้ไม่มีหลักฐานเกี่ยวกับ" in th
     many = build({"Society", "Industry", "Creativity", "Technology"})                              # มีข้อมูล 4 ช่อง = ใช้ 3 หน้าเดิม
     old = render_html(many, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     old_labels = re.findall(r'<section class="page[^"]*" data-label="([^"]+)"', old)
-    assert {"STEPIC", "Trend Drivers", "Signals"} <= set(old_labels) and "Macro Forces" not in old_labels
-    assert len(old_labels) == len(labels) + 2
+    assert {"STEPIC", "Trend Drivers"} <= set(old_labels) and "Macro Forces" not in old_labels
+    assert "Signals" not in old_labels and "Happening together" in old                         # สัญญาณ <= 3 ข้อ + ไม่มีแนวโน้ม 3 เดือน = รวมไว้ใต้ heatmap ไม่มีหน้า Signals
+    assert len(old_labels) == len(labels) + 1
+
+
+def _l2_grid_stub(product):
+    """🆕 (2026-11-03) l2_map.l2_grid() ผลหน้าตาเดียวกัน: 4 แถวความคล้าย x 3 คอลัมน์ยอดขาย (ช่องละสินค้า 1 ชิ้น หรือว่าง)"""
+    grade = {(True, True): "excellent", (False, True): "good", (True, False): "average", (False, False): "below_average"}
+    rows = []
+    for lv in ("excellent", "good", "average", "below_average"):
+        similar = lv in ("excellent", "good")
+        cells = []
+        for st in ("high", "mid", "low"):
+            g = grade[(similar, st == "high")]
+            sales = {"soldout": False, "zero": False, "sold": 120, "reviews": 3, "top_pct": 8, "bottom_pct": 9}
+            empty = lv == "excellent" and st == "high"
+            cells.append({"state": st, "grade": g, "product": None if empty else {**product, "state": st, "level": lv, "grade": g, "sales": sales}})
+        rows.append({"level": lv, "similar": similar, "cells": cells})
+    return {"n": 1200, "category": "Sun Care", "cuts": {"excellent": 1, "good": 5, "average": 20}, "n_no_sales": 1,
+            "sales": {"high_pct": 20, "low_pct": 20, "mid_pct": 60, "similar_pct": 5}, "rows": rows,
+            "take": {"close_pct": 5, "n_close": 60, "close_high": 9, "close_low": 12}}
+
+
+def test_brand_report_page_3_is_the_similarity_by_sales_table_with_the_brands_products(run_dir):
+    """🆕 (2026-11-03) ⑰ หน้า 3 ของเทรนด์ = ตาราง 4 แถวความคล้าย x 3 คอลัมน์ยอดขาย: ช่องของแบรนด์มีขอบ/ป้ายแบรนด์ ช่องที่ไม่มีใช้สินค้าตลาดสีจาง;
+    หัวแกนไม่ใช้ชื่อเกรด; ไม่มี r.grid (หมวดไม่ตรงแผนที่) แต่มี r.map = กราฟ 2x2 เดิม"""
+    ctx, coverage, catalog = _brand_fixture(run_dir, rank=20)
+    b = build_brand_context(ctx, coverage, catalog, DEFAULT_CONFIG)
+    row = b["rows"][0]
+    p = {"name": "Zenith Serum", "brand": "Other", "name_full": "Zenith Serum", "price_thb": 299, "image": None, "unit_label": None, "rank": 5}
+    stub = _l2_grid_stub(p)
+    for gr in stub["rows"]:
+        for c in gr["cells"]:
+            c.update(brand_n=0, brand_product=None)
+    mine = {**stub["rows"][2]["cells"][1]["product"], "brand": "Zenith", "name": "Zenith Cream"}
+    stub["rows"][2]["cells"][1].update(brand_n=3, brand_product=mine)
+    stub["brand"] = {"n": 3, "n_no_sales": 2, "boxes": 1}
+    rule = {"similar_top_pct": 5, "sales_top_pct": 20}
+    chart = {"n_total": 1200, "dots": [], "cells": {lv: {"n": 0, "best": None, "letter": None} for lv in ("excellent", "good", "average", "below_average")},
+             "n_unknown": 0, "similar_cut": 60, "rule": rule}
+    row.update(map=chart, grid={"category": "Sun Care", **stub})
+    b["rule"], b["group_basis"] = rule, "l2"     # เกรดช่อง 2x2 (ชุดข้อความ GRID_STRINGS ใช้เมื่อมีทั้งสองอย่าง)
+    html = render_brand_html(ctx, b, {**BRAND, "company_name": "S&J"}, {}, "T", datetime(2026, 11, 3))
+    page = html[html.index('data-label="Brand Trend 1 Grade Map"'):]
+    page = page[:page.index("</section>")]
+    assert page.count('class="l2-cell ') == 12 and page.count("tint-below_average own\"") == 1 and page.count(" mkt\"") == 10
+    assert "Zenith · 3 products" in page and page.count("Market&#39;s closest") >= 10 and 'class="gm-svg"' not in page
+    heads = "".join(re.findall(r'<div class="l2-(?:ch|rh|corner)">.*?</div>', page))
+    assert "Closeness to the trend" in heads and "Sells well" in heads and not any(g in heads for g in ("Excellent", "Good", "Average", "Below average"))
+    assert "Zenith has 3 products in Sun Care with sales data, in 1 of the 12 boxes" in page and "2 Zenith product(s)" in page
+    stub["brand"].update(n=1, boxes=1)
+    one = render_brand_html(ctx, b, {**BRAND, "company_name": "S&J"}, {}, "T", datetime(2026, 11, 3))
+    assert "Zenith has 1 product in Sun Care with sales data, in 1 of the 12 boxes" in one                         # เอกพจน์
+    row["grid"] = None
+    old = render_brand_html(ctx, b, {**BRAND, "company_name": "S&J"}, {}, "T", datetime(2026, 11, 3))
+    assert 'data-label="Brand Trend 1 Grade Map"' in old and 'class="gm-svg"' in old and 'class="l2-map bg"' not in old   # ไม่มีตาราง = กราฟเดิม
 
 
 def test_pages_say_when_products_are_matched_to_a_beauty_need_an_ai_inferred(run_dir):
@@ -2238,9 +2481,7 @@ def test_pages_say_when_products_are_matched_to_a_beauty_need_an_ai_inferred(run
     ctx["meta"]["search_stream"] = True
     need = {"source": "ai_inferred", "product_keywords": ["sport sunscreen", "sweat-proof deodorant"], "key_benefits": "sweat resistance"}
     p = {"name": "Banana Boat Sport Sunscreen", "brand": "Banana Boat", "price_thb": 299, "image": None, "rank": 3}
-    ctx["trends"][0].update(beauty_need=need, match_basis="need", no_close_product=False, l2={
-        "n": 1200, "category": "Sun Care", "cuts": {"excellent": 1, "good": 5, "average": 20},
-        "cols": [{"level": lv, "product": p} for lv in ("excellent", "good", "average", "below_average")], "take": {"close_pct": 4, "n_close": 50}})
+    ctx["trends"][0].update(beauty_need=need, match_basis="need", no_close_product=False, l2=_l2_grid_stub(p))
     ctx["trends"][1].update(beauty_need=None, match_basis="evidence")
     html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     page1 = html[html.index('data-label="Trend 1"'):]
@@ -2250,6 +2491,14 @@ def test_pages_say_when_products_are_matched_to_a_beauty_need_an_ai_inferred(run
     page2 = html[html.index('data-label="Evidence 1"'):]
     page2 = page2[:page2.index("</section>")]
     assert "inferred from this trend&#39;s searches (sport sunscreen, sweat-proof deodorant)" in page2
+    # 🆕 (2026-11-03) ตาราง 4 แถวความคล้าย x 3 คอลัมน์ยอดขาย: หัวแกนเป็นชื่อแกน ไม่ใช้ชื่อเกรด (เกรดอยู่ที่สีช่อง + คำอธิบายสี)
+    assert page2.count('class="l2-cell ') == 12 and page2.count('class="l2-rh"') == 4 and page2.count('class="l2-ch"') == 3
+    heads = "".join(re.findall(r'<div class="l2-(?:ch|rh|corner)">.*?</div>', page2))
+    assert "Closeness to the trend" in heads and "Sales in the category" in heads and "Sells well" in heads and "Top 1%" in heads
+    assert not any(g in heads for g in ("Excellent", "Good", "Average", "Below average"))
+    legend = page2[page2.index('class="l2-legend"'):]
+    assert "Excellent = close + sells well" in legend and "Below average = neither" in legend
+    assert "1 product without sales data is not shown" in page2 and "Sales: top 8%" in page2 and "Sales: lowest 9%" in page2
     other = html[html.index('data-label="Trend 2"'):]
     assert 'class="bn"' not in other[:other.index("</section>")]                                     # เทรนด์ที่จับคู่จากคำค้นอย่างเดียวไม่มีป้าย
     method = html[html.index('data-label="Methodology"'):]
@@ -2318,3 +2567,134 @@ def test_trend_page_without_talk_keeps_the_target_consumer_line(run_dir):
     html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     first = html[html.index('data-label="Trend 1"'):]
     assert 'class="tgt"' in first[:first.index("</section>")] and "What people are searching" not in first[:first.index("</section>")]
+
+
+@pytest.fixture(autouse=True)
+def _driver_pages_on(monkeypatch):
+    """🆕 (2026-11-25) รายงานจริงไม่สร้างหน้าแรงขับ/เรื่องที่เกิดคู่กันแล้ว (report_data.SHOW_DRIVER_PAGES = False - ทดสอบใน test_th_stream)
+    เทสต์ในไฟล์นี้ยังตรวจหน้าตาของ 2 หน้านั้นไว้ (เผื่อเปิดกลับ) จึงเปิดสวิตช์ระหว่างเทสต์"""
+    import report_data as _rd
+    monkeypatch.setattr(_rd, "SHOW_DRIVER_PAGES", True)
+
+
+def test_thai_front_section_is_compact(run_dir):
+    """🆕 (2026-11-26 Phase B) รอบไทย: สรุป + ข้อสรุปสำคัญหน้าเดียว, การ์ดหมวด 4 ใบแรกอยู่หน้าภาพรวมตลาด,
+    ไม่มีหน้า Takeaway / STEPIC / หน้าคั่น - รอบเดิมยังมีครบ"""
+    ctx = _rendered_ctx(run_dir)
+    ctx["takeaway"] = {"mega_trend_name": "Mega X", "macro_direction": "Direction text.", "core_concept": "",
+                       "key_opportunity": "Opp text", "key_risk": "Risk text"}
+    old = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    assert 'data-label="Takeaway"' in old and 'data-label="Consumer Insights"' in old
+    card = {"l2": "Cat", "n_concepts": 3, "n_lemon8": 10, "n_tiktok": 2, "summary": {"en": "Sum.", "th": "สรุป"},
+            "rising": [{"en": "a", "th": "ก", "pct": 20.0}], "talked": [], "examples": ["post"]}
+    ctx["th_talk"] = {"categories": [{**card, "rank": i + 1, "l2": f"Cat{i + 1}"} for i in range(12)],
+                      "n_posts": 100, "n_concepts": 50}
+    ctx["meta"] = {**ctx["meta"], "thai_stream": True, "search_stream": True}
+    ctx["stepic"] = ctx.get("stepic") or [{"dimension": "Social", "headline": "h", "body": "b"}]
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    for gone in ("Takeaway", "Consumer Insights", "STEPIC", "Macro Forces"):
+        assert f'data-label="{gone}"' not in html
+    summary = html.split('data-label="Report Summary"')[1].split("</section>")[0]
+    assert "Mega X" in summary and "Opp text" in summary and "Risk text" in summary
+    market = html.split('data-label="Market Overview"')[1].split("</section>")[0]
+    assert market.count('class="th-card"') == 4 and "Cat4" in market and "Cat5" not in market
+    talk = html.split('data-label="Thai Talk 1"')[1].split("</section>")[0]
+    assert talk.count('class="th-card"') == 8 and "Cat5" in talk and "Cat12" in talk
+    assert 'data-label="Thai Talk 2"' not in html
+
+
+def test_thai_trend_page_has_month_strip_and_market_band(run_dir):
+    """🆕 (2026-11-26 Phase C) รอบไทย: แถบ 12 เดือน (เดือนสูงมีกรอบเฉพาะเมื่อรูปแบบชัด) + แถวตัวเลขตลาด ;
+    ไม่มีกลุ่มเป้าหมาย / กล่องความต้องการความงาม"""
+    ctx = _rendered_ctx(run_dir)
+    ctx["meta"] = {**ctx["meta"], "thai_stream": True, "search_stream": True}
+    t0, t1 = ctx["trends"][:2]
+    pct = [-10, -5, 0, 5, 10, 30, 2, -3, -8, 4, 6, -31]
+    t0.update(target="People who search for this in Thailand", beauty_need={"product_keywords": ["NEEDWORD"]},
+              th_pattern={"en": "Pattern text.", "th": "ข้อความ"},
+              th_season={"is_clear": True, "pct": pct, "peaks": [6, 5], "lows": [12, 1], "hits": 3, "n_years": 4},
+              th_signals={"konvy_products": 184.0, "konvy_brands": 50.0, "konvy_top_brand": "Srichand", "konvy_top_brand_share": 0.29,
+                          "konvy_new_share": 0.22, "konvy_speed": 80.0, "konvy_units_30d": 6872.0, "fda_last12": 821,
+                          "fda_prev12": 160, "fda_growth_pct": 411.0, "world_growth_12m_pct": 254.0})
+    t1.update(th_pattern={"en": "Other.", "th": "อื่น"}, th_signals={},
+              th_season={"is_clear": False, "pct": pct, "peaks": [6, 5], "lows": [12, 1], "hits": 1, "n_years": 4})
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    p0 = html.split(f'data-label="Trend {t0["rank"]}"')[1].split("</section>")[0]
+    p1 = html.split(f'data-label="Trend {t1["rank"]}"')[1].split("</section>")[0]
+    assert "People who search for this" not in p0 and "NEEDWORD" not in p0 and 'class="t-row th-row"' in p0
+    assert p0.count('class="ss-c') == 12 and p0.count(" pk") == 2 and "same peak in 3 of 4 years" in p0
+    assert "184 products · 50 brands" in p0 and "Top brand Srichand 29%" in p0 and "821" in p0 and "+254%" in p0
+    assert 'class="ss weak"' in p1 and " pk" not in p1 and "no clear yearly peak" in p1
+    assert p1.count('class="v na"') == 4                      # ไม่มีสัญญาณตลาด = "No data" ทั้ง 4 ช่อง
+
+
+def test_thai_overview_pages(run_dir):
+    """🆕 (2026-11-26 Phase D) หน้าตาราง 15 เทรนด์ / ปฏิทิน มีเฉพาะรอบไทย ; หน้าแผนที่โอกาสถูกลบแล้ว (ผู้ใช้ขอ 2026-11-26)"""
+    ctx = _rendered_ctx(run_dir)
+    old = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    for label in ("Thai Trend Table", "Opportunity Map", "Search Calendar"):
+        assert f'data-label="{label}"' not in old
+    ctx["meta"] = {**ctx["meta"], "thai_stream": True, "search_stream": True}
+    gp_all = [{"rank": i + 1, "name": f"Trend {i + 1}", "key": f"Thai::Trend {i + 1}", "past_growth_pct": 20.0 + i,
+               "cagr_pct": [10.0 * (i + 1), 0, 0, 0, 2.0], "categories": [], "detail_rank": i + 1 if i < 2 else None} for i in range(4)]
+    ctx["growth"] = {"all": gp_all, "show_cumulative": False, "top5": {"short": [], "long": [], "links": []},
+                     "short_year": 1, "long_year": 5, "periods": {}, "n_total": 4, "years": 5}
+    for i, x in enumerate(gp_all):
+        x.update(th_signals={"konvy_speed": 80 + 60 * i, "konvy_products": 10}, th_l2="Skin Care",
+                 th_season={"is_clear": i == 0, "pct": [5] * 11 + [-5], "peaks": [3, 4], "lows": [12, 1], "hits": 3, "n_years": 4})
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    for label in ("Thai Trend Table", "Search Calendar"):
+        assert f'data-label="{label}"' in html
+    assert "Opportunity Map" not in html
+    tbl = html.split('data-label="Thai Trend Table"')[1].split("</section>")[0]
+    assert tbl.count("<tr>") == len(gp_all) + 1 and "Mar, Apr" in tbl and "no clear peak" in tbl
+    cal = html.split('data-label="Search Calendar"')[1].split("</section>")[0]
+    assert cal.count('class="cal-c"') == 12 * len(gp_all) and 'class="weak"' in cal
+
+
+def test_thai_report_without_konvy_signal(run_dir):
+    """🆕 (2026-11-30 เจ้าของงานสั่ง) ตัดสัญญาณ Konvy ออกจากสายไทย: กล่อง/คอลัมน์ Konvy หายไป (ไม่ใช่ขึ้น "ไม่มีข้อมูล")
+    ภาพรวมตลาดเหลือ 3 กล่อง, ตาราง 15 เทรนด์ไม่มี 2 คอลัมน์ Konvy, แถวตลาดในหน้าเทรนด์เหลือ อย. + ค้นหาทั่วโลก"""
+    ctx = _rendered_ctx(run_dir)
+    ctx["meta"] = {**ctx["meta"], "thai_stream": True, "search_stream": True,
+                   "thai_kpis": {"n": 4, "has_konvy": False, "n_konvy_fast": 0, "n_fda_up": 1}}
+    gp_all = [{"rank": i + 1, "name": f"Trend {i + 1}", "key": f"Thai::Trend {i + 1}", "past_growth_pct": 20.0,
+               "cagr_pct": [10.0, 0, 0, 0, 2.0], "categories": [], "detail_rank": None,
+               "th_signals": {"fda_last12": 50, "fda_growth_pct": 10.0, "world_growth_12m_pct": 30.0}, "th_l2": "Skin Care",
+               "th_season": {"is_clear": False, "pct": [0] * 12, "peaks": [], "lows": [], "hits": 0, "n_years": 4}} for i in range(4)]
+    ctx["growth"] = {"all": gp_all, "show_cumulative": False, "top5": {"short": [], "long": [], "links": []},
+                     "short_year": 1, "long_year": 5, "periods": {}, "n_total": 4, "years": 5}
+    t0 = ctx["trends"][0]
+    t0.update(th_signals={"fda_last12": 821, "fda_prev12": 160, "fda_growth_pct": 411.0, "world_growth_12m_pct": 254.0},
+              th_season={"is_clear": False, "pct": [0] * 12, "peaks": [], "lows": [], "hits": 0, "n_years": 4})
+    html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    page = html.split(f'data-label="Trend {t0["rank"]}"')[1].split("</section>")[0]
+    assert 'class="mband n2"' in page and page.count('class="mb"') == 2 and "Konvy" not in page.split('class="mband')[1].split("</div>\n  </div>")[0]
+    assert "821" in page and "+254%" in page
+    tbl = html.split('data-label="Thai Trend Table"')[1].split("</section>")[0]
+    assert "Konvy" not in tbl
+    market = html.split('data-label="Market Overview"')[1].split("</section>")[0]
+    assert 'class="mo-stats n3"' in market and "market speed" not in market
+
+
+def test_thai_fixups_and_near_zero_growth(run_dir):
+    """🆕 (2026-11-26 Phase E) รายงานไทยของรอบไทย: ชื่อหมวดไทย (เฉพาะค่าที่ตรงพอดี), หัวข้อเรื่องไทย,
+    หัวข้อสรุปภาษาอังกฤษล้วนถูกซ่อน ; การค้นหาที่ผ่านมาโตเกิน 1,000% แสดง "เพิ่งเริ่ม" ; รายงานภาษาอังกฤษไม่ถูกแตะ"""
+    from thai_pages import TH_TOPIC, thai_fixups
+    ctx = {"meta": {"thai_stream": True, "title": "Beauty and Personal Care (Thailand)"},
+           "takeaway": {"mega_trend_name": "Thai Beauty Search Trends", "macro_direction": "x"},
+           "th_talk": {"categories": [{"l2": "Skin Care", "summary": {"th": "Skin Care โต"}}]},
+           "trends": [{"name": "Skin Care", "products": [{"name": "Skin Care"}]}]}
+    assert thai_fixups(ctx, "en") is ctx
+    th = thai_fixups(ctx, "th")
+    assert th["meta"]["title"] == TH_TOPIC and th["takeaway"]["mega_trend_name"] == ""
+    assert th["th_talk"]["categories"][0]["l2"] == "ดูแลผิว" and th["th_talk"]["categories"][0]["summary"]["th"] == "Skin Care โต"
+    assert th["trends"][0]["products"][0]["name"] == "Skin Care"          # สินค้าไม่ถูกแตะ
+    assert thai_fixups({**ctx, "takeaway": {"mega_trend_name": "เทรนด์ไทย"}}, "th")["takeaway"]["mega_trend_name"] == "เทรนด์ไทย"
+
+    rc = _rendered_ctx(run_dir)
+    rc["meta"] = {**rc["meta"], "thai_stream": True, "search_stream": True}
+    rc["trends"][0]["growth"]["past_growth_pct"] = 5533.0
+    html = render_html(rc, BRAND, {}, "T", datetime(2026, 1, 1), "x")
+    page = html.split(f'data-label="Trend {rc["trends"][0]["rank"]}"')[1].split("</section>")[0]
+    assert "+5533%" not in page and "+5,533%" not in page and ">new<" in page and "searches started from near zero" in page

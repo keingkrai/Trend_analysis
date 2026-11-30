@@ -38,7 +38,7 @@ PROFILE_FIELDS = ("attribute", "functional_consequence", "psychosocial_consequen
                   "point_of_difference", "point_of_parity")
 
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (common/streams.py) - รอบใหม่ = สาย Search (Google Trends), รอบเก่า = Paper/Social/News
-from common.streams import SEARCH_STREAM, STREAM_FILES, present_streams  # noqa: E402
+from common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM, present_streams  # noqa: E402
 # 🆕 (2026-10-27) เทรนด์ของสาย Search: ⑪ อ่านคำค้นจริงและตรวจหลักฐานด้วยโค้ด - ดู highlight_evidence.py
 import highlight_evidence as he  # noqa: E402
 
@@ -90,7 +90,7 @@ def load_all_clusters():
         with open(fp, encoding="utf-8") as f:
             data = json.load(f)
         products = {k.get("Trend Name"): k.get("Product_Search_Keywords") for k in data.get("keywords") or [] if isinstance(k, dict)} \
-            if stream == SEARCH_STREAM else {}
+            if stream in (SEARCH_STREAM, THAI_STREAM) else {}
         for row in data.get("trends", []):
             extra = {"Product Keywords": products[row.get("Trend Name")]} if products.get(row.get("Trend Name")) else {}
             clusters.append({"stream": stream, **row, **extra})
@@ -186,8 +186,20 @@ def extract_highlight_search(cluster):
     raise ValueError("คำตอบของ LLM ใช้ไม่ได้ครบ 3 ครั้ง")
 
 
+def extract_highlight_thai(cluster):
+    """🆕 (2026-11-25) สายเทรนด์ไทย: ไม่เรียก LLM - เทรนด์เป็น concept จากพจนานุกรมอยู่แล้ว จุดเด่นจึงมาจากพจนานุกรมตรงๆ
+    มิติที่จับคู่สินค้า = ชื่อ concept (อังกฤษ + ไทย) ; มิติที่ต้องตีความ (ความรู้สึก งานที่ต้องการ จุดต่าง) = ข้อมูลไม่พอ
+    ความต้องการความงาม (beauty_need) = คำที่คนค้นจริงของ concept -> ⑫ ใช้จับคู่สินค้า"""
+    name = f"{cluster.get('Key Benefits') or cluster.get('Trend Name')} ({cluster.get('Trend Name TH', '')})".strip()
+    return {"trend": cluster.get("Trend Name"), "trend_type": TREND_TYPE_PRODUCT, "attribute": name,
+            "functional_consequence": name, "psychosocial_consequence": NO_INFO, "job_to_be_done": NO_INFO,
+            "point_of_difference": NO_INFO, "point_of_parity": NO_INFO, "source": "th_concepts dictionary (no LLM)"}
+
+
 def extract_highlight(cluster):
     """ยิง Typhoon 1 ครั้งต่อคลัสเตอร์ - เหมือน pattern เดิมทุกจุดในโปรเจกต์นี้ (json_object)"""
+    if cluster.get("stream") == THAI_STREAM:
+        return extract_highlight_thai(cluster)
     if cluster.get("stream") == SEARCH_STREAM:
         return extract_highlight_search(cluster)
     user_content = (
@@ -209,6 +221,41 @@ def extract_highlight(cluster):
         )
     parsed = safe_json_parse(response.choices[0].message.content)
     return parsed
+
+
+def build_profile(item, cluster, reused=None):
+    """🆕 (2026-11-18) จุดเด่นของ 1 เทรนด์ - ใช้ร่วมกันระหว่าง ⑪ และ ⑫b (below_line_trends.py: เทรนด์ใต้ค่ากลางตลาดสำหรับ Excel ⑬)
+    item = แถวจาก load_ranked_trends, cluster = คลัสเตอร์ของเทรนด์นั้น, reused = profile เดิม (ไม่เรียก LLM) / None = เรียก LLM
+    เติม beauty_need ของสาย Search ทุกครั้ง; LLM ตอบใช้ไม่ได้ (ไม่มี functional_consequence / trend_type ผิด) = raise"""
+    if reused:
+        profile = {**reused, "stream": item["stream"], "trend": item["trend"]}
+    else:
+        profile = extract_highlight(cluster)
+        if not profile or not profile.get("functional_consequence"):
+            raise ValueError(f"parse ไม่ได้ หรือไม่มี functional_consequence: {profile!r}")
+        trend_type = str(profile.get("trend_type") or "").replace(" ", "")
+        if trend_type not in TREND_TYPES:
+            raise ValueError(f"trend_type ไม่ใช่ค่าที่กำหนด ({' / '.join(TREND_TYPES)}): "
+                             f"{profile.get('trend_type')!r}")
+        profile["trend_type"] = trend_type
+        profile["stream"] = item["stream"]
+        # ใช้ชื่อเทรนด์จริงเสมอ (ไม่ใช้ชื่อที่ LLM คัดลอกกลับมา) - ⑫ และรายงานจับคู่ข้ามไฟล์ด้วยชื่อนี้
+        profile["trend"] = item["trend"]
+    need = he.beauty_need(cluster) if item["stream"] in (SEARCH_STREAM, THAI_STREAM) else None
+    if need and item["stream"] == THAI_STREAM:   # 🆕 (2026-11-25) ไทย: มาจากพจนานุกรม ไม่ใช่ AI อนุมาน
+        need["source"] = "th_concepts"
+    if need:   # 🆕 (2026-10-28) ความต้องการความงามที่ AI อนุมานจาก ①-⑤ - ⑫ ใช้เป็นข้อความหลักจับคู่สินค้า (match_supply.match_basis) รายงานติดป้ายว่าอนุมาน
+        profile["beauty_need"] = need
+    return profile
+
+
+def exclusion_reason_of(profile):
+    """เหตุผลที่เทรนด์นี้จับคู่สินค้าไม่ได้ (ประเภทช่องทาง / ไม่มีข้อความให้จับคู่) หรือ None = จับคู่ได้"""
+    if profile["trend_type"] == TREND_TYPE_CHANNEL:
+        return REASON_CHANNEL
+    if not build_trend_matchable_text(profile).strip():
+        return REASON_NO_TEXT
+    return None
 
 
 if __name__ == "__main__":
@@ -262,41 +309,19 @@ if __name__ == "__main__":
         if reused:
             n_reused += 1
             print(f"   ↺ ใช้ผล ⑪ เดิมจาก{'รอบ ' if source_dir else ''}{reuse_name} (ไม่เรียก LLM)")
-            profile = {**reused, "stream": item["stream"], "trend": item["trend"]}
-            need = he.beauty_need(cluster) if item["stream"] == SEARCH_STREAM else None
-            if need:
-                profile["beauty_need"] = need
-            return profile
+            return build_profile(item, cluster, reused)
         try:
-            profile = extract_highlight(cluster)
-            if not profile or not profile.get("functional_consequence"):
-                raise ValueError(f"parse ไม่ได้ หรือไม่มี functional_consequence: {profile!r}")
-            trend_type = str(profile.get("trend_type") or "").replace(" ", "")
-            if trend_type not in TREND_TYPES:
-                raise ValueError(f"trend_type ไม่ใช่ค่าที่กำหนด ({' / '.join(TREND_TYPES)}): "
-                                 f"{profile.get('trend_type')!r}")
-            profile["trend_type"] = trend_type
+            profile = build_profile(item, cluster)
         except Exception as e:
             print(f"   ❌ ล้มเหลว: {e}")
             raise
-        profile["stream"] = item["stream"]
-        # ใช้ชื่อเทรนด์จริงเสมอ (ไม่ใช้ชื่อที่ LLM คัดลอกกลับมา) - ⑫ และรายงานจับคู่ข้ามไฟล์ด้วยชื่อนี้
-        profile["trend"] = item["trend"]
-        need = he.beauty_need(cluster) if item["stream"] == SEARCH_STREAM else None
-        if need:   # 🆕 (2026-10-28) ความต้องการความงามที่ AI อนุมานจาก ①-⑤ - ⑫ ใช้เป็นข้อความหลักจับคู่สินค้า (match_supply.match_basis) รายงานติดป้ายว่าอนุมาน
-            profile["beauty_need"] = need
         print(f"   ประเภท: {profile['trend_type']}")
         print(f"   functional: {profile.get('functional_consequence', '')[:80]}")
         print(f"   job_to_be_done: {profile.get('job_to_be_done', '')[:80]}")
         return profile
 
     def exclusion_reason(profile):
-        if profile["trend_type"] == TREND_TYPE_CHANNEL:
-            reason = REASON_CHANNEL
-        elif not build_trend_matchable_text(profile).strip():
-            reason = REASON_NO_TEXT
-        else:
-            reason = None
+        reason = exclusion_reason_of(profile)
         print("   ✅ จับคู่สินค้าได้" if reason is None else f"   ⏭️ จับคู่สินค้าไม่ได้: {reason}")
         return reason
 

@@ -36,7 +36,7 @@ MIN_POOL_PER_CATEGORY = 3   # คอลัมน์ต้องมีสิน�
 
 # ข้อมูลสินค้าที่เก็บต่อชิ้น (รายงานใช้ชื่อ+แบรนด์ join รูป/ลิงก์จาก konvy_product.csv เอง)
 # subgroup = ชนิดสินค้า (Level 4 ของ Euromonitor) ใช้แตกหมวดที่ครองหน้า
-PRODUCT_FIELDS = ("product_name", "brand", "category", "group", "subgroup", "similarity", "sale_price_thb", "sold_count")
+PRODUCT_FIELDS = ("product_name", "brand", "retailer", "category", "group", "subgroup", "similarity", "sale_price_thb", "sold_count")
 
 # 🆕 (2026-10-12) ฟิลด์ช่วงราคาต่อปริมาณที่ติดมากับสินค้า (unit_price_tiers.py) - ใส่ในผลเฉพาะเมื่อสินค้ามี unit_tier
 UNIT_FIELDS = ("unit_price", "unit_label", "size", "is_mini", "unit_tier")

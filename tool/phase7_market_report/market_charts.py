@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "phase6_pdf_report"))
 
-from charts import GRID, SERIES, TEXT_SECONDARY, plt  # noqa: E402  (ตั้ง rcParams ฟอนต์ไทย/อังกฤษชุดเดียวกับ ⑯)
+from charts import GRID, SERIES, TEXT_SECONDARY, plt, with_chart_data  # noqa: E402  (ตั้ง rcParams ฟอนต์ไทย/อังกฤษชุดเดียวกับ ⑯)
 
 BASE_SHADE = "#efeeea"
 
@@ -53,4 +53,6 @@ def share_chart_svg(series, base_year, last_year, width_px=250, height_px=102, y
     fig.savefig(buf, format="svg", transparent=True)
     plt.close(fig)
     svg = buf.getvalue()
-    return svg[svg.find("<svg"):]
+    spec = {"kind": "share", "years": years, "values": [float(v) for v in values], "base": base_year, "last": last_year, "ylabel": ylabel,
+            "ymax": float(max(values) * (1.5 if small else 1.35))}
+    return with_chart_data(svg[svg.find("<svg"):], spec)

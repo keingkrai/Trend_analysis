@@ -308,6 +308,7 @@ def _keyword_phrases(run_dir):
     # 🆕 (2026-10-28) หน้า "คนกำลังค้นหาอะไรมากขึ้น": ชื่อหมวดของ Google (เช่น "Jobs & Education") และคำค้นตัวอย่างเป็นข้อมูลตามต้นฉบับ ไม่ใช่ศัพท์ที่เราเลือกใช้
     talk = ctx.get("talk") or {}
     words |= {c["name"] for c in talk.get("categories") or [] if c.get("name")}
+    words |= {e.strip() for t in talk.get("topics") or [] for e in t.get("examples") or [] if str(e).strip()}   # 🆕 (2026-11-03) คำค้นตัวอย่างของหัวข้อใหญ่
     # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวด (และเล่มแยก): ชื่อหมวด + คำค้นของหัวข้อที่แสดง (รวมหลักฐานการโยง) เป็นข้อมูลตามต้นฉบับเช่นกัน
     dive = ctx.get("dive") or _read_json(run_dir / "phase6_category_dive_context.json") or {}
     for c in dive.get("categories") or []:

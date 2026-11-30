@@ -135,7 +135,7 @@ def product_rows(ctx, result, urls=None):
             name, brand = m.get("product_name"), m.get("brand")
             rows.append({
                 "อันดับเทรนด์": t.get("rank"), "เทรนด์": t.get("name"), "ลำดับสินค้า": i,
-                "สินค้า": name, "แบรนด์": brand, "หมวด (L2)": m.get("category"), "ชนิดสินค้า (L4)": m.get("subgroup"),
+                "สินค้า": name, "แบรนด์": brand, "ร้าน": m.get("retailer"), "หมวด (L2)": m.get("category"), "ชนิดสินค้า (L4)": m.get("subgroup"),
                 "คะแนนความใกล้เคียง": m.get("similarity"), "ราคา (฿)": m.get("sale_price_thb"), "ขนาด": m.get("size"),
                 "฿ ต่อหน่วย": _r(m.get("unit_price"), 2), "หน่วย": m.get("unit_label"),
                 "ขนาดทดลอง/ซอง": "ใช่" if m.get("is_mini") else "", "ขายไปแล้ว": m.get("sold_count"),

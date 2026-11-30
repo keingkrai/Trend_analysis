@@ -66,7 +66,8 @@ b, strong { font-weight: 600; }
 /* ---------- ปก ---------- */
 .cover-top { position: absolute; inset: 0 0 150px 0; background: #000000; color: #ffffff; padding: 0 46px; }
 .cover-logo { position: absolute; top: 34px; right: 30px; }
-.cover-top h1 { position: absolute; left: 46px; right: 46px; top: 178px; font-size: 40px; font-weight: 600; line-height: 1.12; }
+.cover-top h1 { position: absolute; left: 46px; right: 46px; top: auto; bottom: 152px; font-size: 40px; font-weight: 600; line-height: 1.12;
+                 display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* 🆕 (2026-11-26) ยึดขอบล่าง: ชื่อ 2 บรรทัดไม่ทับบรรทัดรอง */
 .cover-sub { position: absolute; left: 46px; top: 244px; font-size: 25px; font-weight: 300; }
 .cover-date { position: absolute; left: 46px; top: 292px; font-size: 21px; letter-spacing: .12em; font-family: Consolas, "Segoe UI", monospace; }
 .cover-sources { position: absolute; left: 46px; top: 338px; font-size: 13px; font-weight: 300; letter-spacing: .02em; color: #c3c2b7; }
@@ -114,6 +115,7 @@ b, strong { font-weight: 600; }
 
 /* ---------- Market Overview (🆕 2026-09-30 เอากราฟแท่งแรงส่งออก - 4 ช่องตัวเลขเต็มความกว้าง + บทสรุป) ---------- */
 .mo-stats { position: absolute; left: 24px; right: 24px; top: 80px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mo-stats.n3 { grid-template-columns: repeat(3, 1fr); }
 /* 🆕 (2026-10-01) สูงขึ้นให้คำอธิบายใต้ตัวเลขขึ้นบรรทัดที่ 2 ได้ (ตัวเลขของเทรนด์ตรงกลางแทนป้ายคำ) */
 .stat { background: var(--card); padding: 9px 12px; height: 86px; }
 .stat .lbl { font-size: 10px; color: var(--ink-2); }
@@ -377,6 +379,7 @@ b, strong { font-weight: 600; }
 .t-sub { position: absolute; left: 24px; right: 24px; top: 58px; height: 22px; font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .kpis { position: absolute; left: 24px; right: 24px; top: 84px; height: 66px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kpis.k3 { grid-template-columns: repeat(3, 1fr); }   /* 🆕 (2026-11-25) รอบไทย: ไม่มีช่องระดับ */
 .kpi { background: var(--card); padding: 6px 12px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .kpi .l { font-size: 9.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi .v { font-size: 20px; font-weight: 600; line-height: 1.2; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -392,7 +395,8 @@ b, strong { font-weight: 600; }
 .t-chart .lg { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); flex: none; }
 .t-chart .lg i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--series); }
 .t-chart .lg i.cagr { border-top: 2px solid var(--series); }                                   /* 🆕 (2026-10-19) เส้น CAGR */
-.t-chart .lg i.yoy { border-top: 0; background: #d3d1c7; height: 8px; width: 12px; }           /* 🆕 แท่ง YoY */
+.t-chart .lg i.yoy { border-top: 0; background: #d3d1c7; height: 8px; width: 12px; }
+.t-chart .lg i.act { border-top: 0; background: #4a4944; height: 8px; width: 12px; }   /* 🆕 (2026-11-25) แท่งข้อมูลจริง 3 ปี (รอบไทย) */           /* 🆕 แท่ง YoY */
 .t-chart .lg i.avg { border-top: 3px solid #1c5cab; }
 .t-chart .lg i.fc { border-top: 2px dashed #b54a1c; }
 .t-chart .lg i.band { border-top: 0; background: #fbe6d8; height: 8px; width: 12px; }
@@ -519,32 +523,57 @@ b, strong { font-weight: 600; }
 .lang-th .prod .nm, .lang-th .cp .nm { line-height: 1.4; }
 .lang-th .t-sub { height: 26px; }
 
-/* 🆕 (2026-10-27) หน้าสินค้าของเทรนด์ = ความใกล้เทรนด์ระดับหมวด L2 แถวเดียว 4 ระดับ (l2_map.py): คอลัมน์ = ระดับ Excellent/Good/Average/Below average,
-   ช่อง = สินค้าที่ใกล้เทรนด์ที่สุดในระดับนั้น; สีพื้น = ชุดสีเดียวกับระดับของ ⑰ (ตัดแกนยอดขายออกแล้ว) */
-.l2-map { position: absolute; left: 24px; right: 24px; top: 92px; display: grid; grid-template-columns: repeat(4, 1fr);
-          grid-template-rows: 40px 262px; gap: 3px; }
-.l2-ch { position: relative; padding: 5px 6px 0; font-size: 11px; line-height: 1.2; min-width: 0; }
-.l2-ch i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+/* 🆕 (2026-11-03) หน้าสินค้าของเทรนด์ = ตาราง 4 แถวความคล้ายเทรนด์ (แกน y) x 3 คอลัมน์ยอดขายในหมวด (แกน x) (l2_map.py): ช่อง = สินค้าที่ใกล้เทรนด์ที่สุดในช่อง;
+   สีพื้นช่อง = เกรด 2x2 ของ ⑰ (ชุดสีเดียวกับระดับ) ไม่ใช่ค่าของแกน - หัวแถว/คอลัมน์เป็นกลาง; การ์ดแนวนอน (รูปซ้าย ข้อความขวา) ให้ 4 แถวพอดีหน้าสไลด์ */
+.l2-map { position: absolute; left: 24px; right: 24px; top: 92px; display: grid; grid-template-columns: 96px 1fr 1fr 1fr;
+          grid-template-rows: 34px 70px 70px 70px 70px; gap: 3px; }
+.l2-corner { font-size: 8.3px; color: var(--ink-2); padding: 2px 4px 0 0; line-height: 1.35; }
+.l2-corner b { color: var(--ink); font-weight: 600; }
+.l2-ch { position: relative; padding: 3px 6px 0; font-size: 11px; line-height: 1.2; min-width: 0; border-bottom: 2px solid #8f8d85; }
 .l2-ch span { display: block; font-size: 8.3px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lv-excellent { background: #1c5cab; }
-.lv-good { background: #3987e5; }
-.lv-average { background: #86b6ef; }
-.lv-below_average { background: #b4b2a9; }
-.l2-cell { position: relative; padding: 8px 10px; display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; overflow: hidden; }
+.l2-rh { display: flex; flex-direction: column; justify-content: center; font-size: 11px; line-height: 1.25; padding-right: 6px; border-right: 2px solid #8f8d85; }
+.l2-rh span { font-size: 8.3px; color: var(--ink-2); }
+.l2-cell { position: relative; padding: 4px 7px 4px; display: flex; flex-direction: column; justify-content: center; min-width: 0; overflow: hidden; }
 .l2-cell .empty { font-size: 9px; color: var(--ink-3); }
-.tint-excellent { background: rgba(28,92,171,.22); }
-.tint-good { background: rgba(57,135,229,.16); }
-.tint-average { background: rgba(134,182,239,.22); }
-.tint-below_average { background: #f1f0ed; }
-.l2-cell .card { display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 0; }
-.l2-cell .card .im { width: 100%; height: 150px; background: #ffffff; border: 1px solid #e3e2de; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tint-excellent { background: rgba(28,92,171,.34); }   /* 4 ขั้นไล่จากเข้มไปจาง (2026-11-03: Good กับ Average เดิมแยกด้วยตาแทบไม่ออก) */
+.tint-good { background: rgba(57,135,229,.24); }
+.tint-average { background: rgba(57,135,229,.09); }
+.tint-below_average { background: #eeede9; }
+.l2-cell .card { display: grid; grid-template-columns: 54px 1fr; column-gap: 7px; align-items: center; flex: 1; min-height: 0; }
+.l2-cell .card .im { width: 54px; height: 54px; background: #ffffff; border: 1px solid #e3e2de; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .l2-cell .card .im img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .l2-cell .card .im .ph { width: 100%; height: 100%; background: #efefec; }
 .l2-cell .card .tx { min-width: 0; }
-.l2-cell .card .nm { font-size: 9.6px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 3px; }
-.l2-cell .card .mt { font-size: 8.6px; color: var(--ink-2); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.l2-take { position: absolute; left: 24px; right: 24px; top: 420px; font-size: 11px; font-weight: 600; border-left: 3px solid var(--accent); padding: 3px 0 3px 8px; background: var(--card); line-height: 1.35; }
+.l2-cell .card .nm { font-size: 9px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.l2-cell .card .mt { font-size: 8.2px; color: var(--ink-2); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.l2-legend { position: absolute; left: 24px; right: 24px; top: 424px; display: flex; gap: 14px; align-items: center; font-size: 8.3px; color: var(--ink-2); }
+.l2-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.l2-legend .lg0 { font-weight: 600; color: var(--ink); }
+.l2-legend i { display: inline-block; width: 16px; height: 9px; border: 1px solid #cfcdc6; }
+.l2-take { position: absolute; left: 24px; right: 24px; top: 441px; font-size: 11px; font-weight: 600; border-left: 3px solid var(--accent); padding: 3px 0 3px 8px; background: var(--card); line-height: 1.35; }
 .lang-th .l2-cell .card .nm { line-height: 1.4; }
+
+/* ---------- 🆕 (2026-11-03) ผู้คนกำลังพูดถึงอะไรบ้าง: 12 หัวข้อใหญ่ 3 x 4 การ์ด (talk_topics.py) ---------- */
+.tp-grid { position: absolute; left: 24px; right: 24px; top: 98px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 76px); gap: 8px 10px; }
+.tp-card { background: var(--card); border-left: 3px solid #000000; padding: 6px 10px 5px; display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow: hidden; }
+.tp-name { font-size: 11.5px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-name .no { display: inline-block; min-width: 16px; margin-right: 5px; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tp-meta { display: flex; align-items: center; gap: 8px; font-size: 9.5px; color: var(--ink-2); }
+.tp-meta .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tp-bar { flex: 1; display: flex; height: 7px; min-width: 0; }
+.tp-bar i { display: block; height: 100%; min-width: 0; }
+.tp-eg { font-size: 8.8px; line-height: 1.35; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-eg span { font-weight: 600; }
+.tp-foot { position: absolute; left: 24px; right: 24px; top: 432px; display: flex; flex-direction: column; gap: 3px; }
+.tp-foot .talk-leg { margin-top: 0; }
+.tp-cover { font-size: 10px; line-height: 1.4; font-weight: 600; }
+.lang-th .tp-name, .lang-th .tp-eg { line-height: 1.45; }
+/* 🆕 (2026-11-25) รอบไทย "คนไทยกำลังพูดถึงอะไร": 6 การ์ดต่อหน้า (2 x 3) มีสรุปจาก LLM ต่อหมวด */
+.th-grid { position: absolute; left: 24px; right: 24px; top: 98px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 104px); gap: 8px 12px; }
+.th-card { background: var(--card); border-left: 3px solid #000000; padding: 6px 10px 5px; display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow: hidden; }
+.th-sum { font-size: 9.6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.th-card .tp-eg { -webkit-line-clamp: 1; }
+.lang-th .th-sum { line-height: 1.5; }
 
 /* ---------- 🆕 (2026-10-28) คนกำลังค้นหาอะไรมากขึ้น (search_talk.py) ---------- */
 .talk-chart { position: absolute; left: 24px; top: 96px; width: 548px; }
@@ -615,6 +644,13 @@ b, strong { font-weight: 600; }
 .mf-s + .mf-s { margin-top: .8em; border-top: 1px solid var(--line); padding-top: .6em; }
 .mf-s .dims { font-size: .82em; font-weight: 700; letter-spacing: .06em; margin-bottom: .15em; }
 .mf-s .imp { font-style: italic; color: var(--ink-2); margin-top: .25em; }
+/* 🆕 (2026-11-02) สัญญาณข้ามมิติที่รวมไว้ใต้ heatmap ของหน้า Trend Drivers (แทนหน้า Signals ที่เกือบว่าง) */
+.dr-sig { position: absolute; left: 24px; right: 24px; font-size: 11.5px; line-height: 1.35; overflow: hidden; }
+.dr-sig-h { font-size: .95em; font-weight: 700; padding-top: .4em; border-top: 1.5px solid var(--ink); margin-bottom: .25em; }
+.dr-s { display: flex; gap: 14px; padding: .22em 0; border-top: 1px solid var(--line); }
+.dr-s .dims { width: 170px; flex: none; font-size: .88em; font-weight: 700; letter-spacing: .06em; padding-top: .1em; }
+.dr-s .t { flex: 1; }
+.lang-th .dr-s .dims { letter-spacing: 0; }
 .lang-th .mf-s .imp { font-style: normal; }
 .lang-th .mf-s .dims { letter-spacing: 0; }
 
@@ -622,3 +658,89 @@ b, strong { font-weight: 600; }
 .t-text .bn { margin-top: .8em; padding-top: .5em; border-top: 1px solid var(--line); }
 .t-text .bn .k { display: block; font-size: .82em; font-weight: 700; color: var(--ink-2); }
 .t-text .bn .v { display: block; font-size: 1.02em; font-weight: 600; margin-top: .15em; }
+/* 🆕 (2026-11-02) กล่อง "ข่าวและบทความที่พบ": quote สั้นจากข่าว + บรรทัดเล็ก (สำนักข่าว · เดือน · คำค้นที่หา) */
+.t-text .wv { margin-top: .8em; padding-top: .5em; border-top: 1px solid var(--line); }
+.t-text .wv-h b { font-size: .95em; }
+.t-text .wv-i { margin-top: .4em; }
+.t-text .wv-q { font-size: .92em; line-height: 1.3; }
+.t-text .wv-s { font-size: .74em; color: var(--ink-2); line-height: 1.3; }
+.t-text .wv-s a { color: inherit; font-weight: 600; text-decoration: none; }
+.t-text .wv-n { font-size: .72em; color: var(--ink-2); margin-top: .5em; }
+/* 🆕 (2026-11-02) ที่มาข่าวใต้กล่อง STEPIC (Technology / Environment / Policy ที่ใช้ quote จากข่าว) - สร้างด้วยโค้ด */
+.st-news { margin-top: .55em; padding-top: .4em; border-top: 1px solid var(--line); font-size: .86em; color: var(--ink-2); }
+.st-news .k { font-weight: 700; }
+.st-news .q { margin-top: .25em; line-height: 1.3; }
+.st-news a { color: inherit; text-decoration: none; font-weight: 600; }
+
+/* 🆕 (2026-11-26 Phase B) รอบไทย: หน้าสรุปผู้บริหาร + ภาพรวมตลาดรวมการ์ดหมวด + การ์ดกระชับ */
+.exec-tk { position: absolute; left: 22px; right: 22px; top: 208px; height: 128px; background: var(--card); padding: 9px 14px; font-size: 11px; line-height: 1.45; }
+.exec-tk .mega { font-size: 1.45em; font-weight: 300; margin-bottom: .2em; }
+.exec-tk p + p { margin-top: .35em; }
+.micro-grid.exec { top: 364px; }
+.th-card .th-hd { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.th-card .th-hd .tp-name { flex: none; max-width: 60%; -webkit-line-clamp: 1; }
+.th-card .th-hd .tp-meta { min-width: 0; overflow: hidden; }
+.th-g8, .th-mo-grid { grid-template-rows: repeat(4, 86px); top: 92px; }
+.th-g8 .th-sum, .th-mo-grid .th-sum { -webkit-line-clamp: 2; }
+.mo-summary.th-mo { top: 176px; bottom: auto; height: 84px; font-size: 12.5px; line-height: 1.5; }
+.th-mo-label { top: 268px; }
+.th-mo-grid { top: 286px; grid-template-rows: repeat(2, 86px); }
+.th-mo-foot { top: 472px; }
+.th-g8 ~ .tp-foot { top: 470px; }
+.t5-row .gr.flat b { color: var(--ink-2); }
+.t5-row .gr.flat i { display: block; font-style: normal; font-size: 9px; color: var(--ink-2); text-align: right; }
+
+/* 🆕 (2026-11-26 Phase C) หน้าเทรนด์รอบไทย: กราฟเตี้ยลง + แถวตัวเลขตลาด + แถบ 12 เดือน */
+.t-row.th-row { height: 262px; }
+.t-row.th-row .t-chart img { height: 206px; }
+.mband { position: absolute; left: 24px; right: 24px; top: 436px; height: 50px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mband.n2 { grid-template-columns: repeat(2, 1fr); }
+.mb { background: var(--card); padding: 4px 10px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.mb .l { font-size: 8.8px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb .v { font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb .v small { font-size: 9px; font-weight: 400; color: var(--ink-2); margin-left: 4px; }
+.mb .v.na { font-size: 11px; font-weight: 400; color: var(--ink-2); }
+.mb .s { font-size: 8.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-text .ss { margin-top: .7em; padding-top: .45em; border-top: 1px solid var(--line); }
+.t-text .ss-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; margin-bottom: .3em; }
+.t-text .ss-h b { font-size: .88em; }
+.t-text .ss-h span { font-size: .74em; color: var(--ink-2); }
+.t-text .ss-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.t-text .ss-c { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.t-text .ss-c i { display: block; width: 100%; height: 12px; }
+.t-text .ss-c .m { font-size: 7.2px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.t-text .ss-c .v { font-size: 7px; line-height: 1.1; color: var(--ink-3); }
+.t-text .ss-c.pk .m, .t-text .ss-c.pk .v { color: var(--ink); font-weight: 700; }
+.t-text .ss-c.pk i { outline: 1.5px solid var(--ink); outline-offset: -1.5px; }
+.t-text .ss.weak .ss-c i { filter: grayscale(1); }
+
+/* 🆕 (2026-11-26 Phase D) หน้าเฉพาะรอบไทย: ตาราง 15 เทรนด์ / แผนที่โอกาส / ปฏิทินการค้นหา */
+.th-tbl, .cal-tbl { position: absolute; left: 24px; right: 24px; top: 92px; border-collapse: collapse; table-layout: fixed; font-size: 9.5px; }
+.th-tbl th { font-size: 8.5px; font-weight: 600; color: var(--ink-2); text-align: right; padding: 3px 5px; border-bottom: 1.5px solid var(--ink); line-height: 1.2; vertical-align: bottom; }
+.th-tbl td { text-align: right; padding: 0 5px; height: 21px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.th-tbl .rk { width: 22px; text-align: center; color: var(--ink-2); }
+.th-tbl .nm { width: 200px; text-align: left; }
+.th-tbl td.nm b { font-size: 10px; margin-right: 6px; }
+.th-tbl td.nm span { font-size: 8px; color: var(--ink-2); }
+.th-tbl td.fc { color: var(--series); font-weight: 600; }
+.th-tbl td.hi { font-weight: 700; }
+.th-tbl td small { color: var(--ink-2); font-size: 8px; }
+.th-tbl .pkc { width: 86px; text-align: left; }
+.th-tbl .pg { width: 34px; text-align: center; }
+.th-tbl .na { color: var(--ink-3); }
+.th-tbl-note, .cal-note { position: absolute; left: 24px; right: 24px; top: 448px; height: 52px; font-size: 8.5px; line-height: 1.45; color: var(--ink-2); }
+.cal-tbl th { font-size: 9px; font-weight: 600; text-align: center; padding: 2px 0; }
+.cal-tbl thead tr:first-child th { border-bottom: 1px solid var(--line); }
+.cal-tbl tr.ev th { font-size: 7px; padding: 2px 1px; font-weight: 400; color: var(--ink-2); line-height: 1.2; height: 22px; vertical-align: top; border-bottom: 1.5px solid var(--ink); }
+.cal-tbl .nm { text-align: left; padding-right: 6px; }
+.cal-tbl td.nm { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-tbl td.nm b { color: var(--ink-2); display: inline-block; min-width: 16px; }
+.cal-tbl td.nm span { font-size: 7.5px; color: var(--ink-2); margin-left: 6px; }
+.cal-tbl td { height: 19px; border-bottom: 1px solid #ffffff; }
+.cal-tbl td.cal-c { text-align: center; font-size: 7.5px; color: #2c2c2a; border-left: 1px solid #ffffff; font-variant-numeric: tabular-nums; }
+.cal-tbl td.cal-c .pk { font-weight: 700; outline: 1.5px solid #0b0b0b; outline-offset: 1px; padding: 0 2px; }
+.cal-tbl col.c-nm { width: 220px; }
+.th-tbl, .cal-tbl { width: calc(100% - 48px); }   /* table-layout: fixed ต้องมีความกว้าง ไม่งั้นคอลัมน์ไม่เท่ากัน */
+.cal-tbl tr.weak td.cal-c { filter: grayscale(1); opacity: .55; }
+.cal-tbl tr.weak td.nm { color: var(--ink-2); }
+.cal-tbl tr.sep td { font-size: 8px; color: var(--ink-2); padding: 5px 0 2px; height: auto; border-bottom: 1px solid var(--line); }

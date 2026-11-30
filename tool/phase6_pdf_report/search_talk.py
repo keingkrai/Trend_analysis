@@ -110,6 +110,43 @@ def load_talk(run_dir, trends=None):
     }
 
 
+def is_junk_query(query):
+    """คำค้นที่เป็นที่อยู่เว็บ/ลิงก์ (เช่น "//xyz.replit.app/") - ไม่เลือกเป็นตัวอย่างบนหน้า (ยังนับในตัวเลข)"""
+    q = str(query or "")
+    return "//" in q or bool(re.search(r"\.[a-z]{2,4}(/|$)", q.lower()))
+
+
+def theme_pool(run_dir):
+    """🆕 (2026-11-03) หัวข้อทุกกลุ่มของทุกหมวด (ที่ ① จัดไว้) -> {"themes": [...], "queries": {qid: {...}}, "n_searches", "n_other"} หรือ None (ไม่ใช่รอบสาย Search / ไม่มีไฟล์)
+    themes: [{"id": "<หมวด>::<ชื่อกลุ่ม>", "category", "name", "name_th", "about", "n" (คำค้นไม่ซ้ำ), "qids"}] เรียงจากใหญ่ไปเล็ก - ไม่รวมกลุ่ม "Other"
+    (คำค้นที่จัดเป็นหัวข้อไม่ได้ - นับแยกเป็น n_other); queries: {qid: {"query", "geos" (TH / WW / TH,WW), "value" (ตัวเลข max_value หรือ 0)}}
+    n_searches = คำค้นไม่ซ้ำทั้งหมด (ตรงกับ load_talk) - คำค้นเดียวกันที่อยู่หลายหมวดนับครั้งเดียว"""
+    run_dir = Path(run_dir)
+    work = run_dir / WORK
+    if not (work / "themes").is_dir():
+        return None
+    names = category_names()
+    themes, queries, other = [], {}, set()
+    for f in sorted((work / "themes").glob("*.json")):
+        d = _read(f) or {}
+        qs = d.get("queries") or []
+        cat = names.get(f.stem) or f.stem.replace("_", " ")
+        for q in qs:
+            queries.setdefault(_qid(q), {"query": q.get("query"), "geos": q.get("geos"),
+                                         "value": q.get("max_value") if isinstance(q.get("max_value"), (int, float)) else 0})
+        for th in d.get("themes") or []:
+            qids = sorted({_qid(qs[i - 1]) for i in th.get("ids") or [] if 1 <= i <= len(qs)})
+            if th.get("name") == "Other":
+                other.update(qids)
+            elif qids:
+                themes.append({"id": f"{cat}::{th.get('name')}", "category": cat, "name": th.get("name"), "name_th": th.get("name_th"),
+                               "about": th.get("about"), "n": len(qids), "qids": qids})
+    if not themes:
+        return None
+    themes.sort(key=lambda t: (-t["n"], t["id"]))
+    return {"themes": themes, "queries": queries, "n_searches": len(queries), "n_other": len(other)}
+
+
 def trend_sources(run_dir, trend_names):
     """🆕 (2026-10-28) ต่อเทรนด์: จำนวนคำค้นที่กำลังขึ้นในกลุ่มที่ป้อนเทรนด์นี้ (ไม่ซ้ำ) + หมวดของ Google ที่คำค้นเหล่านั้นอยู่ (เรียงตามจำนวน) - โชว์ในกล่อง "คนกำลังค้นหาอะไร" ของหน้าเทรนด์
     -> {ชื่อเทรนด์: {"n": จำนวน, "categories": [ชื่อหมวด]}} เฉพาะเทรนด์ที่หาได้ (รอบที่ไม่ใช่สาย Search / ไม่มีไฟล์ = {})"""

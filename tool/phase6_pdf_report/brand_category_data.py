@@ -101,12 +101,12 @@ def _item(p, index, brand=None):
             "image_url": cat.get("image_url"), "is_you": bool(brand) and p.get("brand") == brand}
 
 
-def _tier_view(tier, index, brand, top_pct, unit_range=None):
+def _tier_view(tier, index, brand, top_pct, unit_range=None, rule=None):
     """1 กลุ่ม (หมวด x ช่วงราคาตลาด) -> top N + สินค้าที่ดีที่สุดของแบรนด์พร้อม % แรกในกลุ่มและเกรด (เกณฑ์เดียวกับ ⑰)
     unit_range = group_ranges ของกลุ่มนี้ (ช่วง ฿/หน่วยที่สินค้า 80% ของกลุ่มอยู่) หรือ None
     🆕 (2026-10-27) เกรดตามความใกล้เทรนด์ล้วน (ตัดยอดขายออก) สินค้าที่ดีที่สุด = ชิ้นที่อันดับในกลุ่มดีที่สุด (brand_data.best_in_tier)"""
     n_tier = tier.get("n_total") or 0
-    tb = best_in_tier(tier, top_pct) if n_tier else None
+    tb = best_in_tier(tier, top_pct, rule) if n_tier else None
     best = None
     if tb:
         raw = tb["raw"]
@@ -117,10 +117,10 @@ def _tier_view(tier, index, brand, top_pct, unit_range=None):
             "brand_best": best, "unit_range": unit_range}
 
 
-def _category_page(cat, index, brand, top_pct, ranges=None):
+def _category_page(cat, index, brand, top_pct, ranges=None, rule=None):
     """หมวดหลักของเทรนด์ (category_fit) -> ข้อมูล 1 หน้า: 3 ช่วงราคาตลาด + ชิ้นที่ดีที่สุดของแบรนด์ในหมวด
     ranges = group_ranges ของตลาด (ส่งมาเมื่อผล ⑬ แบ่งช่วงด้วยราคาต่อปริมาณ)"""
-    tiers = [_tier_view(t, index, brand, top_pct, (ranges or {}).get((cat["category"], t["label"]))) for t in cat.get("tiers") or []]
+    tiers = [_tier_view(t, index, brand, top_pct, (ranges or {}).get((cat["category"], t["label"])), rule) for t in cat.get("tiers") or []]
     bests = [(t, t["brand_best"]) for t in tiers if t["brand_best"]]
     tier, best = min(bests, key=lambda x: (FIT_LEVELS.index(x[1]["level"]), x[1]["pct"], x[1]["rank_in_tier"]),
                      default=(None, None))
@@ -135,6 +135,9 @@ def build_category_context(trend_ctx, coverage, catalog, cfg=None, ranges=None):
     🆕 (2026-10-08) หมวดของเทรนด์ = หมวดหลักหมวดเดียวที่ LLM เลือก (ไม่นับหมวดควบคู่) เทรนด์ละ 1 หน้า"""
     cfg = cfg or DEFAULT_CONFIG
     top_pct = cfg["fit_top_pct"]
+    # 🆕 (2026-10-29) เกรด = ช่อง 2x2 ความคล้าย x ยอดขาย (ชุดเดียวกับ ⑰ - ใช้เมื่อทุกเทรนด์เกรดเทียบในหมวด L2 เท่านั้น)
+    fits0 = [f for f in ((v or {}).get("category_fit") for v in (coverage.get("coverage") or {}).values()) if f]
+    rule = cfg.get("fit_sales") if fits0 and all(f.get("group_basis") == "l2" for f in fits0) else None
     brand = coverage.get("brand") or ""
     index = _CatalogIndex(catalog)
     by_key = coverage.get("coverage") or {}
@@ -149,7 +152,7 @@ def build_category_context(trend_ctx, coverage, catalog, cfg=None, ranges=None):
                "past_growth_pct": g.get("past_growth_pct"), "status": STATUS_UNCHECKED, "pages": []}
         fit = (c or {}).get("category_fit")
         if c and fit and fit.get("main_category") and fit.get("categories"):
-            row["pages"] = [_category_page(x, index, brand, top_pct, ranges if fit.get("tier_basis") == "unit_price" else None)
+            row["pages"] = [_category_page(x, index, brand, top_pct, ranges if fit.get("tier_basis") == "unit_price" else None, rule)
                             for x in fit["categories"]]
             row["status"] = STATUS_OK if any(pg["brand_n"] for pg in row["pages"]) else STATUS_NO_BRAND
         elif c:

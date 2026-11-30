@@ -226,3 +226,100 @@ def test_search_analysis_entry_uses_numbers_and_verified_intent_only():
     assert _ta.search_analysis_entry(facts, [], None)["consumer_intent_signal"] == "No data"
     old = _ta.analysis_entry(facts, None)                                                                   # รอบ 3 สายเดิมไม่เปลี่ยน: ยังใช้ส่วนผสม/ประโยชน์/ความทนทาน
     assert old["consumer_intent_signal"] == "Consumers look for invented barrier repair." and "Durability score 61/100" in old["driver_explanation"]
+
+
+# ============================================================================
+# 🆕 (2026-11-02, Phase 3) ข่าวเสริม 3 มิติ (Technology / Environment / Policy): LLM แค่เลือก quote - ไม่มีประโยคที่ AI เขียน, ช่องเดิมของมิติไม่เปลี่ยน
+# ============================================================================
+NEWS = [{"trend": "Weight Pens", "quote": "Wegovy pill now available at pharmacies", "source": "NPR", "title": "Wegovy pill now available",
+         "url": "https://npr.example/a", "date": "2026-01-05", "query": "wegovy pill"},
+        {"trend": "Weight Pens", "quote": "ปากกาลดน้ำหนัก ถูกกำหนดเป็น 'ยาควบคุมพิเศษ' ต้องจ่ายตามใบสั่งแพทย์", "source": "Anti-Fake News Center",
+         "title": "ยาควบคุมพิเศษ", "url": "https://afn.example/b", "date": "2026-10-03", "query": "ปากกา ลด น้ำหนัก"},
+        {"trend": "Olympics", "quote": "โอลิมปิกฤดูหนาว 2026 จัดที่อิตาลี", "source": "TQM", "title": "Olympics", "url": "https://tqm.example/c",
+         "date": "2026-02-03", "query": "โอลิมปิก ฤดู หนาว 2026"},
+        {"trend": "Haze", "quote": "Heat wave hits Bangkok this week", "source": "BBC", "title": "Heat", "url": "https://bbc.example/d",
+         "date": "2026-04-10", "query": "heat"}]
+
+
+def picks(*quotes):
+    return lambda system, prompt, label: {"quotes": list(quotes)}
+
+
+def test_news_block_lists_publisher_month_search_and_the_quote_to_copy():
+    block = se.news_block(NEWS)
+    assert block.startswith("NEWS AND WEB ARTICLES")
+    assert "[Weight Pens] NPR, Jan 2026 (search: wegovy pill): Wegovy pill now available at pharmacies" in block
+    assert '"' not in block and se.news_block([]) == "" and se.month_label(None) == "date unknown"
+
+
+def test_select_news_returns_file_quotes_copied_exactly_and_ignores_invented_ones():
+    out = se.select_news(picks("Wegovy pill now available at pharmacies", "A new law bans sunscreen", "ab"), "technology", NEWS, log=lambda *_: None)
+    assert [(n["source"], n["quote"], n["url"]) for n in out] == [("NPR", "Wegovy pill now available at pharmacies", "https://npr.example/a")]
+    assert set(out[0]) == set(se.NEWS_KEYS)
+    partial = se.select_news(picks("Wegovy pill now available"), "technology", NEWS, log=lambda *_: None)    # คัดลอกบางส่วน = แสดง quote เต็มของไฟล์ข่าว
+    assert partial[0]["quote"] == "Wegovy pill now available at pharmacies"
+    assert len(se.select_news(picks(*[n["quote"] for n in NEWS]), "technology", NEWS, log=lambda *_: None)) == se.MAX_NEWS_PER_DIM
+
+
+def test_news_quote_must_contain_the_topic_words_of_the_dimension():
+    thai = NEWS[1]["quote"]
+    assert [n["source"] for n in se.select_news(picks(thai, NEWS[0]["quote"]), "policy", NEWS, log=lambda *_: None)] == ["Anti-Fake News Center"]
+    assert se.select_news(picks(NEWS[2]["quote"]), "environment", NEWS, log=lambda *_: None) == []           # "ฤดูหนาว" ในข่าวกีฬา ไม่ใช่ข่าวสิ่งแวดล้อม
+    assert [n["source"] for n in se.select_news(picks(NEWS[3]["quote"]), "environment", NEWS, log=lambda *_: None)] == ["BBC"]
+    assert se.NEWS_TOPIC["policy"].search("sold by prescription only") and not se.DIMENSION_TOPIC["policy"].search("sold by prescription only")
+
+
+def test_select_news_prompt_contains_only_the_news_block_and_asks_for_no_sentences():
+    seen = {}
+
+    def fake(system, prompt, label):
+        seen.update(system=system, prompt=prompt, label=label)
+        return {"quotes": []}
+
+    se.select_news(fake, "policy", NEWS, log=lambda *_: None)
+    assert "NEWS AND WEB ARTICLES" in seen["prompt"] and "Subject: a law, rule" in seen["prompt"] and "rising searches" not in seen["prompt"].lower()
+    assert "write no sentences" in seen["system"] and seen["label"] == "STEPIC news policy"
+
+
+def _search_only_dims():
+    d = {x: se.no_evidence_dimension(FIELDS[x]) for x in se.DIMENSIONS}
+    d["society"] = {"status": "evidence", "concept": "People look up haze readings.", "key_drivers": "", "proof_point": "haze psi"}
+    d["technology"] = {"status": "evidence", "concept": "Search-only technology text.", "key_drivers": "", "proof_point": "haze psi"}
+    return d
+
+
+def test_add_news_only_adds_a_news_list_and_keeps_every_existing_field_and_status():
+    def fake(system, prompt, label):
+        if label.endswith("policy"):
+            return {"quotes": [NEWS[1]["quote"]]}
+        if label.endswith("technology"):
+            return {"quotes": [NEWS[0]["quote"]]}
+        return {"quotes": []}
+
+    base = _search_only_dims()
+    out = se.add_news(fake, base, NEWS, log=lambda *_: None)
+    assert out["policy"] == {**base["policy"], "news": [{k: NEWS[1].get(k) for k in se.NEWS_KEYS}]}
+    assert out["policy"]["status"] == "no_evidence"                                                    # คำค้นไม่ยืนยัน = ยังเป็น no_evidence (แสดงเป็น No data + ข่าว)
+    assert out["technology"] == {**base["technology"], "news": [{k: NEWS[0].get(k) for k in se.NEWS_KEYS}]}
+    assert out["society"] == base["society"] and "news" not in out["environment"] and "news" not in out["industry"]   # มิติอื่น/ไม่มีข่าวที่เข้า = ไม่แตะ
+    assert se.search_view(out) == base                                                                  # บทสรุปรวมเห็นฉบับไม่มีข่าว
+    assert se.add_news(fake, out, NEWS, log=lambda *_: None) == out                                    # รันซ้ำได้ผลเดิม (เริ่มจาก search_view)
+    assert se.add_news(fake, out, [], log=lambda *_: None) == base                                     # ไม่มีข่าว = คืนฉบับคำค้นอย่างเดียว
+
+
+def test_add_news_survives_an_unusable_llm_answer_for_a_dimension():
+    base = _search_only_dims()
+    out = se.add_news(lambda s, u, l: None, base, NEWS, log=lambda *_: None)                           # LLM ใช้ไม่ได้ทุกมิติ = ไม่มีข่าว ไม่ทำให้ขั้นพัง
+    assert out == base
+
+
+def test_synthesis_never_sees_news():
+    prompts = []
+
+    def fake(system, prompt, label):
+        prompts.append(prompt)
+        return {"mega_trend_name": "x", "evidence": ["haze psi"]}
+
+    with_news = {**_search_only_dims(), "policy": {**se.no_evidence_dimension(FIELDS["policy"]), "news": NEWS[1:2]}}
+    se.integrate_evidence(fake, EVIDENCE, with_news, "beauty")
+    assert "ยาควบคุมพิเศษ" not in prompts[0] and "afn.example" not in prompts[0] and '"news"' not in prompts[0]

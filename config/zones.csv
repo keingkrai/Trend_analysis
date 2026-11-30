@@ -1,0 +1,189 @@
+﻿iso2,country,zone,zone_euromonitor,source,fetch_proposed,google_note,internet_users_m,internet_pct,internet_year,weight_source
+TH,Thailand,THAI,Asia Pacific,map_zone_20240229_sji,1,,65.08,90.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KH,Cambodia,CLMV,Asia Pacific,map_zone_20240229_sji,1,,12.22,68.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LA,Laos,CLMV,Asia Pacific,map_zone_20240229_sji,0,,5.16,65.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MM,Myanmar,CLMV,Asia Pacific,map_zone_20240229_sji,0,,24.93,45.4,2020,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+VN,Vietnam,CLMV,Asia Pacific,map_zone_20240229_sji,1,,85.50,84.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AZ,Azerbaijan,Asia,Asia Pacific,map_zone_20240229_sji,0,,9.30,90.8,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+HK,"Hong Kong, China",Asia,Asia Pacific,map_zone_20240229_sji,1,,7.18,95.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ID,Indonesia,Asia,Asia Pacific,map_zone_20240229_sji,1,,207.95,72.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KZ,Kazakhstan,Asia,Asia Pacific,map_zone_20240229_sji,0,,19.47,93.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MY,Malaysia,Asia,Asia Pacific,map_zone_20240229_sji,1,,35.27,98.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PH,Philippines,Asia,Asia Pacific,map_zone_20240229_sji,1,,78.55,67.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SG,Singapore,Asia,Asia Pacific,map_zone_20240229_sji,1,,5.77,94.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KR,South Korea,Asia,Asia Pacific,map_zone_20240229_sji,1,Naver is the main search engine - Google shows only part,50.60,97.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TW,Taiwan,Asia,Asia Pacific,map_zone_20240229_sji,1,,21.06,90.0,,rough estimate: no World Bank data (not a member); population ~23.4m x ~90% - replace with official Taiwan figure
+UZ,Uzbekistan,Asia,Asia Pacific,map_zone_20240229_sji,0,,33.16,89.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BN,Brunei,Asia,,added 2026-11-17 (not in SJI file),0,,0.45,96.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KG,Kyrgyzstan,Asia,,added 2026-11-17 (not in SJI file),0,,6.76,92.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MO,Macau,Asia,,added 2026-11-17 (not in SJI file),0,,0.62,89.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MN,Mongolia,Asia,,added 2026-11-17 (not in SJI file),0,,3.04,85.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TJ,Tajikistan,Asia,,added 2026-11-17 (not in SJI file),0,,6.02,55.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TL,Timor-Leste,Asia,,added 2026-11-17 (not in SJI file),0,,0.50,35.0,2021,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TM,Turkmenistan,Asia,,added 2026-11-17 (not in SJI file),0,,1.37,18.0,2016,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CN,China,China,Asia Pacific,map_zone_20240229_sji,0,Google blocked in China - no Google Trends data,1288.43,91.6,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+JP,Japan,Japan,Asia Pacific,map_zone_20240229_sji,1,,105.53,85.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BD,Bangladesh,SAARC,Asia Pacific,map_zone_20240229_sji,0,,93.85,53.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IN,India,SAARC,Asia Pacific,map_zone_20240229_sji,1,,1024.71,70.0,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PK,Pakistan,SAARC,Asia Pacific,map_zone_20240229_sji,1,,146.12,57.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LK,Sri Lanka,SAARC,Asia Pacific,map_zone_20240229_sji,0,,11.88,54.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AF,Afghanistan,SAARC,,added 2026-11-17 (not in SJI file),0,,7.06,16.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BT,Bhutan,SAARC,,added 2026-11-17 (not in SJI file),0,,0.73,91.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MV,Maldives,SAARC,,added 2026-11-17 (not in SJI file),0,,0.45,85.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NP,Nepal,SAARC,,added 2026-11-17 (not in SJI file),0,,13.72,46.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AU,Australia,Australia,Australasia,map_zone_20240229_sji,1,,26.55,96.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NZ,New Zealand,Australia,Australasia,map_zone_20240229_sji,0,,4.98,93.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+FJ,Fiji,Australia,,added 2026-11-17 (not in SJI file),0,,0.70,74.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PF,French Polynesia,Australia,,added 2026-11-17 (not in SJI file),0,,0.21,72.7,2017,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NC,New Caledonia,Australia,,added 2026-11-17 (not in SJI file),0,,0.24,82.0,2017,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PG,Papua New Guinea,Australia,,added 2026-11-17 (not in SJI file),0,,2.02,18.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+WS,Samoa,Australia,,added 2026-11-17 (not in SJI file),0,,0.05,21.2,2014,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SB,Solomon Islands,Australia,,added 2026-11-17 (not in SJI file),0,,0.24,29.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TO,Tonga,Australia,,added 2026-11-17 (not in SJI file),0,,0.07,67.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+VU,Vanuatu,Australia,,added 2026-11-17 (not in SJI file),0,,0.07,22.4,2015,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IQ,Iraq,Middle east,Middle East and Africa,map_zone_20240229_sji,1,,38.31,81.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IL,Israel,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,8.93,88.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+JO,Jordan,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,11.02,95.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KW,Kuwait,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,4.87,100.0,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LB,Lebanon,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,4.72,80.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+OM,Oman,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,5.23,95.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+QA,Qatar,Middle east,Middle East and Africa,map_zone_20240229_sji,0,,2.92,98.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SA,Saudi Arabia,Middle east,Middle East and Africa,map_zone_20240229_sji,1,,36.97,100.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AE,United Arab Emirates,Middle east,Middle East and Africa,map_zone_20240229_sji,1,,11.51,100.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BH,Bahrain,Middle east,,added 2026-11-17 (not in SJI file),0,,1.60,100.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IR,Iran,Middle east,,added 2026-11-17 (not in SJI file),0,,78.87,85.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PS,Palestine,Middle east,,added 2026-11-17 (not in SJI file),0,,4.69,86.6,2023,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SY,Syria,Middle east,,added 2026-11-17 (not in SJI file),0,,8.65,33.8,2018,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+YE,Yemen,Middle east,,added 2026-11-17 (not in SJI file),0,,7.31,17.5,2019,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+DZ,Algeria,Africa,Middle East and Africa,map_zone_20240229_sji,0,,36.72,77.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AO,Angola,Africa,Middle East and Africa,map_zone_20240229_sji,0,,15.89,40.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CM,Cameroon,Africa,Middle East and Africa,map_zone_20240229_sji,0,,13.82,46.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+EG,Egypt,Africa,Middle East and Africa,map_zone_20240229_sji,1,,88.36,74.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ET,Ethiopia,Africa,Middle East and Africa,map_zone_20240229_sji,0,,29.72,21.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GH,Ghana,Africa,Middle East and Africa,map_zone_20240229_sji,0,,25.31,72.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KE,Kenya,Africa,Middle East and Africa,map_zone_20240229_sji,0,,20.12,35.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MA,Morocco,Africa,Middle East and Africa,map_zone_20240229_sji,0,,35.05,91.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NG,Nigeria,Africa,Middle East and Africa,map_zone_20240229_sji,1,,97.89,41.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ZA,South Africa,Africa,Middle East and Africa,map_zone_20240229_sji,1,,50.73,78.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TZ,Tanzania,Africa,Middle East and Africa,map_zone_20240229_sji,0,,21.98,31.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TN,Tunisia,Africa,Middle East and Africa,map_zone_20240229_sji,0,,9.45,76.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+UG,Uganda,Africa,Middle East and Africa,map_zone_20240229_sji,0,,4.60,8.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BJ,Benin,Africa,,added 2026-11-17 (not in SJI file),0,,5.03,34.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BW,Botswana,Africa,,added 2026-11-17 (not in SJI file),0,,1.47,57.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BF,Burkina Faso,Africa,,added 2026-11-17 (not in SJI file),0,,6.80,28.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BI,Burundi,Africa,,added 2026-11-17 (not in SJI file),0,,1.24,8.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CV,Cabo Verde,Africa,,added 2026-11-17 (not in SJI file),0,,0.39,74.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CF,Central African Republic,Africa,,added 2026-11-17 (not in SJI file),0,,0.76,13.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TD,Chad,Africa,,added 2026-11-17 (not in SJI file),0,,2.65,12.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+KM,Comoros,Africa,,added 2026-11-17 (not in SJI file),0,,0.29,32.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CG,Congo,Africa,,added 2026-11-17 (not in SJI file),0,,3.06,47.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CI,Cote d'Ivoire,Africa,,added 2026-11-17 (not in SJI file),0,,13.55,41.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CD,DR Congo,Africa,,added 2026-11-17 (not in SJI file),0,,22.20,19.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+DJ,Djibouti,Africa,,added 2026-11-17 (not in SJI file),0,,0.77,65.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GQ,Equatorial Guinea,Africa,,added 2026-11-17 (not in SJI file),0,,1.23,63.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ER,Eritrea,Africa,,added 2026-11-17 (not in SJI file),0,,0.52,14.3,2020,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SZ,Eswatini,Africa,,added 2026-11-17 (not in SJI file),0,,0.80,63.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GA,Gabon,Africa,,added 2026-11-17 (not in SJI file),0,,1.78,68.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GM,Gambia,Africa,,added 2026-11-17 (not in SJI file),0,,1.40,49.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GN,Guinea,Africa,,added 2026-11-17 (not in SJI file),0,,5.03,33.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GW,Guinea-Bissau,Africa,,added 2026-11-17 (not in SJI file),0,,0.67,29.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LS,Lesotho,Africa,,added 2026-11-17 (not in SJI file),0,,1.22,51.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LR,Liberia,Africa,,added 2026-11-17 (not in SJI file),0,,1.85,32.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LY,Libya,Africa,,added 2026-11-17 (not in SJI file),0,,6.11,82.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MG,Madagascar,Africa,,added 2026-11-17 (not in SJI file),0,,6.12,18.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MW,Malawi,Africa,,added 2026-11-17 (not in SJI file),0,,4.21,19.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ML,Mali,Africa,,added 2026-11-17 (not in SJI file),0,,9.27,36.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MR,Mauritania,Africa,,added 2026-11-17 (not in SJI file),0,,2.43,45.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MU,Mauritius,Africa,,added 2026-11-17 (not in SJI file),0,,0.91,73.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MZ,Mozambique,Africa,,added 2026-11-17 (not in SJI file),0,,7.31,20.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NA,Namibia,Africa,,added 2026-11-17 (not in SJI file),0,,2.01,64.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NE,Niger,Africa,,added 2026-11-17 (not in SJI file),0,,4.34,15.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+RW,Rwanda,Africa,,added 2026-11-17 (not in SJI file),0,,4.62,31.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ST,Sao Tome and Principe,Africa,,added 2026-11-17 (not in SJI file),0,,0.14,59.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SN,Senegal,Africa,,added 2026-11-17 (not in SJI file),0,,11.38,60.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SC,Seychelles,Africa,,added 2026-11-17 (not in SJI file),0,,0.11,87.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SL,Sierra Leone,Africa,,added 2026-11-17 (not in SJI file),0,,2.21,25.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SO,Somalia,Africa,,added 2026-11-17 (not in SJI file),0,,5.49,27.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SS,South Sudan,Africa,,added 2026-11-17 (not in SJI file),0,,0.81,6.7,2019,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SD,Sudan,Africa,,added 2026-11-17 (not in SJI file),0,,9.61,18.6,2017,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TG,Togo,Africa,,added 2026-11-17 (not in SJI file),0,,3.39,39.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ZM,Zambia,Africa,,added 2026-11-17 (not in SJI file),0,,3.75,17.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ZW,Zimbabwe,Africa,,added 2026-11-17 (not in SJI file),0,,7.06,41.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AT,Austria,Europe,Western Europe,map_zone_20240229_sji,0,,8.46,91.9,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BY,Belarus,Europe,Eastern Europe,map_zone_20240229_sji,0,Yandex widely used,8.56,94.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BE,Belgium,Europe,Western Europe,map_zone_20240229_sji,0,,11.44,95.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BA,Bosnia and Herzegovina,Europe,Eastern Europe,map_zone_20240229_sji,0,,2.70,86.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BG,Bulgaria,Europe,Eastern Europe,map_zone_20240229_sji,0,,5.30,82.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+HR,Croatia,Europe,Eastern Europe,map_zone_20240229_sji,0,,3.24,83.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CZ,Czech Republic,Europe,Eastern Europe,map_zone_20240229_sji,0,,9.55,87.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+DK,Denmark,Europe,Western Europe,map_zone_20240229_sji,0,,6.00,99.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+EE,Estonia,Europe,Eastern Europe,map_zone_20240229_sji,0,,1.26,92.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+FI,Finland,Europe,Western Europe,map_zone_20240229_sji,0,,5.29,93.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+FR,France,Europe,Western Europe,map_zone_20240229_sji,1,,60.92,88.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GE,Georgia,Europe,Eastern Europe,map_zone_20240229_sji,0,,3.30,83.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+DE,Germany,Europe,Western Europe,map_zone_20240229_sji,1,,78.06,93.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GR,Greece,Europe,Western Europe,map_zone_20240229_sji,0,,8.98,86.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+HU,Hungary,Europe,Eastern Europe,map_zone_20240229_sji,0,,8.92,93.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IE,Ireland,Europe,Western Europe,map_zone_20240229_sji,0,,5.33,97.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IT,Italy,Europe,Western Europe,map_zone_20240229_sji,1,,52.56,89.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LV,Latvia,Europe,Eastern Europe,map_zone_20240229_sji,0,,1.71,92.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LT,Lithuania,Europe,Eastern Europe,map_zone_20240229_sji,0,,2.58,89.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NL,Netherlands,Europe,Western Europe,map_zone_20240229_sji,0,,17.55,97.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MK,North Macedonia,Europe,Eastern Europe,map_zone_20240229_sji,0,,1.70,93.1,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NO,Norway,Europe,Western Europe,map_zone_20240229_sji,0,,5.55,99.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PL,Poland,Europe,Eastern Europe,map_zone_20240229_sji,0,,32.28,88.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PT,Portugal,Europe,Western Europe,map_zone_20240229_sji,0,,9.56,88.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+RO,Romania,Europe,Eastern Europe,map_zone_20240229_sji,0,,17.36,91.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+RU,Russia,Europe,Eastern Europe,map_zone_20240229_sji,0,Yandex is the main search engine - Google shows only part,135.43,94.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+RS,Serbia,Europe,Eastern Europe,map_zone_20240229_sji,0,,5.74,87.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SK,Slovakia,Europe,Eastern Europe,map_zone_20240229_sji,0,,4.86,89.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SI,Slovenia,Europe,Eastern Europe,map_zone_20240229_sji,0,,1.93,90.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ES,Spain,Europe,Western Europe,map_zone_20240229_sji,1,,47.26,95.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SE,Sweden,Europe,Western Europe,map_zone_20240229_sji,0,,10.15,95.8,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CH,Switzerland,Europe,Western Europe,map_zone_20240229_sji,0,,8.85,97.3,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TR,Turkey,Europe,Western Europe,map_zone_20240229_sji,1,,77.09,89.8,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+UA,Ukraine,Europe,Eastern Europe,map_zone_20240229_sji,0,,32.15,82.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GB,United Kingdom,Europe,Western Europe,map_zone_20240229_sji,1,,66.34,95.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AL,Albania,Europe,,added 2026-11-17 (not in SJI file),0,,2.02,85.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AD,Andorra,Europe,,added 2026-11-17 (not in SJI file),0,,0.08,94.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AM,Armenia,Europe,,added 2026-11-17 (not in SJI file),0,,2.51,81.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CY,Cyprus,Europe,,added 2026-11-17 (not in SJI file),0,,1.23,89.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+IS,Iceland,Europe,,added 2026-11-17 (not in SJI file),0,,0.39,98.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+XK,Kosovo,Europe,,added 2026-11-17 (not in SJI file),0,,1.41,89.4,2018,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LI,Liechtenstein,Europe,,added 2026-11-17 (not in SJI file),0,,0.04,98.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+LU,Luxembourg,Europe,,added 2026-11-17 (not in SJI file),0,,0.68,99.1,2025,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MT,Malta,Europe,,added 2026-11-17 (not in SJI file),0,,0.54,93.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MD,Moldova,Europe,,added 2026-11-17 (not in SJI file),0,,1.83,77.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MC,Monaco,Europe,,added 2026-11-17 (not in SJI file),0,,0.04,99.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+ME,Montenegro,Europe,,added 2026-11-17 (not in SJI file),0,,0.55,88.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SM,San Marino,Europe,,added 2026-11-17 (not in SJI file),0,,0.03,97.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+AR,Argentina,USA,Latin America,map_zone_20240229_sji,0,,41.11,89.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BO,Bolivia,USA,Latin America,map_zone_20240229_sji,0,,10.03,79.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BR,Brazil,USA,Latin America,map_zone_20240229_sji,1,,179.75,84.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CA,Canada,USA,North America,map_zone_20240229_sji,1,,39.30,94.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CL,Chile,USA,Latin America,map_zone_20240229_sji,0,,18.98,95.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CO,Colombia,USA,Latin America,map_zone_20240229_sji,0,,42.39,79.3,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CR,Costa Rica,USA,Latin America,map_zone_20240229_sji,0,,4.49,87.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+DO,Dominican Republic,USA,Latin America,map_zone_20240229_sji,0,,10.48,91.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+EC,Ecuador,USA,Latin America,map_zone_20240229_sji,0,,14.11,77.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SV,El Salvador,USA,Latin America,map_zone_20240229_sji,0,,4.23,66.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GT,Guatemala,USA,Latin America,map_zone_20240229_sji,0,,11.25,60.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+HN,Honduras,USA,Latin America,map_zone_20240229_sji,0,,6.45,58.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+MX,Mexico,USA,Latin America,map_zone_20240229_sji,1,,109.68,83.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PA,Panama,USA,Latin America,map_zone_20240229_sji,0,,3.33,72.8,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PY,Paraguay,USA,Latin America,map_zone_20240229_sji,0,,5.72,81.6,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PE,Peru,USA,Latin America,map_zone_20240229_sji,0,,28.34,82.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+US,USA,USA,North America,map_zone_20240229_sji,1,,323.65,94.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+UY,Uruguay,USA,Latin America,map_zone_20240229_sji,0,,3.11,92.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BS,Bahamas,USA,,added 2026-11-17 (not in SJI file),0,,0.37,92.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BB,Barbados,USA,,added 2026-11-17 (not in SJI file),0,,0.20,70.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+BZ,Belize,USA,,added 2026-11-17 (not in SJI file),0,,0.34,80.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+CU,Cuba,USA,,added 2026-11-17 (not in SJI file),0,,7.71,70.5,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+GY,Guyana,USA,,added 2026-11-17 (not in SJI file),0,,0.69,83.0,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+HT,Haiti,USA,,added 2026-11-17 (not in SJI file),0,,5.70,47.9,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+JM,Jamaica,USA,,added 2026-11-17 (not in SJI file),0,,2.56,90.1,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+NI,Nicaragua,USA,,added 2026-11-17 (not in SJI file),0,,4.30,61.4,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+PR,Puerto Rico,USA,,added 2026-11-17 (not in SJI file),0,,2.78,87.3,2022,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+SR,Suriname,USA,,added 2026-11-17 (not in SJI file),0,,0.56,87.4,2023,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+TT,Trinidad and Tobago,USA,,added 2026-11-17 (not in SJI file),0,,1.12,82.2,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL
+VE,Venezuela,USA,,added 2026-11-17 (not in SJI file),0,,21.87,76.7,2024,World Bank IT.NET.USER.ZS x SP.POP.TOTL

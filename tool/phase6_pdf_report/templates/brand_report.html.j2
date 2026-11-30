@@ -84,6 +84,28 @@
   {%- if b.tier_basis == "unit_price" -%}{{ m | ulabel }}{%- endif -%}
 {%- endmacro %}
 
+{#- 🆕 (2026-10-29) ยอดขายในหมวดของสินค้า (เกรดช่อง 2x2): "อยู่ใน x% แรกของหมวด" เมื่อขายดี / "ไม่ถึง x% แรก" เมื่อขายได้น้อยกว่า (ไม่พิมพ์ "top 63%" -
+    ขายน้อยแล้วอ่านเป็น x% แรกผิดทิศ) + ของหมด/รีวิว/ขายแล้วกี่ชิ้น -#}
+{% macro sales_text(sv) -%}
+  {%- if not sv or sv.state == "unknown" -%}{{ L.sales_unknown }}
+  {%- else -%}
+    {%- if sv.store %}{{ sv.store }} · {% endif -%}
+    {%- if sv.state == "high" %}{{ L.sales_hi.format(p=sv.top_pct) }}{% else %}{{ L.sales_lo.format(s=b.rule.sales_top_pct) }}{% endif -%}
+    {%- if sv.soldout %} · {{ L.sold_out }}{% if sv.reviews is number %} · {{ L.sl_reviews.format(n="{:,}".format(sv.reviews)) }}{% endif %}
+    {%- elif sv.zero %} · {{ L.sl_zero }}
+    {%- elif sv.sold is number %} · {{ L.sl_sold.format(n="{:,}".format(sv.sold)) }}{% endif -%}
+  {%- endif -%}
+{%- endmacro %}
+
+{#- 🆕 (2026-11-03) บรรทัดยอดขายของการ์ดในตารางหน้า 3: "Sales: top 8% · 795 sold" / ขายน้อย "Sales: lowest 9%" (ข้อความ l2_* ร่วมกับรายงานเทรนด์) -#}
+{% macro grid_sales(p) -%}
+  {%- set sv = p.sales -%}
+  {%- if sv.store %}{{ sv.store }} · {% endif -%}
+  {%- if sv.soldout %}{{ L.l2_soldout }}{% if sv.reviews is number %} · {{ L.l2_review1 if sv.reviews == 1 else L.l2_reviews.format(n="{:,}".format(sv.reviews)) }}{% endif %}
+  {%- elif sv.zero %}{{ L.l2_zero }}
+  {%- else %}{{ L.l2_sales_bottom.format(p=sv.bottom_pct) if p.state == "low" else L.l2_sales_top.format(p=sv.top_pct) }}{% if sv.sold is number and sv.sold %} · {{ L.l2_sold.format(n="{:,}".format(sv.sold)) }}{% endif %}{% endif -%}
+{%- endmacro %}
+
 {% macro level_tag(level) -%}
   {%- if level -%}<span class="fit-tag"><span class="fit-dot fit-{{ level }}"></span>{{ L[level] }}</span>
   {%- else -%}<span class="fit-tag muted">{{ L.not_checked }}</span>{%- endif -%}
@@ -122,6 +144,7 @@
       {% for s in pf.top_subcategories %}<div class="subcat"><span>{{ s.name }}</span><b>{{ s.n }}</b></div>{% endfor %}
     </div>
     {#- 🆕 (2026-10-28) เทรนด์ที่ไม่ได้ให้เกรดเพราะไม่มีสินค้าที่ใกล้พอ (report_data.product_trends) -#}
+    {% if b.no_sales_trends %}<div class="nc-note">{{ L.no_sales_note.format(brand=b.brand, trends=(b.no_sales_trends | join(", "))) }}</div>{% endif %}
     {% if b.no_close_trends %}<div class="nc-note">{{ L.no_close_note.format(trends=(b.no_close_trends | map(attribute="display_name") | join(", "))) }}</div>{% endif %}
   </div>
   <div class="ex-right">
@@ -149,7 +172,8 @@
         <div class="n">{{ b.counts[lv] }}</div>
         <div class="nm"><span class="fit-dot fit-{{ lv }}"></span>{{ L[lv] }}</div>
         <div class="def">
-          {%- if loop.first %}{{ L.lv_def_first.format(p=pct[lv]) }}
+          {%- if b.rule %}{{ L["lvd_" ~ lv].format(p=b.rule.similar_top_pct, s=b.rule.sales_top_pct) }}
+          {%- elif loop.first %}{{ L.lv_def_first.format(p=pct[lv]) }}
           {%- elif loop.last %}{% set prev = levels[loop.index0 - 1] %}{{ L.lv_def_last.format(p=pct[prev]) }}
           {%- else %}{% set prev = levels[loop.index0 - 1] %}{{ L.lv_def_mid.format(p0=pct[prev], p=pct[lv]) }}{% endif -%}
         </div>
@@ -183,7 +207,8 @@
     <div class="info"><div class="nm">{{ pname(m.brand, m.name) }}</div>
       {%- set us = unit_short(m) -%}
       <div class="pr">{{ m.price_thb | thb }}{% if us | trim %} · {{ us }}{% endif %}</div>
-      <div class="rk">{{ rank_text }}</div>{% if m.level %}<div class="rk">{{ level_tag(m.level) }}</div>{% endif %}</div>
+      <div class="rk">{{ rank_text }}</div>{% if m.level %}<div class="rk">{{ level_tag(m.level) }}</div>{% endif %}
+      {%- if b.rule and m.sales and m.sales.state != "unknown" %}<div class="rk muted">{{ L.sales_short_hi.format(p=m.sales.top_pct) if m.sales.state == "high" else L.sales_short_lo }}</div>{% endif %}</div>
   </div>
 {%- endmacro %}
 {%- set vs_pages = b.rows | batch(5) | list -%}
@@ -247,14 +272,15 @@
     {% else %}
     <div class="p1-verdict">
       <div class="lbl">{{ L.fit_level }}</div>
-      <div class="p1-level">{{ level_tag(r.level) }}</div>
+      <div class="p1-level">{% if r.no_sales %}<span class="fit-tag muted">{{ L.no_sales_tag }}</span>{% else %}{{ level_tag(r.level) }}{% endif %}</div>
       <div class="kv2">
         <span class="k">{{ L.graded_group }}</span><span class="v">{% if g %}{{ grp(g) }}{% set tr_txt = trange(g) %}{% if tr_txt | trim %} <span class="muted">({{ tr_txt }})</span>{% endif %}{% else %}{{ L.no_key_short }}{% endif %}</span>
         {#- 🆕 (2026-10-12) ตำแหน่งในกลุ่มเป็น % แรก (อันดับในกลุ่มแสดงในวงเล็บ - ไม่มี "จาก n" ตามกฎเดิมของ ⑰) -#}
         {% if g and g.pct is number %}<span class="k">{{ L.pct_row }}</span><span class="v">{{ L.pct_val.format(p=(("%.1f" | format(g.pct)) if g.pct < 10 else (g.pct | round | int)), rank=g.rank_in_tier) }}</span>{% endif %}
-        <span class="k">{{ L.action }}</span><span class="v q-{{ r.quadrant }}"><b>{{ L[r.quadrant] }}</b></span>
+        {% if g and g.sales and b.rule %}<span class="k">{{ L.sales_row }}</span><span class="v">{{ sales_text(g.sales) }}</span>{% endif %}
+        {% if r.quadrant %}<span class="k">{{ L.action }}</span><span class="v q-{{ r.quadrant }}"><b>{{ L[r.quadrant] }}</b></span>{% endif %}
       </div>
-      <div class="p1-action">{{ L[r.quadrant ~ "_def"] }}</div>
+      {% if r.quadrant %}<div class="p1-action">{{ L[r.quadrant ~ "_def"] }}</div>{% endif %}
     </div>
     {% if g %}
     <div class="p1-prod">
@@ -267,6 +293,8 @@
       </div>
       {% if g.reason %}<div class="p1-why fit" data-name="brand reason" data-min="7"><b>{{ L.why_match }}:</b> {{ g.reason }}</div>{% endif %}
     </div>
+    {% elif r.no_sales %}
+    <div class="rk-msg">{{ L.no_sales_msg.format(brand=b.brand, cats=(r.key_categories | join(", "))) }}</div>
     {% else %}
     <div class="rk-msg">{{ L.no_key.format(brand=b.brand, cats=(r.key_categories | join(", "))) }}</div>
     {% endif %}
@@ -338,6 +366,79 @@
   {{ footer() }}
 </section>
 {% endfor %}
+{#- 🆕 (2026-11-03, เจ้าของงานสั่ง) หน้าที่ 3 ของเทรนด์ = ตาราง 4 แถวความคล้ายเทรนด์ (แกน y) x 3 คอลัมน์ยอดขายในหมวด (แกน x) แบบเดียวกับรายงานเทรนด์ ⑯:
+    ช่องที่แบรนด์มีสินค้า = สินค้าของแบรนด์ที่ใกล้เทรนด์ที่สุดในช่อง (ขอบสี accent + ป้ายชื่อแบรนด์/จำนวนชิ้น) ช่องที่ไม่มี = สินค้าตลาดที่ใกล้เทรนด์ที่สุดสีจาง;
+    สีช่อง = เกรด 2x2 (ไม่ใช้ชื่อเกรดเป็นหัวแกน) - ข้อมูล r.grid จาก build_brand_report.attach_grids (l2_map.l2_grid); เทรนด์ที่ไม่มี r.grid แต่มี r.map
+    (หมวดไม่ตรงแผนที่) ใช้กราฟ 2x2 เดิม; เทรนด์ที่แบรนด์ไม่มีสินค้าที่มีข้อมูลยอดขาย / รอบที่ไม่มีแผนที่ L2 ไม่มีหน้านี้ (ดู grade_map.py) -#}
+{% if r.grid %}
+{%- set gd = r.grid -%}
+{%- set y_head = {"excellent": L.l2_row_first.format(p=gd.cuts.excellent), "good": L.l2_row_mid.format(a=gd.cuts.excellent, b=gd.cuts.good),
+                  "average": L.l2_row_mid.format(a=gd.cuts.good, b=gd.cuts.average), "below_average": L.l2_row_last.format(p=gd.cuts.average)} -%}
+{%- set x_sub = {"high": L.l2_col_high_sub.format(p=gd.sales.high_pct), "mid": L.l2_col_mid_sub.format(p=gd.sales.mid_pct),
+                 "low": L.l2_col_low_sub.format(p=gd.sales.low_pct)} -%}
+<section class="page" data-label="Brand Trend {{ r.rank }} Grade Map">
+  <div class="t-head"><h2>{{ r.display_name or r.name }}</h2><div class="t-rule"></div>{{ logo() }}</div>
+  <div class="t-sub"><b>{{ gd.category }}</b> · {{ L.gm_question.format(brand=b.brand) }}</div>
+  <div class="l2-map bg">
+    <div class="l2-corner"><b>{{ L.l2_axis_y }}</b> ↓<br><b>{{ L.l2_axis_x }}</b> →</div>
+    {% for st in ["high", "mid", "low"] %}
+    <div class="l2-ch"><b>{{ L["l2_col_" ~ st] }}</b><span>{{ x_sub[st] }}</span></div>
+    {% endfor %}
+    {% for gr in gd.rows %}
+    <div class="l2-rh"><b>{{ y_head[gr.level] }}</b><span>{{ L.l2_row_unit }}</span></div>
+    {% for c in gr.cells %}
+    {%- set own = c.brand_product -%}
+    {%- set p = own or c.product -%}
+    <div class="l2-cell tint-{{ c.grade }}{% if own %} own{% elif p %} mkt{% endif %}">
+      {% if p %}
+      <div class="card"><div class="im">{{ img_or_ph(p, "") }}</div>
+        <div class="tx"><div class="nm">{{ pname(b.brand if own else p.brand, p.name) }}</div>
+          {%- set ul = unit_line(p) %}
+          <div class="mt pl"><span>{{ p.price_thb | thb }}{% if ul %} · {{ ul }}{% endif %}</span><span class="ctag">{% if own %}{{ (L.bg_tag_you_n.format(brand=b.brand, n=c.brand_n) if c.brand_n > 1 else L.bg_tag_you.format(brand=b.brand)) }}{% else %}{{ L.bg_tag_mkt }}{% endif %}</span></div>
+          <div class="mt">{{ L.l2_card_match.format(rank="{:,}".format(p.rank)) }}</div>
+          <div class="mt">{{ grid_sales(p) }}</div></div></div>
+      {% else %}<div class="empty">{{ L.l2_empty }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+  <div class="l2-legend bg1"><span class="lg0">{{ L.l2_legend }}</span>{% for g in levels %}<span><i class="tint-{{ g }}"></i>{{ L["l2_lg_" ~ g] }}</span>{% endfor %}</div>
+  <div class="l2-legend bg2"><span><i class="sw-own"></i>{{ L.bg_lg_you.format(brand=b.brand) }}</span><span><i class="sw-mkt"></i>{{ L.bg_lg_mkt.format(brand=b.brand) }}</span></div>
+  <div class="l2-take bg">{{ (L.bg_take1 if gd.brand.n == 1 else L.bg_take).format(brand=b.brand, k=gd.brand.n, category=gd.category, b=gd.brand.boxes, level=(L[r.level] if r.level else L.na)) }}</div>
+  <div class="ev-note fm-note">{{ L.bg_note.format(brand=b.brand, total="{:,}".format(gd.n), category=gd.category, ps=gd.sales.similar_pct, s=gd.sales.high_pct) }}
+    {%- if gd.brand.n_no_sales %} {{ L.gm_unknown.format(n=gd.brand.n_no_sales, brand=b.brand) }}{% endif %}</div>
+  {{ footer() }}
+</section>
+{% elif r.map and b.rule %}
+{%- set m = r.map -%}
+<section class="page" data-label="Brand Trend {{ r.rank }} Grade Map">
+  <div class="t-head"><h2>{{ r.display_name or r.name }}</h2><div class="t-rule"></div>{{ logo() }}</div>
+  <div class="t-sub"><b>{{ r.key_categories | join(", ") }}</b> · {{ L.gm_question.format(brand=b.brand) }}</div>
+  <div class="fm-legend">
+    <span class="lg"><svg width="12" height="12"><circle cx="6" cy="6" r="3.5" class="dm" fill-opacity=".82"/></svg>{{ L.gm_lg_you.format(brand=b.brand) }}</span>
+    <span class="lg"><svg width="14" height="14"><circle cx="7" cy="7" r="6" class="dm"/><text x="7" y="9.8" class="dl" text-anchor="middle">A</text></svg>{{ L.gm_lg_hl }}</span>
+  </div>
+  <div class="l2p">
+    <div class="l2p-chart">
+      <div class="fm-head"><b>{{ r.key_categories | join(", ") }}</b>
+        <span class="sub">{{ L.gm_count.format(n="{:,}".format(m.n_total), b=((m.dots | length) + m.n_unknown), brand=b.brand) }}</span>
+        {% if m.n_unknown %}<span class="sub">{{ L.gm_unknown.format(n=m.n_unknown, brand=b.brand) }}</span>{% endif %}</div>
+      {{ grademap_svg(m, L) }}
+    </div>
+    <div class="l2p-co">
+      {% for lv in levels %}{% set c = m.cells[lv] %}{% if c.best %}
+      <div class="co2"><span class="bdg">{{ c.letter }}</span><div class="im">{{ img_or_ph(c.best, "") }}</div>
+        <div class="tx"><div class="kd"><span>{{ L["cell_" ~ lv] }}</span><span class="gd"><span class="fit-dot fit-{{ lv }}"></span>{{ L[lv] }}</span></div>
+          <div class="nm">{{ pname(b.brand, c.best.name) }}</div>
+          <div class="mt">{{ c.best.price_thb | thb }}{% if c.n > 1 %} · {{ L.gm_cell_n.format(n=c.n) }}{% endif %}</div>
+          <div class="mt">{{ L.gm_fit_top.format(p=(("%.1f" | format(c.best.pct)) if c.best.pct < 10 else (c.best.pct | round | int))) }} · {{ sales_text(c.best.sales) }}</div></div></div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+  <div class="ev-note fm-note">{{ L.gm_note.format(brand=b.brand, p=b.rule.similar_top_pct, s=b.rule.sales_top_pct, total="{:,}".format(m.n_total), category=(r.key_categories | join(", "))) }}</div>
+  {{ footer() }}
+</section>
+{% endif %}
 {% endfor %}
 
 {#- ======================= 15. โอกาสพัฒนาสินค้า ======================= -#}
@@ -372,7 +473,8 @@
   {{ bar_header(L.method_header) }}
   <div class="ap-grid">
     {#- 🆕 (2026-10-12) ขั้นตอน (1) (2) (3) แยกเป็นย่อหน้าละขั้น - เดิมเป็นก้อนเดียวยาวมาก -#}
-    {%- set fit_parts = L.m_fit.format(n=n_market, brand=b.brand, p1=pct.excellent, p2=pct.good, p3=pct.average)
+    {%- set fit_parts = L.m_fit.format(n=n_market, brand=b.brand, p1=pct.excellent, p2=pct.good, p3=pct.average,
+                                       ps=(b.rule.similar_top_pct if b.rule else ""), ss=(b.rule.sales_top_pct if b.rule else ""))
           .replace(" (2) ", "
 (2) ").replace(" (3) ", "
 (3) ").split("

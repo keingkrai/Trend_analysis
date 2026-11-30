@@ -1082,7 +1082,7 @@ def test_category_breakdown_picks_top_groups_in_pool_and_keeps_market_rank():
     assert (a["n_pool"], a["n_total"]) == (4, 40)
     assert [p["rank_in_market"] for p in b["products"]] == [5, 6]       # อันดับเมื่อเทียบทั้งร้าน
     assert a["median_price_thb"] == 250.0 and a["min_price_thb"] == 100.0 and a["max_price_thb"] == 400.0
-    assert set(a["products"][0]) == {"product_name", "brand", "category", "group", "subgroup", "similarity",
+    assert set(a["products"][0]) == {"product_name", "brand", "retailer", "category", "group", "subgroup", "similarity",
                                      "sale_price_thb", "sold_count", "rank_in_market"}   # ไม่มี _idx หรือฟิลด์ภายในหลุดออกไป
     assert (a["parent"], a["subgroup"], a["color"]) == ("A", None, 0) and out["categories"][2]["color"] == 2
 

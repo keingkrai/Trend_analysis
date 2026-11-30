@@ -12,13 +12,14 @@
 import argparse
 import json
 import sys
+import os
 from pathlib import Path
 
 import pandas as pd
 
 TOOL_DIR = Path(__file__).resolve().parent.parent
 RESULT_NAME = "phase3_scale_validation_nvidia_result.json"
-MARKET_CSV = TOOL_DIR / "product" / "market_product.csv"
+MARKET_CSV = Path(os.environ.get("TREND_MARKET_CSV") or TOOL_DIR / "product" / "market" / "market_product.csv")
 
 
 def _key(p):

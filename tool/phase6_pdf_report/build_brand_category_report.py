@@ -65,7 +65,7 @@ CONFIG_FILE = trend_report.PROJECT_ROOT / "config" / "brand_report.json"   # เ
 def build_one(coverage_path, run_dir, ctx, catalog, style, langs, args, cfg=None):
     from brand_category_i18n import category_strings
     from i18n import localize
-    from render import html_to_pdf, render_brand_category_html
+    from render import export_pptx, html_to_pdf, pptx_wanted, render_brand_category_html
 
     coverage = read_json(coverage_path) or {}
     b_en = build_category_context(ctx, coverage, catalog, cfg)
@@ -101,6 +101,8 @@ def build_one(coverage_path, run_dir, ctx, catalog, style, langs, args, cfg=None
         for item in overflow:
             print(f"  ⚠️ [{lang}] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
         saved.append(pdf_path)
+        if pptx_wanted(args.pptx):
+            export_pptx(html, pdf_path, lang)
     return saved
 
 
@@ -112,6 +114,7 @@ def main():
     parser.add_argument("--lang", choices=["both", "en", "th"], default="both", help="ภาษาที่จะสร้าง (ค่าเริ่มต้น: ทั้ง 2 ภาษา)")
     parser.add_argument("--no-llm", action="store_true", help="ไม่เรียก LLM - ใช้ cache ข้อความเทรนด์เดิม")
     parser.add_argument("--keep-html", action="store_true", help="เก็บไฟล์ HTML ไว้ข้างๆ PDF (ดีบักหน้าตา)")
+    parser.add_argument("--pptx", action="store_true", help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ด้วย (หรือตั้ง env TREND_PPTX=1) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ")
     args = parser.parse_args()
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 

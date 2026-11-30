@@ -37,7 +37,7 @@ MANIFEST_FILE = "_manifest.json"
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (common/streams.py) - รอบใหม่ = สาย Search (Google Trends), รอบเก่า = Paper/Social/News
 if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common.streams import SEARCH_STREAM, STREAM_FILES  # noqa: E402
+from common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM  # noqa: E402
 from common.evidence_gate import place_phrase, trend_searches  # noqa: E402
 from common.match_quality import match_basis, result_agreement  # noqa: E402
 from search_talk import load_talk, trend_sources  # noqa: E402
@@ -249,6 +249,7 @@ def market_expected_pct(growth):
     return out if any(v is not None for v in out) else None
 
 
+SHOW_DRIVER_PAGES = False   # 🆕 (2026-11-25 เจ้าของงานสั่ง) หน้า "แรงขับของเทรนด์" + "เรื่องที่เกิดคู่กันและแนวโน้มข้างหน้า" ไม่สร้างแล้ว (True = กลับมา)
 SHOW_SCATTER_PAGE = True    # 🆕 (2026-10-19) หน้าเดียวแบบกราฟจุดกระจาย CAGR (แกนนอน) x YoY (แกนตั้ง) ปีที่ 2 / ปีที่ 5 + รายชื่อเทรนด์ตามเลข
                             # (เจ้าของงานเลือกแบบ D แทนตารางด้านล่าง) - ตั้ง False = ไม่สร้างหน้านี้
 SHOW_COMBINED_PAGE = False  # 🆕 (2026-10-19) หน้าตารางที่มีทั้ง CAGR (แท่ง) และ YoY (ตัวเลข) ต่อปี - สลับกับหน้ากราฟจุด (ค่าเริ่มต้นปิด)
@@ -384,7 +385,8 @@ def scatter_view(gb):
     n = len(gb["years"])
     out = {"n_total": gb["n_total"], "w": w, "h": h, "x0": x0, "x1": x1, "y0": y0, "y1": y1}
     plotted = {}
-    for side, year in (("short", gb["short_year"]), ("long", gb["long_year"])):
+    # 🆕 (2026-11-26) ปีที่ 1 CAGR = YoY เสมอ (จุดเรียงเส้นตรง) -> ฝั่งระยะสั้นใช้ปีที่ 2 เมื่อระยะสั้นเป็นปีที่ 1 (รอบไทย)
+    for side, year in (("short", max(gb["short_year"], 2)), ("long", gb["long_year"])):
         i = year - 1
         pts = [{"rank": x["rank"], "x": x["expected_pct"][i], "y": x["yoy_pct"][i],
                 "up": isinstance(x["scores"][i], (int, float)) and x["scores"][i] >= gb["line"]}
@@ -403,7 +405,18 @@ def scatter_view(gb):
         for p in pts:
             p["cx"], p["cy"] = px(p["x"]), py(p["y"])
         _place_labels(pts, (x0, y0, x1, y1))
+        # 🆕 (2026-11-02) ข้อมูลดิบของกราฟนี้ (ค่าจริง ไม่ใช่พิกัด SVG) - pptx_export.py สร้างกราฟ XY ของ PowerPoint จากค่านี้ ; PDF ไม่ใช้
+        def _pos(p):
+            dy = p["ly"] - p["cy"]
+            return "below" if dy > 8 else ("right" if p["anchor"] == "start" else "left")
+
+        chart = {"kind": "scatter", "side": side, "year": year,
+                 "points": [{"rank": p["rank"], "x": p["x"], "y": p["y"], "up": bool(p["up"]), "pos": _pos(p)} for p in pts],
+                 "xmin": xticks[0], "xmax": xticks[-1], "xstep": (xticks[1] - xticks[0]) if len(xticks) > 1 else 1,
+                 "ymin": yticks[0], "ymax": yticks[-1], "ystep": (yticks[1] - yticks[0]) if len(yticks) > 1 else 1,
+                 "mx": mx, "my": my}
         out[side] = {
+            "chart": chart,
             "year": year, "points": pts,
             "xticks": [{"p": px(t), "label": f"{t:g}%"} for t in xticks], "yticks": [{"p": py(t), "label": f"{t:g}%"} for t in yticks],
             "market": {"x": px(mx) if mx is not None else None, "y": py(my) if my is not None else None},
@@ -518,7 +531,8 @@ def build_growth_pages(rank_rows, growth, highlights, trends, master):
                  for k, y in (("short", SHORT_YEAR), ("long", LONG_YEAR))
                  if ((growth or {}).get("method") or {}).get("forecast_band_80", {}).get(str(y))},
         "as_of": as_of, "periods": growth_periods(as_of) if as_of else {},
-        "past_inflated": bool(as_of) and as_of < PAST_CLEAN_FROM,
+        # 🆕 (2026-11-25) รอบไทย (Google Trends Thailand คำไทย+อังกฤษ) ไม่มีช่วงกระโดดของ worldwide cat=0 (ทดสอบ 2026-10-16)
+        "past_inflated": bool(as_of) and as_of < PAST_CLEAN_FROM and "Thailand" not in str(((growth or {}).get("method") or {}).get("market", "")),
     }
     gp["show_cumulative"] = SHOW_CUMULATIVE_PAGE
     gp["cagr_view"] = cagr_view(gp) if SHOW_CAGR_PAGE else None
@@ -621,6 +635,56 @@ def _source_documents(run_dir):
     return out
 
 
+WEB_FILE = "phase4_web_evidence.json"   # phase5_report/web_evidence.py - quote จากข่าว/เว็บของคำค้นของเทรนด์ ใช้เป็นการอ้างอิงในรายงานเท่านั้น (ไม่ใช่ข้อมูลของการทำนาย)
+WEB_SHOWN = 3                            # quote ต่อเทรนด์ที่แสดงในหน้าเทรนด์ (หน้าเต็ม) - บทความที่แสดงเท่านั้นที่ขึ้นหน้ารายการแหล่งข้อมูล
+
+
+def _month_label(iso):
+    """"2026-06-17" -> "Jun 2026" (ฉบับไทยแปลเดือนทีหลังที่ i18n.localize) - อ่านไม่ได้ = ว่าง"""
+    try:
+        return datetime.fromisoformat(str(iso)[:10]).strftime("%b %Y")
+    except ValueError:
+        return ""
+
+
+def _web_evidence(run_dir, trends):
+    """เติม t["web"] = {"quotes": [{quote, source, url, title, query, when}]} ให้เทรนด์ที่มี quote ที่ตรวจแล้ว (ไม่มี = None) แล้วคืน
+    {"docs": [{title, url, platform}], "summary": {n_articles, n_publishers}} ของบทความที่แสดงจริง หรือ None ถ้าไม่มีเลย
+    ไม่แก้อะไรนอกจากช่อง t["web"] - quote คัดลอกตรงตัวจากข่าว (ตรวจแล้วที่ web_evidence.py) ไม่มีข้อความที่ AI เขียนเอง"""
+    by_trend = (read_json(run_dir / WEB_FILE) or {}).get("trends") or {}
+    docs, seen = [], set()
+    for t in trends:
+        items = []
+        for it in (by_trend.get(t["name"]) or {}).get("items") or []:
+            if len(items) >= WEB_SHOWN:
+                break
+            if it.get("quote") and it.get("url") and it.get("source"):
+                items.append({"quote": it["quote"], "source": unescape(it["source"]), "url": it["url"], "query": it.get("query") or "",
+                              "title": unescape(it.get("title") or it["quote"]), "when": _month_label(it.get("date"))})
+        t["web"] = {"quotes": items} if items else None
+        for it in items:
+            if it["url"] not in seen:
+                seen.add(it["url"])
+                docs.append({"title": it["title"], "url": it["url"], "platform": it["source"]})
+    if not docs:
+        return None
+    return {"docs": docs, "summary": {"n_articles": len(docs), "n_publishers": len({d["platform"] for d in docs})}}
+
+
+def _with_news_docs(web, tiles):
+    """🆕 (2026-11-02) บทความที่ STEPIC อ้าง (tile["news"]) เพิ่มเข้ารายการแหล่งข้อมูลท้ายเล่มด้วย (ไม่ซ้ำ URL) - คืน web รูปเดียวกับ _web_evidence หรือ None"""
+    docs = list(web["docs"]) if web else []
+    seen = {d["url"] for d in docs}
+    for t in tiles:
+        for n in t.get("news") or []:
+            if n["url"] not in seen:
+                seen.add(n["url"])
+                docs.append({"title": n["title"], "url": n["url"], "platform": n["source"]})
+    if not docs:
+        return None
+    return {"docs": docs, "summary": {"n_articles": len(docs), "n_publishers": len({d["platform"] for d in docs})}}
+
+
 def _catalog_collected(csv_path):
     """วันเก็บข้อมูลของแคตตาล็อกสินค้า (คอลัมน์ scraped_date แบบ dd/mm/yyyy) -> (วันแรก, วันสุดท้าย) เป็นข้อความ ISO หรือ (None, None)"""
     if not csv_path or not Path(csv_path).exists():
@@ -706,6 +770,16 @@ def product_trends(ctx):
     return {**ctx, "trends": graded, "no_close_trends": no_close}
 
 
+def _thai_kpis(run_dir):
+    """🆕 (2026-11-26) รอบไทย: ตัวเลขยืนยันจากตลาดของเทรนด์ในรายงาน - Konvy ขายเร็วเท่าตลาดขึ้นไป / การจดแจ้ง อย. 12 เดือนเพิ่มขึ้น"""
+    rows = (read_json(run_dir / STREAM_FILES[THAI_STREAM]) or {}).get("trends") or []
+    sig = [r.get("Signals") or {} for r in rows]
+    # 🆕 (2026-11-30) has_konvy = สายไทยรอบนี้มีสัญญาณ Konvy ไหม (ตัดออกตั้งแต่ 2026-11-30 - เทมเพลตซ่อนช่อง Konvy เมื่อไม่มี)
+    return {"n": len(rows), "has_konvy": any("konvy_products" in s or "konvy_speed" in s for s in sig),
+            "n_konvy_fast": sum(1 for s in sig if isinstance(s.get("konvy_speed"), (int, float)) and s["konvy_speed"] >= 100),
+            "n_fda_up": sum(1 for s in sig if isinstance(s.get("fda_growth_pct"), (int, float)) and s["fda_growth_pct"] > 0)}
+
+
 def _data_sources(run_dir, matches, growth, catalog_path, has_categories):
     """แหล่งข้อมูลของรอบนี้ (ภาษากลาง - ข้อความต่อภาษาประกอบใน i18n.source_rows) -> dict ที่มีเฉพาะแหล่งที่มีข้อมูลจริง
     papers {n_used, databases} / discussions {platforms [{name, n}]} / news {intl, th: {n_used}} /
@@ -744,6 +818,17 @@ def _data_sources(run_dir, matches, growth, catalog_path, has_categories):
     if keywords:
         out["search"] = {"n_keywords": len(keywords)}
 
+    # 🆕 (2026-11-25) สายเทรนด์ไทย: Konvy ยอดขาย / อย. / TikTok + Lemon8 (ตัวเลขจาก phase2_th_stream_result.json)
+    thai = read_json(run_dir / STREAM_FILES[THAI_STREAM]) or {}
+    if thai.get("concepts"):
+        cs = thai["concepts"]
+        def _n(k):
+            return sum(1 for c in cs if c.get(k) not in (None, 0))
+        out["thai"] = {"n_concepts": len(cs), "n_konvy": _n("konvy_products"), "n_fda": _n("fda_last12"),
+                       "fda_end": next((c.get("fda_end") for c in cs if c.get("fda_end")), None),
+                       "tiktok_rounds": max((c.get("tiktok_tags_rounds") or 0 for c in cs), default=0),
+                       "lemon8_rounds": max((c.get("lemon8_posts_rounds") or 0 for c in cs), default=0)}
+
     if (matches or {}).get("n_products_total"):
         first, last = _catalog_collected(catalog_path)
         out["products"] = {"n": matches["n_products_total"], "collected_from": first, "collected_to": last}
@@ -757,6 +842,10 @@ def _stepic_tiles(raw):
     จึงต้องระบุช่องที่ใช้ต่อมิติ ช่องไหนหายก็ตกไปใช้ช่องถัดไปที่มีข้อความ"""
     if not raw:
         return []
+    # 🆕 (2026-11-02) ข่าวที่ ⑭-⑮ เลือกให้มิตินี้ (stepic_evidence.add_news: quote ตรงตัว + สำนักข่าว/เดือน/ลิงก์ - ไม่มีข้อความที่ AI เขียน) เก็บก่อนจัดโครงใหม่
+    news_of = {dim: [{"quote": n.get("quote") or "", "source": unescape(n.get("source") or ""), "url": n.get("url"),
+                      "title": unescape(n.get("title") or n.get("quote") or ""), "when": _month_label(n.get("date"))} for n in (raw.get(dim) or {}).get("news") or [] if isinstance(n, dict) and n.get("url")]
+               for dim in ("society", "technology", "environment", "policy", "industry", "creativity") if isinstance(raw.get(dim), dict)}
     # 🆕 (2026-10-01) LLM ตอบโครงไม่คงที่ระหว่างรอบ: technology/creativity/industry บางรอบซ้อนอยู่ใน analysis /
     # creativity_analysis / industry บางรอบแบน (run_stepic_report.normalize_stepic_raw แปลงเป็นแบบแบนแล้ว) - อ่านได้ทั้งสองแบบ
     # 🆕 (2026-10-26) ห่อ "trend_analysis" (รอบ 111455 ก่อนแก้ที่ต้นทาง) แกะด้วย common/stepic_shape ก่อน - ได้ครบ 6 ช่อง
@@ -788,13 +877,13 @@ def _stepic_tiles(raw):
     for dim, head_src, body_srcs in spec:
         if dim.lower() in no_evidence:
             tiles.append({"dimension": dim, "headline": "No data", "body": "The rising searches in this run say nothing about this force.",
-                          "no_data": True})
+                          "no_data": True, "news": news_of.get(dim.lower()) or []})
             continue
         if not head_src and not any(body_srcs):
             continue
         headline, rest = split_headline(head_src or "")
         body = next((b for b in body_srcs if b), "") or rest
-        tiles.append({"dimension": dim, "headline": headline, "body": first_sentences(body, 420)})
+        tiles.append({"dimension": dim, "headline": headline, "body": first_sentences(body, 420), "news": news_of.get(dim.lower()) or []})
     return tiles
 
 
@@ -828,6 +917,7 @@ def _product(m, catalog):
         "name": strip_thai(m.get("product_name")) or m.get("product_name"),
         "name_full": m.get("product_name"),  # ชื่อเต็มที่มีภาษาไทย - ฉบับภาษาไทยใช้ตัวนี้ (i18n.localize)
         "brand": strip_thai(m.get("brand")) or m.get("brand"),
+        "store": m.get("retailer"),
         "category": m.get("category") or "",
         "similarity": _num(m.get("similarity")),
         "price_thb": _num(m.get("sale_price_thb")),
@@ -966,10 +1056,17 @@ def build_context(run_dir, catalog_path=None, top_products=5):
             # 🆕 (2026-10-27) เทรนด์ของสาย Search: กลุ่มเป้าหมาย = ข้อความตายตัวจากพื้นที่ที่คำค้นขึ้น และไม่ส่งส่วนผสม/ประโยชน์ที่ LLM เขียนไว้ในสาย
             # (การตีความ ไม่ใช่หลักฐาน) เข้าข้อความต่อเทรนด์ - ใช้คำค้นจริงแทน (rising_searches) ดู enrich.build_input
             "target": (f"People who search for this in {place_phrase(row.get('Places'))}" if row.get("Places") else "")
-                      if stream == SEARCH_STREAM else row.get("Target") or "",
-            "key_ingredients": "" if stream == SEARCH_STREAM else row.get("Key Ingredients") or "",
-            "key_benefits": "" if stream == SEARCH_STREAM else row.get("Key Benefits") or "",
-            "rising_searches": trend_searches(row, 12) if stream == SEARCH_STREAM else [],
+                      if stream in (SEARCH_STREAM, THAI_STREAM) else row.get("Target") or "",
+            # 🆕 (2026-11-25) สายเทรนด์ไทย: ตัวเลขยืนยันจากร้าน / อย. / โซเชียล (กล่องในหน้าเทรนด์) + ชื่อไทยจากพจนานุกรม
+            # 🆕 (2026-11-27 เจ้าของงานสั่ง) เอาระดับ (stage) ออก - is_thai แทน th_stage ที่เคยใช้เป็นธง "รอบไทย" ใน enrich.py
+            "is_thai": stream == THAI_STREAM,
+            "th_signals": row.get("Signals") if stream == THAI_STREAM else None,
+            "name_th": row.get("Trend Name TH") if stream == THAI_STREAM else None,
+            # 🆕 (2026-11-25) คำอธิบายรูปแบบการค้นหาตลอดปี (LLM จากข้อเท็จจริงที่โค้ดคำนวณ + ตรวจเดือน/ตัวเลข - phase12_th_stream/th_text.py)
+            "th_pattern": row.get("Pattern") if stream == THAI_STREAM else None,
+            "key_ingredients": "" if stream in (SEARCH_STREAM, THAI_STREAM) else row.get("Key Ingredients") or "",
+            "key_benefits": "" if stream in (SEARCH_STREAM, THAI_STREAM) else row.get("Key Benefits") or "",
+            "rising_searches": trend_searches(row, 12) if stream in (SEARCH_STREAM, THAI_STREAM) else [],
             # 🆕 (2026-10-28) กล่อง "คนกำลังค้นหาอะไร" ของหน้าเทรนด์ (trend_talk.py): คำค้นจริงของเทรนด์ (สูงสุด 20) - ไม่รวมกับ rising_searches เพื่อไม่ให้ hash ของข้อความต่อเทรนด์เปลี่ยน
             "talk_searches": trend_searches(row, 20) if stream == SEARCH_STREAM else [],
             # 🆕 (2026-10-27) สาย Search: พื้นที่ที่คำค้นของเทรนด์กำลังขึ้น (รหัส geo) + ทางโยงเครื่องสำอาง (id 1-7) แทนกล่องแหล่งที่ยืนยัน/ความทนทาน
@@ -1029,7 +1126,8 @@ def build_context(run_dir, catalog_path=None, top_products=5):
         t["growth"]["forecast_cagr"] = [cagr_pct(v, i + 1) for i, v in enumerate(t["growth"]["forecast_pct"])]
     periods = (growth_pages or {}).get("periods") or {}
 
-    paper = read_json(run_dir / STREAM_FILES["Paper"]) or read_json(run_dir / STREAM_FILES[SEARCH_STREAM]) or {}
+    paper = (read_json(run_dir / STREAM_FILES["Paper"]) or read_json(run_dir / STREAM_FILES[SEARCH_STREAM])
+             or read_json(run_dir / STREAM_FILES[THAI_STREAM]) or {})
     topic = paper.get("topic") or next((v.get("topic") for v in manifest.values()
                                         if isinstance(v, dict) and v.get("topic")), "") or run_dir.name
     years = next((v.get("years") for v in manifest.values() if isinstance(v, dict) and v.get("years")), "")
@@ -1039,6 +1137,7 @@ def build_context(run_dir, catalog_path=None, top_products=5):
     # 🆕 (2026-10-28) รอบสาย Search: หน้า "คนกำลังค้นหาอะไรมากขึ้น" (search_talk.py) แทนหน้า persona - คำค้นบอกแค่ว่าใครค้นอะไรที่ไหน ไม่บอกว่าให้คุณค่ากับอะไรหรือซื้อช่องทางไหน
     # จึงไม่แสดง persona ในรอบนี้ (หน้า persona + คอลัมน์ persona ในตารางแรงขับ) - รอบ 3 สายเดิมยังมี
     search_run = (run_dir / STREAM_FILES[SEARCH_STREAM]).exists()
+    thai_run = (run_dir / STREAM_FILES[THAI_STREAM]).exists() and not search_run   # 🆕 (2026-11-25) รอบเทรนด์ไทย
     talk = (load_talk(run_dir, [{"name": t["name"], "display_name": t.get("display_name"), "rank": t["rank"]} for t in trends])
             if search_run else None)
     if talk:
@@ -1053,6 +1152,13 @@ def build_context(run_dir, catalog_path=None, top_products=5):
         sources_of = trend_sources(run_dir, [t["name"] for t in trends])
         for t in trends:
             t["talk_sources"] = sources_of.get(t["name"])
+    # 🆕 (2026-11-02) กล่อง "ข่าวและบทความที่พบ" ในหน้าเทรนด์ + แถวในกล่องแหล่งที่มา + หน้ารายการบทความท้ายเล่ม (quote จากข่าว - อ้างอิงอย่างเดียว ไม่เกี่ยวกับการทำนาย)
+    web = _web_evidence(run_dir, trends)
+    stepic_tiles = _stepic_tiles(stepic_raw)
+    web = _with_news_docs(web, stepic_tiles)
+    sources = _data_sources(run_dir, matches, growth, catalog_path, any(t["categories"] for t in trends))
+    if web:
+        sources["web"] = web["summary"]
     context = {
         "meta": {
             "run_id": run_dir.name,
@@ -1073,10 +1179,14 @@ def build_context(run_dir, catalog_path=None, top_products=5):
             "forecast_years": 3 if periods else None,
             "data_as_of": pd.Timestamp(f"{growth['as_of']}-01").strftime("%b %Y") if growth.get("as_of") else "",
             "models_used": _models_used(manifest),
-            "sources": _data_sources(run_dir, matches, growth, catalog_path, any(t["categories"] for t in trends)),
+            "sources": sources,
             "source_docs": _source_documents(run_dir),
+            "web_docs": web["docs"] if web else [],
             # 🆕 (2026-10-27) รอบที่ใช้สาย Search (Google Trends) แทน 3 สายเดิม - เทมเพลตสลับกล่องที่ใช้กับ 3 สายเท่านั้น
-            "search_stream": (run_dir / STREAM_FILES[SEARCH_STREAM]).exists(),
+            "search_stream": search_run or thai_run,   # รอบไทยใช้หน้าตาแบบสาย Search (ข้อความผ่านเกตหลักฐาน ไม่มี persona/ความทนทาน)
+            "thai_stream": thai_run,
+            "show_driver_pages": SHOW_DRIVER_PAGES,
+            "thai_kpis": _thai_kpis(run_dir) if thai_run else None,
         },
         "overview": {
             "market": market_without_trends(
@@ -1091,9 +1201,11 @@ def build_context(run_dir, catalog_path=None, top_products=5):
             "key_opportunity": stepic_final.get("key_opportunity", ""),
             "key_risk": stepic_final.get("key_risk", ""),
         },
-        "stepic": _stepic_tiles(stepic_raw),
-        "personas": [] if search_run else _personas(stepic_final.get("emerging_personas")),
+        "stepic": stepic_tiles,
+        "personas": [] if (search_run or thai_run) else _personas(stepic_final.get("emerging_personas")),
         "talk": talk,
+        # 🆕 (2026-11-25) รอบไทย: หน้า "คนไทยกำลังพูดถึงอะไร" แยกตามหมวด L2 จากข้อมูลของเราเอง (phase12_th_stream/th_talk.py)
+        "th_talk": read_json(run_dir / "phase2_th_talk.json") if thai_run else None,
         "dive": dive,
         "signals": _signals(stepic_final.get("cross_dimensional_signals")),
         "trends": trends,

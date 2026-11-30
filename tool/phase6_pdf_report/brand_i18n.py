@@ -79,12 +79,12 @@ BRAND_STRINGS = {
         "no_key": "No {brand} product in this trend's category ({cats}) - {brand} does not yet sell in the "
                   "category this trend lives in.",
         "why_match": "Why it matches",
-        "trend_note": "Category = the main product category an AI chose for the trend from what it means (complementary "
-                      "categories are not counted). Price ranges = each category's store prices split into three "
-                      "equal-sized groups. Each cell = {brand}'s best match in that category & price range and its "
-                      "level among the group's products. Top 5 = the best matches for the trend in the whole category, "
-                      "any brand and price. 'Match' = the product description is close to the trend; not yet verified "
-                      "by people.",
+        "trend_note": "Category = the trend's main product category: the category holding the most of the products closest "
+                      "to the trend (complementary categories are not counted). Price ranges = each category's store prices "
+                      "split into three equal-sized groups. Each cell = {brand}'s best match in that category & price range "
+                      "and its level among the group's products. Top 5 = the best matches for the trend in the whole "
+                      "category, any brand and price. 'Match' = the product description is close to the trend; not yet "
+                      "verified by people.",
         "opp_header": "Product Development Opportunities",
         "opp_intro": "Trends with higher expected growth where {brand} has no strong product yet (action: Build), "
                      "highest expected growth first.",
@@ -96,17 +96,16 @@ BRAND_STRINGS = {
                     "higher-growth trend. Focus on defending those positions.",
         "method_header": "Appendix | How to Read This Report",
         "m_fit_title": "Fit level",
-        "m_fit": "For each trend: (1) category - an AI chooses the one main product category (Euromonitor Level 2) "
-                 "the trend belongs to from what it means to the shopper, using the categories of the Konvy "
-                 "products that best match the trend ({n} compared) as evidence; complementary categories are not "
-                 "counted. (2) price ranges - each category's store prices split into three equal-sized groups "
-                 "(low / mid / high), the same method as the trend report. (3) level - each {brand} product is "
-                 "ranked by how well it matches the trend within its own category & price range: Excellent = top "
-                 "{p1}%, Good = top {p1}-{p2}%, Average = top {p2}-{p3}%, Below average = beyond the top {p3}% (#1 "
-                 "of a group always counts as top {p1}%). The trend's level is the level of {brand}'s best product in "
-                 "that category; no product there = Below average. Overall fit = the highest level reached by more "
-                 "than half of the trends (that level or better); exactly half does not count, so 'most trends' "
-                 "always holds.",
+        "m_fit": "For each trend: (1) category - the trend's one main product category (Euromonitor Level 2) is the "
+                 "category holding the most of the Konvy products closest to the trend (the closest 1% "
+                 "of the {n} compared); complementary categories are not counted. (2) price ranges - each category's "
+                 "store prices split into three equal-sized groups (low / mid / high), the same method as the trend "
+                 "report. (3) level - each {brand} product is ranked by how well it matches the trend within its own "
+                 "category & price range: Excellent = top {p1}%, Good = top {p1}-{p2}%, Average = top {p2}-{p3}%, "
+                 "Below average = beyond the top {p3}% (#1 of a group always counts as top {p1}%). The trend's level "
+                 "is the level of {brand}'s best product in that category; no product there = Below average. Overall "
+                 "fit = the highest level reached by more than half of the trends (that level or better); exactly half "
+                 "does not count, so 'most trends' always holds.",
         "m_matrix_title": "Action",
         "m_matrix": "Action combines expected search growth in year @S@ from the trend report (at or above the median of the "
                     "top trends = higher growth) with the fit level (Excellent and Good = strong fit): Defend = higher growth "
@@ -185,8 +184,8 @@ BRAND_STRINGS = {
         "key_category_tag": "หมวดหลัก",
         "no_key": "ยังไม่มีสินค้า {brand} ในหมวดของเทรนด์นี้ ({cats}) - {brand} ยังไม่ได้ขายในหมวดที่เทรนด์นี้อยู่",
         "why_match": "ทำไมถึงเข้ากับเทรนด์",
-        "trend_note": "หมวด = หมวดหลักของเทรนด์ที่ AI เลือกจากความหมายของเทรนด์ (ไม่นับหมวดควบคู่) · ช่วงราคา = "
-                      "แบ่งราคาสินค้าทั้งหมวดในร้านเป็น 3 กลุ่มเท่าๆ กัน · แต่ละช่อง = สินค้าของ {brand} "
+        "trend_note": "หมวด = หมวดหลักของเทรนด์ คือหมวดที่มีสินค้าใกล้เทรนด์ที่สุดอยู่มากที่สุด (ไม่นับหมวดควบคู่) · "
+                      "ช่วงราคา = แบ่งราคาสินค้าทั้งหมวดในร้านเป็น 3 กลุ่มเท่าๆ กัน · แต่ละช่อง = สินค้าของ {brand} "
                       "ที่ตรงเทรนด์ที่สุดในหมวดและช่วงราคานั้น พร้อมเกรดเมื่อเทียบกับสินค้าในกลุ่ม · Top 5 = "
                       "สินค้าที่ตรงเทรนด์ที่สุดทั้งหมวด ทุกแบรนด์ทุกช่วงราคา · ตรงเทรนด์ = คำอธิบายสินค้าใกล้กับเทรนด์ "
                       "ยังไม่ได้ตรวจยืนยันโดยคน",
@@ -201,10 +200,10 @@ BRAND_STRINGS = {
                     "ขึ้นไปในทุกเทรนด์ที่คาดว่าเพิ่มมากแล้ว ควรเน้นรักษาตำแหน่งเหล่านั้น",
         "method_header": "ภาคผนวก | วิธีอ่านรายงานนี้",
         "m_fit_title": "ระดับความพร้อม",
-        "m_fit": "ในแต่ละเทรนด์: (1) หมวด - AI เลือกหมวดหลักหมวดเดียว (Euromonitor Level 2) ที่เทรนด์อยู่ "
-                 "จากความหมายของเทรนด์ต่อผู้ซื้อ โดยใช้หมวดของสินค้า Konvy ที่ตรงเทรนด์ที่สุด (เทียบ {n} ชิ้น) "
-                 "เป็นหลักฐานประกอบ ไม่นับหมวดควบคู่ (2) ช่วงราคา - แบ่งราคาสินค้าทั้งหมวดในร้านเป็น 3 กลุ่มเท่าๆ "
-                 "กัน (ต่ำ / กลาง / สูง) วิธีเดียวกับรายงานเทรนด์ (3) ระดับ - สินค้า {brand} "
+        "m_fit": "ในแต่ละเทรนด์: (1) หมวด - หมวดหลักหมวดเดียว (Euromonitor Level 2) ของเทรนด์ คือหมวดที่มีสินค้า "
+                 "Konvy ที่ใกล้เทรนด์ที่สุด (1% แรกจาก {n} ชิ้น) อยู่มากที่สุด ไม่นับหมวดควบคู่ (2) "
+                 "ช่วงราคา - แบ่งราคาสินค้าทั้งหมวดในร้านเป็น 3 กลุ่มเท่าๆ กัน (ต่ำ / กลาง / สูง) "
+                 "วิธีเดียวกับรายงานเทรนด์ (3) ระดับ - สินค้า {brand} "
                  "แต่ละชิ้นจัดอันดับตามความตรงเทรนด์ในหมวดและช่วงราคาของตัวเอง: Excellent = {p1}% แรก, Good = "
                  "{p1}-{p2}% แรก, Average = {p2}-{p3}% แรก, Below average = ไม่ถึง {p3}% แรก (อันดับ 1 ของกลุ่มนับเป็น "
                  "{p1}% แรกเสมอ) ระดับของเทรนด์ = ระดับของสินค้าที่ดีที่สุดของ {brand} ในหมวดนั้น "
@@ -243,19 +242,19 @@ L2_STRINGS = {
                    "Bottom row = {brand}'s best product when it is outside the top 5. No {brand} product in the category: the "
                    "bottom row is left grey.",
         "pct_row": "Position in category",
-        "trend_note": "Category = the main product category an AI chose for the trend from what it means (complementary "
-                      "categories are not counted). Each product is ranked against all products of that category. Top 5 = the "
-                      "best matches for the trend in the whole category, any brand. 'Match' = the product description is close "
-                      "to the trend; not yet verified by people.",
-        "m_fit": "For each trend: (1) category - an AI chooses the one main product category (Euromonitor Level 2) "
-                 "the trend belongs to from what it means to the shopper, using the categories of the Konvy "
-                 "products that best match the trend ({n} compared) as evidence; complementary categories are not "
-                 "counted. (2) level - each {brand} product is ranked by how well it matches the trend among all products "
-                 "of that category: Excellent = top {p1}%, Good = top {p1}-{p2}%, Average = top {p2}-{p3}%, Below average = "
-                 "beyond the top {p3}% (#1 of the category always counts as top {p1}%). The trend's level is the level of "
-                 "{brand}'s best product in that category; no product there = Below average. Overall fit = the highest "
-                 "level reached by more than half of the trends (that level or better); exactly half does not count, so "
-                 "'most trends' always holds.",
+        "trend_note": "Category = the trend's main product category: the category holding the most of the products closest "
+                      "to the trend (complementary categories are not counted). Each product is ranked against all products "
+                      "of that category. Top 5 = the best matches for the trend in the whole category, any brand. 'Match' = "
+                      "the product description is close to the trend; not yet verified by people.",
+        "m_fit": "For each trend: (1) category - the trend's one main product category (Euromonitor Level 2) is the "
+                 "category holding the most of the Konvy products closest to the trend (the closest 1% "
+                 "of the {n} compared); complementary categories are not counted. (2) level - each {brand} product is "
+                 "ranked by how well it matches the trend among all products of that category: Excellent = top {p1}%, "
+                 "Good = top {p1}-{p2}%, Average = top {p2}-{p3}%, Below average = beyond the top {p3}% (#1 of the "
+                 "category always counts as top {p1}%). The trend's level is the level of {brand}'s best product in "
+                 "that category; no product there = Below average. Overall fit = the highest level reached by more "
+                 "than half of the trends (that level or better); exactly half does not count, so 'most trends' always "
+                 "holds.",
         "m_limits": "A match score shows how closely product text matches the trend description - not sales, quality "
                     "or consumer preference, and it has not yet been validated against human judgement. Gift sets and "
                     "bundles are included in their category. Level 2 categories are broad (for example Skin Care mixes "
@@ -278,14 +277,14 @@ L2_STRINGS = {
         "vs_note": "แต่ละคอลัมน์ = 5 อันดับแรกของสินค้าในหมวดของเทรนด์ (# = อันดับในหมวด) · ช่องสีฟ้า = สินค้าของ {brand} · "
                    "แถวล่าง = สินค้าที่ดีที่สุดของ {brand} เมื่อไม่ติด 5 อันดับแรก · ไม่มีสินค้า {brand} ในหมวดนี้ = แถวล่างเป็นสีเทา",
         "pct_row": "ตำแหน่งในหมวด",
-        "trend_note": "หมวด = หมวดหลักของเทรนด์ที่ AI เลือกจากความหมายของเทรนด์ (ไม่นับหมวดควบคู่) · สินค้าแต่ละชิ้นถูกจัดอันดับเทียบกับ"
-                      "สินค้าทั้งหมวด · Top 5 = สินค้าที่ตรงเทรนด์ที่สุดทั้งหมวด ทุกแบรนด์ · ตรงเทรนด์ = คำอธิบายสินค้าใกล้กับเทรนด์ "
-                      "ยังไม่ได้ตรวจยืนยันโดยคน",
-        "m_fit": "ในแต่ละเทรนด์: (1) หมวด - AI เลือกหมวดหลักหมวดเดียว (Euromonitor Level 2) ที่เทรนด์อยู่ "
-                 "จากความหมายของเทรนด์ต่อผู้ซื้อ โดยใช้หมวดของสินค้า Konvy ที่ตรงเทรนด์ที่สุด (เทียบ {n} ชิ้น) "
-                 "เป็นหลักฐานประกอบ ไม่นับหมวดควบคู่ (2) ระดับ - สินค้า {brand} แต่ละชิ้นจัดอันดับตามความตรงเทรนด์เทียบกับสินค้า"
-                 "ทั้งหมวดนั้น: Excellent = {p1}% แรก, Good = {p1}-{p2}% แรก, Average = {p2}-{p3}% แรก, Below average = ไม่ถึง "
-                 "{p3}% แรก (อันดับ 1 ของหมวดนับเป็น {p1}% แรกเสมอ) ระดับของเทรนด์ = ระดับของสินค้าที่ดีที่สุดของ {brand} ในหมวดนั้น "
+        "trend_note": "หมวด = หมวดหลักของเทรนด์ คือหมวดที่มีสินค้าใกล้เทรนด์ที่สุดอยู่มากที่สุด (ไม่นับหมวดควบคู่) · "
+                      "สินค้าแต่ละชิ้นถูกจัดอันดับเทียบกับสินค้าทั้งหมวด · Top 5 = สินค้าที่ตรงเทรนด์ที่สุดทั้งหมวด "
+                      "ทุกแบรนด์ · ตรงเทรนด์ = คำอธิบายสินค้าใกล้กับเทรนด์ ยังไม่ได้ตรวจยืนยันโดยคน",
+        "m_fit": "ในแต่ละเทรนด์: (1) หมวด - หมวดหลักหมวดเดียว (Euromonitor Level 2) ของเทรนด์ คือหมวดที่มีสินค้า "
+                 "Konvy ที่ใกล้เทรนด์ที่สุด (1% แรกจาก {n} ชิ้น) อยู่มากที่สุด ไม่นับหมวดควบคู่ (2) "
+                 "ระดับ - สินค้า {brand} แต่ละชิ้นจัดอันดับตามความตรงเทรนด์เทียบกับสินค้าทั้งหมวดนั้น: Excellent = "
+                 "{p1}% แรก, Good = {p1}-{p2}% แรก, Average = {p2}-{p3}% แรก, Below average = ไม่ถึง {p3}% แรก (อันดับ "
+                 "1 ของหมวดนับเป็น {p1}% แรกเสมอ) ระดับของเทรนด์ = ระดับของสินค้าที่ดีที่สุดของ {brand} ในหมวดนั้น "
                  "ไม่มีสินค้าในหมวดนั้น = Below average ภาพรวมของแบรนด์ = ระดับสูงสุดที่เทรนด์เกินครึ่งทำได้ถึง "
                  "(นับระดับนั้นหรือดีกว่า) ครึ่งพอดีไม่นับ คำว่า \"เทรนด์ส่วนใหญ่\" จึงเป็นจริงเสมอ",
         "graded_group": "เทียบกับสินค้าในหมวด",
@@ -304,9 +303,14 @@ L2_STRINGS = {
 }
 
 
-def with_l2_strings(strings, lang, group_basis):
-    """ชุดข้อความของรายงาน + ชุดเกรดเทียบในหมวด L2 อย่างเดียวเมื่อ group_basis == "l2" (คืนชุดเดิมตัวเดียวกันถ้าไม่ใช่)"""
-    return {**strings, **L2_STRINGS[lang]} if group_basis == "l2" else strings
+def with_l2_strings(strings, lang, group_basis, rule=None):
+    """ชุดข้อความของรายงาน + ชุดเกรดเทียบในหมวด L2 อย่างเดียวเมื่อ group_basis == "l2" (คืนชุดเดิมตัวเดียวกันถ้าไม่ใช่)
+    🆕 (2026-10-29) + ชุดเกรดช่อง 2x2 ความคล้าย x ยอดขาย (brand_grid_i18n.GRID_STRINGS) เมื่อมี rule (config fit_sales) - เฉพาะเกรดแบบหมวด L2"""
+    out = {**strings, **L2_STRINGS[lang]} if group_basis == "l2" else strings
+    if rule and group_basis == "l2":
+        from brand_grid_i18n import GRID_STRINGS
+        out = {**out, **apply_tokens(GRID_STRINGS[lang])}
+    return out
 
 
 def brand_strings(lang):

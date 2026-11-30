@@ -29,8 +29,8 @@ from product import build_konvy_catalog as bk  # noqa: E402
 from product import size_standardiser as ss  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-XLSX_PATH = HERE / "eveandboy.xlsx"
-CSV_PATH = HERE / "eveandboy_product.csv"
+XLSX_PATH = HERE / "market" / "eveandboy.xlsx"
+CSV_PATH = HERE / "market" / "eveandboy_product.csv"
 RETAILER = "Eve and Boy"
 
 # คอลัมน์ที่ pipeline ต้องใช้ - Eve ไม่มี size_std... จึงไม่อยู่ในรายการ (สร้างเอง)

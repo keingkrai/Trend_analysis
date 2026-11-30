@@ -75,6 +75,7 @@ def main():
     parser.add_argument("--no-llm", action="store_true", help="ไม่เรียก LLM - ใช้ cache เดิมหรือตัวอย่างคำค้น")
     parser.add_argument("--refresh-llm", action="store_true", help="เรียก LLM ใหม่ทุกหัวข้อ ไม่ใช้ cache")
     parser.add_argument("--keep-html", action="store_true", help="เก็บไฟล์ HTML ไว้ข้างๆ PDF (ดีบักหน้าตา)")
+    parser.add_argument("--pptx", action="store_true", help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ด้วย (หรือตั้ง env TREND_PPTX=1) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ")
     args = parser.parse_args()
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
@@ -102,7 +103,7 @@ def main():
         json.dump(dive, f, ensure_ascii=False, indent=2)
 
     from dive_i18n import dive_strings
-    from render import html_to_pdf, render_dive_html
+    from render import export_pptx, html_to_pdf, pptx_wanted, render_dive_html
 
     brand = trend_report.load_branding()
     run_date = datetime.fromisoformat(ctx["meta"]["run_date"])
@@ -122,6 +123,8 @@ def main():
         for item in overflow:
             print(f"  ⚠️ [{lang}] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
         saved.append(pdf_path)
+        if pptx_wanted(args.pptx):
+            export_pptx(html, pdf_path, lang)
     print()
     for pdf_path in saved:
         print(f"✅ บันทึกเล่มแล้ว: {pdf_path}")

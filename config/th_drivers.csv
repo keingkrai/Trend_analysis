@@ -1,0 +1,46 @@
+﻿driver_id,group,name_th,name_en,match,exclude,gt_terms,tags,candidate_concepts,status,note
+hot_weather,weather,อากาศร้อน / คลื่นความร้อน,Hot weather / heatwave,อากาศร้อน|ร้อนจัด|คลื่นความร้อน|heat ?wave|heat index|ดัชนีความร้อน|หน้าร้อน,,อากาศร้อน;คลื่นความร้อน;heat index,,sunscreen;oily_skin;heat_cooling;deodorant;body_odor;long_wear,v0,
+rain_season,weather,หน้าฝน / ฝนตก,Rainy season,หน้าฝน|ฝนตก|พายุ|มรสุม|น้ำท่วม|rainy season,,หน้าฝน;ฝนตก;พายุ,,long_wear;oily_scalp;frizz;body_acne,v0,run 164405 had weather searches as a fake trend
+cold_dry,weather,อากาศหนาว / ลมหนาว,"Cool, dry season",อากาศหนาว|ลมหนาว|หน้าหนาว|อุณหภูมิลด|cold front|ความกดอากาศสูง,,อากาศหนาว;หน้าหนาว,,dry_skin;lip_dark;eczema;body_lotion,v0,
+pm25,weather,ฝุ่น PM2.5,PM2.5 haze,pm ?2\.?5|ฝุ่น ?pm|ค่าฝุ่น|ฝุ่นละออง|ฝุ่นพิษ|หมอกควัน|air quality,,ฝุ่น pm2.5;ค่าฝุ่น,,pollution;sensitive;redness;foam_cleanser,v0,
+uv_index,weather,รังสียูวีสูง,High UV,uv index|ดัชนียูวี|รังสียูวี|แดดแรง|แดดจัด,,แดดแรง;uv index,,sunscreen;sunburn_tan;after_sun,v0,
+songkran,festival,สงกรานต์,Songkran,สงกรานต์|songkran|เล่นน้ำ,,สงกรานต์;songkran,,long_wear;sun_spray;sunscreen;sunburn_tan,v0,April
+loy_krathong,festival,ลอยกระทง,Loy Krathong,ลอยกระทง|loy krathong|ชุดไทย,,ลอยกระทง;ชุดไทย,,bridal_look;long_wear,v0,
+new_year,festival,ปีใหม่ / เคาท์ดาวน์,New Year / countdown,ปีใหม่|เคาท์ดาวน์|countdown|new year,,ปีใหม่;countdown,,gift_set;glitter;long_wear,v0,
+chinese_new_year,festival,ตรุษจีน,Chinese New Year,ตรุษจีน|chinese new year|อั่งเปา,,ตรุษจีน,,douyin_look;gift_set,v0,
+valentine,festival,วาเลนไทน์,Valentine's Day,วาเลนไทน์|valentine,,วาเลนไทน์;ของขวัญวาเลนไทน์,,perfume;gift_set;lipstick,v0,
+halloween,festival,ฮาโลวีน,Halloween,halloween|ฮาโลวีน|ฮัลโลวีน,,ฮาโลวีน;halloween,,halloween_look;glitter,v0,
+christmas,festival,คริสต์มาส,Christmas,christmas|คริสต์มาส|xmas,,คริสต์มาส;ของขวัญคริสต์มาส,,gift_set;perfume,v0,
+mother_day,festival,วันแม่ / วันพ่อ,Mother's / Father's Day,วันแม่|วันพ่อ|mother'?s day|father'?s day,,ของขวัญวันแม่;ของขวัญวันพ่อ,,gift_set;mature;men,v0,
+graduation,festival,รับปริญญา,Graduation,รับปริญญา|graduation|ซ้อมรับ,,รับปริญญา;แต่งหน้ารับปริญญา,,bridal_look;long_wear,v0,
+wedding,festival,งานแต่ง,Weddings,งานแต่ง|wedding|เจ้าสาว|พรีเวดดิ้ง,,แต่งหน้าเจ้าสาว;งานแต่ง,,bridal_look;long_wear,v0,
+shopping_sale,commerce,วันลดราคา 11.11 / 12.12 / Payday,Mega sale days,\b(1[0-2]|[1-9])\.(1[0-2]|[1-9])\b|payday|เพย์เดย์|โค้ดลด|ลดราคา|flash sale|ilovetiktokshop|tiktokshop,,12.12;11.11;payday sale,#ilovetiktokshop99;#tiktokshop1111,gift_set;refill;mini_size,v0,campaign tags: never trends; volume spikes
+dupe_saving,commerce,ของถูก / dupe / ค่าครองชีพ,Saving / dupes,dupe|ของถูก|ราคาถูก|ราคาประหยัด|งบน้อย|ค่าครองชีพ|ถูกและดี|เซเว่น|7-?11,,dupe;ของถูกและดี;เครื่องสำอางเซเว่น,,perfume_layering;mini_size;refill,v0,
+running,sport,วิ่ง / มาราธอน,Running / marathon,marathon|มาราธอน|วิ่ง|running|ฮาล์ฟมาราธอน|เทรล,,วิ่งมาราธอน;งานวิ่ง;running,,sunscreen;long_wear;body_odor;deodorant;sun_stick,v0,run 164405 Active Lifestyle came from these searches
+gym_fitness,sport,ฟิตเนส / ยิม / พิลาทิส,Gym / pilates / yoga,fitness|ฟิตเนส|\bgym\b|ยิม|pilates|พิลาทิส|yoga|โยคะ|ออกกำลังกาย|workout|crossfit,,พิลาทิส;ออกกำลังกาย;workout,,body_acne;body_odor;dry_shampoo;deodorant,v0,
+swimming_beach,sport,ว่ายน้ำ / เที่ยวทะเล,Swimming / beach trips,ว่ายน้ำ|swim|ทะเล|beach|เกาะ|ดำน้ำ|snorkel,,เที่ยวทะเล;ว่ายน้ำ,,sunscreen;after_sun;long_wear;damaged_hair,v0,
+cycling_golf,sport,ปั่นจักรยาน / กอล์ฟ / กีฬากลางแจ้ง,Outdoor sports,cycling|ปั่นจักรยาน|จักรยาน|golf|กอล์ฟ|padel|พาเดล|กลางแจ้ง|เดินป่า|camping|แคมป์ปิ้ง|hiking,,ปั่นจักรยาน;กอล์ฟ;แคมป์ปิ้ง,,sunscreen;sun_stick;sunburn_tan,v0,
+football_events,sport,ฟุตบอล / มหกรรมกีฬา,Football / big sports events,ฟุตบอล|football|world cup|ฟุตบอลโลก|premier league|โอลิมปิก|olympic|ซีเกมส์|sea games,,ฟุตบอลโลก;ซีเกมส์,,,v0,no beauty link expected; watch list only
+weight_loss,health,ลดน้ำหนัก / ปากกาลดน้ำหนัก,Weight loss / GLP-1,ลดน้ำหนัก|ลดความอ้วน|ปากกาลดน้ำหนัก|ozempic|wegovy|mounjaro|semaglutide|tirzepatide|glp-?1|ลดไขมัน|ลดหุ่น|intermittent fasting|ทำ ?if\b|คีโต|\bketo,,ปากกาลดน้ำหนัก;ลดน้ำหนัก;wegovy,,cellulite;sagging;stretch_mark;hair_loss,v0,run 164405 Body Contouring came from these searches
+sleep_stress,health,นอนไม่หลับ / ความเครียด,Sleep / stress,นอนไม่หลับ|insomnia|ความเครียด|stress|burnout|เหนื่อยล้า|ภาวะหมดไฟ,,นอนไม่หลับ;ความเครียด,,dark_circle;hair_loss;acne;sleeping_mask,v0,
+hormone_pcos,health,ฮอร์โมน / PCOS / วัยทอง,Hormones / PCOS / menopause,pcos|ฮอร์โมน|hormone|วัยทอง|menopaus|ถุงน้ำรังไข่|ประจำเดือนมาไม่ปกติ,,pcos;ฮอร์โมน;วัยทอง,,acne;hair_loss;mature;feminine_odor,v0,
+pregnancy_birth,health,ตั้งครรภ์ / คลอดลูก,Pregnancy / childbirth,ตั้งครรภ์|คนท้อง|คลอด|pregnan|ฝากครรภ์|ทารก,,ตั้งครรภ์;หลังคลอด,,pregnancy;stretch_mark;hair_loss;baby,v0,
+wellness_inner,health,สุขภาพดีจากภายใน / อาหารเสริม,Wellness / supplements,อาหารเสริม|วิตามิน|supplement|wellness|สุขภาพดี|ดีท็อกซ์|detox|โปรไบโอติก|โปรตีน,,อาหารเสริม;วิตามิน,#โปรตีนน้ำมะพร้าว,beauty_drink;collagen;glutathione;biotin,v0,
+skin_disease,health,โรคผิวหนัง / ภูมิแพ้,Skin conditions / allergy,โรคผิวหนัง|ภูมิแพ้|แพ้อากาศ|เชื้อรา|ลมพิษ|allergy|dermatitis,,ภูมิแพ้ผิวหนัง;ลมพิษ,,eczema;sensitive;redness,v0,
+dental_visit,health,ทำฟัน / จัดฟัน / ฟอกสีฟัน,Dental treatment,จัดฟัน|ฟอกสีฟัน|วีเนียร์|veneer|ทำฟัน|ขูดหินปูน|รีเทนเนอร์|ทันตแพทย์|dentist|ปวดฟัน,,จัดฟัน;ฟอกสีฟัน;วีเนียร์,#ปวดฟัน,teeth_white;gum_tooth;bad_breath;toothbrush,v0,
+aesthetic_clinic,aesthetic,คลินิกความงาม: ฟิลเลอร์ โบท็อกซ์ เลเซอร์,Aesthetic clinic treatments,filler|ฟิลเลอร์|botox|โบท็อกซ์|โบท็อก|laser|เลเซอร์|ร้อยไหม|hifu|ไฮฟู|ulther|อัลเทอร่า|thermage|เทอร์มาจ|rejuran|รีจูรัน|ทำหน้า|ศัลยกรรม|สลายไขมัน|ฉีดผิว|ฉีดกลูต้า|ดริป,,ฟิลเลอร์;โบท็อกซ์;รีจูรัน;เลเซอร์หน้า,,pdrn;exosome;sensitive;barrier;sunscreen;sagging,v0,post-procedure care is a classic skincare driver
+kpop_kdrama,entertainment,K-pop / ซีรีส์เกาหลี,K-pop / K-drama,k-?pop|kpop|ซีรีส์เกาหลี|ซีรีย์เกาหลี|blackpink|\bbts\b|newjeans|aespa|ไอดอลเกาหลี,,ซีรีส์เกาหลี;kpop,,korean_look;dewy_finish;lip_tint,v0,
+cdrama_douyin,entertainment,ซีรีส์จีน / ดาราจีน,C-drama / Chinese stars,ซีรีส์จีน|ซีรีย์จีน|ดาราจีน|douyin|โต่วอิน|c-?drama,,ซีรีส์จีน;douyin,,douyin_look,v0,
+thai_bl_gl,entertainment,ซีรีส์วาย / GL / ดาราไทย,Thai BL/GL series & stars,ซีรีส์วาย|ซีรีย์วาย|\bbl\b|\bgl\b|series y|คู่จิ้น|ดาราไทย|ละครไทย|gmmtv|ช่อง ?3|ช่อง ?7,,ซีรีส์วาย;gmmtv,,men;perfume;lip_tint,v0,brand ambassadors drive product spikes
+tpop_concert,entertainment,คอนเสิร์ต / เฟสติวัล,Concerts / festivals,คอนเสิร์ต|concert|festival|เฟสติวัล|เทศกาลดนตรี|coachella|lollapalooza|ไอดอล,,คอนเสิร์ต;เทศกาลดนตรี,,glitter;long_wear;western_look,v0,
+pageant,entertainment,นางงาม / ประกวด,Beauty pageants,miss universe|miss grand|miss world|นางงาม|มิสยูนิเวิร์ส|มิสแกรนด์|ประกวด|นางสงกรานต์,,มิสยูนิเวิร์ส;มิสแกรนด์,,western_look;long_wear;contour,v0,run 164405 Long-Wear came from these searches
+celebrity_brand,entertainment,แบรนด์ดารา / อินฟลูเอนเซอร์,Celebrity & influencer brands,แบรนด์ดารา|แบรนด์ของ|อินฟลู|influencer|creator|ป้ายยา|รีวิว,,ป้ายยา;แบรนด์ดารา,#ป้ายยากับlemon8,,v0,mentions of brands/creators are not concepts
+travel_abroad,lifestyle,เที่ยวต่างประเทศ / ญี่ปุ่น เกาหลี,Travel abroad,เที่ยวญี่ปุ่น|เที่ยวเกาหลี|เที่ยวจีน|ต่างประเทศ|สนามบิน|airport|visa|วีซ่า|ดิวตี้ฟรี|duty free|โอซาก้า|โตเกียว|โซล,,เที่ยวญี่ปุ่น;เที่ยวเกาหลี;duty free,,mini_size;korean_look;japanese_look;sunscreen,v0,
+cafe_photo,lifestyle,คาเฟ่ / ถ่ายรูป / แต่งรูป,Cafés / photos / photo editing,คาเฟ่|cafe|ถ่ายรูป|ไอเดียถ่ายรูป|แต่งรูป|แอปแต่งรูป|ฟิลเตอร์|filter|ootd,,คาเฟ่;ไอเดียถ่ายรูป;ootd,,natural_look;dewy_finish;whitening;hairstyle,v0,Lemon8 photo feed: 22% posts mention beauty words
+office_work,lifestyle,ทำงานออฟฟิศ / WFH,Office / WFH life,ออฟฟิศ|office|wfh|work from home|มนุษย์เงินเดือน|ทำงาน,,แต่งหน้าไปทำงาน;wfh,,long_wear;natural_look;dark_circle,v0,
+fashion_outfit,lifestyle,แฟชั่น / แต่งตัว,Fashion / outfits,แต่งตัว|outfit|แฟชั่น|fashion|ootd|เสื้อผ้า|ลุค,,ไอเดียแต่งตัว;outfit,#ไอเดียแต่งตัว;#ootd,natural_look;western_look;hairstyle,v0,
+glow_up_selfcare,lifestyle,Glow up / ดูแลตัวเอง,Glow-up / self-care,glow ?up|self[- ]?care|ดูแลตัวเอง|รักตัวเอง|พัฒนาตัวเอง|30 ?วัน,,glow up;ดูแลตัวเอง,,whitening;glow;acne;body_lotion,v0,Lemon8 health/self-growth feeds
+eco_refill,values,รักษ์โลก / ลดพลาสติก,Eco / less plastic,รักษ์โลก|ลดพลาสติก|ลดขยะ|zero waste|sustainab|eco[- ]?friendly|ยั่งยืน|รีไซเคิล|recycle,,รักษ์โลก;zero waste,,refill;natural_organic;vegan,v0,
+ai_tech,tech,AI / แอปวิเคราะห์ผิว,AI / skin-analysis apps,\bai\b|chatgpt|gemini|ปัญญาประดิษฐ์|วิเคราะห์ผิว|skin analy,,ai skincare;วิเคราะห์ผิวหน้า,#chatgpt,,v0,
+pets,lifestyle,สัตว์เลี้ยง,Pets,แมว|หมา|สุนัข|สัตว์เลี้ยง|\bpets?\b|\bcat\b|\bdog\b,,สัตว์เลี้ยง,,,v0,"no beauty link expected (Lemon8 pet feed 2%, mostly false hits)"
+food_trend,lifestyle,อาหาร / ขนมกระแส,Food trends,เมนู|อาหาร|ขนม|ร้านอาหาร|food|recipe|buldak|บัลดัก|ชาไทย|มัทฉะ,,เมนูกระแส;ขนมกระแส,,green_tea;fruity_sweet,v0,flavours sometimes move into scents/lip products

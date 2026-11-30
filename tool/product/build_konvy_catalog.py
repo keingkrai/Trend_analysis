@@ -27,8 +27,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-XLSX_PATH = HERE / "konvy_product.xlsx"
-CSV_PATH = HERE / "konvy_product.csv"
+XLSX_PATH = HERE / "market" / "konvy_product.xlsx"
+CSV_PATH = HERE / "market" / "konvy_product.csv"
 
 # ชื่อคอลัมน์เดิม (Watsons) <- คอลัมน์ของ Konvy
 ALIASES = {

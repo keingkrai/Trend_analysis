@@ -19,7 +19,7 @@ from sales_level import market_sales
 
 MAP_FILE = "phase3_l2_market_map.json.gz"
 COLUMNS = ("brand", "product_name", "group", "sale_price_thb", "size", "unit_label",
-           "sales_pct", "sales_basis", "soldout", "zero", "sold", "reviews")
+           "sales_pct", "sales_basis", "soldout", "zero", "sold", "reviews", "retailer")
 
 
 def _num(v):
@@ -40,7 +40,8 @@ def build_table(df, groups, tier_recs, wanted):
     """สินค้าในหมวดที่ wanted (ชุดชื่อหมวด L2) -> (table, index_by_idx)
     table = แถวละ COLUMNS; index_by_idx = {แถวใน df: เลขแถวในตาราง}; tier_recs (unit_price_tiers.tier_records หรือ None) ให้ขนาด/หน่วย"""
     sub = df[groups.isin(wanted)]
-    rows = [{"group": groups[idx], "sale_price_thb": _price(r.get("sale_price_thb")), "sold_count": _num(r.get("sold_count")),
+    rows = [{"group": groups[idx], "retailer": r.get("retailer") if isinstance(r.get("retailer"), str) else None,
+             "sale_price_thb": _price(r.get("sale_price_thb")), "sold_count": _num(r.get("sold_count")),
              "stock": _num(r.get("stock")), "review_count": _num(r.get("review_count"))}
             for idx, r in sub.iterrows()]
     sales = market_sales(rows, None)   # tier_key None = เทียบทั้งหมวด L2 (ไม่แบ่งช่วงราคา)
@@ -54,7 +55,8 @@ def build_table(df, groups, tier_recs, wanted):
                       None if size is None else round(size, 2), (rec or {}).get("unit_label"),
                       None if pct is None else round(float(pct), 4), sa.get("basis") or "none",
                       int(bool(sa.get("soldout"))), int(bool(sa.get("zero"))),
-                      None if sa.get("sold") is None else int(sa["sold"]), None if sa.get("reviews") is None else int(sa["reviews"])])
+                      None if sa.get("sold") is None else int(sa["sold"]), None if sa.get("reviews") is None else int(sa["reviews"]),
+                      row["retailer"]])
     return table, index_by_idx
 
 

@@ -34,6 +34,11 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 🆕 (2026-09-25) ⑯ รายงาน PDF 2 ไฟล์ อังกฤษ + ไทย (เฉพาะเทรนด์ ไม่มีหน้าแบรนด์/⑬) รันท้ายโหมด 1 - ข้ามด้วย
 --skip-pdf / สร้างใหม่ทีหลังด้วย `python tool/phase6_pdf_report/build_pdf_report.py --run <ชื่อรอบ>`
 
+🆕 (2026-11-02) --pptx: ⑯ และ ⑰ สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ทุกไฟล์ (ชื่อเดียวกัน นามสกุล .pptx, อังกฤษ + ไทย) จาก HTML ชุดเดียวกัน
+(Chromium อ่านเลย์เอาต์ -> python-pptx, tool/phase6_pdf_report/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
+สร้างทีหลังได้ด้วย `python tool/phase6_pdf_report/build_pdf_report.py --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
+build_brand_category_report.py / phase7_market_report/build_market_report.py ที่มี --pptx เหมือนกัน)
+
 🆕 (2026-10-28) รอบสาย Search: ⑯ มี "ส่วนที่ 2 เจาะรายหมวดของ Google" ต่อท้ายหน้าเทรนด์อยู่ในไฟล์เดียวกัน (ไม่มีขั้นแยก) - เล่มแยกเฉพาะส่วนนี้สร้างเองได้ด้วย
 `python tool/phase6_pdf_report/build_category_dive.py --run <ชื่อรอบ>`
 
@@ -58,11 +63,19 @@ tool/phase9_search_stream/search_stream.py) ตามที่เจ้าขอ
 (หัวข้อยังถามไว้ใช้ตั้งชื่อรอบ) มีจุดหยุดให้ตรวจรายชื่อเทรนด์ก่อน ⑦ (phase2_search_candidates.csv) / ⑩ ใช้กับ 3 สายเดิมเท่านั้น
 จึงไม่ถามในรอบใหม่ / โหมด 2-3 และการสร้างรายงานใหม่ของรอบเก่ายังใช้ผล 3 สายเดิมของรอบนั้นได้ตามเดิม (common/streams.py)
 
+🆕 (2026-11-30) ถอดโหมด 1 (รันเทรนด์ worldwide ทั้งชุด ①-⑮ + ⑩ รอบค้นพบเพิ่ม) ตามที่เจ้าของงานสั่ง - ต่อไปจะทำเทรนด์แยกรายโซน
+--topic / --years / --skip-discovery ถอดตามไปด้วย ; STAGES ยังอยู่เพราะโหมดอัปเดตรอบเดิมใช้ตั้งแต่ ⑦
+🆕 (2026-11-30) เรียงเลขโหมดใหม่: 1 เทรนด์ไทย / 2 อัปเดตรอบเดิม / 3 ค้นหาแบรนด์ / 4 เจาะเรื่อง
+**หมายเหตุประวัติด้านบนและ docstring ที่ลงวันที่ก่อนหน้านี้ใช้เลขเดิม**: โหมด 2 เดิม = 3 ใหม่ (แบรนด์), 3 เดิม = 2 ใหม่ (อัปเดต),
+4 เดิม = 1 ใหม่ (ไทย), 5 เดิม = 4 ใหม่ (เจาะเรื่อง)
+(สคริปต์ของแต่ละขั้นยังอยู่ครบ ไม่ได้ลบ - รอบเก่าสร้างรายงานใหม่ / โหมด 2-3 ได้ตามเดิม)
+
 Usage:
-    python main.py                    # เจอเมนูเลือกโหมด 1/2/3 ก่อน
-    python main.py --skip-discovery   # ข้าม ⑩ ไปเลย ไม่ถาม (โหมด 1 อัตโนมัติ)
-    python main.py --topic "..." --years 3   # ไม่ต้องพิมพ์โต้ตอบ (โหมด 1 อัตโนมัติ เผื่อรันอัตโนมัติ)
-    python main.py --refresh <ชื่อโฟลเดอร์รอบ>   # โหมด 3 ไม่ต้องตอบเมนู/ยืนยัน
+    python main.py                    # เจอเมนูเลือกโหมด 1/2/3/4 ก่อน (Enter = 1)
+    python main.py --thai --top-n 10   # 🆕 (2026-11-25) โหมด 1 เทรนด์ประเทศไทย ไม่ต้องตอบเมนู
+    python main.py --refresh <ชื่อโฟลเดอร์รอบ>   # โหมด 2 อัปเดตรอบเดิม ไม่ต้องตอบเมนู/ยืนยัน
+    python main.py --pptx             # + PowerPoint (.pptx) ข้างรายงาน PDF ของ ⑯ ⑰
+    python main.py --focus "กันแดด"    # 🆕 (2026-11-30) โหมด 4 เจาะเรื่อง (ไทย) -> Excel + PDF + PowerPoint (tool/phase13_focus)
 """
 import argparse
 import json
@@ -105,10 +118,14 @@ STAGES = [
     ("⑥ รวมคีย์เวิร์ด + Rank Score (ใช้คัด Top N)", "phase2_three_streams/rank_trends.py", True),
     ("⑪ จับคู่จุดเด่น (LLM)", "phase3_supply_layer/extract_trend_highlights.py", True),
     ("⑫ ชั้นอุปทาน (embed 10,622 SKU จริง)", "phase3_supply_layer/validate_at_scale_nvidia.py", True),
+    # 🆕 (2026-11-18) ⑫b เทรนด์ที่ไม่อยู่ในรายงาน (ใต้ค่ากลางตลาด / จับคู่ไม่ได้) -> Excel ของ ⑬ แสดงทุกเทรนด์ของรอบ (รายงาน PDF ⑯ ⑰ ⑳ ใช้ชุดเดิม)
+    # ไม่บังคับ: พัง = Excel มีแค่เทรนด์ในรายงาน; ปิดด้วย TREND_EXCEL_ALL_TRENDS=0
+    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬ - LLM เทรนด์ละ 1 ครั้งถ้ายังไม่มีจุดเด่น)", "phase3_supply_layer/below_line_trends.py", False),
+    # 🆕 (2026-11-02) ㉒ ข่าว/เว็บของคำค้นของเทรนด์ที่ ⑪ คัด -> quote อ้างอิงในรายงาน ⑯ เท่านั้น (ไม่กระทบการทำนาย/อันดับ/จับคู่/เกรด - เขียนไฟล์เดียว phase4_web_evidence.json)
+    # ไม่บังคับ: พัง/โควตาไม่พอ = รายงานไม่มีกล่องข่าว ส่วนอื่นเหมือนเดิม; รอบ 3 สายเดิมข้ามเอง
+    ("㉒ ข่าว/เว็บอ้างอิงของคำค้น (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~20-30 search ถ้ายังไม่มี cache)", "phase5_report/web_evidence.py", False),
     ("⑭-⑮ STEPIC → Master Report", "phase5_report/run_stepic_report.py", True),
 ]
-DISCOVERY_STAGE = ("⑩ รอบค้นพบเพิ่ม (optional, เสีย quota เล็กน้อย)",
-                   "phase2_three_streams/cross_category_discovery.py", False)
 BRAND_STAGE = "phase3_supply_layer/run_brand_coverage.py"  # ⑬ - แยกไปด้านล่าง ไม่ใช่ topic เดียวกัน
 # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ x เทรนด์ PDF (อังกฤษ + ไทย) 1 ไฟล์ต่อแบรนด์ - รันต่อจาก ⑬ ของแต่ละแบรนด์ในลูปถามแบรนด์
 BRAND_REPORT_STAGE = "phase6_pdf_report/build_brand_report.py"
@@ -156,6 +173,29 @@ def run_stage(label, rel_path, required, env, base=TOOL_DIR, extra_args=()):
     else:
         print(f"\n✅ เสร็จ: {label}")
     return True
+
+
+# 🆕 (2026-11-25) โหมด 4 เทรนด์ประเทศไทย (tool/phase12_th_stream) - แทน ①-⑤ ⑦ ⑧-⑨ ⑥ ของสาย worldwide ด้วยสายไทยขั้นเดียว
+# ที่เขียนไฟล์ชื่อ/รูปแบบเดิม (ตัวเลขจากโมเดลไทย) แล้วใช้ ⑪ ขึ้นไปชุดเดิม ; ระยะสั้น = ปีที่ 1 (TREND_SHORT_YEAR=1 ดู common/horizons.py)
+THAI_TOPIC = "beauty and personal care (Thailand)"
+THAI_ENV = {"TREND_SHORT_YEAR": "1"}
+THAI_STAGES = [
+    ("㉓ รับไฟล์ scrape ใหม่จาก Web_Scraping (ไม่บังคับ)", "phase10_ingest/ingest.py", False, ["--from-scraper"]),
+    ("①-⑥ สายเทรนด์ไทย: Google Trends ไทย + โมเดลไทย + อย. / TikTok + Lemon8 (เสีย quota ~540 ถ้ายังไม่มี cache เดือนนี้)",
+     "phase12_th_stream/th_stream.py", True, ["--fetch"]),
+    ("⑪ จุดเด่นเทรนด์ (จากพจนานุกรม ไม่ใช้ LLM)", "phase3_supply_layer/extract_trend_highlights.py", True, []),
+    ("⑫ ชั้นอุปทาน (embed สินค้าจริง)", "phase3_supply_layer/validate_at_scale_nvidia.py", True, []),
+    ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬)", "phase3_supply_layer/below_line_trends.py", False, []),
+    # 🆕 (2026-11-25 เจ้าของงานขอ) กล่องข่าว/บทความ + หน้ารายการบทความท้ายเล่ม - ค้นข่าวด้วยคำของ concept (อ้างอิงอย่างเดียว ไม่กระทบตัวเลข)
+    ("㉒ ข่าว/เว็บอ้างอิง (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~30-45 search ถ้ายังไม่มี cache)", "phase5_report/web_evidence.py", False, []),
+    ("⑭-⑮ STEPIC → Master Report", "phase5_report/run_stepic_report.py", True, []),
+]
+
+
+def _is_thai_run(run_id):
+    """รอบเทรนด์ไทย = มีผลสายไทยและไม่มีผลสาย Search"""
+    run_dir = OUTPUT_ROOT / run_id
+    return (run_dir / _STREAM_FILES["Thai"]).exists() and not (run_dir / _STREAM_FILES[SEARCH_STREAM]).exists()
 
 
 def _pipeline_env(**run_vars):
@@ -301,91 +341,28 @@ def run_llm_export(env, n_brands, make_pdf=True):
 
 
 def run_mode_brand_lookup():
-    """🆕 (2026-09-15) โหมด 2 — ค้นหาแบรนด์สินค้าในเทรนด์จากรอบที่มีอยู่แล้ว ไม่ต้องรันเทรนด์ใหม่เลย
+    """🆕 (2026-09-15) โหมด 3 (เดิมโหมด 2) — ค้นหาแบรนด์สินค้าในเทรนด์จากรอบที่มีอยู่แล้ว ไม่ต้องรันเทรนด์ใหม่เลย
     (⑬ ไม่เคยพึ่งการรันเทรนด์ใหม่จริงๆ - ใช้ embedding checkpoint ที่แคชไว้จาก ⑫ + trend profile ของ
     รอบใดรอบหนึ่งที่เลือกจาก ⑪) ต่างจากโหมด 1 ตรงที่ข้ามการรัน STAGES ทั้งหมดไปเลย"""
     print("\n" + "-" * 70)
-    print("โหมด 2: ค้นหาแบรนด์สินค้าในเทรนด์ (ใช้ผลรอบที่มีอยู่แล้ว ไม่ต้องรันเทรนด์ใหม่)")
+    print("โหมด 3: ค้นหาแบรนด์สินค้าในเทรนด์ (ใช้ผลรอบที่มีอยู่แล้ว ไม่ต้องรันเทรนด์ใหม่)")
     print("-" * 70)
 
     runs = _list_available_runs()
     if not runs:
         print("❌ ไม่มีรอบไหนพร้อมเช็คแบรนด์เลย (ต้องมีผล ⑪ อย่างน้อย 1 รอบก่อน)")
-        print("   รันโหมด 1 (รันเทรนด์ทั้งชุด) อย่างน้อย 1 รอบก่อน แล้วค่อยกลับมาโหมดนี้")
+        print("   รันโหมด 1 (เทรนด์ประเทศไทย) อย่างน้อย 1 รอบก่อน แล้วค่อยกลับมาโหมดนี้")
         sys.exit(1)
 
     label, run_id = _choose_run(runs, "⑪ trend profile พร้อมใช้ - เวลาคืออัปเดต ⑪ ล่าสุด")
     print(f"  ▶ ใช้ข้อมูลจาก: {label}")
 
-    env = _pipeline_env(TREND_RUN_ID=run_id)
+    env = _pipeline_env(TREND_RUN_ID=run_id, **(THAI_ENV if _is_thai_run(run_id) else {}))
 
     run_llm_export(env, run_brand_lookup_loop(env))
 
     print("\n" + "=" * 70)
     print("🏁 จบ - เช็คแบรนด์เสร็จแล้ว")
-    print("=" * 70)
-
-
-def run_mode_full_pipeline(args):
-    """โหมด 1 — รันไปป์ไลน์ทั้งชุด ①-⑮ (พฤติกรรมเดิมทุกประการ ก่อนมีเมนูเลือกโหมด)"""
-    print("=" * 70)
-    print("Trend Pipeline v2 — รันเต็ม ①-⑮ (thin orchestrator, ไม่แก้โค้ดข้างในเลย)")
-    print("=" * 70)
-
-    topic = args.topic or input("หัวข้อเทรนด์ (Enter = beauty and personal care): ").strip() \
-        or "beauty and personal care"
-    if args.years is not None:
-        years = args.years
-    else:
-        years_raw = input("พยากรณ์ไปกี่ปี (Enter = 3): ").strip()
-        years = int(years_raw) if years_raw else 3
-    # 🆕 (2026-09-16) จำนวนเทรนด์ที่ใช้ต่อหลังพยากรณ์ - ①-⑦ ยังทำครบทุกเทรนด์ (สายละ 5) แล้วคัด N อันดับแรกตาม
-    # Rank Score ของ ⑥ ให้ ⑪ ⑫ ⑬ และรายงานใช้ชุดเดียวกัน
-    if args.top_n is not None:
-        top_n = max(1, args.top_n)
-    else:
-        top_n_raw = input(f"ใช้กี่เทรนด์อันดับแรกหลังพยากรณ์ (Enter = {DEFAULT_TOP_N}): ").strip()
-        top_n = max(1, int(top_n_raw)) if top_n_raw else DEFAULT_TOP_N
-
-    # 🆕 (2026-09-26) --run-id: ผู้เรียก (backend ของ GI_CH) ตั้งชื่อรอบเองเพื่อรู้ว่าผลจะลงโฟลเดอร์ไหน
-    run_id = args.run_id or f"{slugify(topic)}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    run_dir = OUTPUT_ROOT / run_id
-    if run_dir.exists() and any(run_dir.iterdir()):
-        print(f"❌ มีโฟลเดอร์รอบ {run_id} ที่มีไฟล์อยู่แล้ว - ใช้ชื่อรอบอื่น (ไม่เขียนทับรอบเดิม)")
-        sys.exit(1)
-
-    run_vars = {"TREND_RUN_ID": run_id, "TREND_TOPIC": topic, "TREND_YEARS": str(years), "TREND_TOP_N": str(top_n)}
-    env = _pipeline_env(**run_vars)
-
-    print(f"\nหัวข้อ: {topic!r} | พยากรณ์ {years} ปี ({years * 12} เดือน) | ใช้ Top {top_n} เทรนด์หลังพยากรณ์")
-    print(f"ผลลัพธ์รอบนี้: output/{run_id}/")
-    print("(ค่าเดียวกันนี้จะถูกส่งให้ทุกขั้นอัตโนมัติ ไม่ต้องพิมพ์ซ้ำ)")
-
-    for label, rel_path, required in STAGES:
-        ok = run_stage(label, rel_path, required, env)
-        if not ok:
-            _print_stage_fix(label, rel_path, run_vars, "รัน main.py ใหม่ทั้งหมด = เริ่มรอบใหม่ (รันขั้นก่อนหน้าซ้ำด้วย)")
-            sys.exit(1)
-
-    # 🆕 (2026-10-27) ⑩ หาเทรนด์ข้ามหมวดจาก 3 สายเดิม - รอบใหม่ใช้สาย Search จึงไม่มีอะไรให้ ⑩ ทำ
-    if not args.skip_discovery and _stream_files_of(run_dir) != LEGACY_STREAM_FILES:
-        print("\n  ⏭️  ข้าม ⑩ (ใช้กับ 3 สายเดิม Paper/Social/News เท่านั้น - รอบนี้ใช้สาย Search)")
-    elif not args.skip_discovery:
-        ans = input("\nรัน ⑩ รอบค้นพบเพิ่มไหม (optional, เสีย SerpAPI quota เล็กน้อย)? [y/N]: ").strip().lower()
-        if ans == "y":
-            run_stage(*DISCOVERY_STAGE, env)
-        else:
-            print("  ⏭️  ข้าม ⑩")
-
-    if not args.skip_pdf:
-        run_stage(*PDF_STAGE, env)
-
-    if not args.skip_brand:
-        n_brands = run_brand_lookup_loop(env, make_pdf=not args.skip_pdf)
-        run_llm_export(env, n_brands, make_pdf=not args.skip_pdf)
-
-    print("\n" + "=" * 70)
-    print(f"🏁 จบไปป์ไลน์ — ผลทั้งหมดอยู่ที่ {PROJECT_ROOT / 'output' / run_id}")
     print("=" * 70)
 
 
@@ -479,12 +456,12 @@ def _prepare_refresh_run(source_dir, run_dir, config):
 
 
 def run_mode_refresh(args):
-    """🆕 (2026-10-07) โหมด 3 — อัปเดตรอบเดิมด้วย Google Trends ล่าสุด: เทรนด์ คีย์เวิร์ด หัวข้อ จำนวนปี Top N จุดเด่น (⑪) และ
+    """🆕 (2026-10-07) โหมด 2 (เดิมโหมด 3) — อัปเดตรอบเดิมด้วย Google Trends ล่าสุด: เทรนด์ คีย์เวิร์ด หัวข้อ จำนวนปี Top N จุดเด่น (⑪) และ
     เหตุผลจับคู่สินค้า (⑫) เหมือนรอบเดิม ต่างแค่ข้อมูลการค้นหาที่ ⑦ ดึงใหม่ - ผลลงโฟลเดอร์รอบใหม่ รอบเดิมไม่ถูกแตะ
     ไม่รัน ⑩ (รอบค้นพบเพิ่มเป็นการหาเทรนด์ใหม่ ไม่ใช่การอัปเดต) / --refresh ส่งชื่อรอบมาแล้ว = ไม่ถามเลือกรอบ ไม่ถามยืนยัน
     และไม่ถามแบรนด์เพิ่ม (รันแบรนด์ของรอบเดิมให้อย่างเดียว)"""
     print("\n" + "-" * 70)
-    print("โหมด 3: อัปเดตรอบเดิมด้วย Google Trends ล่าสุด (เทรนด์ + คีย์เวิร์ดเดิม ผลลงรอบใหม่)")
+    print("โหมด 2: อัปเดตรอบเดิมด้วย Google Trends ล่าสุด (เทรนด์ + คีย์เวิร์ดเดิม ผลลงรอบใหม่)")
     print("-" * 70)
 
     if args.refresh:
@@ -495,7 +472,7 @@ def run_mode_refresh(args):
                       + _list_available_runs(required=LEGACY_STREAM_FILES, include_legacy=False),
                       key=lambda c: c[2], reverse=True)
         if not runs:
-            print("❌ ไม่มีรอบไหนมีผล ①-⑤ ครบ - รันโหมด 1 อย่างน้อย 1 รอบก่อน")
+            print("❌ ไม่มีรอบไหนมีผล ①-⑤ ครบ (โหมด 2 ใช้กับรอบ worldwide เดิมเท่านั้น)")
             sys.exit(1)
         _label, source_id = _choose_run(runs, "มีผล ①-⑤ ครบ - เวลาคือตอนเก็บหลักฐาน 3 สาย")
     source_dir = OUTPUT_ROOT / source_id
@@ -532,7 +509,7 @@ def run_mode_refresh(args):
         ok = run_stage(label, rel_path, required, env)
         if not ok:
             _print_stage_fix(label, rel_path, run_vars,
-                             "เลือกโหมด 3 ใหม่ = สร้างรอบอัปเดตใหม่อีกรอบ (ดึง Google Trends ซ้ำ เสีย quota อีกครั้ง)")
+                             "เลือกโหมด 2 ใหม่ = สร้างรอบอัปเดตใหม่อีกรอบ (ดึง Google Trends ซ้ำ เสีย quota อีกครั้ง)")
             sys.exit(1)
 
     if not args.skip_pdf:
@@ -550,53 +527,128 @@ def run_mode_refresh(args):
     print("=" * 70)
 
 
+def run_mode_thai(args):
+    """🆕 (2026-11-25) โหมด 1 (เดิมโหมด 4) — เทรนด์ประเทศไทย: สายเทรนด์ไทย -> ⑪ ⑫ ⑫b ⑭-⑮ -> ⑯ PDF -> ⑬ ⑰ ต่อแบรนด์ -> ⑳"""
+    print("=" * 70)
+    print("Trend Pipeline v2 — โหมด 1 เทรนด์ประเทศไทย (concept ความงามไทย + โมเดลไทย)")
+    print("=" * 70)
+    if args.top_n is not None:
+        top_n = max(1, args.top_n)
+    else:
+        raw = input(f"หน้ารายละเอียดกี่เทรนด์ (Enter = {DEFAULT_TOP_N}): ").strip()
+        top_n = max(1, int(raw)) if raw else DEFAULT_TOP_N
+    run_id = args.run_id or f"thailand_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    run_dir = OUTPUT_ROOT / run_id
+    if run_dir.exists() and any(run_dir.iterdir()):
+        print(f"❌ มีโฟลเดอร์รอบ {run_id} ที่มีไฟล์อยู่แล้ว - ใช้ชื่อรอบอื่น (ไม่เขียนทับรอบเดิม)")
+        sys.exit(1)
+    run_vars = {"TREND_RUN_ID": run_id, "TREND_TOPIC": THAI_TOPIC, "TREND_YEARS": "5", "TREND_TOP_N": str(top_n), **THAI_ENV}
+    env = _pipeline_env(**run_vars)
+    print(f"\nเทรนด์ประเทศไทย | หน้ารายละเอียด Top {top_n} | ระยะสั้น = ปีที่ 1 | ผลลัพธ์: output/{run_id}/")
+    for label, rel_path, required, extra in THAI_STAGES:
+        if not run_stage(label, rel_path, required, env, extra_args=extra):
+            _print_stage_fix(label, rel_path, run_vars, "รัน main.py --thai ใหม่ = เริ่มรอบใหม่ (cache Google Trends ของเดือนนี้ใช้ซ้ำ ไม่เสีย quota)")
+            sys.exit(1)
+    if not args.skip_pdf:
+        run_stage(*PDF_STAGE, env)
+    if not args.skip_brand:
+        n_brands = run_brand_lookup_loop(env, make_pdf=not args.skip_pdf)
+        run_llm_export(env, n_brands, make_pdf=not args.skip_pdf)
+    print("\n" + "=" * 70)
+    print(f"🏁 จบ — ผลทั้งหมดอยู่ที่ {PROJECT_ROOT / 'output' / run_id}")
+    print("=" * 70)
+
+
+def run_mode_focus(args):
+    """🆕 (2026-11-30) โหมด 4 (เดิมโหมด 5) — เจาะเรื่องที่สนใจ (ไทยอย่างเดียว): พิมพ์เรื่องอะไรก็ได้ -> คนไทยพูดถึงอะไร (Lemon8 โพสต์ + คอมเมนต์)
+    + เทรนด์ (Google Trends ไทย + โมเดลไทย) + สรุป -> Excel + รายงาน PDF / PowerPoint (tool/phase13_focus)"""
+    print("=" * 70)
+    print("Trend Pipeline v2 — โหมด 4 เจาะเรื่อง (ประเทศไทย)")
+    print("=" * 70)
+    topic = (args.focus or "").strip() or input("เรื่องที่อยากเจาะ (พิมพ์อะไรก็ได้ ไทย/อังกฤษ เช่น กันแดด, PDRN, ผมร่วง): ").strip()
+    if not topic:
+        print("❌ ไม่ได้ใส่เรื่อง")
+        sys.exit(1)
+    run_id = args.run_id or f"focus_{slugify(topic, 40)}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    run_dir = OUTPUT_ROOT / run_id
+    if run_dir.exists() and any(run_dir.iterdir()):
+        print(f"❌ มีโฟลเดอร์รอบ {run_id} ที่มีไฟล์อยู่แล้ว - ใช้ชื่อรอบอื่น (ไม่เขียนทับรอบเดิม)")
+        sys.exit(1)
+    print(f"\nเรื่อง: {topic} | ผลลัพธ์: output/{run_id}/")
+    print("ครั้งแรกของเรื่องในเดือนนี้ ~20-30 นาที (ค้น Lemon8 + ดึงคอมเมนต์) และใช้ SerpAPI ~15 search ; รันซ้ำเดือนเดียวกัน = ใช้ cache")
+    extra = [topic, "--run", run_id] + (["--no-report"] if args.skip_pdf else [])
+    env = _pipeline_env(TREND_RUN_ID=run_id, TREND_TOPIC=topic)
+    if not run_stage("㉔ เจาะเรื่อง: คำค้น → Lemon8 → เทรนด์ → สรุป → รายงาน PDF + PowerPoint", "phase13_focus/focus.py", True, env,
+                     extra_args=extra):
+        print(f"\n🛑 หยุด - รันซ้ำได้ด้วย: python main.py --focus \"{topic}\" (ส่วนที่ดึงแล้วอยู่ใน cache ไม่เสียซ้ำ)")
+        sys.exit(1)
+    print("\n" + "=" * 70)
+    print(f"🏁 จบ — ผลทั้งหมดอยู่ที่ {run_dir}")
+    print("   focus.xlsx · focus_report_TH.pdf / focus_report.pdf" + ("" if args.skip_pdf else " · .pptx ชื่อเดียวกัน"))
+    print("=" * 70)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="รันไปป์ไลน์ v2 ทั้งชุด ①-⑮ ตามลำดับ")
-    parser.add_argument("--topic", default=None, help="หัวข้อเทรนด์ (ไม่ใส่ = ถามตอนรัน)")
-    parser.add_argument("--years", type=int, default=None, help="จำนวนปีพยากรณ์ (ไม่ใส่ = ถามตอนรัน)")
+    parser = argparse.ArgumentParser(description="Trend Pipeline v2 - โหมด 1 ไทย / 2 อัปเดตรอบเดิม / 3 ค้นหาแบรนด์ / 4 เจาะเรื่อง")
     parser.add_argument("--top-n", type=int, default=None,
                         help=f"จำนวนเทรนด์อันดับแรกที่ใช้หลังพยากรณ์ (ไม่ใส่ = ถามตอนรัน, Enter = {DEFAULT_TOP_N})")
-    parser.add_argument("--skip-discovery", action="store_true", help="ข้าม ⑩ ไปเลย ไม่ถาม")
     parser.add_argument("--skip-brand", action="store_true", help="ข้าม ⑬ (จับคู่แบรนด์) ไปเลย ไม่ถาม")
     parser.add_argument("--skip-pdf", action="store_true",
                         help="ไม่สร้างรายงาน PDF: ⑯ รายงานเทรนด์ท้ายไปป์ไลน์ ⑰ รายงานแบรนด์หลังค้นหาแต่ละแบรนด์ (⑳ ส่งออกให้ LLM ก็ข้ามด้วย เพราะใช้ผลของ ⑯ ⑰)")
+    # 🆕 (2026-11-02) --pptx: PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ของ ⑯ ⑰ (และ ⑱/⑲/เล่มเจาะรายหมวดเมื่อรันเอง) - ตั้ง env TREND_PPTX=1 ให้ทุกขั้น
+    parser.add_argument("--pptx", action="store_true",
+                        help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างรายงาน PDF ด้วย (⑯ เทรนด์ + ⑰ แบรนด์ อังกฤษ/ไทย) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ ; ไม่ใช้ร่วมกับ --skip-pdf")
     # 🆕 (2026-09-30) เลิกวาด Plot_bump_chart / Plot_trend_map (ใช้ค่าพยากรณ์ z-score / Z_Delta) - รับ flag ไว้ไม่ให้คำสั่งเดิมพัง
     parser.add_argument("--skip-plots", action="store_true", help="(ไม่มีผลแล้ว - เลิกวาดกราฟ Z_Delta ตั้งแต่ 2026-09-30)")
-    # 🆕 (2026-09-26) --run-id: ผู้เรียก (backend ของ GI_CH) ตั้งชื่อรอบเองเพื่อรู้ว่าผลจะลงโฟลเดอร์ไหน (โหมด 1 เท่านั้น)
+    # 🆕 (2026-09-26) --run-id: ตั้งชื่อรอบเองเพื่อรู้ว่าผลจะลงโฟลเดอร์ไหน (โหมด 1 / 4)
     parser.add_argument("--run-id", default=None,
-                        help="ชื่อโฟลเดอร์รอบใน output/ (ไม่ใส่ = <หัวข้อ>_<วันเวลา>) - ต้องยังไม่มีหรือว่างอยู่")
+                        help="โหมด 1/4: ชื่อโฟลเดอร์รอบใน output/ (ไม่ใส่ = thailand_<วันเวลา> / focus_<เรื่อง>_<วันเวลา>) - ต้องยังไม่มีหรือว่างอยู่")
     # 🆕 (2026-10-07) โหมด 3 แบบไม่โต้ตอบ (เช่น ตั้งเวลาอัปเดตรายเดือน)
     parser.add_argument("--refresh", default=None, metavar="RUN",
-                        help="อัปเดตรอบเดิม (ชื่อโฟลเดอร์ใน output/) ด้วย Google Trends ล่าสุด - ผลลงรอบใหม่ ใช้หัวข้อ/ปี/Top N ของรอบเดิม")
+                        help="โหมด 2 อัปเดตรอบเดิม (ชื่อโฟลเดอร์ใน output/) ด้วย Google Trends ล่าสุด - ผลลงรอบใหม่ ใช้หัวข้อ/ปี/Top N ของรอบเดิม")
+    parser.add_argument("--thai", action="store_true", help="โหมด 1 เทรนด์ประเทศไทย (ไม่ต้องตอบเมนู)")
+    parser.add_argument("--focus", default=None, metavar="TOPIC",
+                        help="โหมด 4 เจาะเรื่อง (ไทย) เช่น --focus \"กันแดด\" - ได้ Excel + PDF + PowerPoint ; --skip-pdf = Excel อย่างเดียว")
     args = parser.parse_args()
-    if args.refresh and (args.topic is not None or args.years is not None or args.top_n is not None):
-        parser.error("--refresh ใช้หัวข้อ จำนวนปี และ Top N ของรอบเดิม - ใส่ --topic / --years / --top-n พร้อมกันไม่ได้")
+    if args.pptx and args.skip_pdf:
+        print("⚠️ --pptx ไม่มีผลเมื่อใช้ --skip-pdf (PowerPoint สร้างพร้อมรายงาน PDF)")
+    elif args.pptx:
+        os.environ["TREND_PPTX"] = "1"   # _pipeline_env() คัดลอก os.environ ให้ทุกขั้น - builder อ่านค่านี้ (render.pptx_wanted)
+    if args.refresh and args.top_n is not None:
+        parser.error("--refresh ใช้หัวข้อ จำนวนปี และ Top N ของรอบเดิม - ใส่ --top-n พร้อมกันไม่ได้")
 
     if args.refresh:
         run_mode_refresh(args)
         return
-
-    # 🆕 (2026-09-15) --topic ที่ส่งมาทาง CLI แปลว่าตั้งใจรันอัตโนมัติ (เช่น scheduler) - ข้ามเมนูไป
-    # โหมด 1 ตรงๆ เหมือนพฤติกรรมเดิมก่อนมีเมนู ไม่บังคับให้ตอบเมนูก่อนทุกครั้งตอนรันแบบไม่โต้ตอบ
-    if args.topic is not None:
-        run_mode_full_pipeline(args)
+    if args.thai:
+        run_mode_thai(args)
+        return
+    if args.focus is not None:
+        run_mode_focus(args)
         return
 
     print("=" * 70)
     print("Trend Pipeline v2")
     print("=" * 70)
     print("เลือกโหมด:")
-    print("  1. รันเทรนด์ทั้งชุด (①-⑮)")
-    print("  2. ค้นหาแบรนด์สินค้าในเทรนด์ (ใช้ผลรอบที่มีอยู่แล้ว ไม่ต้องรันใหม่)")
-    print("  3. อัปเดตรอบเดิมด้วย Google Trends ล่าสุด (เทรนด์เดิม ผลลงรอบใหม่)")
-    mode = input("เลือก [1/2/3] (Enter = 1): ").strip() or "1"
+    print("  1. เทรนด์ประเทศไทย (concept ความงามไทย + โมเดลไทย)")
+    print("  2. อัปเดตรอบเดิมด้วย Google Trends ล่าสุด (เทรนด์เดิม ผลลงรอบใหม่)")
+    print("  3. ค้นหาแบรนด์สินค้าในเทรนด์ (ใช้ผลรอบที่มีอยู่แล้ว ไม่ต้องรันใหม่)")
+    print("  4. เจาะเรื่องที่สนใจ (ไทย): พิมพ์เรื่องอะไรก็ได้ -> คนพูดถึงอะไร + เทรนด์ + สรุป")
+    # 🆕 (2026-11-30) ถอดโหมด worldwide ทั้งชุดแล้ว (ต่อไปทำเทรนด์แยกรายโซน) + เรียงเลขโหมดใหม่ตามที่เจ้าของงานสั่ง ; Enter = 1
+    mode = input("เลือก [1/2/3/4] (Enter = 1): ").strip() or "1"
 
-    if mode == "2":
-        run_mode_brand_lookup()
-    elif mode == "3":
+    if mode == "1":
+        run_mode_thai(args)
+    elif mode == "2":
         run_mode_refresh(args)
+    elif mode == "3":
+        run_mode_brand_lookup()
+    elif mode == "4":
+        run_mode_focus(args)
     else:
-        run_mode_full_pipeline(args)
+        print(f"❌ ไม่มีโหมด {mode!r} - เลือก 1, 2, 3 หรือ 4")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

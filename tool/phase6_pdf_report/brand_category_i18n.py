@@ -14,11 +14,10 @@ CATEGORY_STRINGS = {
         "cat_overview_header": "Category & Price Group Overview | Top {n} Trends",
         "cat_summary_header": "Executive Summary",
         "cat_how": "How it works",
-        "cat_how_body": "Each trend belongs to one main category, chosen by an AI from what the trend "
-                        "means, and gets its own page. Inside that category, products are compared within "
-                        "the category's market price ranges (low / mid / high - each a third of the "
-                        "category's prices in the store). {brand}'s best product in each range gets a fit "
-                        "level.",
+        "cat_how_body": "Each trend belongs to one main category - the category holding the most of the products closest to "
+                        "the trend - and gets its own page. Inside that category, products are compared within the category's "
+                        "market price ranges (low / mid / high - each a third of the category's prices in the store). "
+                        "{brand}'s best product in each range gets a fit level.",
         "cat_compared": "Trends compared",
         "cat_in_portfolio": "{brand}'s products by category",
         "msg_strongest": "Strongest position - {trend}: in {category} at {price}, your {product} ranks #{rank} "
@@ -76,9 +75,9 @@ CATEGORY_STRINGS = {
         "cat_overview_header": "ภาพรวมหมวดและกลุ่มราคา | {n} เทรนด์อันดับต้น",
         "cat_summary_header": "สรุปผู้บริหาร",
         "cat_how": "วิธีเทียบ",
-        "cat_how_body": "แต่ละเทรนด์อยู่ในหมวดหลักหมวดเดียวที่ AI เลือกจากความหมายของเทรนด์ และได้หน้าของตัวเอง "
-                        "ในหมวดนั้น สินค้าถูกเทียบภายในช่วงราคาตลาดของหมวด (ต่ำ / กลาง / สูง แต่ละช่วงคือ 1 ใน 3 "
-                        "ของราคาสินค้าในหมวดทั้งร้าน) แล้วสินค้าที่ดีที่สุดของ {brand} ในแต่ละช่วงได้ระดับความพร้อม",
+        "cat_how_body": "แต่ละเทรนด์อยู่ในหมวดหลักหมวดเดียว คือหมวดที่มีสินค้าใกล้เทรนด์ที่สุดอยู่มากที่สุด "
+                        "และได้หน้าของตัวเอง ในหมวดนั้น สินค้าถูกเทียบภายในช่วงราคาตลาดของหมวด (ต่ำ / กลาง / สูง แต่ละช่วงคือ "
+                        "1 ใน 3 ของราคาสินค้าในหมวดทั้งร้าน) แล้วสินค้าที่ดีที่สุดของ {brand} ในแต่ละช่วงได้ระดับความพร้อม",
         "cat_compared": "เทรนด์ที่เทียบได้",
         "cat_in_portfolio": "สินค้าของ {brand} แยกตามหมวด",
         "msg_strongest": "จุดแข็งที่สุด - {trend}: ในหมวด {category} {price} {product} อยู่อันดับ {rank} "

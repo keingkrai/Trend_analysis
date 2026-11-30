@@ -1,0 +1,134 @@
+/* ㉔ รายงานเจาะเรื่อง (tool/phase13_focus/build_focus_report.py) - ส่วนเพิ่มจาก style.css ; ข้อความใน .fit เป็น em ให้ย่อตามกล่องได้ */
+.fc-cover .cover-top { inset: 0; }
+.fc-cover .cover-top h1 { top: 128px; bottom: auto; }
+.fc-cover .cover-kicker { position: absolute; left: 46px; top: 92px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.fc-cover .cover-sub { top: 246px; font-size: 22px; }
+.fc-cover .cover-date { top: 294px; }
+.fc-cover .cover-sources { top: 340px; right: 46px; line-height: 1.5; }
+
+.fc-sec { position: absolute; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.lang-th .fc-sec { letter-spacing: 0; text-transform: none; font-size: 11px; }
+.fc-note { position: absolute; left: 24px; right: 24px; bottom: 26px; font-size: 8.5px; line-height: 1.4; color: var(--ink-2); }
+
+/* ---------- สรุป ---------- */
+.fc-head { position: absolute; left: 24px; top: 78px; width: 580px; height: 92px; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.lang-th .fc-head { line-height: 1.45; }
+.fc-bullets { position: absolute; left: 24px; top: 180px; width: 580px; height: 300px; font-size: 15px; line-height: 1.5; }
+.fc-bullets ul { padding-left: 1.1em; }
+.fc-bullets li + li { margin-top: .55em; }
+.fc-bullets li::marker { color: var(--accent); }
+.fc-kpis { position: absolute; left: 628px; right: 24px; top: 78px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fc-kpi { background: var(--card); padding: 8px 11px; height: 66px; }
+.fc-kpi .v { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fc-kpi .v.up { color: var(--good); } .fc-kpi .v.dn { color: var(--critical); }
+.fc-kpi .l { font-size: 9.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.25; }
+.fc-conf { position: absolute; left: 628px; right: 24px; top: 300px; height: auto; max-height: 190px; border-left: 4px solid var(--accent); background: #faf9f6; padding: 9px 12px; font-size: 10.5px; line-height: 1.4; }
+.fc-conf .lv { font-size: 1.45em; font-weight: 700; margin-bottom: .3em; }
+.fc-conf .lv.high { color: var(--good); } .fc-conf .lv.medium { color: #b07a00; } .fc-conf .lv.low { color: var(--critical); }
+.fc-conf ul { padding-left: 1.05em; } .fc-conf li + li { margin-top: .2em; }
+
+/* ---------- เทรนด์ ---------- */
+.fc-chart { position: absolute; left: 18px; top: 92px; width: 560px; height: 300px; }
+.fc-chart svg { width: 100%; height: 100%; }
+.fc-legend { position: absolute; left: 24px; top: 398px; width: 556px; font-size: 9.5px; color: var(--ink-2); display: flex; gap: 14px; flex-wrap: wrap; }
+.fc-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+.fc-legend .ln { height: 3px; width: 14px; vertical-align: 2px; }
+.fc-tfacts { position: absolute; left: 24px; top: 424px; width: 556px; height: 80px; font-size: 10.5px; line-height: 1.45; }
+.fc-side { position: absolute; left: 604px; right: 24px; top: 78px; bottom: 34px; display: flex; flex-direction: column; gap: 10px; }
+.fc-season { background: var(--card); padding: 9px 11px 6px; }
+.fc-season h3, .fc-side h3 { font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+.fc-bars { display: flex; align-items: flex-end; height: 92px; gap: 3px; position: relative; border-bottom: 1px solid #b4b2a9; }
+.fc-bars .b { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.fc-bars .b i { display: block; width: 100%; background: #9ec3f0; }
+.fc-bars .b.pk i { background: var(--series); }
+.fc-bars .b.lo i { background: #c9c7bf; }
+.fc-mlab { display: flex; gap: 3px; margin-top: 3px; }
+.fc-mlab span { flex: 1; text-align: center; font-size: 7.5px; color: var(--ink-2); white-space: nowrap; }
+.fc-season .cap { font-size: 9.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.35; }
+.fc-mkt { background: #faf9f6; border-left: 4px solid var(--ink-3); padding: 8px 11px; font-size: 10.5px; line-height: 1.45; flex: 0 1 auto; min-height: 0; }
+.fc-mkt div + div { margin-top: 4px; }
+.fc-mkt .more { color: var(--ink-2); font-style: italic; }
+
+/* ---------- ตารางหัวข้อย่อย ---------- */
+table.fc-sub { position: absolute; left: 24px; top: 74px; width: 912px; border-collapse: collapse; font-size: 10.5px; table-layout: fixed; }
+.fc-sub th { text-align: right; font-weight: 700; font-size: 9px; color: var(--ink-2); padding: 0 7px 4px; border-bottom: 1.5px solid var(--ink); height: 30px; vertical-align: bottom; line-height: 1.2; }
+.fc-sub th:first-child, .fc-sub td:first-child { text-align: left; width: 236px; }
+.fc-sub th:nth-child(2) { width: 100px; } .fc-sub th:nth-child(3) { width: 160px; }
+.fc-sub th:nth-child(4), .fc-sub th:nth-child(5) { width: 80px; } .fc-sub th:nth-child(6) { width: 88px; }
+.fc-sub th:last-child, .fc-sub td:last-child { text-align: left; width: 168px; }
+.fc-sub td { height: 26px; padding: 0 7px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.fc-sub tr.main td { background: #f4f3ee; font-weight: 600; }
+.fc-sub .en { color: var(--ink-3); font-size: .86em; margin-left: 5px; font-weight: 400; }
+.fc-sub .up { color: var(--good); font-weight: 600; } .fc-sub .dn { color: var(--critical); font-weight: 600; } .fc-sub .na { color: var(--ink-3); }
+.fc-sub .rng { color: var(--ink-3); font-size: .82em; margin-left: 3px; font-weight: 400; }
+.fc-tag { display: inline-block; font-size: 8.5px; font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-right: 3px; }
+.fc-tag.gap { background: var(--accent); color: #fff; }
+.fc-tag.thin { background: #e8e8e6; color: var(--ink-2); }
+.fc-tag.new { background: #e1ecfa; color: #1c5cab; }
+
+/* ---------- การ์ด (โพสต์ / คอมเมนต์) ---------- */
+.fc-grid { position: absolute; left: 24px; top: 76px; display: grid; gap: 8px; }
+.fc-card { background: var(--card); border-top: 3px solid var(--accent); padding: 7px 10px; min-height: 0; overflow: hidden; font-size: 10.5px; line-height: 1.35; }
+.fc-card h4 { font-size: 1.12em; font-weight: 700; line-height: 1.25; }
+.fc-card .n { font-size: .9em; color: var(--ink-2); margin: 2px 0 4px; }
+.fc-card .q { font-size: .92em; color: var(--ink); margin-top: 3px; padding-left: 7px; border-left: 2px solid #b4b2a9; }
+.fc-card .q .lk { color: var(--ink-3); font-size: .9em; }
+.fc-col { position: absolute; top: 76px; bottom: 34px; display: flex; flex-direction: column; gap: 7px; }
+.fc-col > h3 { font-size: 12px; font-weight: 700; padding-bottom: 3px; border-bottom: 2px solid var(--ink); }
+.fc-col.pain > h3 { border-color: var(--critical); } .fc-col.pain .fc-card { border-top-color: var(--critical); }
+.fc-col.want > h3 { border-color: var(--accent); }
+.fc-col.question > h3 { border-color: var(--series); } .fc-col.question .fc-card { border-top-color: var(--series); }
+.fc-col.praise > h3 { border-color: var(--good); } .fc-col.praise .fc-card { border-top-color: var(--good); }
+.fc-col.tip > h3 { border-color: var(--ink-3); } .fc-col.tip .fc-card { border-top-color: var(--ink-3); }
+.fc-col .fc-card { flex: 0 1 auto; }
+.fc-col .empty { font-size: 10px; color: var(--ink-3); }
+.fc-tags { position: absolute; left: 740px; right: 24px; top: 76px; bottom: 34px; }
+.fc-tags h3 { font-size: 11px; font-weight: 700; margin-bottom: 5px; }
+.fc-tags .t { display: flex; justify-content: space-between; font-size: 10px; padding: 2.5px 0; border-bottom: 1px solid var(--line); }
+.fc-tags .t span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.fc-brands .r { display: flex; align-items: center; gap: 6px; font-size: 10.5px; height: 22px; }
+.fc-brands .r .nm { width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.fc-brands .r .trk { flex: 1; height: 9px; background: #efeeea; position: relative; }
+.fc-brands .r .trk i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-2); }
+.fc-brands .r .c { width: 26px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* ---------- วิธีคิด ---------- */
+.fc-method { position: absolute; left: 24px; right: 24px; top: 76px; bottom: 34px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; }
+.fc-method .ap-box { font-size: 10.5px; line-height: 1.4; }
+
+/* ---------- สินค้าที่เกี่ยวกับเรื่องนี้ ---------- */
+.fc-pgrid { position: absolute; left: 24px; top: 76px; width: 660px; bottom: 54px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; }
+.fc-prod { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); display: flex; flex-direction: column; overflow: hidden; }
+.fc-prod .im { height: 92px; display: flex; align-items: center; justify-content: center; background: #fff; padding: 4px; }
+.fc-prod .im img { max-height: 84px; max-width: 100%; object-fit: contain; }
+.fc-prod .tx { padding: 4px 8px 6px; font-size: 9.5px; line-height: 1.3; flex: 1; overflow: hidden; }
+.fc-prod .bn { font-weight: 700; font-size: 9px; color: var(--ink-2); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-prod .nm { height: 37px; overflow: hidden; margin: 1px 0 2px; }
+.fc-prod .pr { font-weight: 700; font-size: 12px; }
+.fc-prod .mt { color: var(--ink-2); font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-tag.l8 { background: #e6f4e6; color: #0a7a0a; margin-top: 3px; }
+.fc-pside { position: absolute; left: 700px; right: 24px; top: 76px; bottom: 54px; display: flex; flex-direction: column; gap: 8px; }
+.fc-pbox { background: var(--card); padding: 8px 10px; font-size: 10px; line-height: 1.4; }
+.fc-pbox h3, .fc-fda h3 { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+.fc-pbox.fc-brands .r { height: 17px; font-size: 9.5px; }
+.fc-pbox.fc-brands .r .nm { width: 104px; }
+.fc-pbox .l8d { color: #0ca30c; font-size: 8px; }
+table.fc-ptab { width: 660px; font-size: 9.5px; }
+.fc-ptab th:first-child, .fc-ptab td:first-child { width: 232px; }
+.fc-ptab th:nth-child(2) { width: 88px; } .fc-ptab th:nth-child(3) { width: 104px; }
+.fc-ptab th:nth-child(4) { width: 56px; } .fc-ptab th:nth-child(5) { width: 62px; }
+.fc-ptab th:last-child, .fc-ptab td:last-child { width: 118px; }
+.fc-ptab td:nth-child(2), .fc-ptab td:nth-child(3) { text-align: left; }
+.fc-ptab th:nth-child(2), .fc-ptab th:nth-child(3) { text-align: left; }
+.fc-ptab td { height: 27px; }
+.fc-fda { font-size: 9.5px; line-height: 1.35; background: #faf9f6; border-left: 4px solid var(--accent); padding: 8px 10px; display: block; }
+.fc-fda .f { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.fc-fda .mo { color: var(--ink-3); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.fc-fda .empty { color: var(--ink-3); }
+
+/* ---------- แก้หลังตรวจ UX (2026-11-30) ---------- */
+.lang-th .fc-cover .cover-kicker { letter-spacing: .02em; text-transform: none; font-size: 16px; }   /* ไทยห้ามถ่างตัวอักษร */
+.fc-grid.posts { grid-auto-rows: min-content; align-content: start; }
+.fc-tag.l8 { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.fc-pbox.fc-brands .r .nm { width: 124px; }
+.fc-cnote { position: absolute; left: 24px; right: 24px; bottom: 26px; font-size: 9px; color: var(--ink-2); }

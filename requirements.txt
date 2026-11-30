@@ -47,6 +47,7 @@ pypdfium2==5.13.0             # เรนเดอร์ PDF เป็นภา�
 matplotlib==3.11.0            # กราฟใน trend.ipynb / v1 report + กราฟพยากรณ์ในรายงาน PDF ⑯
 jinja2==3.1.6                  # 🆕 (2026-09-25) เทมเพลต HTML ของรายงาน PDF ⑯ (พิมพ์เป็น PDF ด้วย playwright ด้านบน)
 pillow==12.2.0                 # 🆕 (2026-09-25) ย่อรูปสินค้าก่อนฝังในรายงาน PDF ⑯
+python-pptx==1.0.2             # 🆕 (2026-11-02) PowerPoint (.pptx) ข้างรายงาน PDF (--pptx) - tool/phase6_pdf_report/pptx_export.py (ลง lxml/XlsxWriter มาเอง) ; ไม่ลง = ข้ามขั้นนี้ PDF ปกติ
 tavily-python==0.7.27          # web search fallback (Tavily)
 tqdm==4.68.3                   # progress bar
 

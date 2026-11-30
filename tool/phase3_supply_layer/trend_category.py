@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-⑫/⑬ ชั้นอุปทาน — หมวดหลัก (L2) ของเทรนด์ โดยให้ LLM เลือก (เจ้าของงานเลือก 2026-10-08)
+⑫/⑬ ชั้นอุปทาน — หมวดหลัก (L2) ของเทรนด์
+
+🆕 (2026-11-18) **ค่าเริ่มต้นเปลี่ยนเป็นเลือกด้วยความคล้ายล้วน** (by_similarity: หมวดที่มีสินค้ามากที่สุดใน 1% แรกที่ใกล้เทรนด์ ไม่นับถังชุด/เซ็ต) -
+เจ้าของงานเลือกหลังเปลี่ยนโมเดล embedding เป็น Nemotron-3-Embed-1B: รอบ 164405 ได้หมวดเดียวกับ LLM 13/15 เทรนด์ อีก 2 เทรนด์
+(Post-Workout Body Care -> Deodorants, Outdoor Activity Beauty Protection -> Colour Cosmetics) หมวดของ LLM ขัดกับสินค้าที่ใกล้ที่สุดจนไม่ได้เกรด
+วิธี LLM ด้านล่าง (2026-10-08..11-18) ยังใช้ได้ด้วย env TREND_CATEGORY_METHOD=llm
+
+เดิม (2026-10-08) ให้ LLM เลือก:
 
 เดิมหมวดของเทรนด์ = หมวด L2 ที่มีสินค้า >= 20% ของ 1% แรกที่ embedding ใกล้เทรนด์ที่สุด - embedding จับคู่จาก "คำ" ในชื่อสินค้า
 จึงพากันดึงสินค้าที่แค่มีคำซ้ำเข้ามา (กันแดดชื่อ "Barrier" ติดเทรนด์ Barrier Repair, สเปรย์ระงับกลิ่นกายติดเทรนด์น้ำหอม)
@@ -20,6 +27,7 @@ LLM ตอบไม่ได้ (เครือข่าย/ตอบว่า�
 """
 import hashlib
 import json
+import os
 import re
 import time
 from collections import Counter
@@ -176,13 +184,58 @@ def fallback(evidence):
             "source": "embedding_fallback"}
 
 
-def main_categories(entries, labels_path, pool_fraction=None, use_llm=True):
+def keep_source_categories(source_results, profiles, source_texts, text_of, n_market, labels_path):
+    """🆕 (2026-11-05) ขนาดตลาดเปลี่ยน = คีย์ใหม่ = ถาม LLM ใหม่ ซึ่งเทรนด์ที่ก้ำกึ่งอาจสลับหมวดเอง (เจอจริง: "Active Lifestyle Sweat-Proof Protection"
+    สลับ Sun Care <-> Deodorants แม้ตลาดเดิม) ทำให้เกรดเปลี่ยนทั้งที่สินค้าเดิม -> โหมดอัปเดตรอบเดิมใช้หมวดหลักของรอบต้นทางต่อ
+    ถ้าข้อความเทรนด์เหมือนเดิม โดยเขียนคำตัดสินลง labels_path (⑫ และ ⑬ อ่านไฟล์เดียวกันจึงตรงกันเสมอ); คีย์ที่มีอยู่แล้วไม่ทับ
+    source_results = "results" ของ ⑫ รอบต้นทาง, profiles = {คีย์: profile}, source_texts = {(สาย, เทรนด์): ข้อความจับคู่ของรอบต้นทาง},
+    text_of = ฟังก์ชัน profile -> ข้อความจับคู่; คืนจำนวนเทรนด์ที่เขียนเพิ่ม"""
+    labels = load_labels(labels_path)
+    n = 0
+    for key, profile in profiles.items():
+        src = (source_results or {}).get(key) or {}
+        cat = (src.get("main_category") or {}).get("category")
+        if cat not in CATEGORIES or source_texts.get((profile.get("stream"), profile.get("trend"))) != text_of(profile):
+            continue
+        k = cache_key(profile, n_market)
+        if k in labels:
+            continue
+        append_label(labels_path, {"key": k, "trend": profile.get("trend"), "category": cat, "reason": (src.get("main_category") or {}).get("reason") or "",
+                                   "model": "kept-from-source-run", "prompt_version": PROMPT_VERSION, "n_market": n_market, "ts": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        n += 1
+    return n
+
+
+METHOD_ENV = "TREND_CATEGORY_METHOD"   # 🆕 (2026-11-18) "similarity" (ค่าเริ่มต้น) | "llm" (วิธีเดิม 2026-10-08..11-18)
+
+
+def category_method():
+    """วิธีเลือกหมวดหลักของเทรนด์: "similarity" = หมวดที่มีสินค้าใกล้เทรนด์ที่สุดอยู่มากที่สุด (ไม่เรียก LLM) / "llm" = ให้ LLM เลือก (ตั้ง env TREND_CATEGORY_METHOD=llm)"""
+    return "llm" if os.environ.get(METHOD_ENV, "similarity").strip().lower() == "llm" else "similarity"
+
+
+def by_similarity(evidence):
+    """🆕 (2026-11-18) หมวดหลักจากความคล้ายล้วน (เจ้าของงานเลือก หลังเห็นว่าหมวดที่ LLM เลือกขัดกับสินค้าที่ใกล้ที่สุดใน 2/15 เทรนด์ของรอบ 164405
+    แล้วเทรนด์นั้นไม่ได้เกรด): หมวดใน CATEGORIES (ไม่นับถังชุด/เซ็ตทั่วไป "Beauty and Personal Care") ที่มีสินค้าใน pool มากที่สุด;
+    เท่ากัน -> หมวดที่มีสินค้าอันดับดีกว่า -> {"category", "reason", "source": "similarity"} หรือ None ถ้า pool ไม่มีหมวดใน CATEGORIES เลย"""
+    cands = [(d["n"], -(d["examples"][0][0] if d["examples"] else 10 ** 9), g) for g, d in evidence["counts"].items() if g in CATEGORIES]
+    if not cands:
+        return None
+    n, _, cat = max(cands)
+    return {"category": cat, "source": "similarity",
+            "reason": f"สินค้า {n} จาก {evidence['pool_size']} ชิ้นที่ใกล้เทรนด์ที่สุดในร้าน อยู่ในหมวดนี้ - มากกว่าหมวดอื่น"}
+
+
+def main_categories(entries, labels_path, pool_fraction=None, use_llm=True, method=None):
     """entries: {id: (profile, scored)} (scored = สินค้าทั้งตลาดของเทรนด์ มี group / brand / product_name / similarity)
-    -> {id: {"category", "reason", "source"}} - หลักฐานคิดจาก 1% แรก (POOL_FRACTION ของ category_breakdown) ใช้ร่วมกันทั้ง ⑫ และ ⑬"""
+    -> {id: {"category", "reason", "source"}} - หลักฐานคิดจาก 1% แรก (POOL_FRACTION ของ category_breakdown) ใช้ร่วมกันทั้ง ⑫ ⑫b และ ⑬
+    🆕 (2026-11-18) method None = category_method(): "similarity" (ค่าเริ่มต้น ไม่เรียก LLM ไม่ใช้ไฟล์ labels - คำนวณซ้ำได้ผลเดิมเสมอ) / "llm" = decide() แบบเดิม"""
     if pool_fraction is None:
         from category_breakdown import POOL_FRACTION as pool_fraction
     items = [(id_, profile, build_evidence(scored, max(1, round(len(scored) * pool_fraction))))
              for id_, (profile, scored) in entries.items()]
+    if (method or category_method()) == "similarity":
+        return {id_: by_similarity(ev) or fallback(ev) for id_, profile, ev in items}
     return decide(items, labels_path, use_llm=use_llm)
 
 

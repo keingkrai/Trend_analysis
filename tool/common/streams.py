@@ -12,9 +12,12 @@ STREAM_FILES = {
     "Social": "phase2_social_stream_result.json",
     "News": "phase2_news_stream_result.json",
     "Search": "phase2_search_stream_result.json",
+    # 🆕 (2026-11-25) สายเทรนด์ไทย (tool/phase12_th_stream) - หน่วย = concept ความงามไทยจากพจนานุกรม, ตัวเลขจากโมเดลไทย
+    "Thai": "phase2_th_stream_result.json",
 }
 LEGACY_STREAMS = ("Paper", "Social", "News")   # สายเดิม (รอบก่อน 2026-10-27) - main.py ไม่รันแล้ว
 SEARCH_STREAM = "Search"
+THAI_STREAM = "Thai"
 
 
 def present_streams(run_dir):

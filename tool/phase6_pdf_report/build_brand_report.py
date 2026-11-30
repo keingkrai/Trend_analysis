@@ -38,7 +38,7 @@ sys.path.insert(0, str(HERE))
 import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/ข้อความเทรนด์ ใช้ร่วมกับ ⑯)
 from brand_data import (build_brand_context, brand_reason_groups, find_coverage_file,  # noqa: E402
                         list_coverage_files, load_catalog, load_config, safe_file_part)
-from l2_map import l2_coverage  # noqa: E402
+from l2_map import category_products, grid_products, l2_coverage, l2_grid  # noqa: E402
 from report_data import build_context, product_trends, read_json  # noqa: E402
 
 CONFIG_FILE = trend_report.PROJECT_ROOT / "config" / "brand_report.json"
@@ -81,11 +81,36 @@ def attach_images(bctx):
     items += [m for r in bctx["rows"] for m in (r.get("cell") or {}).get("top") or []]
     items += [m for r in bctx["rows"] if r.get("no_key_product")
               for e in (r.get("categories") or [])[:1] if e["key"] for m in e.get("top") or []]
+    # 🆕 (2026-10-29) การ์ดสินค้าที่ดีที่สุดของแต่ละช่องในกราฟ 2x2 (หน้า 3 ของเทรนด์)
+    items += [c["best"] for r in bctx["rows"] if r.get("map") for c in r["map"]["cells"].values() if c.get("best")]
+    # 🆕 (2026-11-03) หน้า 3 = ตาราง 4 แถวความคล้าย x 3 คอลัมน์ยอดขาย: สินค้าของแบรนด์ + สินค้าตลาดที่ใกล้เทรนด์ที่สุดในแต่ละช่อง
+    items += [p for r in bctx["rows"] for p in grid_products(r.get("grid"))]
     urls = sorted({p["image_url"] for p in items if p.get("image_url")})
     with ThreadPoolExecutor(max_workers=8) as pool:
         uris = dict(zip(urls, pool.map(lambda u: fetch_image(u, trend_report.IMAGE_CACHE), urls)))
     for p in items:
         p["image"] = uris.get(p.get("image_url"))
+
+
+def attach_grids(b, l2_data, catalog, cfg, lang):
+    """🆕 (2026-11-03) หน้า 3 ของเทรนด์ = ตารางความคล้าย x ยอดขายแบบเดียวกับ ⑯ (l2_map.l2_grid) + สินค้าของแบรนด์ในแต่ละช่อง -> r["grid"]
+    ใส่เฉพาะเทรนด์ที่แบรนด์มีสินค้าที่มีข้อมูลยอดขายในหมวดหลัก (r["map"] ไม่ว่าง) และรอบที่เกรดแบบช่อง 2x2 (b["rule"]) - ไม่มี = ไม่มีหน้า"""
+    from brand_data import _CatalogIndex, _group_product
+
+    if not l2_data or not b.get("rule"):
+        return
+    index = _CatalogIndex(catalog)
+    for r in b["rows"]:
+        if not r.get("map"):
+            continue
+        cat, products = category_products(l2_data, r["trend"]["key"], r["name"])
+        if not products or cat not in (r.get("key_categories") or []):
+            continue
+        grid = l2_grid(products, cfg, lambda m: _group_product(m, index), brand=b["brand"])
+        if lang == "th":   # ฉบับไทยใช้ชื่อเต็มที่มีภาษาไทย (เหมือน apply_th)
+            for p in grid_products(grid):
+                p["name"] = p.get("name_full") or p["name"]
+        r["grid"] = {"category": cat, **grid}
 
 
 def attach_category_images(cat):
@@ -112,7 +137,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args,
     from brand_category_data import apply_th as apply_category_th, build_category_context
     from brand_i18n import apply_th, brand_strings
     from i18n import localize
-    from render import html_to_pdf, render_brand_html
+    from render import export_pptx, html_to_pdf, pptx_wanted, render_brand_html
 
     coverage = read_json(coverage_path) or {}
     # 🆕 (2026-10-21) เกรดทั้งรายงานเทียบในหมวด L2 อย่างเดียว (เจ้าของงานสั่ง): category_fit ของ ⑬ (หมวด x ช่วงราคา) -> หมวดเดียว ก่อนคิดเกรดทุกส่วน
@@ -148,6 +173,7 @@ def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args,
         b = build_brand_context(lctx, coverage, catalog, cfg)
         if lang == "th":
             b = apply_th(b, translations)
+        attach_grids(b, l2_data, catalog, cfg, lang)
         attach_images(b)
         # 🆕 (2026-10-14) หน้าสินค้าต่อเทรนด์ที่รวมมาจาก ⑱ - ข้อมูลชุดเดียวกับที่ ⑱ ใช้ (category_fit ของ ⑬)
         cat = build_category_context(lctx, coverage, catalog, cfg, ranges)
@@ -168,6 +194,8 @@ def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args,
         for item in overflow:
             print(f"  ⚠️ [{lang}] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
         saved.append(pdf_path)
+        if pptx_wanted(args.pptx):
+            export_pptx(html, pdf_path, lang)
     return saved
 
 
@@ -180,6 +208,7 @@ def main():
     parser.add_argument("--no-llm", action="store_true", help="ไม่เรียก LLM - ใช้ cache เดิมหรือภาษาอังกฤษต้นฉบับ")
     parser.add_argument("--refresh-llm", action="store_true", help="แปลเหตุผลจับคู่สินค้าใหม่ ไม่ใช้ cache")
     parser.add_argument("--keep-html", action="store_true", help="เก็บไฟล์ HTML ไว้ข้างๆ PDF (ดีบักหน้าตา)")
+    parser.add_argument("--pptx", action="store_true", help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ด้วย (หรือตั้ง env TREND_PPTX=1) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ")
     args = parser.parse_args()
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 

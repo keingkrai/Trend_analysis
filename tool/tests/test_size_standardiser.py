@@ -18,7 +18,7 @@ sys.path.insert(0, str(TOOL_DIR))
 
 from product import size_standardiser as ss  # noqa: E402
 
-KONVY_CSV = TOOL_DIR / "product" / "konvy_product.csv"
+KONVY_CSV = TOOL_DIR / "product" / "market" / "konvy_product.csv"
 
 
 def _std(name, size, unit, pieces=None):

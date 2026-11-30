@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ v.title }}</title>
+<style>
+{% include "style.css" %}
+{% include "focus.css" %}
+:root { --accent: {{ brand.accent_color }}; }
+</style>
+</head>
+<body class="lang-{{ lang }}">
+{#- ㉔ รายงานเจาะเรื่อง (tool/phase13_focus/build_focus_report.py) - ข้อความตายตัวมาจาก T (focus_i18n ใน build_focus_report.py), ข้อมูล = v -#}
+
+{% macro logo(dark=false) -%}
+  {%- if brand.logo -%}
+    {%- if brand.logo_for_dark_bg -%}
+      {%- if dark -%}<img class="logo-img" src="{{ brand.logo }}" alt="{{ brand.company_name }}">
+      {%- else -%}<span class="logo-chip on-black"><img class="logo-img" src="{{ brand.logo }}" alt="{{ brand.company_name }}"></span>{%- endif -%}
+    {%- elif dark -%}<span class="logo-chip"><img class="logo-img" src="{{ brand.logo }}" alt="{{ brand.company_name }}"></span>
+    {%- else -%}<img class="logo-img" src="{{ brand.logo }}" alt="{{ brand.company_name }}">{%- endif -%}
+  {%- else -%}<span class="wordmark">{{ brand.company_name }}</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro footer() -%}
+  <div class="page-no"></div>
+  <div class="footer-copy">{{ T.copyright.format(year=year, company=brand.company_name) }}</div>
+{%- endmacro %}
+
+{% macro bar_header(title) -%}
+  <div class="bar-header on-dark"><h2>{{ title }}</h2>{{ logo(dark=true) }}</div>
+{%- endmacro %}
+
+{% macro card(g, quote_key) -%}
+  <div class="fc-card fit" data-name="{{ g.label }}">
+    <h4>{{ g.label }}</h4>
+    <div class="n">{{ g.count_text }}</div>
+    {% for q in g[quote_key] %}<div class="q">{{ q.text }}{% if q.likes %} <span class="lk">· ♥ {{ "{:,}".format(q.likes) }}</span>{% endif %}</div>{% endfor %}
+  </div>
+{%- endmacro %}
+
+{#- ======================= 1. ปก ======================= -#}
+<section class="page cover fc-cover" data-label="Cover">
+  <div class="cover-top on-dark">
+    <div class="cover-logo">{{ logo(dark=true) }}</div>
+    <div class="cover-kicker">{{ T.kicker }}</div>
+    <h1>{{ v.topic }}</h1>
+    <div class="cover-sub">{{ T.cover_sub }}</div>
+    <div class="cover-date">{{ v.date }}</div>
+    <div class="cover-sources">{{ v.cover_sources }}</div>
+  </div>
+</section>
+
+{#- ======================= 2. สรุป ======================= -#}
+<section class="page" data-label="Summary">
+  {{ bar_header(T.h_summary) }}
+  <div class="fc-head fit" data-name="headline">{{ v.summary.headline }}</div>
+  <div class="fc-bullets fit" data-name="bullets"><ul>{% for b in v.summary.bullets %}<li>{{ b }}</li>{% endfor %}</ul></div>
+  <div class="fc-kpis">
+    {% for k in v.kpis %}<div class="fc-kpi"><div class="v {{ k.cls }}">{{ k.value }}</div><div class="l">{{ k.label }}</div></div>{% endfor %}
+  </div>
+  <div class="fc-conf fit" data-name="confidence">
+    <div class="lv {{ v.conf.level }}">{{ T.conf_label }}: {{ v.conf.text }}</div>
+    <ul>{% for w in v.conf.why %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+  <div class="fc-note">{{ v.summary_source }}</div>
+  {{ footer() }}
+</section>
+
+{#- ======================= 3. เทรนด์ ======================= -#}
+<section class="page" data-label="Trend">
+  {{ bar_header(T.h_trend.format(topic=v.topic)) }}
+  <div class="fc-sec" style="left:24px; top:72px;">{{ T.chart_title }}</div>
+  {% if v.chart %}<div class="fc-chart">{{ v.chart }}</div>
+  <div class="fc-legend"><span><i style="background:#4a4944"></i>{{ T.lg_actual }}</span><span><i style="background:#d3d1c7"></i>{{ T.lg_yoy }}</span><span><i class="ln" style="background:#2a78d6"></i>{{ T.lg_cagr }}</span></div>
+  {% else %}<div class="fc-chart" style="display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:13px;">{{ T.no_chart }}</div>{% endif %}
+  <div class="fc-tfacts fit" data-name="trend facts">{{ v.trend_text }}</div>
+  <div class="fc-side">
+    <div class="fc-season">
+      <h3>{{ T.season_title }}</h3>
+      {% if v.season %}
+      <div class="fc-bars">{% for m in v.season.bars %}<div class="b {{ m.cls }}"><i style="height: {{ m.h }}%"></i></div>{% endfor %}</div>
+      <div class="fc-mlab">{% for m in v.season.bars %}<span>{{ m.label }}</span>{% endfor %}</div>
+      <div class="cap">{{ v.season.caption }}</div>
+      {% else %}<div class="cap">{{ T.season_none }}</div>{% endif %}
+    </div>
+    <div class="fc-mkt fit" data-name="market">
+      <h3>{{ T.market_title }}</h3>
+      {% for line in v.market_lines %}<div>{{ line }}</div>{% endfor %}
+      {% if v.market_more %}<div class="more">{{ v.market_more }}</div>{% endif %}
+    </div>
+  </div>
+  {{ footer() }}
+</section>
+
+{#- ======================= 4. หัวข้อย่อย ======================= -#}
+<section class="page" data-label="Sub-topics">
+  {{ bar_header(T.h_sub) }}
+  <table class="fc-sub">
+    <thead><tr><th>{{ T.c_topic }}</th><th>{{ T.c_past }}</th><th>{{ T.c_y1 }}</th><th>{{ T.c_l8 }}</th><th>{{ T.c_fda }}</th><th>{{ T.c_konvy }}</th><th>{{ T.c_note }}</th></tr></thead>
+    <tbody>
+    {% for r in v.rows %}
+    <tr class="{{ 'main' if r.is_main }}">
+      <td>{{ r.name }}{% if r.alt %}<span class="en">{{ r.alt }}</span>{% endif %}</td>
+      <td class="{{ r.past_cls }}">{{ r.past }}</td>
+      <td class="{{ r.y1_cls }}">{{ r.y1 }}{% if r.rng %}<span class="rng">{{ r.rng }}</span>{% endif %}</td>
+      <td>{{ r.l8 }}</td><td>{{ r.fda }}</td><td>{{ r.konvy }}</td>
+      <td>{% for t in r.tags %}<span class="fc-tag {{ t.cls }}">{{ t.text }}</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="fc-note">{{ T.sub_note }}</div>
+  {{ footer() }}
+</section>
+
+{#- ======================= 5. โพสต์พูดเรื่องอะไร ======================= -#}
+<section class="page" data-label="Posts">
+  {{ bar_header(T.h_posts) }}
+  <div class="fc-grid posts" style="width: 700px; bottom: 34px; grid-template-columns: repeat(3, 1fr);">
+    {% for g in v.post_groups %}{{ card(g, "examples") }}{% else %}<div class="empty">{{ T.none }}</div>{% endfor %}
+  </div>
+  <div class="fc-tags">
+    <h3>{{ T.tags_title }}</h3>
+    {% for t in v.hashtags %}<div class="t"><span>{{ t[0] }}</span><span>{{ t[1] }}</span></div>{% endfor %}
+  </div>
+  {{ footer() }}
+</section>
+
+{#- ======================= 6-7. คอมเมนต์: แสดงเฉพาะประเภทที่มีกลุ่ม (3 คอลัมน์ต่อหน้า) ======================= -#}
+{% for pg in v.comment_pages %}
+<section class="page" data-label="Comments {{ loop.index }}">
+  {{ bar_header(pg.title) }}
+  {% for c in pg.cols %}
+  {% set left = 24 + loop.index0 * 308 %}
+  {% if c.kind == "brand" %}
+  <div class="fc-col fc-brands" style="left: {{ left }}px; width: 296px;">
+    <h3>{{ T.k_brand }}</h3>
+    {% for b in v.brands %}<div class="r"><span class="nm">{{ b.name }}</span><span class="trk"><i style="width: {{ b.w }}%"></i></span><span class="c">{{ b.n }}</span></div>{% endfor %}
+    <div class="empty" style="margin-top:6px;">{{ T.brand_note }}</div>
+  </div>
+  {% else %}
+  <div class="fc-col {{ c.kind }}" style="left: {{ left }}px; width: 296px;">
+    <h3>{{ T['k_' + c.kind] }}</h3>
+    {% for g in c.groups %}{{ card(g, "quotes") }}{% endfor %}
+  </div>
+  {% endif %}
+  {% else %}<div class="fc-col" style="left: 24px; width: 600px;"><div class="empty">{{ T.none }}</div></div>
+  {% endfor %}
+  {% if loop.last and v.comment_missing %}<div class="fc-cnote">{{ v.comment_missing }}</div>{% endif %}
+  {{ footer() }}
+</section>
+{% endfor %}
+
+{#- ======================= 8-9. สินค้าที่เกี่ยวกับเรื่องนี้ ======================= -#}
+{% if v.prod %}
+{% if v.prod.cards %}
+<section class="page" data-label="Products">
+  {{ bar_header(T.h_products.format(topic=v.topic)) }}
+  <div class="fc-pgrid">
+    {% for p in v.prod.cards %}
+    <div class="fc-prod">
+      <div class="im">{% if p.img %}<img src="{{ p.img }}" alt="">{% endif %}</div>
+      <div class="tx">
+        <div class="bn">{{ p.brand }}</div>
+        <div class="nm">{{ p.name }}</div>
+        <div class="pr">{{ p.price }}</div>
+        <div class="mt">{{ p.meta }}</div>
+        {% if p.l8 %}<span class="fc-tag l8">{{ p.l8 }}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="fc-pside">
+    <div class="fc-pbox">
+      <h3>{{ T.p_overview }}</h3>
+      {% for line in v.prod.overview %}<div>{{ line }}</div>{% endfor %}
+    </div>
+    <div class="fc-pbox fc-brands">
+      <h3>{{ T.p_by_cat }}</h3>
+      {% for c in v.prod.cats %}<div class="r"><span class="nm">{{ c.name }}</span><span class="trk"><i style="width: {{ c.w }}%"></i></span><span class="c">{{ c.n }}</span></div>{% endfor %}
+    </div>
+    <div class="fc-pbox fc-brands">
+      <h3>{{ T.p_brands }}</h3>
+      {% for b in v.prod.brands %}<div class="r"><span class="nm">{{ b.name }}{% if b.l8 %} <b class="l8d">●</b>{% endif %}</span><span class="trk"><i style="width: {{ b.w }}%"></i></span><span class="c">{{ b.n }}</span></div>{% endfor %}
+    </div>
+  </div>
+  <div class="fc-note">{{ v.prod.note }}</div>
+  {{ footer() }}
+</section>
+{% endif %}
+{% if v.prod.rows or v.prod.fda %}
+<section class="page" data-label="Products 2">
+  {{ bar_header(T.h_products2) }}
+  <table class="fc-sub fc-ptab">
+    <thead><tr><th>{{ T.pc_name }}</th><th>{{ T.pc_brand }}</th><th>{{ T.pc_cat }}</th><th>{{ T.pc_price }}</th><th>{{ T.pc_sold }}</th><th>{{ T.pc_sub }}</th></tr></thead>
+    <tbody>
+    {% for p in v.prod.rows %}<tr><td>{{ p.name }}</td><td>{{ p.brand }}</td><td>{{ p.cat }}</td><td>{{ p.price }}</td><td>{{ p.sold }}</td><td>{{ p.subs }}</td></tr>{% else %}<tr><td colspan="6">{{ T.none_p }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <div class="fc-pside fc-fda fit" data-name="fda recent">
+    <h3>{{ T.p_fda }}</h3>
+    {% for f in v.prod.fda %}<div class="f"><span class="mo">{{ f.month }}</span>{{ f.name }}</div>{% else %}<div class="empty">{{ T.none_p }}</div>{% endfor %}
+  </div>
+  <div class="fc-note">{{ T.p_note2 }}</div>
+  {{ footer() }}
+</section>
+{% endif %}
+{% endif %}
+
+{#- ======================= 10. วิธีคิด + ที่มาของข้อมูล ======================= -#}
+<section class="page" data-label="Method">
+  {{ bar_header(T.h_method) }}
+  <div class="fc-method">
+    {% for m in v.method %}<div class="ap-box fit" data-name="method {{ loop.index }}"><h3>{{ m[0] }}</h3>{{ m[1] }}</div>{% endfor %}
+  </div>
+  {{ footer() }}
+</section>
+
+<script>
+window.fitAll = async function () {
+  await document.fonts.ready;
+  const overflow = [];
+  for (const el of document.querySelectorAll(".fit")) {
+    const min = parseFloat(el.dataset.min || "7");
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const over = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+    while (over() && size > min) {
+      size = Math.max(min, size - 0.25);
+      el.style.fontSize = size + "px";
+    }
+    if (over()) {
+      const page = el.closest(".page");
+      overflow.push((page ? page.dataset.label : "?") + " / " + (el.dataset.name || el.className));
+    }
+  }
+  return overflow;
+};
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ ReportLab วางสระ/วรรณยุกต์ไทยเพี้ย
 
 เทมเพลตเดียวใช้ทั้ง 2 ภาษา - ข้อความตายตัวมาจาก i18n.STRINGS[lang] (ส่งเข้าเทมเพลตชื่อ L)
 """
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
 from dive_i18n import DIVE_STRINGS
-from i18n import STRINGS, date_long, source_doc_groups, source_rows
+from i18n import STRINGS, date_long, source_doc_groups, source_rows, source_web_group
 from unit_i18n import with_unit_strings
 from common.horizons import LONG_YEAR, SHORT_YEAR   # i18n เพิ่ม tool/ เข้า sys.path ให้แล้ว
 
@@ -103,8 +104,17 @@ def make_env(lang="en"):
                        ulabel=_ulabel, urange=_urange, uprice=_uprice, uspan=_uspan, uper=_uper)
     # 🆕 (2026-10-19) ปีระยะสั้น/ระยะยาวของรอบที่ไม่มีผลการเติบโต (ctx.growth = None) - ค่าจาก common/horizons.py ที่เดียว
     env.globals.update(SHORT_YEAR=SHORT_YEAR, LONG_YEAR=LONG_YEAR)
+    # 🆕 (2026-10-29) กราฟ 2x2 ความคล้ายเทรนด์ x ยอดขาย (หน้า 3 ของเทรนด์ใน ⑰) - SVG สร้างในโค้ด ไม่ escape ซ้ำ
+    from grade_map import render_svg as _grade_map_svg
+    from markupsafe import Markup
+    env.globals["grademap_svg"] = lambda m, L: Markup(_grade_map_svg(m, L))
 
     return env
+
+
+def thai_rows(meta, lang):
+    from thai_i18n import thai_source_rows
+    return thai_source_rows(meta, lang)
 
 
 def render_html(ctx, brand, charts, report_title, run_date, text_sources, generated_at=None, lang="en"):
@@ -114,6 +124,11 @@ def render_html(ctx, brand, charts, report_title, run_date, text_sources, genera
     # 🆕 (2026-10-12) รอบที่แบ่งช่วงด้วยราคาต่อปริมาณ (⑫ tier_basis) -> ข้อความช่วงราคา/วิธีการเป็นชุด unit_i18n
     tier_basis = ((ctx or {}).get("meta") or {}).get("tier_basis")
     L = with_unit_strings(STRINGS[lang], lang, tier_basis)
+    thai = ((ctx or {}).get("meta") or {}).get("thai_stream")
+    if thai:   # 🆕 (2026-11-25) รอบเทรนด์ไทย: ข้อความชุดของตัวเอง (แหล่งข้อมูล วิธีการ ระดับ)
+        from thai_i18n import THAI_STRINGS
+        from common.horizons import apply_tokens
+        L = {**L, **apply_tokens(THAI_STRINGS[lang])}   # 🆕 (2026-11-26) แทน @S@ / @L@ (เดิมหลุดเป็น "@S@" ในหน้าสรุป)
     dv = (ctx or {}).get("dive")
     if dv:   # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google (รอบสาย Search): หน้ารายหมวด + ชุดข้อความของส่วนนี้
         from category_dive import paginate
@@ -122,8 +137,9 @@ def render_html(ctx, brand, charts, report_title, run_date, text_sources, genera
         L = {**L, **DIVE_STRINGS[lang]}
     return template.render(ctx=ctx, brand=brand, charts=charts, report_title=report_title, run_date=run_date,
                            text_sources=text_sources, generated_at=generated_at, year=generated_at.year,
-                           source_rows=source_rows((ctx or {}).get("meta"), lang),   # 🆕 2026-10-14 กล่องแหล่งที่มาของข้อมูล
+                           source_rows=source_rows((ctx or {}).get("meta"), lang) + (thai_rows((ctx or {}).get("meta"), lang) if thai else []),   # 🆕 2026-10-14 กล่องแหล่งที่มาของข้อมูล
                            source_docs=source_doc_groups((ctx or {}).get("meta"), lang),   # 🆕 หน้ารายการแหล่งข้อมูล (หัวข้อ + URL)
+                           web_docs=source_web_group((ctx or {}).get("meta"), lang),   # 🆕 (2026-11-02) หน้ารายการข่าว/บทความที่ยกข้อความมาแสดง
                            L=L, lang=lang)
 
 
@@ -142,7 +158,8 @@ def render_brand_html(ctx, bctx, brand, charts, report_title, run_date, generate
     # 🆕 (2026-10-21) เกรดเทียบในหมวด L2 อย่างเดียว (group_basis "l2") -> ข้อความที่พูดถึงกลุ่มราคา/ชนิดสินค้าเปลี่ยนเป็น "หมวด" (ทับชุดช่วงราคาต่อปริมาณอีกชั้น)
     return template.render(ctx=ctx, b=bctx, cat=cat or {}, cat_rows=cat_rows, brand=brand, charts=charts, report_title=report_title,
                            run_date=run_date, generated_at=generated_at, year=generated_at.year,
-                           L=with_l2_strings(with_unit_strings(strings, lang, (bctx or {}).get("tier_basis")), lang, (bctx or {}).get("group_basis")),
+                           L=with_l2_strings(with_unit_strings(strings, lang, (bctx or {}).get("tier_basis")), lang, (bctx or {}).get("group_basis"),
+                                            (bctx or {}).get("rule")),
                            lang=lang)
 
 
@@ -168,6 +185,35 @@ def render_dive_html(ctx, dv, brand, report_title, run_date, generated_at=None, 
     template = make_env(lang).get_template("category_dive.html.j2")
     return template.render(ctx=ctx, dv=dv, brand=brand, report_title=report_title, run_date=run_date,
                            generated_at=generated_at, year=generated_at.year, L=dive_strings(lang), lang=lang)
+
+
+def pptx_wanted(flag=False):
+    """--pptx หรือ env TREND_PPTX=1 (main.py --pptx ตั้งให้ทุกขั้น) - PPTX ไม่บังคับ ไม่ใช้ = ไม่แตะไฟล์ใดๆ"""
+    return bool(flag) or os.environ.get("TREND_PPTX", "").strip().lower() in ("1", "true", "yes")
+
+
+def export_pptx(html, pdf_path, label=""):
+    """🆕 (2026-11-02) PowerPoint ฉบับแก้ไขได้ข้างไฟล์ PDF (ชื่อเดียวกัน นามสกุล .pptx) จาก HTML ชุดเดียวกัน
+    (pptx_export.py: Chromium อ่านเลย์เอาต์ -> python-pptx) - ไม่บังคับ: พังหรือไม่มี python-pptx = เตือนแล้วไปต่อ (PDF ออกแล้ว)
+    คืนพาธ .pptx หรือ None"""
+    pptx_path = Path(pdf_path).with_suffix(".pptx")
+    tag = f"[{label}] " if label else ""
+    try:
+        from pptx_export import html_to_pptx
+        res = html_to_pptx(html, pptx_path, log=lambda *_: None)
+    except ImportError as e:
+        print(f"  ⚠️ {tag}ทำ PPTX ไม่ได้ - ไม่มี python-pptx ({e}) : pip install python-pptx")
+        return None
+    except PermissionError:
+        print(f"  ⚠️ {tag}เขียน {pptx_path.name} ไม่ได้ - ไฟล์เปิดค้างอยู่ใน PowerPoint ปิดไฟล์แล้วรันใหม่")
+        return None
+    except Exception as e:  # noqa: BLE001 - PPTX เป็นส่วนเสริม ห้ามทำให้ขั้นสร้าง PDF พัง
+        print(f"  ⚠️ {tag}ทำ PPTX ไม่สำเร็จ ({type(e).__name__}: {str(e)[:150]}) - PDF ยังใช้ได้ตามปกติ")
+        return None
+    for item in res["overflow"]:
+        print(f"  ⚠️ {tag}[PPTX] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
+    print(f"  📎 {tag}{pptx_path.name} ({res['slides']} สไลด์)")
+    return pptx_path
 
 
 def html_to_pdf(html, pdf_path):

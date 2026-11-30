@@ -34,7 +34,7 @@ TOOL_DIR = HERE.parent
 PROJECT_ROOT = TOOL_DIR.parent
 OUTPUT_ROOT = PROJECT_ROOT / "output"
 BRANDING_FILE = PROJECT_ROOT / "config" / "report_branding.json"
-PRODUCT_CSV = TOOL_DIR / "product" / "market_product.csv"   # ตลาด Konvy ล้วน (Eve and Boy ถอดออก 2026-10-19; ไฟล์เดิมชื่อ market_product.csv) - ต้องตรงกับ euromonitor_mapping.CSV_PATH
+PRODUCT_CSV = Path(os.environ.get("TREND_MARKET_CSV") or TOOL_DIR / "product" / "market" / "market_product.csv")   # ตลาด Konvy + Boots ตั้งแต่ 2026-11-05, + Sasa ตั้งแต่ 2026-11-12, กลับเป็น Konvy ล้วน 2026-11-24 (เจ้าของงานสั่งถอด Boots + Sasa; Konvy ล้วนก่อน 11-05 ด้วย; Eve and Boy ถอดออก 2026-10-19; ไฟล์เดิมชื่อ market_product.csv) - ต้องตรงกับ euromonitor_mapping.CSV_PATH
 IMAGE_CACHE = OUTPUT_ROOT / "_checkpoints" / "product_images"
 
 PDF_FILES = {"en": "phase6_trend_report.pdf", "th": "phase6_trend_report_TH.pdf"}
@@ -123,6 +123,7 @@ def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
                         translate_report_texts)
     from trend_links import link_trends
     from dive_text import describe_dive
+    from talk_topics import describe_topics
     from trend_talk import describe_trends
 
     # cache ภาษาอังกฤษโหลดเสมอ - ผลย่อหน้า STEPIC/Signals (ภาษาอังกฤษ) เก็บในไฟล์นี้ และฉบับไทยแปลจากฉบับย่อนั้น
@@ -149,6 +150,10 @@ def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
         if ctx.get("dive"):
             dive_counts = describe_dive(ctx["dive"], caches["en"], llm_call=llm_call, parse=parse, refresh=refresh)
             print(f"  เจาะรายหมวด (ประโยคอธิบายหัวข้อ): {_fmt_counts(dive_counts) or '-'}")
+        # 🆕 (2026-11-03) หน้า "ผู้คนกำลังพูดถึงอะไรบ้าง": รวมกลุ่มหัวข้อข้ามหมวดของ Google เป็นหัวข้อใหญ่ - LLM จัดกลุ่ม/ตั้งชื่อ 2 ภาษา ตัวเลขนับด้วยโค้ด (talk_topics.py)
+        if ctx.get("talk"):
+            topic_counts = describe_topics(ctx["talk"], run_dir, caches["en"], llm_call=llm_call, parse=parse, refresh=refresh)
+            print(f"  ผู้คนกำลังพูดถึงอะไรบ้าง (หัวข้อใหญ่ข้ามหมวด): {_fmt_counts(topic_counts) or '-'}")
         for lang in langs:
             _, counts = enrich_trends(ctx["trends"], caches[lang], llm_call=llm_call, parse=parse,
                                       refresh=refresh, lang=lang)
@@ -168,10 +173,16 @@ def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
             print(f"  ⚠️ ใช้ LLM ไม่ได้ ({str(e)[:150]}) - ใช้ cache/ข้อความสำรองแทน")
             run(None, json.loads)
     for lang, cache in caches.items():
-        if any(cache.get(k) for k in ("items", "report", "condensed", "ladder", "links", "talk", "dive")):
+        if any(cache.get(k) for k in ("items", "report", "condensed", "ladder", "links", "talk", "dive", "topics")):
             with open(run_dir / ENRICH_FILES[lang], "w", encoding="utf-8") as f:
                 json.dump(cache, f, ensure_ascii=False, indent=2)
     return sources
+
+
+TH_CHART_H = 206   # 🆕 (2026-11-26 Phase C) ความสูงกราฟหน้าเทรนด์รอบไทย (px) - ตรงกับ .th-page .t-chart img ใน style.css
+
+
+from thai_pages import TH_TOPIC, attach_thai_overview, season_profile, thai_fixups   # noqa: E402  🆕 (2026-11-26 Phase C/D) หน้ารอบไทย
 
 
 def main():
@@ -183,6 +194,7 @@ def main():
     parser.add_argument("--no-llm", action="store_true", help="ไม่เรียก LLM - ใช้ cache เดิมหรือข้อความสำรอง")
     parser.add_argument("--refresh-llm", action="store_true", help="เรียก LLM ใหม่ทุกเทรนด์ ไม่ใช้ cache")
     parser.add_argument("--keep-html", action="store_true", help="เก็บไฟล์ HTML ไว้ข้างๆ PDF (ดีบักหน้าตา)")
+    parser.add_argument("--pptx", action="store_true", help="สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ด้วย (หรือตั้ง env TREND_PPTX=1) - ไม่บังคับ พังแล้ว PDF ยังออกตามปกติ")
     args = parser.parse_args()
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
@@ -195,6 +207,7 @@ def main():
 
     bs = import_bootstrap()
     ctx, _history = build_context(run_dir, catalog_path=PRODUCT_CSV)   # _history (ประวัติการค้นหา) ไม่ใช้แล้วตั้งแต่ 2026-10-19 - หน้ารายเทรนด์ใช้กราฟ CAGR + YoY
+    attach_thai_overview(ctx, run_dir, _history)   # 🆕 (2026-11-26 Phase D) รอบไทย: ตาราง 15 เทรนด์ / ปฏิทินการค้นหา (แผนที่โอกาสลบแล้ว 2026-11-26)
     print(f"  โหลดข้อมูล {len(ctx['trends'])} เทรนด์"
           + (f" | ไม่มีข้อมูล: {', '.join(ctx['missing'])}" if ctx["missing"] else ""))
 
@@ -213,17 +226,18 @@ def main():
         json.dump(ctx, f, ensure_ascii=False, indent=2)
 
     from assets import attach_product_images, svg_data_uri
-    from charts import growth_chart_svg
+    from charts import actual_yoy, growth_chart_svg
     from i18n import localize
     from report_data import yoy_series
-    from render import html_to_pdf, render_html
+    from render import export_pptx, html_to_pdf, pptx_wanted, render_html
 
     n_ok, n_all = attach_product_images(ctx["trends"], IMAGE_CACHE)
     print(f"  รูปสินค้า {n_ok}/{n_all}")
 
     brand = load_branding()
     titles = {"en": args.title or f"{ctx['meta']['title']} Trend Forecast",
-              "th": args.title_th or f"พยากรณ์เทรนด์ {ctx['meta']['title']}"}
+              "th": args.title_th or (f"พยากรณ์เทรนด์{TH_TOPIC}" if ctx["meta"].get("thai_stream")
+                                       else f"พยากรณ์เทรนด์ {ctx['meta']['title']}")}
     run_date = datetime.fromisoformat(ctx["meta"]["run_date"])
     saved = []
     for lang in langs:
@@ -232,9 +246,24 @@ def main():
         charts = {}
         for t in ctx["trends"]:
             g = t.get("growth") or {}
-            charts[t["name"]] = svg_data_uri(growth_chart_svg(g.get("forecast_cagr"), yoy_series(g.get("forecast_pct") or []), lang=lang))
+            # 🆕 (2026-11-25 เจ้าของงานขอ) รอบไทย: แท่งข้อมูลจริงก่อนหน้า (% เทียบปีก่อน) ต่อหน้าปีที่ 1-5 - 🆕 (2026-11-30) 5 ปี (charts.ACTUAL_YEARS)
+            thai = ctx["meta"].get("thai_stream")
+            act = actual_yoy(_history.get(t["name"])) if thai else None
+            # 🆕 (2026-11-26 Phase C) รอบไทย: กราฟเตี้ยลง (เผื่อแถวตัวเลขตลาดใต้กราฟ) + แถบ 12 เดือน
+            charts[t["name"]] = svg_data_uri(growth_chart_svg(g.get("forecast_cagr"), yoy_series(g.get("forecast_pct") or []), lang=lang,
+                                                              actual=act, **({"height_px": TH_CHART_H} if thai else {})))
+            if thai:
+                t["th_season"] = season_profile(_history.get(t["name"]))
 
-        html = render_html(localize(ctx, lang), brand, charts, titles[lang], run_date, sources[lang], lang=lang)
+        ctx_lang = ctx
+        if lang == "th" and ctx["meta"].get("thai_stream"):
+            # 🆕 (2026-11-25) รอบเทรนด์ไทย: รายงานภาษาไทยใช้ชื่อไทยของ concept จากพจนานุกรม (ภาษาอังกฤษใช้ชื่ออังกฤษ)
+            import copy
+            from common.streams import STREAM_FILES, THAI_STREAM
+            rows = (json.loads((run_dir / STREAM_FILES[THAI_STREAM]).read_text(encoding="utf-8")).get("trends") or [])
+            ctx_lang = copy.deepcopy(ctx)
+            apply_display_names(ctx_lang, {f"{THAI_STREAM}::{r['Trend Name']}": r["Trend Name TH"] for r in rows if r.get("Trend Name TH")})
+        html = render_html(thai_fixups(localize(ctx_lang, lang), lang), brand, charts, titles[lang], run_date, sources[lang], lang=lang)
         pdf_path = run_dir / PDF_FILES[lang]
         if args.keep_html:
             pdf_path.with_suffix(".html").write_text(html, encoding="utf-8")
@@ -242,6 +271,8 @@ def main():
         for item in overflow:
             print(f"  ⚠️ [{lang}] ข้อความล้นกล่อง (ย่อฟอนต์ถึงขั้นต่ำแล้ว): {item}")
         saved.append(pdf_path)
+        if pptx_wanted(args.pptx):
+            export_pptx(html, pdf_path, lang)
     print()
     for pdf_path in saved:
         print(f"✅ บันทึกรายงานแล้ว: {pdf_path}")

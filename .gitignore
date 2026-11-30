@@ -35,5 +35,10 @@ memory/
 /tool/product/*.csv
 /tool/product/*.xlsx
 /tool/product/*.jsonl
-/tool/product/market_product_summary.json
+/tool/product/market/
 !/tool/product/product_category.csv
+
+# 🆕 (2026-11-25) ㉓ ingest - ไฟล์ scrape + ตารางประวัติ (ข้อมูลดิบ ใหญ่) เก็บแค่ README
+/data/inbox/*
+!/data/inbox/README.md
+/data/history/
