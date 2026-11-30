@@ -15,8 +15,8 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from trendlab.reports.enrich import _clean, build_input, input_hash
-from trendlab.reports.report_data import has_thai
+from trendlab.reports.shared.enrich import _clean, build_input, input_hash
+from trendlab.reports.trend.report_data import has_thai
 
 PROMPT_VERSION_LINKS = 1
 LEVELS = (0, 1, 2)

@@ -10,9 +10,9 @@
 """
 import copy
 
-from trendlab.reports.brand_data import (DEFAULT_CONFIG, FIT_LEVELS, SHORT_IDX, _CatalogIndex, _grade_fields, _price,  # noqa: F401  (ส่งต่อให้สคริปต์)
+from trendlab.reports.brand.brand_data import (DEFAULT_CONFIG, FIT_LEVELS, SHORT_IDX, _CatalogIndex, _grade_fields, _price,  # noqa: F401  (ส่งต่อให้สคริปต์)
                         best_in_tier, find_coverage_file, list_coverage_files, load_catalog, load_config, safe_file_part)
-from trendlab.reports.report_data import read_json, strip_thai  # noqa: F401
+from trendlab.reports.trend.report_data import read_json, strip_thai  # noqa: F401
 
 STATUS_OK, STATUS_NO_BRAND, STATUS_NO_TIERS, STATUS_UNCHECKED = "ok", "no_brand", "no_tiers", "unchecked"
 

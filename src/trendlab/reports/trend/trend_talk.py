@@ -17,9 +17,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from trendlab.common.evidence_gate import norm, numbers_supported, quotes_supported, sanitize, verify_snippets
-from trendlab.reports.enrich import _clean, input_hash
-from trendlab.reports.plain_text import plain_cleanup
-from trendlab.reports.report_data import has_thai
+from trendlab.reports.shared.enrich import _clean, input_hash
+from trendlab.reports.shared.plain_text import plain_cleanup
+from trendlab.reports.trend.report_data import has_thai
 
 PROMPT_VERSION_TALK = 1
 MAX_POINTS = 3

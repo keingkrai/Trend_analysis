@@ -8,7 +8,7 @@
 ผลลัพธ์: output/runs/<รอบ>/report_growth_method.pdf และ report_growth_method_TH.pdf (--keep-html เก็บ .html ไว้ด้วย)
 ตัวเลข backtest ในกล่อง "ความแม่นยำ" มาจากการทดสอบ 2026-09-30 (ดู memory/forecast-backtest-finding) - ไม่ได้คำนวณใหม่ตอนสร้างหน้านี้
 
-ใช้: python -m trendlab.reports.build_method_page [--run <ชื่อรอบ>] [--keep-html]
+ใช้: python -m trendlab.reports.trend.build_method_page [--run <ชื่อรอบ>] [--keep-html]
 """
 import argparse
 from trendlab.core import artifacts  # noqa: E402
@@ -16,6 +16,7 @@ import html
 import json
 import sys
 from pathlib import Path
+from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -23,13 +24,13 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 
 from trendlab.forecast import growth_score as gs  # noqa: E402
-from trendlab.reports.assets import svg_data_uri  # noqa: E402
-from trendlab.reports.build_pdf_report import OUTPUT_ROOT, load_branding  # noqa: E402
-from trendlab.reports.charts import history_chart_svg  # noqa: E402
-from trendlab.reports.i18n import STRINGS, month_year  # noqa: E402
+from trendlab.reports.shared.assets import svg_data_uri  # noqa: E402
+from trendlab.reports.trend.build_pdf_report import OUTPUT_ROOT, load_branding  # noqa: E402
+from trendlab.reports.shared.charts import history_chart_svg  # noqa: E402
+from trendlab.reports.shared.i18n import STRINGS, month_year  # noqa: E402
 from trendlab.common.horizons import LONG_YEAR, SHORT_YEAR, apply_tokens  # noqa: E402   # i18n เพิ่ม src/trendlab/ เข้า sys.path ให้แล้ว
 
-CSS = (HERE / "templates" / "style.css").read_text(encoding="utf-8")
+CSS = (PACKAGE_DIR / "reports" / "templates" / "style.css").read_text(encoding="utf-8")
 EXAMPLE_MONTH = "2020-08"   # เดือนของโจทย์ตัวอย่าง (ต้องมีเฉลยครบ 12 เดือนและข้อมูลพอ - ไม่พอจะขยับไปปีอื่น)
 OUT_FILES = {"en": artifacts.GROWTH_METHOD_PDF, "th": artifacts.GROWTH_METHOD_PDF_TH}
 

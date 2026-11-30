@@ -16,8 +16,8 @@ import pytest  # noqa: E402
 from pptx import Presentation  # noqa: E402
 from pptx.oxml.ns import qn  # noqa: E402
 
-from trendlab.reports import pptx_charts  # noqa: E402
-from trendlab.reports import pptx_export as X  # noqa: E402
+from trendlab.reports.shared import pptx_charts  # noqa: E402
+from trendlab.reports.shared import pptx_export as X  # noqa: E402
 
 
 def _spec_of(svg):
@@ -43,7 +43,7 @@ def _chart_prim(spec, **kw):
 
 # ---------------------------------------------------------------- the SVGs carry their data
 def test_growth_svg_embeds_its_data():
-    from trendlab.reports import charts
+    from trendlab.reports.shared import charts
 
     svg = charts.growth_chart_svg([15, 22.4, 28, 19, 18], [15, 22, 28, None, 14])
     spec = _spec_of(svg)
@@ -61,7 +61,7 @@ def test_share_svg_embeds_its_data():
 
 
 def test_scatter_view_has_raw_chart_data():
-    from trendlab.reports import report_data
+    from trendlab.reports.trend import report_data
 
     items = [{"rank": i + 1, "name": f"T{i}", "key": i, "detail_rank": i, "recent_decline": False, "above_line": i % 2 == 0,
               "expected_pct": [5 + i, 6 + i, 7 + i, 8 + i, 9 + i], "yoy_pct": [3 + i, 4, 5, 6 + i, 7], "scores": [0.9 if i % 2 == 0 else 0.1] * 5}

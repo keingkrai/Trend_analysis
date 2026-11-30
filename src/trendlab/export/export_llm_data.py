@@ -39,9 +39,9 @@ from trendlab.core.paths import EXPERIMENTS_DIR, RUNS_DIR  # noqa: E402
 
 OUTPUT_ROOT = RUNS_DIR
 
-from trendlab.reports.brand_data import FIT_LEVELS, QUADRANTS, safe_file_part  # noqa: E402
+from trendlab.reports.brand.brand_data import FIT_LEVELS, QUADRANTS, safe_file_part  # noqa: E402
 from trendlab.common.horizons import LONG_YEAR, SHORT_YEAR, YEARS  # noqa: E402
-from trendlab.reports.report_data import read_json  # noqa: E402
+from trendlab.reports.trend.report_data import read_json  # noqa: E402
 
 SCHEMA_VERSION = "1.2"   # 1.1 (2026-10-27): sales fields removed from the grade and from every table
 #                          1.2 (2026-11-12): run_id on every table row; the sales axis of the grade is back (own_is_similar, own_sales_*, own_units_sold,

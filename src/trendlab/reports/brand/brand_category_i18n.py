@@ -5,7 +5,7 @@
 
 หลักเดียวกับ ⑰: ชื่อเทรนด์ ชื่อแบรนด์/สินค้า และศัพท์เทคนิคคงเป็นภาษาอังกฤษ ฉบับไทยใช้ชื่อสินค้าเต็ม (มีภาษาไทย)
 """
-from trendlab.reports.brand_i18n import brand_strings
+from trendlab.reports.brand.brand_i18n import brand_strings
 
 CATEGORY_STRINGS = {
     "en": {

@@ -32,22 +32,22 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 ที่เจ้าของงานให้เอาออก) - --skip-plots ยังรับได้แต่ไม่มีผล
 
 🆕 (2026-09-25) ⑯ รายงาน PDF 2 ไฟล์ อังกฤษ + ไทย (เฉพาะเทรนด์ ไม่มีหน้าแบรนด์/⑬) รันท้ายโหมด 1 - ข้ามด้วย
---skip-pdf / สร้างใหม่ทีหลังด้วย `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ>`
+--skip-pdf / สร้างใหม่ทีหลังด้วย `python -m trendlab.reports.trend.build_pdf_report --run <ชื่อรอบ>`
 
 🆕 (2026-11-02) --pptx: ⑯ และ ⑰ สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ทุกไฟล์ (ชื่อเดียวกัน นามสกุล .pptx, อังกฤษ + ไทย) จาก HTML ชุดเดียวกัน
-(Chromium อ่านเลย์เอาต์ -> python-pptx, src/trendlab/reports/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
-สร้างทีหลังได้ด้วย `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
+(Chromium อ่านเลย์เอาต์ -> python-pptx, src/trendlab/reports/shared/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
+สร้างทีหลังได้ด้วย `python -m trendlab.reports.trend.build_pdf_report --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
 build_brand_category_report.py / market_report/build_market_report.py ที่มี --pptx เหมือนกัน)
 
 🆕 (2026-10-28) รอบสาย Search: ⑯ มี "ส่วนที่ 2 เจาะรายหมวดของ Google" ต่อท้ายหน้าเทรนด์อยู่ในไฟล์เดียวกัน (ไม่มีขั้นแยก) - เล่มแยกเฉพาะส่วนนี้สร้างเองได้ด้วย
-`python -m trendlab.reports.build_category_dive --run <ชื่อรอบ>`
+`python -m trendlab.reports.category_dive.build_category_dive --run <ชื่อรอบ>`
 
 🆕 (2026-09-26) ⑰ รายงานแบรนด์ x เทรนด์ PDF (อังกฤษ + ไทย) 1 ไฟล์ต่อแบรนด์ - สร้างต่อจาก ⑬ ของแต่ละแบรนด์ในลูปถามแบรนด์
 ทั้งโหมด 1 และโหมด 2 (โหมด 1 ข้ามด้วย --skip-pdf) / สร้างใหม่ทีหลังด้วย
-`python -m trendlab.reports.build_brand_report --run <ชื่อรอบ> --brand <แบรนด์>`
+`python -m trendlab.reports.brand.build_brand_report --run <ชื่อรอบ> --brand <แบรนด์>`
 🆕 (2026-10-14) ⑱ รวมเข้า ⑰ แล้ว (หน้าสินค้าต่อเทรนด์ของ ⑰ ใช้หน้าตาเดียวกับ ⑱ เดิม) - ไปป์ไลน์ไม่สร้าง ⑱ แยกอีก (สคริปต์ยังสร้างเองได้):
 🆕 (2026-10-05) ⑱ รายงานหมวด x ระดับราคา (อังกฤษ + ไทย) ต่อจาก ⑰ ในลูปเดียวกัน - รันลูกค้า 1 ครั้งได้ 2 รายงาน /
-`python -m trendlab.reports.build_brand_category_report --run <ชื่อรอบ> --brand <แบรนด์>`
+`python -m trendlab.reports.brand.build_brand_category_report --run <ชื่อรอบ> --brand <แบรนด์>`
 
 🆕 (2026-10-07) โหมด 3 อัปเดตรอบเดิมด้วย Google Trends ล่าสุด: เลือกรอบที่มีอยู่แล้ว -> สร้างรอบใหม่ (โฟลเดอร์ใหม่ ไม่แตะรอบเดิม)
 ที่สำเนาผล ①-⑤ ของรอบเดิม (เทรนด์ + คีย์เวิร์ดเหมือนเดิมทุกตัวอักษร) แล้วรัน ⑦ เป็นต้นไปตามปกติ - หัวข้อ / จำนวนปี / Top N ใช้ของ
@@ -132,14 +132,14 @@ STAGES = [
 ]
 BRAND_STAGE = "trendlab.supply.run_brand_coverage"  # ⑬ - แยกไปด้านล่าง ไม่ใช่ topic เดียวกัน
 # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ x เทรนด์ PDF (อังกฤษ + ไทย) 1 ไฟล์ต่อแบรนด์ - รันต่อจาก ⑬ ของแต่ละแบรนด์ในลูปถามแบรนด์
-BRAND_REPORT_STAGE = "trendlab.reports.build_brand_report"
+BRAND_REPORT_STAGE = "trendlab.reports.brand.build_brand_report"
 # 🆕 (2026-10-14) ⑱ รายงานหมวด x ระดับราคา รวมเข้า ⑰ แล้ว (หน้าสินค้าต่อเทรนด์ของ ⑰ = หน้าเทรนด์ของ ⑱ เดิม) - ไม่รัน ⑱ แยกอีก
 # (สคริปต์ phase6_pdf_report/build_brand_category_report.py ยังอยู่ ใช้สร้าง ⑱ แยกเองได้ถ้าต้องการ)
 # 🆕 (2026-10-26) ⑳ ส่งออกให้ LLM - รันครั้งเดียวหลัง ⑰ ของทุกแบรนด์ในรอบ (run_llm_export) ไม่บังคับ: พังแล้วผล ⑯ ⑰ ยังอยู่ครบ
 LLM_EXPORT_STAGE = ("⑳ ส่งออกให้ LLM (brief ต่อลูกค้า + ตารางรวม)", "trendlab.export.export_llm_data", False)
 # 🆕 (2026-09-25) ⑯ รายงาน PDF - ไม่อยู่ใน STAGES เพราะไม่บังคับ (ไม่เกี่ยวกับ ⑬ แบรนด์):
 # PDF พังต้องไม่ทำให้รอบรันเป็นชั่วโมงเสีย (ผลทุกขั้นยังอยู่ครบ สร้าง PDF ใหม่ทีหลังได้ด้วยคำสั่งเดี่ยว)
-PDF_STAGE = ("⑯ รายงาน PDF (อังกฤษ + ไทย)", "trendlab.reports.build_pdf_report", False)
+PDF_STAGE = ("⑯ รายงาน PDF (อังกฤษ + ไทย)", "trendlab.reports.trend.build_pdf_report", False)
 
 # 🆕 (2026-10-07) โหมด 3 อัปเดตรอบเดิม - ผล ①-⑤ ที่สำเนาจากรอบเดิม (ไฟล์เปรียบเทียบ 3 สายไม่บังคับ) แล้วเริ่มรันที่ ⑦
 HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS

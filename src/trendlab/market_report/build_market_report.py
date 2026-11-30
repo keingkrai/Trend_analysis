@@ -56,7 +56,7 @@ def month_year(ym, lang):
 
 def lint(contexts):
     """[(ระดับ, ภาษา, ที่, รายละเอียด)] - ERROR ทำให้ไม่สร้าง PDF"""
-    from trendlab.reports.lint_report_language import BASE_ALLOW, ERROR, check_text
+    from trendlab.reports.checks.lint_report_language import BASE_ALLOW, ERROR, check_text
     out = []
     brands = {w.lower() for c in contexts.values() for p in c["brand_pages"] for w in re.split(r"\W+", p["brand"]) if w}
     allow = BASE_ALLOW | brands | {"online", "premium", "mass", "google", "news", "euromonitor"}
@@ -91,7 +91,7 @@ def make_env():
 
 
 def brand_charts(c):
-    from trendlab.reports.assets import svg_data_uri
+    from trendlab.reports.shared.assets import svg_data_uri
     from trendlab.market_report.market_charts import share_chart_svg
     m = c["meta"]
     return {p["brand"]: svg_data_uri(share_chart_svg(p["series"], m["y0"], m["y1"])) for p in c["brand_pages"]}
@@ -122,8 +122,8 @@ def main():
         sys.exit(f"❌ ไม่มี {FINDINGS_FILE} - รัน market_synthesis.py ก่อน")
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
-    from trendlab.reports import build_pdf_report as trend_report      # branding ชุดเดียวกับ ⑯/⑰/⑱
-    from trendlab.reports.render import export_pptx, html_to_pdf, pptx_wanted
+    from trendlab.reports.trend import build_pdf_report as trend_report  # branding ชุดเดียวกับ ⑯/⑰/⑱
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted
     brand = trend_report.load_branding()
     inputs = read_inputs(run_dir)
     extracted = euromonitor_extracted()

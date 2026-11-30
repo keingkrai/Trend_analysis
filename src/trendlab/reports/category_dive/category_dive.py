@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES
-from trendlab.reports.search_talk import WORK, _norm, _qid, _read, category_names
+from trendlab.reports.trend.search_talk import WORK, _norm, _qid, _read, category_names
 
 FULL_PAGE_MIN_LINKED = 5            # หมวดที่มีหัวข้อโยงตั้งแต่เท่านี้ = 1 หน้าเต็ม; น้อยกว่า = ครึ่งหน้า (2 หมวดต่อหน้า)
 N_LINKED_FULL = 6                   # หัวข้อโยงที่โชว์ต่อหมวด (หน้าเต็ม) - ครึ่งหน้าโชว์ทุกหัวข้อโยง (< FULL_PAGE_MIN_LINKED)

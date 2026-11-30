@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-เทสของ PPTX export (src/trendlab/reports/pptx_export.py + pptx_extract.js)
+เทสของ PPTX export (src/trendlab/reports/shared/pptx_export.py + pptx_extract.js)
 ส่วนสร้างไฟล์ (build) ไม่เปิด Chromium - ป้อน primitive มือแล้วเปิดไฟล์ที่ได้ด้วย python-pptx;
 เทส extract 1 ตัวเปิด Chromium จริงกับหน้า HTML เล็กๆ (ข้ามถ้าเปิดเบราว์เซอร์ไม่ได้)
 
@@ -19,7 +19,7 @@ from pptx import Presentation  # noqa: E402
 from pptx.oxml.ns import qn  # noqa: E402
 
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.reports import pptx_export as X  # noqa: E402
+from trendlab.reports.shared import pptx_export as X  # noqa: E402
 
 
 def _png_uri():
@@ -162,7 +162,7 @@ def test_extract_smoke_title_box_shadow_lines_and_list_markers():
 # ---------------------------------------------------------------- wiring (render.export_pptx + --pptx flags)
 import subprocess  # noqa: E402
 
-from trendlab.reports import render  # noqa: E402
+from trendlab.reports.shared import render  # noqa: E402
 
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
@@ -200,8 +200,8 @@ def test_export_pptx_never_raises_and_reports(monkeypatch, tmp_path, capsys):
     assert "ปิดไฟล์แล้วรันใหม่" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("entry", [["-m", "trendlab.reports.build_pdf_report"], ["-m", "trendlab.reports.build_brand_report"],
-                                   ["-m", "trendlab.reports.build_brand_category_report"], ["-m", "trendlab.reports.build_category_dive"],
+@pytest.mark.parametrize("entry", [["-m", "trendlab.reports.trend.build_pdf_report"], ["-m", "trendlab.reports.brand.build_brand_report"],
+                                   ["-m", "trendlab.reports.brand.build_brand_category_report"], ["-m", "trendlab.reports.category_dive.build_category_dive"],
                                    ["-m", "trendlab.market_report.build_market_report"], ["main.py"]])
 def test_every_report_entry_point_accepts_pptx_flag(entry):
     env = {**os.environ, "PYTHONPATH": str(PROJECT_ROOT / "src")}

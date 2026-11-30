@@ -11,8 +11,8 @@ from pathlib import Path
 import pytest
 
 
-from trendlab.reports import lint_report_language as lint  # noqa: E402
-from trendlab.reports import reader_test as rt  # noqa: E402
+from trendlab.reports.checks import lint_report_language as lint  # noqa: E402
+from trendlab.reports.checks import reader_test as rt  # noqa: E402
 
 ALL_IDS = [q["id"] for q in rt.QUESTIONS]
 

@@ -14,8 +14,8 @@
          ในข้อความไทย - "คำทั่วไปให้เป็นไทย คงอังกฤษเฉพาะชื่อ"
 ภาคผนวก (คีย์ method_*/m_*/notes_* ฯลฯ และหน้า "ภาคผนวก"/"Appendix") ใช้ศัพท์เทคนิคได้ - ข้ามกติกาคำต้องห้าม
 
-รัน:  python -m trendlab.reports.lint_report_language                 # ทุกรอบใน output/ (ไม่รวมโฟลเดอร์ขึ้นต้น _)
-      python -m trendlab.reports.lint_report_language --run <รอบ> --md lint.md
+รัน:  python -m trendlab.reports.checks.lint_report_language                 # ทุกรอบใน output/ (ไม่รวมโฟลเดอร์ขึ้นต้น _)
+      python -m trendlab.reports.checks.lint_report_language --run <รอบ> --md lint.md
       เงื่อนไขจบ: มี ERROR = exit 1 (--strict นับ WARN ด้วย)
 """
 import argparse
@@ -28,7 +28,7 @@ from pathlib import Path
 from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 
-from trendlab.reports.plain_text import _BANNED, find_banned  # noqa: E402
+from trendlab.reports.shared.plain_text import _BANNED, find_banned  # noqa: E402
 
 OUTPUT_ROOT = RUNS_DIR
 HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
@@ -154,11 +154,11 @@ def check_text(source, where, lang, text, allow, appendix=False, prose=True, tem
 
 # ----------------------------------------------------------------------------- 1) ข้อความตายตัว
 def lint_static_strings(allow=None):
-    from trendlab.reports import brand_category_i18n
-    from trendlab.reports import brand_i18n
-    from trendlab.reports import dive_i18n
-    from trendlab.reports import i18n
-    from trendlab.reports import unit_i18n
+    from trendlab.reports.brand import brand_category_i18n
+    from trendlab.reports.brand import brand_i18n
+    from trendlab.reports.category_dive import dive_i18n
+    from trendlab.reports.shared import i18n
+    from trendlab.reports.shared import unit_i18n
 
     allow = BASE_ALLOW if allow is None else allow
     tables = (("i18n.STRINGS", i18n.STRINGS), ("brand_i18n.BRAND_STRINGS", brand_i18n.BRAND_STRINGS),

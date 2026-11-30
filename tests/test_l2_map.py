@@ -13,7 +13,7 @@ from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 import pandas as pd  # noqa: E402
 
-from trendlab.reports import l2_map  # noqa: E402
+from trendlab.reports.brand import l2_map  # noqa: E402
 from trendlab.supply.l2_market_map import COLUMNS, build_table, read_map, trend_entry, write_map  # noqa: E402
 
 CFG = {"fit_top_pct": {"excellent": 1, "good": 5, "average": 20}}
@@ -201,7 +201,7 @@ def test_l2_category_fit_borrows_similarity_and_reason_from_the_original_items()
 
 
 def test_existing_grade_functions_work_on_the_l2_fit_and_grade_in_the_category():
-    from trendlab.reports.brand_data import best_in_category
+    from trendlab.reports.brand.brand_data import best_in_category
 
     fit = l2_map.l2_category_fit(_fit_two_tiers(), _products(), "Mine")
     tier, tb = best_in_category(fit["categories"][0], CFG["fit_top_pct"])
@@ -211,7 +211,7 @@ def test_existing_grade_functions_work_on_the_l2_fit_and_grade_in_the_category()
 
 def test_top_one_percent_is_excellent_whatever_the_sales_and_the_report_no_longer_has_a_sales_adjustment():
     # 🆕 (2026-10-27) Excellent = top 1% ของหมวด อย่างเดียว (เดิมต้องขายดีด้วย) - ไม่มีฟังก์ชัน/ตารางปรับตามยอดขายเหลืออยู่
-    from trendlab.reports import brand_data
+    from trendlab.reports.brand import brand_data
 
     assert not hasattr(brand_data, "adjust_level") and not hasattr(brand_data, "sales_state")
     assert brand_data.grade_product({"rank_in_tier": 1}, 200, CFG["fit_top_pct"])["level"] == "excellent"
@@ -254,7 +254,7 @@ def test_excel_rows_for_an_l2_fit_use_category_labels_and_category_columns():
 def test_images_and_thai_names_reach_the_grid_products(monkeypatch):
     """🆕 (2026-11-03) l2["rows"][i]["cells"] (4 x 3) แทน l2["cols"] - โค้ดโหลดรูป (assets) และแปลงชื่อไทย (i18n.localize) ต้องอ่านโครงสร้างใหม่ด้วย
     ไม่งั้นหน้าสินค้าของ ⑯ ได้กล่องเทาแทนรูปโดยไม่มี error"""
-    from trendlab.reports import assets
+    from trendlab.reports.shared import assets
 
     grid = l2_map.l2_grid(_grid_products(), CFG, lambda m: {**m, "image_url": f"http://img/{m['product_name']}.jpg", "name": m["product_name"],
                                                            "name_full": "ไทย " + m["product_name"]})
@@ -263,5 +263,5 @@ def test_images_and_thai_names_reach_the_grid_products(monkeypatch):
     n_ok, n_urls = assets.attach_product_images([trend], "unused", max_workers=1, log=lambda *_: None)
     assert (n_ok, n_urls) == (10, 10)                                                                          # 12 ช่อง - 2 ช่องว่าง
     assert [[(c["product"] or {}).get("image") for c in r["cells"]] for r in grid["rows"]][0] == ["data:http://img/p1.jpg", None, "data:http://img/p2.jpg"]
-    src = (PACKAGE_DIR / "reports" / "i18n.py").read_text(encoding="utf-8")
+    src = (PACKAGE_DIR / "reports" / "shared" / "i18n.py").read_text(encoding="utf-8")
     assert '(t.get("l2") or {}).get("rows")' in src and '"cols"' not in src.split("def localize")[1].split('(t.get("l2")')[1][:200]

@@ -17,8 +17,8 @@ phase3_supply_layer/price_tiers.py) + ข้อมูลเทรนด์ชุ
     report_category_tiers_context_<แบรนด์>.json       ข้อมูลที่ใช้สร้างรายงาน (ไว้ตรวจย้อนหลัง)
 
 Usage:
-    python -m trendlab.reports.build_brand_category_report --run <ชื่อรอบ> --brand Mizumi
-    python -m trendlab.reports.build_brand_category_report --run <ชื่อรอบ>          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
+    python -m trendlab.reports.brand.build_brand_category_report --run <ชื่อรอบ> --brand Mizumi
+    python -m trendlab.reports.brand.build_brand_category_report --run <ชื่อรอบ>          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
 main.py เรียกให้เองต่อจาก ⑰ ของแต่ละแบรนด์ (ทั้งโหมด 1 และโหมด 2) โดยส่ง TREND_RUN_ID ทาง env + --brand
 """
 import argparse
@@ -27,22 +27,20 @@ import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
-from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 
-from trendlab.reports import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/ข้อความเทรนด์ ใช้ร่วมกับ ⑯ และ ⑰)
-from trendlab.reports.brand_category_data import (apply_th, build_category_context, find_coverage_file,  # noqa: E402
+from trendlab.reports.trend import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/ข้อความเทรนด์ ใช้ร่วมกับ ⑯ และ ⑰)
+from trendlab.reports.brand.brand_category_data import (apply_th, build_category_context, find_coverage_file,  # noqa: E402
                                  image_items, list_coverage_files, load_catalog, load_config, safe_file_part)
-from trendlab.reports.report_data import build_context, product_trends, read_json  # noqa: E402
+from trendlab.reports.trend.report_data import build_context, product_trends, read_json  # noqa: E402
 
 LANG_SUFFIX = {"en": "", "th": "_TH"}
 
 
 def attach_images(bctx):
     """รูปสินค้าของแบรนด์ (cache เดียวกับรายงานเทรนด์) -> p["image"] = data URI หรือ None"""
-    from trendlab.reports.assets import fetch_image
+    from trendlab.reports.shared.assets import fetch_image
 
     items = image_items(bctx)
     urls = sorted({p["image_url"] for p in items if p.get("image_url")})
@@ -63,9 +61,9 @@ CONFIG_FILE = trend_report.PROJECT_ROOT / "config" / "brand_report.json"   # เ
 
 
 def build_one(coverage_path, run_dir, ctx, catalog, style, langs, args, cfg=None):
-    from trendlab.reports.brand_category_i18n import category_strings
-    from trendlab.reports.i18n import localize
-    from trendlab.reports.render import export_pptx, html_to_pdf, pptx_wanted, render_brand_category_html
+    from trendlab.reports.brand.brand_category_i18n import category_strings
+    from trendlab.reports.shared.i18n import localize
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted, render_brand_category_html
 
     coverage = read_json(coverage_path) or {}
     b_en = build_category_context(ctx, coverage, catalog, cfg)
@@ -142,7 +140,7 @@ def main():
     # ข้อความเทรนด์ 2 ภาษา: ใช้ cache ของรายงานเทรนด์ (⑯) - ไม่มีค่อยเรียก LLM (ครั้งเดียวต่อรอบ ใช้ร่วมทุกแบรนด์)
     trend_report.enrich(ctx, run_dir, bs, ["en", "th"], use_llm=not args.no_llm, refresh=False)
     # 🆕 (2026-10-08) ชื่อที่แสดงในรายงาน (build_display_names.py) - ชุดเดียวกับรายงานเทรนด์ ⑯
-    from trendlab.reports.display_names import apply_display_names, load_display_names
+    from trendlab.reports.shared.display_names import apply_display_names, load_display_names
     apply_display_names(ctx, load_display_names(run_dir))
     ctx = product_trends(ctx)   # 🆕 (2026-10-14) ไม่รวมหน้าเทรนด์ที่ไม่พบสินค้าในตลาดของ ⑯
     catalog = load_catalog(trend_report.PRODUCT_CSV)

@@ -16,10 +16,10 @@ import json
 from datetime import datetime
 
 from trendlab.common.evidence_gate import norm, numbers_supported, quotes_supported, sanitize
-from trendlab.reports.enrich import _clean, input_hash
-from trendlab.reports.plain_text import plain_cleanup
-from trendlab.reports.report_data import has_thai
-from trendlab.reports.search_talk import is_junk_query, theme_pool
+from trendlab.reports.shared.enrich import _clean, input_hash
+from trendlab.reports.shared.plain_text import plain_cleanup
+from trendlab.reports.trend.report_data import has_thai
+from trendlab.reports.trend.search_talk import is_junk_query, theme_pool
 
 PROMPT_VERSION_TOPICS = 4
 MIN_THEME_N = 8          # กลุ่มเล็กกว่านี้ไม่ส่งให้ LLM (ไม่พอเป็นหัวข้อ) - ถ้าไม่ได้จัดเข้าหัวข้อก็ไม่นับในหัวข้อเลย

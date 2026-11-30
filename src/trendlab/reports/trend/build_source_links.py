@@ -16,7 +16,7 @@
 
 คีย์อ่านจาก main/.env เฉพาะ 4 ตัวที่ใช้ (ไม่พิมพ์ค่าออกหน้าจอ); --no-api = ใช้เฉพาะไฟล์ในเครื่อง
 
-รัน:  python -m trendlab.reports.build_source_links --run <รอบ> [<รอบ> ...] [--no-api] [--force]
+รัน:  python -m trendlab.reports.trend.build_source_links --run <รอบ> [<รอบ> ...] [--no-api] [--force]
 """
 import argparse
 import html
@@ -30,7 +30,7 @@ from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 
-from trendlab.reports.report_data import LINKS_FILE, STREAM_FILES, _doc_title, _provenance_docs, read_json  # noqa: E402
+from trendlab.reports.trend.report_data import LINKS_FILE, STREAM_FILES, _doc_title, _provenance_docs, read_json  # noqa: E402
 
 ROOT = PROJECT_ROOT                      # main/
 OUTPUT = RUNS_DIR
@@ -234,7 +234,7 @@ def main():
             print(f"❌ ไม่พบโฟลเดอร์รอบ {run_dir}")
             continue
         links, missing, summary = build_for_run(run_dir, news_rows, mdpi_rows, env, not args.no_api, memo, args.force)
-        payload = {"_note": "ลิงก์ของเอกสารต้นทาง (หา-ย้อนหลังจากชื่อเรื่อง) - สร้างโดย src/trendlab/reports/build_source_links.py",
+        payload = {"_note": "ลิงก์ของเอกสารต้นทาง (หา-ย้อนหลังจากชื่อเรื่อง) - สร้างโดย src/trendlab/reports/trend/build_source_links.py",
                    "generated_at": datetime.now().isoformat(timespec="seconds"), "links": links, "unresolved": missing}
         (run_dir / LINKS_FILE).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"✅ {name}: " + " · ".join(f"{g} {h}/{t}" for g, (h, t) in summary.items()) + f" -> {LINKS_FILE}")

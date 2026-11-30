@@ -18,7 +18,7 @@ from trendlab.common import streams  # noqa: E402
 from trendlab.streams.search import rising  # noqa: E402
 from trendlab.streams.search import themes as th  # noqa: E402
 from trendlab.streams.search import search_stream as ss  # noqa: E402
-from trendlab.reports import i18n  # noqa: E402
+from trendlab.reports.shared import i18n  # noqa: E402
 
 
 class FakeClient:

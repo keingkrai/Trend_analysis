@@ -12,7 +12,7 @@ from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 TESTS_DIR = Path(__file__).resolve().parent
 
 from trendlab.insight import stepic_evidence as se  # noqa: E402
-from trendlab.reports import report_data  # noqa: E402
+from trendlab.reports.trend import report_data  # noqa: E402
 
 FIELDS = {d: ("concept", "key_drivers", "proof_point") for d in se.DIMENSIONS}
 STREAM = {"search_meta": {"n_queries": 10701, "n_categories": 25, "places": ["TH", "WW"]},

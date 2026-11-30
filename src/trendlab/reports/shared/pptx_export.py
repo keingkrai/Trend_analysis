@@ -25,7 +25,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 from lxml import etree
 
-from trendlab.reports import pptx_charts
+from trendlab.reports.shared import pptx_charts
 
 HERE = Path(__file__).resolve().parent
 EXTRACT_JS = (HERE / "pptx_extract.js").read_text(encoding="utf-8")

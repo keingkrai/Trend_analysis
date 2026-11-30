@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.reports import lint_report_language as lint  # noqa: E402
+from trendlab.reports.checks import lint_report_language as lint  # noqa: E402
 
 ALLOW = lint.BASE_ALLOW | {"mizumi", "tint"}
 

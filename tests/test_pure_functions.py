@@ -237,8 +237,8 @@ def test_short_and_long_year_come_from_one_place():
     """🆕 (2026-10-19) ระยะสั้น/ระยะยาวเดิมฝังแยก 5 ที่ให้ "ตรงกัน" ด้วยคอมเมนต์ - ตอนนี้ทุกโมดูลต้องอ่านจาก common/horizons.py"""
     from trendlab.forecast import rank_trends as rt
     from trendlab.common import bootstrap, horizons, market_overview as mo
-    from trendlab.reports import brand_data
-    from trendlab.reports import report_data
+    from trendlab.reports.brand import brand_data
+    from trendlab.reports.trend import report_data
     assert (horizons.SHORT_YEAR, horizons.LONG_YEAR) == (3, 5)
     assert horizons.SHORT_RANGE == "1-3" and horizons.LONG_RANGE == "4-5"
     assert bootstrap.SHORT_YEAR == report_data.SHORT_YEAR == rt.RANK_YEAR == mo.SHORT_YEAR == horizons.SHORT_YEAR

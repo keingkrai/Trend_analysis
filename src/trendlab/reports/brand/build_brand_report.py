@@ -19,9 +19,9 @@ LLM: แปลเหตุผลจับคู่สินค้าของแ
     report_brand_enrichment_<แบรนด์>_TH.json      cache คำแปลเหตุผลจับคู่สินค้า
 
 Usage:
-    python -m trendlab.reports.build_brand_report --run <ชื่อรอบ> --brand Mizumi
-    python -m trendlab.reports.build_brand_report --run <ชื่อรอบ> --brand Mizumi --brand Eucerin
-    python -m trendlab.reports.build_brand_report --run <ชื่อรอบ>          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
+    python -m trendlab.reports.brand.build_brand_report --run <ชื่อรอบ> --brand Mizumi
+    python -m trendlab.reports.brand.build_brand_report --run <ชื่อรอบ> --brand Mizumi --brand Eucerin
+    python -m trendlab.reports.brand.build_brand_report --run <ชื่อรอบ>          # ทุกแบรนด์ที่มีผล ⑬ ในรอบนั้น
 main.py เรียกให้เองหลัง ⑬ ของแต่ละแบรนด์ (ทั้งโหมด 1 และโหมด 2) โดยส่ง TREND_RUN_ID ทาง env + --brand
 """
 import argparse
@@ -30,16 +30,14 @@ import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
-from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 
-from trendlab.reports import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/ข้อความเทรนด์ ใช้ร่วมกับ ⑯)
-from trendlab.reports.brand_data import (build_brand_context, brand_reason_groups, find_coverage_file,  # noqa: E402
+from trendlab.reports.trend import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/ข้อความเทรนด์ ใช้ร่วมกับ ⑯)
+from trendlab.reports.brand.brand_data import (build_brand_context, brand_reason_groups, find_coverage_file,  # noqa: E402
                         list_coverage_files, load_catalog, load_config, safe_file_part)
-from trendlab.reports.l2_map import category_products, grid_products, l2_coverage, l2_grid  # noqa: E402
-from trendlab.reports.report_data import build_context, product_trends, read_json  # noqa: E402
+from trendlab.reports.brand.l2_map import category_products, grid_products, l2_coverage, l2_grid  # noqa: E402
+from trendlab.reports.trend.report_data import build_context, product_trends, read_json  # noqa: E402
 
 CONFIG_FILE = trend_report.PROJECT_ROOT / "config" / "brand_report.json"
 LANG_SUFFIX = {"en": "", "th": "_TH"}
@@ -47,7 +45,7 @@ LANG_SUFFIX = {"en": "", "th": "_TH"}
 
 def translate_reasons(bctx_en, run_dir, bs, use_llm, refresh):
     """เหตุผลจับคู่สินค้าของแบรนด์ -> ภาษาไทย (cache ต่อแบรนด์) คืน ({ชื่อเทรนด์: [คำแปล]}, สรุปจำนวน)"""
-    from trendlab.reports.enrich import translate_items_th
+    from trendlab.reports.shared.enrich import translate_items_th
 
     path = run_dir / artifacts.brand_enrichment_th(safe_file_part(bctx_en['brand']))
     cache = read_json(path) or {}
@@ -72,7 +70,7 @@ def translate_reasons(bctx_en, run_dir, bs, use_llm, refresh):
 def attach_images(bctx):
     """รูปสินค้าของแบรนด์ที่รายงานแสดง (ชิ้นที่ดีที่สุดต่อหมวด - ปก/ภาพรวม/หน้าเทรนด์ และ 🆕 2026-10-07 ทุกช่องของตารางหมวดสำคัญ
     x ช่วงราคาในหน้า 2 ของเทรนด์) (cache เดียวกับรายงานเทรนด์) -> p["image"] = data URI หรือ None"""
-    from trendlab.reports.assets import fetch_image
+    from trendlab.reports.shared.assets import fetch_image
 
     items = [p for r in bctx["rows"] for p in r["products"]]
     items += [x["best"] for r in bctx["rows"] for e in r.get("categories") or [] if e["key"]
@@ -95,7 +93,7 @@ def attach_images(bctx):
 def attach_grids(b, l2_data, catalog, cfg, lang):
     """🆕 (2026-11-03) หน้า 3 ของเทรนด์ = ตารางความคล้าย x ยอดขายแบบเดียวกับ ⑯ (l2_map.l2_grid) + สินค้าของแบรนด์ในแต่ละช่อง -> r["grid"]
     ใส่เฉพาะเทรนด์ที่แบรนด์มีสินค้าที่มีข้อมูลยอดขายในหมวดหลัก (r["map"] ไม่ว่าง) และรอบที่เกรดแบบช่อง 2x2 (b["rule"]) - ไม่มี = ไม่มีหน้า"""
-    from trendlab.reports.brand_data import _CatalogIndex, _group_product
+    from trendlab.reports.brand.brand_data import _CatalogIndex, _group_product
 
     if not l2_data or not b.get("rule"):
         return
@@ -115,8 +113,8 @@ def attach_grids(b, l2_data, catalog, cfg, lang):
 
 def attach_category_images(cat):
     """รูปสินค้าของแบรนด์ในหน้าสินค้าต่อเทรนด์ (สินค้าที่ดีที่สุดต่อกลุ่มราคา) - cache เดียวกับรายงานเทรนด์ -> p["image"]"""
-    from trendlab.reports.assets import fetch_image
-    from trendlab.reports.brand_category_data import image_items
+    from trendlab.reports.shared.assets import fetch_image
+    from trendlab.reports.brand.brand_category_data import image_items
 
     items = image_items(cat)
     urls = sorted({p["image_url"] for p in items if p.get("image_url")})
@@ -134,10 +132,10 @@ def _for_json(bctx):
 
 
 def build_one(coverage_path, run_dir, ctx, catalog, cfg, style, langs, bs, args, ranges=None, l2_data=None):
-    from trendlab.reports.brand_category_data import apply_th as apply_category_th, build_category_context
-    from trendlab.reports.brand_i18n import apply_th, brand_strings
-    from trendlab.reports.i18n import localize
-    from trendlab.reports.render import export_pptx, html_to_pdf, pptx_wanted, render_brand_html
+    from trendlab.reports.brand.brand_category_data import apply_th as apply_category_th, build_category_context
+    from trendlab.reports.brand.brand_i18n import apply_th, brand_strings
+    from trendlab.reports.shared.i18n import localize
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted, render_brand_html
 
     coverage = read_json(coverage_path) or {}
     # 🆕 (2026-10-21) เกรดทั้งรายงานเทียบในหมวด L2 อย่างเดียว (เจ้าของงานสั่ง): category_fit ของ ⑬ (หมวด x ช่วงราคา) -> หมวดเดียว ก่อนคิดเกรดทุกส่วน
@@ -236,18 +234,18 @@ def main():
     # ข้อความเทรนด์ 2 ภาษา: ใช้ cache ของรายงานเทรนด์ (⑯) - ไม่มีค่อยเรียก LLM (ครั้งเดียวต่อรอบ ใช้ร่วมทุกแบรนด์)
     trend_report.enrich(ctx, run_dir, bs, ["en", "th"], use_llm=not args.no_llm, refresh=False)
     # 🆕 (2026-10-08) ชื่อที่แสดงในรายงาน (build_display_names.py) - ชุดเดียวกับรายงานเทรนด์ ⑯
-    from trendlab.reports.display_names import apply_display_names, load_display_names
+    from trendlab.reports.shared.display_names import apply_display_names, load_display_names
     apply_display_names(ctx, load_display_names(run_dir))
     ctx = product_trends(ctx)   # 🆕 (2026-10-14) ⑰ เทียบสินค้าของแบรนด์ - ไม่รวมหน้าเทรนด์ที่ไม่พบสินค้าในตลาดของ ⑯
     catalog = load_catalog(trend_report.PRODUCT_CSV)
     cfg = load_config(CONFIG_FILE)
     style = trend_report.load_branding()
     # 🆕 (2026-10-14) ช่วง ฿/หน่วยของแต่ละกลุ่มราคา (หน้าสินค้าต่อเทรนด์) - คิดครั้งเดียวต่อรอบจากแคตตาล็อก ชุดเดียวกับที่ ⑫/⑬ ใช้แบ่งกลุ่ม
-    from trendlab.reports.brand_category_data import load_group_ranges
+    from trendlab.reports.brand.brand_category_data import load_group_ranges
     ranges = load_group_ranges(trend_report.PRODUCT_CSV)
     print(f"ช่วงราคาต่อปริมาณต่อกลุ่ม: {len(ranges)} กลุ่ม (หมวด x ต่ำ/กลาง/สูง)")
     # 🆕 (2026-10-21) แผนที่ตลาดระดับหมวด L2 ของรอบ (⑫ --l2-map-only) - ใช้จัดอันดับความใกล้เทรนด์ในหมวด L2 (เกรดของ ⑰); ไม่มีไฟล์ = เกรดแบบกลุ่มราคาเดิม
-    from trendlab.reports.l2_map import load_map as load_l2_map
+    from trendlab.reports.brand.l2_map import load_map as load_l2_map
     l2_data = load_l2_map(run_dir)
     print(f"แผนที่ตลาดระดับหมวด L2: {len((l2_data or {}).get('trends') or {})} เทรนด์" if l2_data
           else "⚠️ ไม่มีแผนที่ตลาดระดับหมวด L2 ของรอบนี้ (รัน ⑫ --l2-map-only ก่อน) - เกรดคิดแบบกลุ่มหมวด x ช่วงราคาเดิม")

@@ -191,7 +191,7 @@ def _yoy(cums):
 
 
 def chart(result, lang):
-    from trendlab.reports.charts import actual_yoy, growth_chart_svg
+    from trendlab.reports.shared.charts import actual_yoy, growth_chart_svg
     m = result["main"]
     cums = [m.get(f"y{h}_pct") for h in range(1, 6)]
     if all(c is None for c in cums):
@@ -372,8 +372,8 @@ def view(result, lang, img_dir: Path | None = None) -> dict:
 
 
 def build(run_dir: Path, langs=("en", "th"), pptx=True, keep_html=False) -> list:
-    from trendlab.reports import build_pdf_report as trend_report
-    from trendlab.reports.render import export_pptx, html_to_pdf, make_env
+    from trendlab.reports.trend import build_pdf_report as trend_report
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, make_env
     result = json.loads((run_dir / artifacts.FOCUS_RESULT).read_text(encoding="utf-8"))
     brand = trend_report.load_branding()
     saved = []

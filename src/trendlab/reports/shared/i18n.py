@@ -1045,7 +1045,7 @@ def source_rows(meta, lang):
     if q.get("n_keywords"):
         text = s["data_src_search_text"]
         if (meta or {}).get("thai_stream"):   # 🆕 (2026-11-25) รอบไทย
-            from trendlab.reports.thai_i18n import THAI_STRINGS
+            from trendlab.reports.shared.thai_i18n import THAI_STRINGS
             text = THAI_STRINGS[lang]["data_src_search_text"]
         parts = [text.format(n=f"{q['n_keywords']:,}")]
         if (meta or {}).get("data_as_of"):
@@ -1130,7 +1130,7 @@ def localize(ctx, lang):
         names = [PLACE_NAMES.get(p, (p, p))[1] for p in out["talk"].get("places") or []]
         out["talk"]["places_text"] = (", ".join(names[:-1]) + "และ" + names[-1]) if len(names) > 1 else (names[0] if names else "")
     if out.get("dive"):   # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google: ประโยคหัวข้อและชื่อพื้นที่ฉบับไทย (คำค้นคงตามต้นฉบับ)
-        from trendlab.reports.category_dive import localize_dive
+        from trendlab.reports.category_dive.category_dive import localize_dive
 
         names = [PLACE_NAMES.get(p, (p, p))[1] for p in out["dive"].get("places") or []]
         localize_dive(out["dive"], "th", (", ".join(names[:-1]) + "และ" + names[-1]) if len(names) > 1 else (names[0] if names else ""))

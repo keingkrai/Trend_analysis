@@ -235,7 +235,7 @@ def test_alias_file_is_valid_and_has_no_alias_loops():
 
 def test_pipeline_reads_the_market_catalog_everywhere():
     from trendlab.sources.catalogs import euromonitor_mapping as em
-    from trendlab.reports import build_pdf_report as bpr
+    from trendlab.reports.trend import build_pdf_report as bpr
     assert em.CSV_PATH == bm.OUT_CSV
     assert bpr.PRODUCT_CSV == bm.OUT_CSV      # รายงานต้องอ่านตลาดชุดเดียวกับที่ ⑫/⑬ ใช้
 

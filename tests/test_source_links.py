@@ -14,11 +14,11 @@ from pathlib import Path
 import pytest  # noqa: E402
 
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.reports import build_source_links as bsl  # noqa: E402
-from trendlab.reports.enrich import enrich_trends  # noqa: E402
-from trendlab.reports.i18n import localize, source_doc_groups  # noqa: E402
-from trendlab.reports.render import render_html  # noqa: E402
-from trendlab.reports.report_data import _doc_title, build_context  # noqa: E402
+from trendlab.reports.trend import build_source_links as bsl  # noqa: E402
+from trendlab.reports.shared.enrich import enrich_trends  # noqa: E402
+from trendlab.reports.shared.i18n import localize, source_doc_groups  # noqa: E402
+from trendlab.reports.shared.render import render_html  # noqa: E402
+from trendlab.reports.trend.report_data import _doc_title, build_context  # noqa: E402
 
 BRAND = {"company_name": "Acme", "logo": None, "prepared_by": "", "accent_color": "#E8611A"}
 

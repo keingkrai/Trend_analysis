@@ -16,8 +16,8 @@ TESTS_DIR = Path(__file__).resolve().parent
 
 import pytest  # noqa: E402
 
-from trendlab.reports import category_dive as cd  # noqa: E402
-from trendlab.reports import dive_text as dt  # noqa: E402
+from trendlab.reports.category_dive import category_dive as cd  # noqa: E402
+from trendlab.reports.category_dive import dive_text as dt  # noqa: E402
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES  # noqa: E402
 
 
@@ -236,8 +236,8 @@ def test_thai_copy_uses_thai_sentences_and_keeps_the_searches(run):
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("lang", ["en", "th"])
 def test_template_renders_overview_category_pages_and_method(run, lang):
-    from trendlab.reports.dive_i18n import dive_strings
-    from trendlab.reports.render import render_dive_html
+    from trendlab.reports.category_dive.dive_i18n import dive_strings
+    from trendlab.reports.shared.render import render_dive_html
 
     d, health = _dive(run)
     dt.describe_dive(d, {}, llm_call=lambda s, u, max_tokens=None: json.dumps(_answer(health)), max_workers=1, log=lambda *_: None)

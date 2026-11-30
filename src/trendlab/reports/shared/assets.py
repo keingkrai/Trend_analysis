@@ -80,7 +80,7 @@ def attach_product_images(trends, cache_dir, max_workers=8, log=print):
     """เติม product["image"] (data URI หรือ None) ให้ทุกสินค้าของทุกเทรนด์ ทั้ง 5 อันดับแรกและสินค้าแยกหมวด
     - โหลดพร้อมกันหลายรูป"""
     products = [p for t in trends for p in t.get("products", [])]
-    from trendlab.reports.report_data import category_products   # 🆕 (2026-10-07) + สินค้าในช่วงราคา
+    from trendlab.reports.trend.report_data import category_products   # 🆕 (2026-10-07) + สินค้าในช่วงราคา
 
     products += [p for t in trends for c in (t.get("categories") or {}).get("categories", []) for p in category_products(c)]
     # 🆕 (2026-10-21) สินค้าตัวแทนในแต่ละช่องของหน้าความใกล้เทรนด์ระดับหมวด L2 (🆕 2026-11-03 ตาราง 4 แถว x 3 คอลัมน์ = l2["rows"][i]["cells"])

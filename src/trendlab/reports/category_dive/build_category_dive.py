@@ -16,8 +16,8 @@
     report_category_dive_context.json     ข้อมูลที่ใช้สร้างเล่ม (ไว้ตรวจย้อนหลัง)
 
 Usage:
-    python -m trendlab.reports.build_category_dive --run <ชื่อรอบ>
-    python -m trendlab.reports.build_category_dive --run <ชื่อรอบ> --no-llm      # ไม่เรียก LLM - ใช้ cache เดิม หัวข้อที่ไม่มี cache แสดงเฉพาะตัวอย่างคำค้น
+    python -m trendlab.reports.category_dive.build_category_dive --run <ชื่อรอบ>
+    python -m trendlab.reports.category_dive.build_category_dive --run <ชื่อรอบ> --no-llm      # ไม่เรียก LLM - ใช้ cache เดิม หัวข้อที่ไม่มี cache แสดงเฉพาะตัวอย่างคำค้น
 """
 import argparse
 from trendlab.core import artifacts  # noqa: E402
@@ -28,8 +28,8 @@ from datetime import datetime
 from pathlib import Path
 
 
-from trendlab.reports import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/LLM ใช้ร่วมกับ ⑯)
-from trendlab.reports.report_data import build_context, read_json  # noqa: E402
+from trendlab.reports.trend import build_pdf_report as trend_report  # noqa: E402  (ตัวเลือกรอบ/branding/bootstrap/LLM ใช้ร่วมกับ ⑯)
+from trendlab.reports.trend.report_data import build_context, read_json  # noqa: E402
 
 PDF_FILES = {"en": artifacts.CATEGORY_DIVE_PDF, "th": artifacts.CATEGORY_DIVE_PDF_TH}
 CONTEXT_FILE = artifacts.CATEGORY_DIVE_CONTEXT
@@ -38,7 +38,7 @@ CONTEXT_FILE = artifacts.CATEGORY_DIVE_CONTEXT
 def place_text(codes, lang):
     """["TH", "WW"] -> "Thailand and worldwide" / "ไทยและทั่วโลก" (ข้อความตายตัวจากข้อมูล ไม่ผ่าน LLM)"""
     from trendlab.common.evidence_gate import place_phrase
-    from trendlab.reports.i18n import PLACE_NAMES
+    from trendlab.reports.shared.i18n import PLACE_NAMES
 
     if lang == "en":
         return place_phrase(codes)
@@ -48,7 +48,7 @@ def place_text(codes, lang):
 
 def describe(dive, run_dir, bs, use_llm, refresh):
     """ประโยคอธิบายหัวข้อ (ใช้ cache ก่อน) - เข้า Bedrock ครั้งเดียว คืนสรุปจำนวนต่อแหล่ง"""
-    from trendlab.reports.dive_text import describe_dive
+    from trendlab.reports.category_dive.dive_text import describe_dive
 
     path = run_dir / trend_report.ENRICH_FILES["en"]
     cache = read_json(path) or {}
@@ -86,9 +86,9 @@ def main():
 
     bs = trend_report.import_bootstrap()
     ctx, _history = build_context(run_dir, catalog_path=trend_report.PRODUCT_CSV)
-    from trendlab.reports.display_names import apply_display_names, load_display_names   # ชื่อเทรนด์ที่แสดงในรายงานหลัก (ป้าย "ในรายงานหลัก: #n ชื่อ")
+    from trendlab.reports.shared.display_names import apply_display_names, load_display_names   # ชื่อเทรนด์ที่แสดงในรายงานหลัก (ป้าย "ในรายงานหลัก: #n ชื่อ")
     apply_display_names(ctx, load_display_names(run_dir))
-    from trendlab.reports.category_dive import for_lang, load_dive, paginate
+    from trendlab.reports.category_dive.category_dive import for_lang, load_dive, paginate
 
     dive = load_dive(run_dir, [{"name": t["name"], "display_name": t.get("display_name"), "rank": t.get("rank")} for t in ctx["trends"]])
     if dive is None:
@@ -101,8 +101,8 @@ def main():
     with open(run_dir / CONTEXT_FILE, "w", encoding="utf-8") as f:
         json.dump(dive, f, ensure_ascii=False, indent=2)
 
-    from trendlab.reports.dive_i18n import dive_strings
-    from trendlab.reports.render import export_pptx, html_to_pdf, pptx_wanted, render_dive_html
+    from trendlab.reports.category_dive.dive_i18n import dive_strings
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted, render_dive_html
 
     brand = trend_report.load_branding()
     run_date = datetime.fromisoformat(ctx["meta"]["run_date"])

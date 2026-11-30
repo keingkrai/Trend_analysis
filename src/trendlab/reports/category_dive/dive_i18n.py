@@ -3,7 +3,7 @@
 ⑯ Category Deep-Dive — ข้อความตายตัว 2 ภาษา (เทมเพลตเดียว: templates/category_dive.html.j2)
 ใช้ชุดข้อความของรายงานหลัก (i18n.STRINGS: ลิขสิทธิ์ / ป้ายทางโยง link_path_N / na) + ข้อความเฉพาะเล่มนี้
 """
-from trendlab.reports.i18n import STRINGS
+from trendlab.reports.shared.i18n import STRINGS
 
 DIVE_STRINGS = {
     "en": {

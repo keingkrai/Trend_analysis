@@ -12,7 +12,7 @@
 
 ชื่อที่ได้เป็น**ร่าง** (approved = false) รายงานยังไม่ใช้ - คนตรวจแล้ว: ชื่อใช้ได้ -> ตั้ง "approved": true / แก้ชื่อ -> เปลี่ยน "display"
 แล้วตั้ง "source": "manual" (รันซ้ำจะไม่ทับ - --force ทับเฉพาะ source = llm) รอบแรก 2026-10-08 หลายชื่อกว้างเกิน/ผิดเรื่อง จึงต้องมีคนตรวจ
-ใช้: python -m trendlab.reports.build_display_names --run <รอบ> [--force]
+ใช้: python -m trendlab.reports.trend.build_display_names --run <รอบ> [--force]
 แล้วสร้างรายงานใหม่ (build_pdf_report.py / build_brand_report.py / build_brand_category_report.py) - ไม่ต้องรันขั้นอื่น
 """
 import argparse
@@ -26,7 +26,7 @@ from datetime import datetime
 from pathlib import Path
 from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
-from trendlab.reports.display_names import DISPLAY_FILE  # noqa: E402
+from trendlab.reports.shared.display_names import DISPLAY_FILE  # noqa: E402
 
 PROMPT_VERSION = "v1-2026-10-08"
 STREAM_FILES = {"Paper": artifacts.PAPER_STREAM, "Social": artifacts.SOCIAL_STREAM,

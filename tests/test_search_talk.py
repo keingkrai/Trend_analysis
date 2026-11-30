@@ -14,7 +14,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 
 import pytest  # noqa: E402
 
-from trendlab.reports import search_talk as st  # noqa: E402
+from trendlab.reports.trend import search_talk as st  # noqa: E402
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES  # noqa: E402
 
 

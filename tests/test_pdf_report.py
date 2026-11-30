@@ -21,9 +21,9 @@ from datetime import datetime  # noqa: E402
 import pytest  # noqa: E402
 
 import pandas as pd  # noqa: E402
-from trendlab.reports.enrich import enrich_trends, fallback_texts, validate  # noqa: E402
-from trendlab.reports.render import render_html  # noqa: E402
-from trendlab.reports.report_data import (build_context, cagr_pct, first_sentences, smart_title, split_headline,  # noqa: E402
+from trendlab.reports.shared.enrich import enrich_trends, fallback_texts, validate  # noqa: E402
+from trendlab.reports.shared.render import render_html  # noqa: E402
+from trendlab.reports.trend.report_data import (build_context, cagr_pct, first_sentences, smart_title, split_headline,  # noqa: E402
                          strip_thai)
 
 BRAND = {"company_name": "Acme", "logo": None, "prepared_by": "", "accent_color": "#E8611A"}
@@ -173,8 +173,8 @@ def test_logo_placement_follows_logo_for_dark_bg(run_dir):
 # ============================================================================
 # 🆕 (2026-09-30) หน้าเทรนด์ไม่มี Z_Delta แล้ว: ช่องตัวเลขจากคะแนนการเติบโต + กราฟการค้นหาจริง (ไม่มีเส้นพยากรณ์)
 # ============================================================================
-from trendlab.reports.charts import growth_chart_svg, history_chart_svg  # noqa: E402
-from trendlab.reports.report_data import long_term_grade  # noqa: E402
+from trendlab.reports.shared.charts import growth_chart_svg, history_chart_svg  # noqa: E402
+from trendlab.reports.trend.report_data import long_term_grade  # noqa: E402
 
 
 def _history(months=60, base=20.0, jump_last12=10.0):
@@ -433,7 +433,7 @@ def test_render_category_page_with_llm_main_category(run_dir):
 # ============================================================================
 # 🆕 (2026-10-08) ชื่อที่แสดงในรายงาน (display_names.py) - ชื่อในไปป์ไลน์ไม่เปลี่ยน
 # ============================================================================
-from trendlab.reports.display_names import DISPLAY_FILE, apply_display_names, load_display_names  # noqa: E402
+from trendlab.reports.shared.display_names import DISPLAY_FILE, apply_display_names, load_display_names  # noqa: E402
 
 
 def test_display_names_load_and_apply(run_dir):
@@ -485,8 +485,8 @@ def test_brand_reports_use_display_names(run_dir):
 # ============================================================================
 # เฟส C: Means-End 3 บรรทัด (แทนย่อหน้า Trend/Insight) และ heatmap เทรนด์ x แรงขับ STEPIC / persona
 # ============================================================================
-from trendlab.reports.enrich import condense_means_end, validate_ladder  # noqa: E402
-from trendlab.reports.trend_links import SYSTEM_PROMPT_LINKS_FORCES, link_trends, validate_links  # noqa: E402
+from trendlab.reports.shared.enrich import condense_means_end, validate_ladder  # noqa: E402
+from trendlab.reports.trend.trend_links import SYSTEM_PROMPT_LINKS_FORCES, link_trends, validate_links  # noqa: E402
 
 LADDER_PAYLOAD = {"trend_name": "Barrier Care", "profile_th": {"point_of_difference": "ซ่อมเกราะผิว",
                                                                "functional_consequence": "ลดการระคายเคือง"},
@@ -618,8 +618,8 @@ def test_cover_date_has_four_digit_year_and_data_sources(run_dir):
 # ============================================================================
 # ฉบับภาษาไทย (report_trends_TH.pdf)
 # ============================================================================
-from trendlab.reports.enrich import fallback_texts_th, translate_report_texts, validate_same_shape, validate_th  # noqa: E402
-from trendlab.reports.i18n import date_long, dimensions, enum, localize, month_year  # noqa: E402
+from trendlab.reports.shared.enrich import fallback_texts_th, translate_report_texts, validate_same_shape, validate_th  # noqa: E402
+from trendlab.reports.shared.i18n import date_long, dimensions, enum, localize, month_year  # noqa: E402
 
 TH_OK = {"headline": "ตลาดโต", "trend": "เทรนด์ดี", "insight": "ผู้บริโภคต้องการ",
          "target": "ผู้หญิงผิวแพ้ง่าย", "product_reasons": ["ช่วยปลอบผิว"]}
@@ -716,7 +716,7 @@ def test_render_th_same_pages_thai_labels(run_dir):
 # ============================================================================
 # ย่อข้อความหน้า Macro Forces | STEPIC และ Signals & Outlook (feedback: ตัวหนังสือเยอะเกิน)
 # ============================================================================
-from trendlab.reports.enrich import (CONDENSE_LIMITS, build_report_payloads, condense_report_texts,  # noqa: E402
+from trendlab.reports.shared.enrich import (CONDENSE_LIMITS, build_report_payloads, condense_report_texts,  # noqa: E402
                     fallback_condensed, validate_condensed)
 
 # ประโยคแรกยาว 45 คำ - เกินทุกขีดจำกัดใน CONDENSE_LIMITS (สูงสุด 35 คำ)
@@ -789,11 +789,11 @@ def test_condense_without_llm_trims():
 # ============================================================================
 # ⑰ รายงานแบรนด์ x เทรนด์ (report_brand_<แบรนด์>.pdf)
 # ============================================================================
-from trendlab.reports.brand_data import (DEFAULT_CONFIG, build_brand_context, find_coverage_file, fit_level,  # noqa: E402
+from trendlab.reports.brand.brand_data import (DEFAULT_CONFIG, build_brand_context, find_coverage_file, fit_level,  # noqa: E402
                         overall_level, quadrant, rank_cuts)
-from trendlab.reports.brand_i18n import apply_th  # noqa: E402
-from trendlab.reports.enrich import translate_items_th  # noqa: E402
-from trendlab.reports.render import render_brand_html  # noqa: E402
+from trendlab.reports.brand.brand_i18n import apply_th  # noqa: E402
+from trendlab.reports.shared.enrich import translate_items_th  # noqa: E402
+from trendlab.reports.shared.render import render_brand_html  # noqa: E402
 
 CUTS = rank_cuts(1000, DEFAULT_CONFIG["fit_top_pct"])   # กลุ่มปลอม 1,000 ชิ้น (_fit) -> 10 / 50 / 200
 
@@ -1050,10 +1050,10 @@ def test_render_brand_trend_page_variants(run_dir):
 # ⑱ รายงานหมวด x ช่วงราคา (report_category_tiers_<แบรนด์>.pdf) - รายงานคู่กับ ⑰
 # 🆕 (2026-10-07) หมวดสำคัญละ 1 หน้า x ช่วงราคาตลาด + เกรดต่อช่วงราคา (category_fit ชุดเดียวกับ ⑰)
 # ============================================================================
-from trendlab.reports.brand_category_data import STATUS_NO_BRAND, STATUS_NO_TIERS, STATUS_OK, STATUS_UNCHECKED  # noqa: E402
-from trendlab.reports.brand_category_data import apply_th as apply_th_category  # noqa: E402
-from trendlab.reports.brand_category_data import build_category_context  # noqa: E402
-from trendlab.reports.render import render_brand_category_html  # noqa: E402
+from trendlab.reports.brand.brand_category_data import STATUS_NO_BRAND, STATUS_NO_TIERS, STATUS_OK, STATUS_UNCHECKED  # noqa: E402
+from trendlab.reports.brand.brand_category_data import apply_th as apply_th_category  # noqa: E402
+from trendlab.reports.brand.brand_category_data import build_category_context  # noqa: E402
+from trendlab.reports.shared.render import render_brand_category_html  # noqa: E402
 
 
 def test_category_context_pages_grades_and_th(run_dir):
@@ -1151,7 +1151,7 @@ def test_translate_items_th_caches():
 # ============================================================================
 # 🆕 (2026-09-30) หน้า Top 5 ระยะสั้น/ระยะยาว + ภาพรวมทุกเทรนด์ (แทนหน้า Rank Trajectory) - คะแนนการเติบโตของ ⑥
 # ============================================================================
-from trendlab.reports.report_data import CHANNEL_REASON, build_growth_pages, growth_periods, overview_bars  # noqa: E402
+from trendlab.reports.trend.report_data import CHANNEL_REASON, build_growth_pages, growth_periods, overview_bars  # noqa: E402
 
 
 def _grade(s):
@@ -1299,7 +1299,7 @@ def test_render_top5_and_overview_pages(run_dir):
 # ============================================================================
 # 🆕 (2026-10-01) โครง JSON ของ STEPIC ไม่คงที่ระหว่างรอบ - หน้า STEPIC / Signals ต้องครบทั้งสองแบบ
 # ============================================================================
-from trendlab.reports.report_data import _signals, _stepic_tiles  # noqa: E402
+from trendlab.reports.trend.report_data import _signals, _stepic_tiles  # noqa: E402
 
 _TECH = {"core_technology": "NADES", "innovation_driver": "Stability", "commercialization_signal": "Launches"}
 _CREA = {"brand_expression": "Clinical green", "product_innovation": "Cold process"}
@@ -1344,7 +1344,7 @@ METHOD_RUN = RUNS_DIR / "beauty_and_personal_care_20260916_082438"
 
 @pytest.mark.skipif(not (METHOD_RUN / artifacts.GROWTH_SCORE).exists(), reason="ไม่มีรอบอ้างอิง")
 def test_method_page_fills_real_numbers_in_both_languages():
-    from trendlab.reports import build_method_page as bmp
+    from trendlab.reports.trend import build_method_page as bmp
     from trendlab.forecast import growth_score as gs
 
     growth = json.loads((METHOD_RUN / gs.OUTPUT_FILE).read_text(encoding="utf-8"))
@@ -1541,7 +1541,7 @@ def test_data_sources_missing_files_are_skipped(run_dir):
 
 
 def test_source_rows_en_th_and_skip_empty(run_dir, tmp_path):
-    from trendlab.reports.i18n import date_range, localize, source_rows
+    from trendlab.reports.shared.i18n import date_range, localize, source_rows
     ctx, _ = build_context(run_dir, catalog_path=_sources_run(run_dir, tmp_path))
     en = dict(source_rows(ctx["meta"], "en"))
     assert en["Research articles"].startswith("3 used - searched") and "OpenAlex" in en["Research articles"]
@@ -1564,7 +1564,7 @@ def test_source_rows_en_th_and_skip_empty(run_dir, tmp_path):
 
 
 def test_notes_page_lists_data_sources(run_dir, tmp_path):
-    from trendlab.reports.i18n import localize
+    from trendlab.reports.shared.i18n import localize
     ctx, _ = build_context(run_dir, catalog_path=_sources_run(run_dir, tmp_path))
     enrich_trends(ctx["trends"], {}, llm_call=None, log=lambda *_: None)
     html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
@@ -1584,7 +1584,7 @@ def test_notes_page_lists_data_sources(run_dir, tmp_path):
 # ============================================================================
 # 🆕 (2026-11-02) กล่อง "ข่าวและบทความที่พบ" (phase5_report/web_evidence.py -> t["web"]) - quote จากข่าว อ้างอิงอย่างเดียว ไม่กระทบตัวเลข/อันดับ/เกรด
 # ============================================================================
-from trendlab.reports import report_data  # noqa: E402
+from trendlab.reports.trend import report_data  # noqa: E402
 
 
 def _web_item(quote, url, source="BBC", query="wegovy pill", date="2026-06-17", title=None):
@@ -1626,7 +1626,7 @@ def test_web_evidence_is_attached_to_trends_and_changes_nothing_else(run_dir):
 
 
 def test_web_boxes_render_in_both_languages_and_only_when_there_is_evidence(run_dir):
-    from trendlab.reports.i18n import localize, source_rows, source_web_group
+    from trendlab.reports.shared.i18n import localize, source_rows, source_web_group
     _write_web(run_dir, {"Barrier Care": {"items": [
         _web_item("Wegovy pill now available at pharmacies", "https://www.npr.org/a", source="NPR"),
         _web_item("ปากกาลดน้ำหนักถูกกำหนดเป็นยาควบคุมพิเศษ", "https://www.thaipbs.or.th/b", source="Thai PBS", query="ปากกา ลด น้ำหนัก", date="2026-03-15")]}})
@@ -1665,7 +1665,7 @@ STEPIC_RAW = {
 
 
 def test_stepic_tiles_carry_code_built_news_attribution_and_feed_the_source_list(run_dir):
-    from trendlab.reports.i18n import localize
+    from trendlab.reports.shared.i18n import localize
     _write(run_dir, report_data.STEPIC_RAW_FILE, STEPIC_RAW)
     _write_web(run_dir, {"Barrier Care": {"items": [_web_item("Quote", "https://pub.example/a", source="BBC")]}})
     ctx, _ = build_context(run_dir)
@@ -1725,7 +1725,7 @@ def _signals_ctx(run_dir, n_signals=3, projection="", n_trends=2):
 
 
 def test_few_signals_move_under_the_heatmap_and_the_signals_page_is_dropped(run_dir):
-    from trendlab.reports.i18n import localize
+    from trendlab.reports.shared.i18n import localize
     ctx = _signals_ctx(run_dir)
     html = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
     assert 'data-label="Trend Drivers"' in html and 'data-label="Signals"' not in html
@@ -1747,7 +1747,7 @@ def test_signals_keep_their_own_page_when_there_is_an_outlook_many_signals_or_a_
 # ============================================================================
 # 🆕 (2026-10-14) หน้าสินค้าของ ⑰: ช่วง ฿/หน่วยของแต่ละกลุ่มราคา (ที่สินค้า 80% ของกลุ่มอยู่ + ค่ากลาง)
 # ============================================================================
-from trendlab.reports.brand_category_data import group_ranges  # noqa: E402
+from trendlab.reports.brand.brand_category_data import group_ranges  # noqa: E402
 
 
 def _unit_rows():
@@ -1816,8 +1816,8 @@ def test_brand_page_shows_group_ranges_and_unit_note(run_dir):
 # 🆕 (2026-10-15) เจ้าของงานให้เอาเทรนด์ที่ไม่พบสินค้าออกจากระบบ: ค่าเริ่มต้น (SHOW_NO_PRODUCT_TRENDS = False) ตัดทั้งหน้า/แถวตาราง/จำนวน
 # สวิตช์ = True ยังออกมาแบบ 2026-10-14 (ทดสอบด้วย monkeypatch)
 # ============================================================================
-from trendlab.reports import report_data as rd  # noqa: E402
-from trendlab.reports.report_data import no_product_keys, product_trends  # noqa: E402
+from trendlab.reports.trend import report_data as rd  # noqa: E402
+from trendlab.reports.trend.report_data import no_product_keys, product_trends  # noqa: E402
 
 
 def _page_rule_run(run_dir):
@@ -1926,7 +1926,7 @@ def test_no_product_trend_pages_in_report_en_th(run_dir, monkeypatch):
 # ============================================================================
 # 🆕 (2026-10-14) หน้าภาคผนวก "ภาพรวมทุกเทรนด์ - CAGR" (ค่าเดียวกับหน้าภาพรวม แปลงเป็นอัตราเติบโตเฉลี่ยต่อปีแบบทบต้น - ไว้ดูเทียบ)
 # ============================================================================
-from trendlab.reports.report_data import cagr_pct, cagr_view  # noqa: E402
+from trendlab.reports.trend.report_data import cagr_pct, cagr_view  # noqa: E402
 
 
 @pytest.fixture
@@ -1983,7 +1983,7 @@ def test_cagr_page_renders_en_th_and_is_in_appendix(run_dir, legacy_pages):
 
 
 def test_cagr_page_uses_display_names(run_dir, legacy_pages):
-    from trendlab.reports.display_names import apply_display_names
+    from trendlab.reports.shared.display_names import apply_display_names
     ctx = _with_growth_files(run_dir)
     apply_display_names(ctx, {"Social::Barrier Care": "Skin Barrier Recovery"})
     en = render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x")
@@ -1995,7 +1995,7 @@ def test_cagr_page_uses_display_names(run_dir, legacy_pages):
 # ============================================================================
 # 🆕 (2026-10-14) หน้าภาคผนวก "ภาพรวมทุกเทรนด์ - YoY" (เทียบปีก่อนหน้า - ไว้ดูเทียบ)
 # ============================================================================
-from trendlab.reports.report_data import yoy_series, yoy_view  # noqa: E402
+from trendlab.reports.trend.report_data import yoy_series, yoy_view  # noqa: E402
 
 
 def test_yoy_series_values_and_gaps():
@@ -2057,7 +2057,7 @@ def test_cumulative_overview_page_is_off_by_default_and_switchable(run_dir, lega
 # ============================================================================
 # 🆕 (2026-10-19) หน้าเดียวที่มีทั้ง CAGR (แท่ง) และ YoY (ตัวเลข) ต่อปี - แทนหน้า CAGR + หน้า YoY แยก
 # ============================================================================
-from trendlab.reports.report_data import combined_view, scatter_view  # noqa: E402
+from trendlab.reports.trend.report_data import combined_view, scatter_view  # noqa: E402
 
 
 @pytest.fixture
@@ -2136,7 +2136,7 @@ def test_combined_page_renders_both_numbers_en_th(run_dir, combined_table):
 
 
 def test_combined_page_uses_display_names(run_dir, combined_table):
-    from trendlab.reports.display_names import apply_display_names
+    from trendlab.reports.shared.display_names import apply_display_names
     ctx = _with_growth_files(run_dir)
     apply_display_names(ctx, {"Social::Barrier Care": "Skin Barrier Recovery"})
     page = _both_page(render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x"))
@@ -2160,7 +2160,7 @@ def test_combined_page_switch_off_and_missing_market_level(run_dir, combined_tab
 # ============================================================================
 # 🆕 (2026-10-19) หน้ากราฟจุดกระจาย CAGR x YoY (แบบ D แทนหน้าตาราง) - ค่าเริ่มต้นของหน้า "All Trends CAGR and YoY"
 # ============================================================================
-from trendlab.reports.report_data import _axis, _place_labels  # noqa: E402
+from trendlab.reports.trend.report_data import _axis, _place_labels  # noqa: E402
 
 
 def _scatter_page(doc):
@@ -2223,7 +2223,7 @@ def test_scatter_page_renders_en_th_and_replaces_table(run_dir):
 
 
 def test_scatter_page_uses_display_names_and_switch_off(run_dir, monkeypatch):
-    from trendlab.reports.display_names import apply_display_names
+    from trendlab.reports.shared.display_names import apply_display_names
     ctx = _with_growth_files(run_dir)
     apply_display_names(ctx, {"Social::Barrier Care": "Skin Barrier Recovery"})
     page = _scatter_page(render_html(ctx, BRAND, {}, "T", datetime(2026, 1, 1), "x"))
@@ -2285,7 +2285,7 @@ def test_brand_report_leaves_out_trends_without_close_product_and_says_so(run_di
     plain = build_brand_context(product_trends(ctx), coverage, catalog, DEFAULT_CONFIG)       # ไม่มีเทรนด์ที่ถูกธง = ไม่มีหมายเหตุ
     assert plain["no_close_trends"] == [] and 'class="nc-note"' not in render_brand_html(
         product_trends(ctx), plain, {**BRAND, "company_name": "S&J"}, {}, "T", datetime(2026, 9, 26))
-    from trendlab.reports.brand_i18n import brand_strings
+    from trendlab.reports.brand.brand_i18n import brand_strings
     assert "ไม่ได้ให้เกรด" in brand_strings("th")["no_close_note"].format(trends="x")
 
 
@@ -2574,7 +2574,7 @@ def test_trend_page_without_talk_keeps_the_target_consumer_line(run_dir):
 def _driver_pages_on(monkeypatch):
     """🆕 (2026-11-25) รายงานจริงไม่สร้างหน้าแรงขับ/เรื่องที่เกิดคู่กันแล้ว (report_data.SHOW_DRIVER_PAGES = False - ทดสอบใน test_th_stream)
     เทสต์ในไฟล์นี้ยังตรวจหน้าตาของ 2 หน้านั้นไว้ (เผื่อเปิดกลับ) จึงเปิดสวิตช์ระหว่างเทสต์"""
-    from trendlab.reports import report_data as _rd
+    from trendlab.reports.trend import report_data as _rd
     monkeypatch.setattr(_rd, "SHOW_DRIVER_PAGES", True)
 
 
@@ -2681,7 +2681,7 @@ def test_thai_report_without_konvy_signal(run_dir):
 def test_thai_fixups_and_near_zero_growth(run_dir):
     """🆕 (2026-11-26 Phase E) รายงานไทยของรอบไทย: ชื่อหมวดไทย (เฉพาะค่าที่ตรงพอดี), หัวข้อเรื่องไทย,
     หัวข้อสรุปภาษาอังกฤษล้วนถูกซ่อน ; การค้นหาที่ผ่านมาโตเกิน 1,000% แสดง "เพิ่งเริ่ม" ; รายงานภาษาอังกฤษไม่ถูกแตะ"""
-    from trendlab.reports.thai_pages import TH_TOPIC, thai_fixups
+    from trendlab.reports.trend.thai_pages import TH_TOPIC, thai_fixups
     ctx = {"meta": {"thai_stream": True, "title": "Beauty and Personal Care (Thailand)"},
            "takeaway": {"mega_trend_name": "Thai Beauty Search Trends", "macro_direction": "x"},
            "th_talk": {"categories": [{"l2": "Skin Care", "summary": {"th": "Skin Care โต"}}]},

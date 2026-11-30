@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
-from trendlab.reports.brand_data import DEFAULT_CONFIG, FIT_LEVELS, GRID_LEVELS, fit_level, load_config, rank_cut, rank_cuts, sales_view
+from trendlab.reports.brand.brand_data import DEFAULT_CONFIG, FIT_LEVELS, GRID_LEVELS, fit_level, load_config, rank_cut, rank_cuts, sales_view
 
 MAP_FILE = artifacts.L2_MARKET_MAP
 SALES_FIELDS = ("sales_pct", "sales_basis", "soldout", "zero", "sold", "reviews", "retailer")   # ฟิลด์ยอดขายของสินค้าในแผนที่ ⑫

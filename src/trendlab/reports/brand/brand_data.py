@@ -22,9 +22,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from trendlab.reports.grade_map import grade_map_data
-from trendlab.reports.plain_text import plain_cleanup
-from trendlab.reports.report_data import SHORT_YEAR, read_json, strip_thai
+from trendlab.reports.shared.grade_map import grade_map_data
+from trendlab.reports.shared.plain_text import plain_cleanup
+from trendlab.reports.trend.report_data import SHORT_YEAR, read_json, strip_thai
 
 # 🆕 (2026-10-07) 4 ระดับตาม "% แรกของตลาด" แทนอันดับตายตัว (นำตลาด <=25 / แข่งขันได้ <=100 / ตามหลัง <=500 / ช่องว่าง)
 # - อันดับตายตัวเปลี่ยนความหมายเมื่อขนาดตลาดเปลี่ยน (8,738 vs 10,622 SKU) ส่วน % เทียบข้ามรอบได้

@@ -22,7 +22,7 @@ from trendlab.supply import validate_at_scale_nvidia as vsn  # noqa: E402
 from trendlab.common import bootstrap  # noqa: E402
 from trendlab.core import run_context  # noqa: E402
 from trendlab.supply.match_supply import build_trend_matchable_text  # noqa: E402
-from trendlab.reports.report_data import _models_used, _run_date  # noqa: E402
+from trendlab.reports.trend.report_data import _models_used, _run_date  # noqa: E402
 
 
 def _write(path, data):

@@ -16,10 +16,10 @@
     report_enrichment_TH.json     cache ข้อความ/คำแปลภาษาไทยจาก LLM
 
 Usage:
-    python -m trendlab.reports.build_pdf_report                  # ถามว่าจะใช้รอบไหน (Enter = ล่าสุด)
-    python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ>
-    python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ> --lang th   # เฉพาะฉบับภาษาไทย
-    python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ> --no-llm    # ไม่เรียก LLM เลย
+    python -m trendlab.reports.trend.build_pdf_report                  # ถามว่าจะใช้รอบไหน (Enter = ล่าสุด)
+    python -m trendlab.reports.trend.build_pdf_report --run <ชื่อรอบ>
+    python -m trendlab.reports.trend.build_pdf_report --run <ชื่อรอบ> --lang th   # เฉพาะฉบับภาษาไทย
+    python -m trendlab.reports.trend.build_pdf_report --run <ชื่อรอบ> --no-llm    # ไม่เรียก LLM เลย
 main.py เรียกขั้นนี้ให้เองท้ายไปป์ไลน์ โดยส่ง TREND_RUN_ID มาทาง env (ได้ทั้ง 2 ภาษา)
 """
 import argparse
@@ -41,7 +41,7 @@ CONTEXT_FILE = artifacts.REPORT_CONTEXT
 ENRICH_FILES = {"en": artifacts.REPORT_ENRICHMENT, "th": artifacts.REPORT_ENRICHMENT_TH}
 LANG_LABELS = {"en": "ภาษาอังกฤษ", "th": "ภาษาไทย"}
 
-from trendlab.reports.report_data import HIGHLIGHTS_FILE, build_context, read_json  # noqa: E402
+from trendlab.reports.trend.report_data import HIGHLIGHTS_FILE, build_context, read_json  # noqa: E402
 
 DEFAULT_BRANDING = {"company_name": "S & J International Enterprises Public Company Limited", "logo_path": "src/trendlab/reports/assets/logo.png", "logo_for_dark_bg": True,
                     "prepared_by": "", "accent_color": "#E8611A"}
@@ -78,7 +78,7 @@ def choose_run(run_name):
 
 def load_branding():
     brand = {**DEFAULT_BRANDING, **{k: v for k, v in (read_json(BRANDING_FILE) or {}).items() if not k.startswith("_")}}
-    from trendlab.reports.assets import file_data_uri
+    from trendlab.reports.shared.assets import file_data_uri
     logo_path = brand.get("logo_path")
     brand["logo"] = file_data_uri(PROJECT_ROOT / logo_path) if logo_path else None
     if logo_path and not brand["logo"]:
@@ -116,12 +116,12 @@ def make_llm_call(bs):
 def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
     """ข้อความจาก LLM ของทุกภาษาที่เลือก (ใช้ cache ก่อน) - เข้า Bedrock ครั้งเดียวทั้งหมด
     คืน {ภาษา: ข้อความสรุปแหล่งที่มา} ไว้พิมพ์ในหน้า Notes ของรายงานภาษานั้น"""
-    from trendlab.reports.enrich import (condense_means_end, condense_report_texts, enrich_trends, plain_report_texts_en,
+    from trendlab.reports.shared.enrich import (condense_means_end, condense_report_texts, enrich_trends, plain_report_texts_en,
                         translate_report_texts)
-    from trendlab.reports.trend_links import link_trends
-    from trendlab.reports.dive_text import describe_dive
-    from trendlab.reports.talk_topics import describe_topics
-    from trendlab.reports.trend_talk import describe_trends
+    from trendlab.reports.trend.trend_links import link_trends
+    from trendlab.reports.category_dive.dive_text import describe_dive
+    from trendlab.reports.trend.talk_topics import describe_topics
+    from trendlab.reports.trend.trend_talk import describe_trends
 
     # cache ภาษาอังกฤษโหลดเสมอ - ผลย่อหน้า STEPIC/Signals (ภาษาอังกฤษ) เก็บในไฟล์นี้ และฉบับไทยแปลจากฉบับย่อนั้น
     # (Means-End 3 บรรทัดและ heatmap แรงขับ/persona ก็เก็บที่ไฟล์นี้ - ได้ผลทั้ง 2 ภาษาจากการเรียกครั้งเดียว)
@@ -179,7 +179,7 @@ def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
 TH_CHART_H = 206   # 🆕 (2026-11-26 Phase C) ความสูงกราฟหน้าเทรนด์รอบไทย (px) - ตรงกับ .th-page .t-chart img ใน style.css
 
 
-from trendlab.reports.thai_pages import TH_TOPIC, attach_thai_overview, season_profile, thai_fixups   # noqa: E402  🆕 (2026-11-26 Phase C/D) หน้ารอบไทย
+from trendlab.reports.trend.thai_pages import TH_TOPIC, attach_thai_overview, season_profile, thai_fixups   # noqa: E402  🆕 (2026-11-26 Phase C/D) หน้ารอบไทย
 
 
 def main():
@@ -212,9 +212,9 @@ def main():
     for lang in langs:
         print(f"  ข้อความ{LANG_LABELS[lang]}: {sources[lang]}")
     # 🆕 (2026-10-08) ชื่อที่แสดงในรายงาน (build_display_names.py) - หลังเติมข้อความ LLM เพื่อแทนชื่อเดิมในเนื้อความด้วย
-    from trendlab.reports.display_names import DISPLAY_FILE, apply_display_names, load_display_names
+    from trendlab.reports.shared.display_names import DISPLAY_FILE, apply_display_names, load_display_names
     n_display = apply_display_names(ctx, load_display_names(run_dir))
-    from trendlab.reports.category_dive import retag_dive
+    from trendlab.reports.category_dive.category_dive import retag_dive
     retag_dive(ctx.get("dive"), ctx["trends"])   # ป้าย "ในรายงานหลัก: #n ชื่อ" ใช้ชื่อที่แสดงของเทรนด์
     if n_display:
         print(f"  ชื่อที่แสดง: {n_display} เทรนด์ ({DISPLAY_FILE})")
@@ -222,11 +222,11 @@ def main():
     with open(run_dir / CONTEXT_FILE, "w", encoding="utf-8") as f:
         json.dump(ctx, f, ensure_ascii=False, indent=2)
 
-    from trendlab.reports.assets import attach_product_images, svg_data_uri
-    from trendlab.reports.charts import actual_yoy, growth_chart_svg
-    from trendlab.reports.i18n import localize
-    from trendlab.reports.report_data import yoy_series
-    from trendlab.reports.render import export_pptx, html_to_pdf, pptx_wanted, render_html
+    from trendlab.reports.shared.assets import attach_product_images, svg_data_uri
+    from trendlab.reports.shared.charts import actual_yoy, growth_chart_svg
+    from trendlab.reports.shared.i18n import localize
+    from trendlab.reports.trend.report_data import yoy_series
+    from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted, render_html
 
     n_ok, n_all = attach_product_images(ctx["trends"], IMAGE_CACHE)
     print(f"  รูปสินค้า {n_ok}/{n_all}")

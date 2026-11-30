@@ -12,12 +12,12 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from trendlab.reports.category_dive import N_SHOWN
+from trendlab.reports.category_dive.category_dive import N_SHOWN
 from trendlab.common.evidence_gate import norm, numbers_supported, quotes_supported, sanitize, verify_snippets
-from trendlab.reports.enrich import PURPOSE_RE, _clean, _without_searches, input_hash
-from trendlab.reports.plain_text import plain_cleanup
-from trendlab.reports.report_data import has_thai
-from trendlab.reports.trend_talk import _original, evidence_text
+from trendlab.reports.shared.enrich import PURPOSE_RE, _clean, _without_searches, input_hash
+from trendlab.reports.shared.plain_text import plain_cleanup
+from trendlab.reports.trend.report_data import has_thai
+from trendlab.reports.trend.trend_talk import _original, evidence_text
 
 PROMPT_VERSION_DIVE = 1
 

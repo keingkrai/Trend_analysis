@@ -14,8 +14,8 @@ TESTS_DIR = Path(__file__).resolve().parent
 
 import pytest  # noqa: E402
 
-from trendlab.reports import search_talk as st  # noqa: E402
-from trendlab.reports import talk_topics as tt  # noqa: E402
+from trendlab.reports.trend import search_talk as st  # noqa: E402
+from trendlab.reports.trend import talk_topics as tt  # noqa: E402
 
 
 def _q(text, geos, value=100):

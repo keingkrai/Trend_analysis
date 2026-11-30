@@ -285,7 +285,7 @@ def fit_grading():
     -> dict: top_pct, level(rank, n) -> "excellent"/.../"below_average", best_in_category(category), best_in_tier(tier)
     🆕 (2026-10-27) เกรดตามความใกล้เทรนด์ล้วน (ตัดยอดขาย Konvy ออก) ใช้ฟังก์ชันของ brand_data ตัวเดียวกับรายงาน ⑰"""
     report_dir = PACKAGE_DIR / "reports"
-    from trendlab.reports.brand_data import best_in_category, best_in_tier, fit_level, grade_product, load_config, rank_cuts, sales_view
+    from trendlab.reports.brand.brand_data import best_in_category, best_in_tier, fit_level, grade_product, load_config, rank_cuts, sales_view
 
     cfg = load_config(PROJECT_ROOT / "config" / "brand_report.json")
     top_pct, rule = cfg["fit_top_pct"], cfg.get("fit_sales")   # 🆕 (2026-10-29) เกรด = ช่อง 2x2 ความคล้าย x ยอดขาย (rule = config fit_sales)
@@ -301,7 +301,7 @@ def l2_grading(brand, coverage_report, map_name=None):
     """🆕 (2026-10-21) ผล ⑬ ของแบรนด์ (dict เทรนด์ -> ผล) -> สำเนาที่ category_fit เป็นแบบหมวด L2 อย่างเดียว (เกรดเทียบในหมวดไม่แยกช่วงราคา - เจ้าของงานสั่งให้ตรงกับรายงาน ⑰)
     ใช้แผนที่ตลาดระดับหมวด L2 ที่ ⑫ เขียนไว้ในโฟลเดอร์รอบ (supply_l2_market_map.json.gz); ไม่มีไฟล์ = คืนของเดิม (เกรดแบบหมวด x ช่วงราคา) ไม่แตะ JSON
     🆕 (2026-11-18) map_name = ไฟล์แผนที่อื่น (เทรนด์นอกรายงานใช้แผนที่ของ ⑫b)"""
-    from trendlab.reports.l2_map import MAP_FILE, l2_coverage, load_map   # fit_grading เติม sys.path ของ phase6_pdf_report ให้แล้ว
+    from trendlab.reports.brand.l2_map import MAP_FILE, l2_coverage, load_map   # fit_grading เติม sys.path ของ phase6_pdf_report ให้แล้ว
 
     l2_data = load_map(OUTPUTS, map_name or MAP_FILE)
     if not l2_data:
@@ -317,7 +317,7 @@ def _grading_fns(grading):
     if all(k in grading for k in ("best_in_tier", "best_in_category")):
         return grading
     report_dir = PACKAGE_DIR / "reports"
-    from trendlab.reports.brand_data import best_in_category, best_in_tier
+    from trendlab.reports.brand.brand_data import best_in_category, best_in_tier
 
     top_pct, rule = grading["top_pct"], grading.get("rule")
     return {**grading, "best_in_tier": lambda t: best_in_tier(t, top_pct, rule),
@@ -1076,7 +1076,7 @@ def run_l2_reasons_only(wanted_brands, use_llm=True):
     เกรดแบบหมวด x ช่วงราคา) -> ให้ LLM เขียนเฉพาะชิ้นเหล่านั้น เก็บที่ entry["l2_reasons"] = {ชื่อสินค้า: เหตุผล} ในไฟล์ ⑬ (ไม่แตะอย่างอื่น - รายงาน ⑰ อ่านผ่าน
     l2_coverage) ไม่ embed ไม่เรียก API ฝั่งสินค้า; --no-llm = ไม่เขียน"""
     grading = fit_grading()   # เติม sys.path ของ phase6_pdf_report
-    from trendlab.reports.l2_map import l2_coverage, load_map
+    from trendlab.reports.brand.l2_map import l2_coverage, load_map
 
     l2_data = load_map(OUTPUTS)
     if not l2_data:

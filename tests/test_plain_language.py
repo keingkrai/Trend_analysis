@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 
-from trendlab.reports import enrich  # noqa: E402
-from trendlab.reports.plain_text import (PLAIN_RULES_EN, PLAIN_RULES_TH, cleanup_deep, find_banned, plain_cleanup)  # noqa: E402
+from trendlab.reports.shared import enrich  # noqa: E402
+from trendlab.reports.shared.plain_text import (PLAIN_RULES_EN, PLAIN_RULES_TH, cleanup_deep, find_banned, plain_cleanup)  # noqa: E402
 
 
 # ---------------------------------------------------------------------------

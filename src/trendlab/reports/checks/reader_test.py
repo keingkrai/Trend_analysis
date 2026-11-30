@@ -22,10 +22,10 @@ from pathlib import Path
 from trendlab.core.paths import RUNS_DIR, SCRATCH_DIR  # noqa: E402
 
 
-from trendlab.reports import brand_category_i18n  # noqa: E402
-from trendlab.reports import brand_i18n  # noqa: E402
-from trendlab.reports import i18n  # noqa: E402
-from trendlab.reports import unit_i18n  # noqa: E402
+from trendlab.reports.brand import brand_category_i18n  # noqa: E402
+from trendlab.reports.brand import brand_i18n  # noqa: E402
+from trendlab.reports.shared import i18n  # noqa: E402
+from trendlab.reports.shared import unit_i18n  # noqa: E402
 from trendlab.common.horizons import apply_tokens  # noqa: E402   # i18n เพิ่ม src/trendlab/ เข้า sys.path ให้แล้ว
 
 OUTPUT_ROOT = RUNS_DIR

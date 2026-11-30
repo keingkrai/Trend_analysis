@@ -120,7 +120,7 @@ def test_shade_check_reads_the_original_name_not_the_display_name():
 
 
 def test_sales_view_names_the_store():
-    from trendlab.reports.brand_data import sales_view
+    from trendlab.reports.brand.brand_data import sales_view
     rule = {"sales_top_pct": 20}
     assert sales_view({"sales_pct": 0.9, "retailer": "Boots"}, rule)["store"] == "Boots"
     assert sales_view({"sales_pct": 0.9}, rule)["store"] is None

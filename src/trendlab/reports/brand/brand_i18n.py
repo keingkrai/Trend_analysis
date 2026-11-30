@@ -7,7 +7,7 @@
 """
 import copy
 
-from trendlab.reports.i18n import STRINGS
+from trendlab.reports.shared.i18n import STRINGS
 from trendlab.common.horizons import apply_tokens   # i18n เพิ่ม src/trendlab/ เข้า sys.path ให้แล้ว (บรรทัดบน)
 
 BRAND_STRINGS = {
@@ -308,7 +308,7 @@ def with_l2_strings(strings, lang, group_basis, rule=None):
     🆕 (2026-10-29) + ชุดเกรดช่อง 2x2 ความคล้าย x ยอดขาย (brand_grid_i18n.GRID_STRINGS) เมื่อมี rule (config fit_sales) - เฉพาะเกรดแบบหมวด L2"""
     out = {**strings, **L2_STRINGS[lang]} if group_basis == "l2" else strings
     if rule and group_basis == "l2":
-        from trendlab.reports.brand_grid_i18n import GRID_STRINGS
+        from trendlab.reports.brand.brand_grid_i18n import GRID_STRINGS
         out = {**out, **apply_tokens(GRID_STRINGS[lang])}
     return out
 

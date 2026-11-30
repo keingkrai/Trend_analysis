@@ -13,7 +13,7 @@ from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 TESTS_DIR = Path(__file__).resolve().parent
 
 from trendlab.supply import highlight_evidence as he  # noqa: E402
-from trendlab.reports import enrich  # noqa: E402
+from trendlab.reports.shared import enrich  # noqa: E402
 from trendlab.common import evidence_gate as eg  # noqa: E402
 
 ROW = {"Trend Name": "Hair Styling and Repair Care", "Places": ["TH", "WW"],

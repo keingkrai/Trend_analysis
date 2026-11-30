@@ -11,16 +11,17 @@ ReportLab วางสระ/วรรณยุกต์ไทยเพี้ย
 import os
 from datetime import datetime
 from pathlib import Path
+from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from trendlab.reports.dive_i18n import DIVE_STRINGS
-from trendlab.reports.i18n import STRINGS, date_long, source_doc_groups, source_rows, source_web_group
-from trendlab.reports.unit_i18n import with_unit_strings
+from trendlab.reports.category_dive.dive_i18n import DIVE_STRINGS
+from trendlab.reports.shared.i18n import STRINGS, date_long, source_doc_groups, source_rows, source_web_group
+from trendlab.reports.shared.unit_i18n import with_unit_strings
 from trendlab.common.horizons import LONG_YEAR, SHORT_YEAR   # i18n เพิ่ม src/trendlab/ เข้า sys.path ให้แล้ว
 
-TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
+TEMPLATE_DIR = PACKAGE_DIR / "reports" / "templates"   # เทมเพลตใช้ร่วมทุกรายงาน (reports/templates/)
 PAGE_WIDTH, PAGE_HEIGHT = "10in", "5.625in"  # 16:9 เท่าไฟล์ตัวอย่าง (720 x 405 pt)
 
 
@@ -105,7 +106,7 @@ def make_env(lang="en"):
     # 🆕 (2026-10-19) ปีระยะสั้น/ระยะยาวของรอบที่ไม่มีผลการเติบโต (ctx.growth = None) - ค่าจาก common/horizons.py ที่เดียว
     env.globals.update(SHORT_YEAR=SHORT_YEAR, LONG_YEAR=LONG_YEAR)
     # 🆕 (2026-10-29) กราฟ 2x2 ความคล้ายเทรนด์ x ยอดขาย (หน้า 3 ของเทรนด์ใน ⑰) - SVG สร้างในโค้ด ไม่ escape ซ้ำ
-    from trendlab.reports.grade_map import render_svg as _grade_map_svg
+    from trendlab.reports.shared.grade_map import render_svg as _grade_map_svg
     from markupsafe import Markup
     env.globals["grademap_svg"] = lambda m, L: Markup(_grade_map_svg(m, L))
 
@@ -113,7 +114,7 @@ def make_env(lang="en"):
 
 
 def thai_rows(meta, lang):
-    from trendlab.reports.thai_i18n import thai_source_rows
+    from trendlab.reports.shared.thai_i18n import thai_source_rows
     return thai_source_rows(meta, lang)
 
 
@@ -126,12 +127,12 @@ def render_html(ctx, brand, charts, report_title, run_date, text_sources, genera
     L = with_unit_strings(STRINGS[lang], lang, tier_basis)
     thai = ((ctx or {}).get("meta") or {}).get("thai_stream")
     if thai:   # 🆕 (2026-11-25) รอบเทรนด์ไทย: ข้อความชุดของตัวเอง (แหล่งข้อมูล วิธีการ ระดับ)
-        from trendlab.reports.thai_i18n import THAI_STRINGS
+        from trendlab.reports.shared.thai_i18n import THAI_STRINGS
         from trendlab.common.horizons import apply_tokens
         L = {**L, **apply_tokens(THAI_STRINGS[lang])}   # 🆕 (2026-11-26) แทน @S@ / @L@ (เดิมหลุดเป็น "@S@" ในหน้าสรุป)
     dv = (ctx or {}).get("dive")
     if dv:   # 🆕 (2026-10-28) ส่วนที่ 2 เจาะรายหมวดของ Google (รอบสาย Search): หน้ารายหมวด + ชุดข้อความของส่วนนี้
-        from trendlab.reports.category_dive import paginate
+        from trendlab.reports.category_dive.category_dive import paginate
 
         dv["pages"] = paginate(dv)
         L = {**L, **DIVE_STRINGS[lang]}
@@ -148,8 +149,8 @@ def render_brand_html(ctx, bctx, brand, charts, report_title, run_date, generate
     (brand_data.build_brand_context + brand_i18n.apply_th สำหรับไทย)
     🆕 (2026-10-14) cat = category context ของภาษาเดียวกัน (brand_category_data.build_category_context [+ apply_th]) - หน้าสินค้าต่อเทรนด์
     (3 กลุ่มราคาต่อปริมาณ: top 5 + สินค้าที่ดีที่สุดของแบรนด์) ที่รวมมาจาก ⑱; ไม่ส่ง = ไม่มีหน้านั้น"""
-    from trendlab.reports.brand_category_i18n import trend_page_strings
-    from trendlab.reports.brand_i18n import brand_strings, with_l2_strings
+    from trendlab.reports.brand.brand_category_i18n import trend_page_strings
+    from trendlab.reports.brand.brand_i18n import brand_strings, with_l2_strings
 
     generated_at = generated_at or datetime.now()
     template = make_env(lang).get_template("brand_report.html.j2")
@@ -166,7 +167,7 @@ def render_brand_html(ctx, bctx, brand, charts, report_title, run_date, generate
 def render_brand_category_html(ctx, bctx, brand, charts, report_title, run_date, generated_at=None, lang="en"):
     """⑱ รายงานหมวด x ระดับราคา - ctx = trend context ที่ localize แล้ว, bctx = category context ของภาษาเดียวกัน
     (brand_category_data.build_category_context + apply_th สำหรับไทย)"""
-    from trendlab.reports.brand_category_i18n import category_strings
+    from trendlab.reports.brand.brand_category_i18n import category_strings
 
     generated_at = generated_at or datetime.now()
     template = make_env(lang).get_template("brand_category_report.html.j2")
@@ -177,8 +178,8 @@ def render_brand_category_html(ctx, bctx, brand, charts, report_title, run_date,
 
 def render_dive_html(ctx, dv, brand, report_title, run_date, generated_at=None, lang="en"):
     """🆕 (2026-10-28) เล่มเจาะรายหมวดของ Google - ctx = trend context (ใช้แค่ meta), dv = category_dive.for_lang(...) ของภาษานั้น"""
-    from trendlab.reports.category_dive import paginate
-    from trendlab.reports.dive_i18n import dive_strings
+    from trendlab.reports.category_dive.category_dive import paginate
+    from trendlab.reports.category_dive.dive_i18n import dive_strings
 
     generated_at = generated_at or datetime.now()
     dv["pages"] = paginate(dv)
@@ -199,7 +200,7 @@ def export_pptx(html, pdf_path, label=""):
     pptx_path = Path(pdf_path).with_suffix(".pptx")
     tag = f"[{label}] " if label else ""
     try:
-        from trendlab.reports.pptx_export import html_to_pptx
+        from trendlab.reports.shared.pptx_export import html_to_pptx
         res = html_to_pptx(html, pptx_path, log=lambda *_: None)
     except ImportError as e:
         print(f"  ⚠️ {tag}ทำ PPTX ไม่ได้ - ไม่มี python-pptx ({e}) : pip install python-pptx")

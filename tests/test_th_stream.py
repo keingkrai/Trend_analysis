@@ -104,7 +104,7 @@ def test_short_year_env_override(monkeypatch):
 
 
 def test_thai_strings_cover_both_languages():
-    from trendlab.reports import thai_i18n
+    from trendlab.reports.shared import thai_i18n
     assert set(thai_i18n.THAI_STRINGS["en"]) == set(thai_i18n.THAI_STRINGS["th"])
     rows = thai_i18n.thai_source_rows({"sources": {"thai": {"n_konvy": 200, "n_fda": 230, "fda_end": "2026-08",
                                                             "tiktok_rounds": 2, "lemon8_rounds": 1}}}, "th")
@@ -136,7 +136,7 @@ def test_seasonality_and_pattern_guard():
 
 
 def test_actual_yoy_three_years_matches_kpi_formula():
-    from trendlab.reports.charts import actual_yoy
+    from trendlab.reports.shared.charts import actual_yoy
     months = [f"{y}-{m:02d}" for y in range(2022, 2027) for m in range(1, 13)][-60:]
     values = [10.0] * 24 + [20.0] * 12 + [30.0] * 12 + [60.0] * 12
     out = actual_yoy({"months": months, "values": values}, years=3)
@@ -151,7 +151,7 @@ def test_actual_yoy_three_years_matches_kpi_formula():
 
 def test_actual_yoy_skips_bars_on_near_zero_base():
     """🆕 (2026-11-30) ปีฐานที่การค้นหาเป็นศูนย์เกือบทั้งปีไม่แสดงแท่ง (เช่น PDRN เพิ่งมีคนค้น) แต่แท่งล่าสุดแสดงเสมอ"""
-    from trendlab.reports.charts import actual_yoy
+    from trendlab.reports.shared.charts import actual_yoy
     months = [f"{y}-{m:02d}" for y in range(2020, 2027) for m in range(1, 13)][-72:]
     values = [0.0] * 36 + [0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5, 5] + [20.0] * 24        # ปีที่ 4 มีค่าแค่ 8 เดือน
     out = actual_yoy({"months": months, "values": values})
@@ -168,5 +168,5 @@ def test_talk_summary_numbers_must_come_from_facts():
 
 
 def test_driver_pages_off_in_real_reports():
-    from trendlab.reports import report_data
+    from trendlab.reports.trend import report_data
     assert report_data.SHOW_DRIVER_PAGES is False     # เจ้าของงานสั่งเอาหน้า แรงขับของเทรนด์ + เรื่องที่เกิดคู่กัน ออก (2026-11-25)

@@ -12,7 +12,7 @@ from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 TESTS_DIR = Path(__file__).resolve().parent
 
-from trendlab.reports import trend_talk as tt  # noqa: E402
+from trendlab.reports.trend import trend_talk as tt  # noqa: E402
 
 SEARCHES = ["how to fix frizzy hair", "how to stop hair loss", "ทรง ผม 2026", "สี ผม 2026", "best deep conditioners", "hairstyle analysis"]
 GOOD = {"points": [

@@ -22,7 +22,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 import pandas as pd
 
-from trendlab.reports.plain_text import plain_cleanup
+from trendlab.reports.shared.plain_text import plain_cleanup
 
 HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 RANK_FILE = artifacts.RANK_SCORE
@@ -39,8 +39,8 @@ MANIFEST_FILE = artifacts.MANIFEST
 from trendlab.common.streams import SEARCH_STREAM, STREAM_FILES, THAI_STREAM  # noqa: E402
 from trendlab.common.evidence_gate import place_phrase, trend_searches  # noqa: E402
 from trendlab.common.match_quality import match_basis, result_agreement  # noqa: E402
-from trendlab.reports.search_talk import load_talk, trend_sources  # noqa: E402
-from trendlab.reports.category_dive import attach_linked_counts, load_dive  # noqa: E402
+from trendlab.reports.trend.search_talk import load_talk, trend_sources  # noqa: E402
+from trendlab.reports.category_dive.category_dive import attach_linked_counts, load_dive  # noqa: E402
 
 # ลำดับคอลัมน์ของ master_report ใน forecast.json (แถวเป็น list ไม่มีชื่อคอลัมน์ -
 # ลำดับตรวจกับ trend_final_v2_subset.py แล้ว)
@@ -1082,8 +1082,8 @@ def build_context(run_dir, catalog_path=None, top_products=5):
 
     # 🆕 (2026-10-21) แผนที่ตลาดระดับหมวด L2 (⑫ --l2-map-only): หน้าสินค้าของเทรนด์เทียบ "ความใกล้เทรนด์ x ยอดขาย" ทั้งหมวดหลัก (l2_map.py)
     # รอบที่ยังไม่มีไฟล์แผนที่ = t["l2"] เป็น None แล้วเทมเพลตใช้หน้าสินค้าแบบเดิม (ชนิดสินค้า x ช่วงราคา)
-    from trendlab.reports.brand_data import load_config as load_brand_config
-    from trendlab.reports.l2_map import CONFIG_FILE as L2_CONFIG_FILE, category_products as l2_products, l2_grid, load_map as load_l2_map
+    from trendlab.reports.brand.brand_data import load_config as load_brand_config
+    from trendlab.reports.brand.l2_map import CONFIG_FILE as L2_CONFIG_FILE, category_products as l2_products, l2_grid, load_map as load_l2_map
 
     l2_data = load_l2_map(run_dir)
     l2_cfg = load_brand_config(L2_CONFIG_FILE)

@@ -20,8 +20,8 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from trendlab.reports.plain_text import PLAIN_RULES_EN, PLAIN_RULES_TH, plain_cleanup
-from trendlab.reports.report_data import first_sentences, has_thai
+from trendlab.reports.shared.plain_text import PLAIN_RULES_EN, PLAIN_RULES_TH, plain_cleanup
+from trendlab.reports.trend.report_data import first_sentences, has_thai
 from trendlab.common.evidence_gate import norm as _evidence_norm, numbers_supported
 
 # เปลี่ยนพรอมต์เมื่อไร ให้เพิ่มเลขของภาษานั้น - cache เดิมจะถูกคำนวณใหม่อัตโนมัติ (อยู่ใน hash)

@@ -12,7 +12,7 @@ from pathlib import Path
 from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 
 
-from trendlab.reports.charts import GRID, SERIES, TEXT_SECONDARY, plt, with_chart_data  # noqa: E402  (ตั้ง rcParams ฟอนต์ไทย/อังกฤษชุดเดียวกับ ⑯)
+from trendlab.reports.shared.charts import GRID, SERIES, TEXT_SECONDARY, plt, with_chart_data  # noqa: E402  (ตั้ง rcParams ฟอนต์ไทย/อังกฤษชุดเดียวกับ ⑯)
 
 BASE_SHADE = "#efeeea"
 

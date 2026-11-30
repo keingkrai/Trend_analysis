@@ -12,7 +12,7 @@ from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
 
 TOOL = Path(__file__).resolve().parent.parent
 
-from trendlab.reports import brand_data as bd  # noqa: E402
+from trendlab.reports.brand import brand_data as bd  # noqa: E402
 
 TOP = {"excellent": 1, "good": 5, "average": 20}
 
@@ -125,7 +125,7 @@ def test_trend_categories_with_rule_lists_every_brand_product_with_its_box():
 
 
 def test_grade_map_data_counts_per_box_and_picks_the_closest_product_of_each():
-    from trendlab.reports import grade_map
+    from trendlab.reports.shared import grade_map
 
     def prod(rank, pct):
         g = bd.grade_product(mks(rank, pct), 1000, TOP, RULE)
@@ -141,8 +141,8 @@ def test_grade_map_data_counts_per_box_and_picks_the_closest_product_of_each():
 
 
 def test_grade_map_svg_keeps_every_dot_inside_its_own_box():
-    from trendlab.reports import grade_map
-    from trendlab.reports.brand_grid_i18n import GRID_STRINGS
+    from trendlab.reports.shared import grade_map
+    from trendlab.reports.brand.brand_grid_i18n import GRID_STRINGS
 
     def prod(rank, pct):
         g = bd.grade_product(mks(rank, pct), 1000, TOP, RULE)
@@ -163,7 +163,7 @@ def test_grade_map_svg_keeps_every_dot_inside_its_own_box():
 
 
 def test_grid_strings_exist_in_both_languages_with_the_same_keys():
-    from trendlab.reports.brand_grid_i18n import GRID_STRINGS
+    from trendlab.reports.brand.brand_grid_i18n import GRID_STRINGS
 
     assert set(GRID_STRINGS["en"]) == set(GRID_STRINGS["th"])
     for lang in ("en", "th"):
