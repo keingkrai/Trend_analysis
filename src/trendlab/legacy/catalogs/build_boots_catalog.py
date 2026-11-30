@@ -21,7 +21,7 @@ import re
 import sys
 from difflib import SequenceMatcher
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CATALOG_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -31,7 +31,7 @@ from trendlab.sources.catalogs import build_konvy_catalog as bk  # noqa: E402
 from trendlab.sources.catalogs import size_standardiser as ss  # noqa: E402
 from trendlab.sources.catalogs.build_market_catalog import BOOTS, BOOTS_CSV, norm_brand, shade_codes  # noqa: E402
 
-SRC_PATH = PRODUCT_DIR / "market" / "shopee_boots.csv"
+SRC_PATH = CATALOG_DIR / "shopee_boots.csv"
 CSV_PATH = BOOTS_CSV
 RETAILER = BOOTS
 SHOP_BRAND = "Boots"

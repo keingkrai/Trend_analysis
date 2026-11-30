@@ -16,7 +16,7 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 🆕 (2026-09-11) ย้ายจาก workspace/main.py มาไว้ที่ root ตามโครงสร้างใหม่ /tool + /output + main.py
 (เดิม workspace/ = ตอนนี้คือ src/trendlab/, เดิม workspace/outputs/ = ตอนนี้คือ output/ ที่ root)
 
-🆕 (2026-09-12) แต่ละรอบรันเก็บผลแยกโฟลเดอร์ตาม "หัวข้อ_วันเวลา" (`output/<run_id>/`) ไม่เขียนทับรอบเก่า
+🆕 (2026-09-12) แต่ละรอบรันเก็บผลแยกโฟลเดอร์ตาม "หัวข้อ_วันเวลา" (`output/runs/<run_id>/`) ไม่เขียนทับรอบเก่า
 อีกต่อไป - ตั้ง env TREND_RUN_ID ให้ทุก stage ใช้ค่าเดียวกัน (bootstrap.py เป็นคนอ่านค่านี้ไปคำนวณ OUTPUTS)
 
 🆕 (2026-09-15) เพิ่มเมนูเลือกโหมดตอนเริ่ม ตามที่เจ้าของงานขอ:
@@ -93,10 +93,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
-OUTPUT_ROOT = PROJECT_ROOT / "output"
 # 🆕 (2026-10-27) รายชื่อสายที่เดียว (โมดูลเบา ไม่โหลดไปป์ไลน์) - รอบใหม่ = Search, รอบเก่า = Paper/Social/News
 from trendlab.common.streams import LEGACY_STREAMS, SEARCH_STREAM, STREAM_FILES as _STREAM_FILES  # noqa: E402
 from trendlab.core import artifacts  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402  (รอบจริงอยู่ใต้ output/runs/ ตั้งแต่ restructure Phase 4)
 # 🆕 (2026-09-16) จำนวนเทรนด์ที่ใช้ต่อหลังพยากรณ์ (⑪ เป็นต้นไป) คัดด้วย Rank Score ของ ⑥ - ต้องตรงกับ
 # src/trendlab/common/bootstrap.py's TOP_N_TRENDS_DEFAULT (ไม่ import มาตรงๆ เพราะ main.py เป็นตัวเรียก subprocess
 # บางๆ ไม่โหลดโมดูลหนักของ pipeline)
@@ -197,7 +197,7 @@ THAI_STAGES = [
 
 def _is_thai_run(run_id):
     """รอบเทรนด์ไทย = มีผลสายไทยและไม่มีผลสาย Search"""
-    run_dir = OUTPUT_ROOT / run_id
+    run_dir = RUNS_DIR / run_id
     return (run_dir / _STREAM_FILES["Thai"]).exists() and not (run_dir / _STREAM_FILES[SEARCH_STREAM]).exists()
 
 
@@ -266,14 +266,14 @@ def _list_available_runs(required=(HIGHLIGHTS_FILE,), include_legacy=True):
     ไม่รวมชุดข้อมูลเก่าที่ output/ ตรงๆ / รอบที่สร้างจากโหมด 3 มีป้าย [อัปเดตจาก <รอบต้นทาง>]"""
     candidates = []
 
-    legacy_files = [OUTPUT_ROOT / name for name in required]
+    legacy_files = [RUNS_DIR / name for name in required]
     if include_legacy and all(p.exists() for p in legacy_files):
-        topic = _get_run_topic(OUTPUT_ROOT)
+        topic = _get_run_topic(RUNS_DIR)
         label = topic or "ข้อมูลเก่า (ก่อนมีระบบแยกรอบ)"
         candidates.append((label, "_legacy_flat", legacy_files[0].stat().st_mtime))
 
-    if OUTPUT_ROOT.exists():
-        for d in OUTPUT_ROOT.iterdir():
+    if RUNS_DIR.exists():
+        for d in RUNS_DIR.iterdir():
             # 🆕 (2026-09-15) ข้ามโฟลเดอร์พิเศษทุกอันที่ขึ้นต้นด้วย "_" (ไม่ใช่แค่ _checkpoints เดิม) -
             # ตามธรรมเนียมใหม่ที่ตั้งไว้ตอนจัดระเบียบ output/ (ดู output/README.md): ขีดล่างนำหน้า =
             # ไม่ใช่ผลรัน (เช่น _backups/ ที่เก็บรอบไม่สมบูรณ์/ไฟล์สำรองไว้ - ไม่ควรโผล่เป็นตัวเลือกในเมนู)
@@ -478,9 +478,9 @@ def run_mode_refresh(args):
             print("❌ ไม่มีรอบไหนมีผล ①-⑤ ครบ (โหมด 2 ใช้กับรอบ worldwide เดิมเท่านั้น)")
             sys.exit(1)
         _label, source_id = _choose_run(runs, "มีผล ①-⑤ ครบ - เวลาคือตอนเก็บหลักฐาน 3 สาย")
-    source_dir = OUTPUT_ROOT / source_id
+    source_dir = RUNS_DIR / source_id
     if not source_dir.is_dir() or source_id.startswith("_"):
-        print(f"❌ ไม่มีรอบ {source_id} ใน {OUTPUT_ROOT}")
+        print(f"❌ ไม่มีรอบ {source_id} ใน {RUNS_DIR}")
         sys.exit(1)
 
     config = _refresh_config(source_dir)
@@ -502,11 +502,11 @@ def run_mode_refresh(args):
             return
 
     run_id = f"{slugify(config['topic'])}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    copied = _prepare_refresh_run(source_dir, OUTPUT_ROOT / run_id, config)
+    copied = _prepare_refresh_run(source_dir, RUNS_DIR / run_id, config)
     run_vars = {"TREND_RUN_ID": run_id, "TREND_TOPIC": config["topic"], "TREND_YEARS": str(config["years"]),
                 "TREND_TOP_N": str(config["top_n"]), REFRESH_ENV: source_id}
     env = _pipeline_env(**run_vars)
-    print(f"\nผลลัพธ์รอบนี้: output/{run_id}/ (สำเนาจากรอบเดิม: {', '.join(copied)})")
+    print(f"\nผลลัพธ์รอบนี้: output/runs/{run_id}/ (สำเนาจากรอบเดิม: {', '.join(copied)})")
 
     for label, rel_path, required in STAGES[REFRESH_FIRST_STAGE:]:
         ok = run_stage(label, rel_path, required, env)
@@ -526,7 +526,7 @@ def run_mode_refresh(args):
     run_llm_export(env, n_brands, make_pdf=not args.skip_pdf)
 
     print("\n" + "=" * 70)
-    print(f"🏁 จบการอัปเดต — ผลทั้งหมดอยู่ที่ {OUTPUT_ROOT / run_id} (รอบเดิม {source_id} ไม่ถูกแตะ)")
+    print(f"🏁 จบการอัปเดต — ผลทั้งหมดอยู่ที่ {RUNS_DIR / run_id} (รอบเดิม {source_id} ไม่ถูกแตะ)")
     print("=" * 70)
 
 
@@ -541,13 +541,13 @@ def run_mode_thai(args):
         raw = input(f"หน้ารายละเอียดกี่เทรนด์ (Enter = {DEFAULT_TOP_N}): ").strip()
         top_n = max(1, int(raw)) if raw else DEFAULT_TOP_N
     run_id = args.run_id or f"thailand_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    run_dir = OUTPUT_ROOT / run_id
+    run_dir = RUNS_DIR / run_id
     if run_dir.exists() and any(run_dir.iterdir()):
         print(f"❌ มีโฟลเดอร์รอบ {run_id} ที่มีไฟล์อยู่แล้ว - ใช้ชื่อรอบอื่น (ไม่เขียนทับรอบเดิม)")
         sys.exit(1)
     run_vars = {"TREND_RUN_ID": run_id, "TREND_TOPIC": THAI_TOPIC, "TREND_YEARS": "5", "TREND_TOP_N": str(top_n), **THAI_ENV}
     env = _pipeline_env(**run_vars)
-    print(f"\nเทรนด์ประเทศไทย | หน้ารายละเอียด Top {top_n} | ระยะสั้น = ปีที่ 1 | ผลลัพธ์: output/{run_id}/")
+    print(f"\nเทรนด์ประเทศไทย | หน้ารายละเอียด Top {top_n} | ระยะสั้น = ปีที่ 1 | ผลลัพธ์: output/runs/{run_id}/")
     for label, rel_path, required, extra in THAI_STAGES:
         if not run_stage(label, rel_path, required, env, extra_args=extra):
             _print_stage_fix(label, rel_path, run_vars, "รัน main.py --thai ใหม่ = เริ่มรอบใหม่ (cache Google Trends ของเดือนนี้ใช้ซ้ำ ไม่เสีย quota)")
@@ -573,11 +573,11 @@ def run_mode_focus(args):
         print("❌ ไม่ได้ใส่เรื่อง")
         sys.exit(1)
     run_id = args.run_id or f"focus_{slugify(topic, 40)}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    run_dir = OUTPUT_ROOT / run_id
+    run_dir = RUNS_DIR / run_id
     if run_dir.exists() and any(run_dir.iterdir()):
         print(f"❌ มีโฟลเดอร์รอบ {run_id} ที่มีไฟล์อยู่แล้ว - ใช้ชื่อรอบอื่น (ไม่เขียนทับรอบเดิม)")
         sys.exit(1)
-    print(f"\nเรื่อง: {topic} | ผลลัพธ์: output/{run_id}/")
+    print(f"\nเรื่อง: {topic} | ผลลัพธ์: output/runs/{run_id}/")
     print("ครั้งแรกของเรื่องในเดือนนี้ ~20-30 นาที (ค้น Lemon8 + ดึงคอมเมนต์) และใช้ SerpAPI ~15 search ; รันซ้ำเดือนเดียวกัน = ใช้ cache")
     extra = [topic, "--run", run_id] + (["--no-report"] if args.skip_pdf else [])
     env = _pipeline_env(TREND_RUN_ID=run_id, TREND_TOPIC=topic)
@@ -605,10 +605,10 @@ def main():
     parser.add_argument("--skip-plots", action="store_true", help="(ไม่มีผลแล้ว - เลิกวาดกราฟ Z_Delta ตั้งแต่ 2026-09-30)")
     # 🆕 (2026-09-26) --run-id: ตั้งชื่อรอบเองเพื่อรู้ว่าผลจะลงโฟลเดอร์ไหน (โหมด 1 / 4)
     parser.add_argument("--run-id", default=None,
-                        help="โหมด 1/4: ชื่อโฟลเดอร์รอบใน output/ (ไม่ใส่ = thailand_<วันเวลา> / focus_<เรื่อง>_<วันเวลา>) - ต้องยังไม่มีหรือว่างอยู่")
+                        help="โหมด 1/4: ชื่อโฟลเดอร์รอบใน output/runs/ (ไม่ใส่ = thailand_<วันเวลา> / focus_<เรื่อง>_<วันเวลา>) - ต้องยังไม่มีหรือว่างอยู่")
     # 🆕 (2026-10-07) โหมด 3 แบบไม่โต้ตอบ (เช่น ตั้งเวลาอัปเดตรายเดือน)
     parser.add_argument("--refresh", default=None, metavar="RUN",
-                        help="โหมด 2 อัปเดตรอบเดิม (ชื่อโฟลเดอร์ใน output/) ด้วย Google Trends ล่าสุด - ผลลงรอบใหม่ ใช้หัวข้อ/ปี/Top N ของรอบเดิม")
+                        help="โหมด 2 อัปเดตรอบเดิม (ชื่อโฟลเดอร์ใน output/runs/) ด้วย Google Trends ล่าสุด - ผลลงรอบใหม่ ใช้หัวข้อ/ปี/Top N ของรอบเดิม")
     parser.add_argument("--thai", action="store_true", help="โหมด 1 เทรนด์ประเทศไทย (ไม่ต้องตอบเมนู)")
     parser.add_argument("--focus", default=None, metavar="TOPIC",
                         help="โหมด 4 เจาะเรื่อง (ไทย) เช่น --focus \"กันแดด\" - ได้ Excel + PDF + PowerPoint ; --skip-pdf = Excel อย่างเดียว")

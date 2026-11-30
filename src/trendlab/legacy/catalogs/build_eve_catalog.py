@@ -18,7 +18,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CATALOG_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -26,8 +26,8 @@ import pandas as pd
 from trendlab.sources.catalogs import build_konvy_catalog as bk  # noqa: E402
 from trendlab.sources.catalogs import size_standardiser as ss  # noqa: E402
 
-XLSX_PATH = PRODUCT_DIR / "market" / "eveandboy.xlsx"
-CSV_PATH = PRODUCT_DIR / "market" / "eveandboy_product.csv"
+XLSX_PATH = CATALOG_DIR / "eveandboy.xlsx"
+CSV_PATH = CATALOG_DIR / "eveandboy_product.csv"
 RETAILER = "Eve and Boy"
 
 # คอลัมน์ที่ pipeline ต้องใช้ - Eve ไม่มี size_std... จึงไม่อยู่ในรายการ (สร้างเอง)

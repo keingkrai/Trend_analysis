@@ -17,10 +17,10 @@
 รัน (จากโฟลเดอร์ main):
   python -m trendlab.sources.ingest                    # อ่าน inbox
   python -m trendlab.sources.ingest --from-scraper     # อ่าน Web_Scraping/data/*/collected_data
-  python -m trendlab.sources.ingest --backfill-konvy-catalog   # ครั้งเดียว: Konvy 6-9 ต.ค. จาก data/product/market/konvy_product.csv
+  python -m trendlab.sources.ingest --backfill-konvy-catalog   # ครั้งเดียว: Konvy 6-9 ต.ค. จาก data/catalogs/konvy_product.csv
   python -m trendlab.sources.ingest --status           # สรุปแต่ละแหล่ง + เตือนข้อมูลเก่า
   เพิ่ม --dry-run เพื่อดูผลโดยไม่เขียนอะไร
-env: TREND_DATA_DIR (แทน main/data) · TREND_SCRAPER_DIR (แทน Desktop/Web_Scraping/data)
+env: TREND_DATA_DIR (แทน main/data) · TREND_SCRAPER_DIR (แทน <Web_Scraping>/data) · TREND_WEB_SCRAPING_DIR (ตำแหน่งโฟลเดอร์ Web_Scraping ทั้งโฟลเดอร์ - core.paths)
 """
 from __future__ import annotations
 
@@ -33,13 +33,13 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import KONVY_CSV, PROJECT_ROOT, WEB_SCRAPING_DIR  # noqa: E402
 
 import pandas as pd
 
 MAIN_DIR = PROJECT_ROOT
-DEFAULT_SCRAPER_DIR = MAIN_DIR.parent.parent / "Web_Scraping" / "data"
-KONVY_CATALOG = PRODUCT_DIR / "market" / "konvy_product.csv"
+DEFAULT_SCRAPER_DIR = WEB_SCRAPING_DIR / "data"   # core.paths (env TREND_WEB_SCRAPING_DIR)
+KONVY_CATALOG = KONVY_CSV
 
 REGISTRY_COLUMNS = ["file", "sha256", "source", "origin", "status", "rows_in", "rows_new",
                     "obs_from", "obs_to", "reason", "ingested_at"]

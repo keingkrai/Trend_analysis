@@ -12,7 +12,7 @@ import math
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 
 from datetime import datetime  # noqa: E402
@@ -1338,7 +1338,7 @@ def test_signals_accept_list_dimensions_and_insight():
 # ---------------------------------------------------------------------------------------------
 # หน้าอธิบายวิธีคิดการทำนาย (build_method_page.py) - ใช้ผลจริงของรอบอ้างอิง ข้ามถ้าไม่มี (ไม่เปิด Chromium)
 # ---------------------------------------------------------------------------------------------
-METHOD_RUN = PROJECT_ROOT / "output" / "beauty_and_personal_care_20260916_082438"
+METHOD_RUN = RUNS_DIR / "beauty_and_personal_care_20260916_082438"
 
 
 @pytest.mark.skipif(not (METHOD_RUN / "phase2_growth_score_result.json").exists(), reason="ไม่มีรอบอ้างอิง")

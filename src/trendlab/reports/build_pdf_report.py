@@ -29,12 +29,12 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, MARKET_CSV, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
-OUTPUT_ROOT = PROJECT_ROOT / "output"
+OUTPUT_ROOT = RUNS_DIR
 BRANDING_FILE = PROJECT_ROOT / "config" / "report_branding.json"
-PRODUCT_CSV = Path(os.environ.get("TREND_MARKET_CSV") or PRODUCT_DIR / "market" / "market_product.csv")   # ตลาด Konvy + Boots ตั้งแต่ 2026-11-05, + Sasa ตั้งแต่ 2026-11-12, กลับเป็น Konvy ล้วน 2026-11-24 (เจ้าของงานสั่งถอด Boots + Sasa; Konvy ล้วนก่อน 11-05 ด้วย; Eve and Boy ถอดออก 2026-10-19; ไฟล์เดิมชื่อ market_product.csv) - ต้องตรงกับ euromonitor_mapping.CSV_PATH
-IMAGE_CACHE = OUTPUT_ROOT / "_checkpoints" / "product_images"
+PRODUCT_CSV = Path(os.environ.get("TREND_MARKET_CSV") or MARKET_CSV)   # ตลาด Konvy + Boots ตั้งแต่ 2026-11-05, + Sasa ตั้งแต่ 2026-11-12, กลับเป็น Konvy ล้วน 2026-11-24 (เจ้าของงานสั่งถอด Boots + Sasa; Konvy ล้วนก่อน 11-05 ด้วย; Eve and Boy ถอดออก 2026-10-19; ไฟล์เดิมชื่อ market_product.csv) - ต้องตรงกับ euromonitor_mapping.CSV_PATH
+IMAGE_CACHE = CACHE_DIR / "product_images"
 
 PDF_FILES = {"en": artifacts.TREND_REPORT_PDF, "th": artifacts.TREND_REPORT_PDF_TH}
 CONTEXT_FILE = artifacts.REPORT_CONTEXT

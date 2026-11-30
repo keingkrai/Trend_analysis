@@ -12,7 +12,7 @@ production) แต่จำลองตรรกะ recursive forecast + feature
 model spec กับ trend_final_v2.py:2206/2033-2036 แล้ว)
 
 **ไม่ยิง SerpAPI เพิ่มเลย** - ใช้ step5b_df_keyword_processed.xlsx ที่มีอยู่แล้วจาก
-output/legacy_flat_before_run_ids/serpapi_forecast_run/ (feature เดียวกับที่ trend_final_v2.py คำนวณไว้
+output/runs/legacy_flat_before_run_ids/serpapi_forecast_run/ (feature เดียวกับที่ trend_final_v2.py คำนวณไว้
 แล้วจริง - ไฟล์นี้เป็น flat legacy จากก่อนมีระบบแยกผลตาม run_id (2026-09-11) จึงอ้างอิง path ตรงๆ ไม่ผ่าน
 OUTPUTS ต่อรอบ - 🆕 2026-09-16 ชุด legacy ถูกจัดเข้าโฟลเดอร์เดียวแล้ว path จึงลึกขึ้นมา 1 ชั้น)
 
@@ -25,7 +25,7 @@ Usage:
 import sys
 from trendlab.core import artifacts  # noqa: E402
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import EXPERIMENTS_DIR, RUNS_DIR  # noqa: E402
 
 from trendlab.common.bootstrap import TOOL_DIR  # noqa: E402
 
@@ -40,7 +40,7 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 FEATURE_COLS = ["lag_1", "lag_3", "lag_12", "rolling_mean_3m", "z_volatility_3m", "z_velocity"]
 HORIZONS = [3, 6, 12]
 # 🆕 (2026-09-16) ย้ายตามชุด legacy ที่ถูกจัดเข้าโฟลเดอร์เดียว (เดิมอยู่แบนๆ ที่ output/ ตรงๆ)
-DATA_PATH = (PROJECT_ROOT / "output" / "legacy_flat_before_run_ids" / artifacts.FORECAST_DIR
+DATA_PATH = (RUNS_DIR / "legacy_flat_before_run_ids" / artifacts.FORECAST_DIR
              / artifacts.FORECAST_KEYWORDS)
 
 
@@ -170,7 +170,7 @@ if __name__ == "__main__":
         print(f"  ML โมเดลใดๆ ชนะ naive baseline ที่ดีที่สุด: {n_ml_beats_all_naive}/{n_tested} ({pct}%)")
 
     df_all = pd.DataFrame(all_rows)
-    out_path = PROJECT_ROOT / "output" / "phase2_c1_forecast_vs_baseline_result.json"
+    out_path = EXPERIMENTS_DIR / "phase2_c1_forecast_vs_baseline_result.json"
     df_all.to_json(out_path, orient="records", indent=2)
 
     print("\n" + "=" * 70)

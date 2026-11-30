@@ -48,7 +48,7 @@ from openai import OpenAI
 client = OpenAI(base_url="https://integrate.api.nvidia.com/v1",
                 api_key=os.getenv("NVIDIA_EMBED_API_KEY") or os.getenv("NVIDIA_API"))
 # 🆕 (2026-11-18) เปลี่ยนจาก nvidia/llama-nemotron-embed-vl-1b-v2 (NVIDIA ปิดโมเดล 2026-11-16 - ตอบ 410 Gone) เป็น Nemotron-3-Embed-1B
-# (เจ้าของงานเลือก หลังทดสอบตัวอย่างบนรอบ 164405: output/_experiments/embed_model_test_20261118) - 2048 มิติเท่าเดิมแต่คนละพื้นที่เวกเตอร์
+# (เจ้าของงานเลือก หลังทดสอบตัวอย่างบนรอบ 164405: output/scratch/experiments/embed_model_test_20261118) - 2048 มิติเท่าเดิมแต่คนละพื้นที่เวกเตอร์
 # จึงใช้ไฟล์ cache ชื่อใหม่ทั้งฝั่งสินค้าและเทรนด์ (ของเดิมยังอยู่ที่ชื่อเดิม ไม่ถูกอ่าน) - ต้องส่ง input_type ทุกครั้งเหมือนเดิม
 # (ไม่ส่ง = เวกเตอร์ต่างไปมาก วัดได้ cos 0.28) และ truncate END (API รับไม่เกิน 4,096 token ต่อข้อความ ไม่งั้น error)
 # 🆕 (2026-11-24, เจ้าของงานเลือก) NVIDIA ปิด nemotron-3-embed-1b อีกตัว 2026-11-23T09:00Z (410 Gone; ตัวบน OpenRouter ก็ปิด) -> nemotron-3.5-embed-1b

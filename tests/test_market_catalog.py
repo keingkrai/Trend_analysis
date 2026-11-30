@@ -8,7 +8,7 @@
 import json
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR, PACKAGE_DIR  # noqa: E402
+from trendlab.core.paths import MARKET_CSV, MARKET_SUMMARY_JSON  # noqa: E402
 
 import pandas as pd
 import pytest
@@ -245,13 +245,13 @@ def test_pipeline_reads_the_market_catalog_everywhere():
 # ---------------------------------------------------------------------------
 
 def test_real_market_catalog_if_built():
-    p = PRODUCT_DIR / "market" / "market_product.csv"
+    p = MARKET_CSV
     if not p.exists():
         pytest.skip("ยังไม่ได้รัน build_market_catalog.py")
     m = pd.read_csv(p, encoding="utf-8-sig", low_memory=False,
                     usecols=["product_id", "retailer", "stock", "is_lens", "size_flag", "brand", "product_name"])
     assert m["product_id"].is_unique
-    summary = json.loads((PRODUCT_DIR / "market" / "market_product_summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((MARKET_SUMMARY_JSON).read_text(encoding="utf-8"))
     konvy = m[m["retailer"] == "Konvy"]   # คอลัมน์ stock ของ Boots คือคลังโปรโมชั่น ไม่ได้กรอง (build_boots_catalog.py)
     oos = konvy[pd.to_numeric(konvy["stock"], errors="coerce").fillna(0) <= 0]
     if summary.get("stock_filter"):                      # แถวสต็อกหมดต้องเป็นแบรนด์ที่สั่งยกเว้นไว้เท่านั้น

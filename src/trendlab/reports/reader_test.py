@@ -6,7 +6,7 @@
 ตรวจได้แค่คำต้องห้าม/ความยาว ไม่รู้ว่าคนอ่านเข้าใจจริงหรือไม่
 
 ขั้นตอน:
-  1) สร้างชุด:   python reader_test.py sheet --lang th            -> output/_reader_test/ (ใบคำถามผู้อ่าน + เฉลยผู้ดำเนินการ + ใบตอบ CSV)
+  1) สร้างชุด:   python reader_test.py sheet --lang th            -> output/scratch/reader_test/ (ใบคำถามผู้อ่าน + เฉลยผู้ดำเนินการ + ใบตอบ CSV)
   2) ให้ผู้อ่าน 3-5 คน (ไม่ใช่ DA) เปิดรายงานฉบับจริงแล้วตอบ ~15 นาทีต่อคน - ห้ามอธิบายคำถามระหว่างทำ
   3) กรอกคำตอบลง CSV (1 แถว/คน)   python reader_test.py score answers.csv --lang th --md result.md
   4) ผล: ผ่านเมื่อตอบถูกรวม >= 80% และทุกข้อ >= 60% - ข้อที่ไม่ผ่านจะบอกว่าต้องเขียนข้อความไหนใหม่ (คีย์ในตารางข้อความ)
@@ -19,7 +19,7 @@ import json
 import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR, SCRATCH_DIR  # noqa: E402
 
 
 from trendlab.reports import brand_category_i18n  # noqa: E402
@@ -28,8 +28,8 @@ from trendlab.reports import i18n  # noqa: E402
 from trendlab.reports import unit_i18n  # noqa: E402
 from trendlab.common.horizons import apply_tokens  # noqa: E402   # i18n เพิ่ม src/trendlab/ เข้า sys.path ให้แล้ว
 
-OUTPUT_ROOT = PROJECT_ROOT / "output"
-DEFAULT_OUT = OUTPUT_ROOT / "_reader_test"
+OUTPUT_ROOT = RUNS_DIR
+DEFAULT_OUT = SCRATCH_DIR / "reader_test"
 
 PASS_OVERALL = 0.80        # ตอบถูกรวมอย่างน้อย
 PASS_PER_QUESTION = 0.60   # ทุกข้อต้องถูกอย่างน้อย

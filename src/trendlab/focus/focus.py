@@ -17,7 +17,7 @@
    การจด อย. 12 เดือน (ชื่อสินค้าตรงคำ), สินค้า Konvy (นับสินค้า/แบรนด์ ไม่ใช้ยอดขาย) -> ช่องว่างตลาด (กฎในโค้ด)
 4. สรุป: LLM เขียนจากข้อเท็จจริงที่โค้ดคำนวณ -> ตรวจตัวเลข/เดือน ; ไม่ผ่าน = ประโยคจากตัวเลขล้วน + ระดับความน่าเชื่อถือ
 
-ผล: output/focus_<เรื่อง>_<เวลา>/focus_result.json + focus.xlsx + focus_report(_TH).pdf/.pptx (build_focus_report.py)
+ผล: output/runs/focus_<เรื่อง>_<เวลา>/focus_result.json + focus.xlsx + focus_report(_TH).pdf/.pptx (build_focus_report.py)
 รัน (จากโฟลเดอร์ main):
   python -m trendlab.focus.focus "กันแดด"
   python -m trendlab.focus.focus "PDRN" --rescrape          ดึง Lemon8 ใหม่ (ไม่ใช้ cache เดือนนี้)
@@ -37,7 +37,7 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, FDA_XLSX, KONVY_CSV, PROJECT_ROOT, RUNS_DIR, WEB_SCRAPING_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -51,10 +51,8 @@ from trendlab.streams.thailand import th_pool  # noqa: E402
 from trendlab.streams.thailand import th_text  # noqa: E402
 from trendlab.streams.thailand.th_stream import FLAT_BAND, direction, forecast_table  # noqa: E402
 
-CACHE_ROOT = MAIN_DIR / "output" / "_checkpoints" / "focus"
-SCRAPER_DIR = Path(os.getenv("TREND_SCRAPER_CODE") or MAIN_DIR.parent.parent / "Web_Scraping" / "scrapers")
-FDA_XLSX = PRODUCT_DIR / "FDA.xlsx"
-KONVY_CSV = PRODUCT_DIR / "market" / "konvy_product.csv"
+CACHE_ROOT = CACHE_DIR / "focus"
+SCRAPER_DIR = Path(os.getenv("TREND_SCRAPER_CODE") or WEB_SCRAPING_DIR / "scrapers")   # core.paths (env TREND_WEB_SCRAPING_DIR)
 RESULT_FILE, EXCEL_FILE = artifacts.FOCUS_RESULT, artifacts.FOCUS_XLSX
 
 MAX_SUB = 12              # หัวข้อย่อยสูงสุด
@@ -878,7 +876,7 @@ def excel(result, tk, path: Path):
 def run(topic: str, run_dir: Path | None = None, rescrape=False, comments=True, use_llm=True, report=True, pptx=True) -> Path:
     month = th_gt.month_key()
     folder = CACHE_ROOT / topic_key(topic) / month
-    run_dir = run_dir or MAIN_DIR / "output" / f"focus_{topic_key(topic)}_{datetime.now():%Y%m%d_%H%M%S}"
+    run_dir = run_dir or RUNS_DIR / f"focus_{topic_key(topic)}_{datetime.now():%Y%m%d_%H%M%S}"
     log("=" * 70)
     log(f"㉔ เจาะเรื่อง (ไทย): {topic} | cache: {folder}")
     log("=" * 70)
@@ -949,7 +947,7 @@ def main(argv=None) -> int:
     ap.add_argument("--no-report", action="store_true", help="ไม่ทำรายงาน PDF / PowerPoint")
     ap.add_argument("--no-pptx", action="store_true", help="ทำแค่ PDF")
     a = ap.parse_args(argv)
-    run(a.topic, MAIN_DIR / "output" / a.run if a.run else None, a.rescrape, not a.no_comments, not a.no_llm,
+    run(a.topic, RUNS_DIR / a.run if a.run else None, a.rescrape, not a.no_comments, not a.no_llm,
         not a.no_report, not a.no_pptx)
     return 0
 

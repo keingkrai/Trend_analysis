@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""ชื่อไฟล์ผลลัพธ์ในโฟลเดอร์รอบ (`output/<run_id>/`) ทั้งหมด - ที่เดียว (2026-11-30, restructure Phase 2)
+"""ชื่อไฟล์ผลลัพธ์ในโฟลเดอร์รอบ (`output/runs/<run_id>/`) ทั้งหมด - ที่เดียว (2026-11-30, restructure Phase 2)
 
 โค้ดทุกไฟล์อ้างชื่อไฟล์ผลลัพธ์ผ่านค่าที่นี่ (`from trendlab.core import artifacts` -> `artifacts.HIGHLIGHTS`)
 แทนการพิมพ์ชื่อไฟล์ตรงๆ - ชื่อยังเหมือนเดิมทุกตัวอักษร (รอบเก่า 31 รอบอ่านได้ตามเดิม) ; Phase 5 จะเปลี่ยนชื่อที่นี่ที่เดียว
 แล้วแปลงรอบเก่าด้วยสคริปต์ - `tests/test_artifacts.py` กันไม่ให้ชื่อไฟล์ถูกพิมพ์ตรงๆ ในโค้ดอีก
 
-ไม่อยู่ที่นี่: ข้อมูลนำเข้า (data/product/ -> core/paths.py) และ cache ข้ามรอบ (output/_checkpoints/)
+ไม่อยู่ที่นี่: ข้อมูลนำเข้า (data/product/ -> core/paths.py) และ cache ข้ามรอบ (output/cache/)
 """
 
 MANIFEST = "_manifest.json"                                  # ทุกขั้นบันทึกเวลา/โมเดล/hash ของรอบ

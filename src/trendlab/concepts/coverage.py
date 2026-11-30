@@ -3,9 +3,9 @@
 
 🆕 (2026-11-25) Phase 1 ของแผน "เทรนด์ประเทศไทย"
 
-อ่าน: ตลาด Konvy (data/product/market/market_product.csv), อย. (FDA.xlsx ผ่าน cache parquet),
+อ่าน: ตลาด Konvy (data/catalogs/market_product.csv), อย. (FDA.xlsx ผ่าน cache parquet),
       Lemon8 + TikTok จากตารางประวัติ (data/history - ㉓ ingest)
-เขียน: output/_review/th_concepts_review.xlsx (ชีตให้ตรวจ + ตัวอย่าง) และ coverage.json (ตัวเลขสรุป)
+เขียน: output/scratch/review/th_concepts_review.xlsx (ชีตให้ตรวจ + ตัวอย่าง) และ coverage.json (ตัวเลขสรุป)
 
 รัน (จากโฟลเดอร์ main): python -m trendlab.concepts.coverage
 """
@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, FDA_XLSX, MARKET_CSV, PROJECT_ROOT, REVIEW_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -23,10 +23,8 @@ MAIN_DIR = PROJECT_ROOT
 from trendlab.common import th_concepts as tc  # noqa: E402
 from trendlab.sources import ingest  # noqa: E402
 
-MARKET_CSV = PRODUCT_DIR / "market" / "market_product.csv"
-FDA_XLSX = PRODUCT_DIR / "FDA.xlsx"
-FDA_CACHE = MAIN_DIR / "output" / "_checkpoints" / "fda_names.parquet"
-OUT_DIR = MAIN_DIR / "output" / "_review"
+FDA_CACHE = CACHE_DIR / "fda_names.parquet"
+OUT_DIR = REVIEW_DIR
 BEAUTY_L2 = {"Skin Care", "Colour Cosmetics", "Hair Care", "Sun Care", "Fragrances", "Bath and Shower", "Oral Care",
              "Deodorants", "Men's Grooming", "Depilatories", "Beauty Supplements", "Eye Care",
              "Baby and Child-specific Products", "Makeup Tools & Equipment"}

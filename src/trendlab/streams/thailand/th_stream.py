@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """สายเทรนด์ไทย v1 - ทุก concept ความงามไทย: พยากรณ์ + สัญญาณ + อันดับ -> รายการเทรนด์ไทยประจำเดือน
 
-🆕 (2026-11-25) เจ้าของงานเปลี่ยนทั้งระบบเป็นเทรนด์ประเทศไทย (แทน worldwide) ; ทดลองแล้วใน output/_experiments/th_forecast_20261125
+🆕 (2026-11-25) เจ้าของงานเปลี่ยนทั้งระบบเป็นเทรนด์ประเทศไทย (แทน worldwide) ; ทดลองแล้วใน output/scratch/experiments/th_forecast_20261125
 
 หน่วย = concept จาก config/th_concepts.csv (ชื่อเทรนด์ = คำไทยจริง ไม่ใช่ชื่อที่ LLM ตั้ง) x หมวด L2 (l2_hint)
 1. พยากรณ์: Google Trends ไทยของ concept (th_gt) + โมเดลไทย (th_pool: RandomForest ชุดเดิม ฝึกจาก concept ไทย)
@@ -14,7 +14,7 @@
 
 เขียนลงโฟลเดอร์รอบ: phase2_th_stream_result.json + phase2_th_trends.xlsx
 รัน (จากโฟลเดอร์ main):
-  python -m trendlab.streams.thailand.th_stream                 รอบใหม่ output/thailand_<เวลา>/ ใช้ข้อมูล Google เดือนล่าสุดใน cache
+  python -m trendlab.streams.thailand.th_stream                 รอบใหม่ output/runs/thailand_<เวลา>/ ใช้ข้อมูล Google เดือนล่าสุดใน cache
   python -m trendlab.streams.thailand.th_stream --fetch          ดึง Google Trends เดือนนี้ก่อน (~540 search ถ้ายังไม่มี cache)
   python -m trendlab.streams.thailand.th_stream --run <ชื่อโฟลเดอร์รอบ>
 env: TREND_TH_TOP_K (ค่าเริ่มต้น 15 = จำนวนเทรนด์ในรายงาน)
@@ -28,7 +28,7 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -173,7 +173,7 @@ def main(argv=None) -> int:
     ap.add_argument("--top", type=int, default=TOP_K)
     a = ap.parse_args(argv)
     run = a.run or f"thailand_{datetime.now():%Y%m%d_%H%M%S}"
-    run_dir = MAIN_DIR / "output" / run
+    run_dir = RUNS_DIR / run
     print(f"สายเทรนด์ไทย v1 -> {run_dir}")
     if a.fetch:
         c = tc.load_concepts()

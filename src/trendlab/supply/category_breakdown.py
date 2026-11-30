@@ -7,7 +7,7 @@ Hygiene & Bath ครบ 15/15, Pregnancy-Safe Dermocosmetics อยู่ Baby 
 กับสินค้าครบทุกชิ้นอยู่แล้ว: เอา 1% แรกของทั้งร้าน (pool) ดูว่ากระจายอยู่หมวดไหน เลือก 4 หมวดที่มีสินค้าใน pool
 มากที่สุด แล้วเก็บ 3 ชิ้นที่ใกล้ที่สุดของแต่ละหมวด
 
-หมวด = Level 2 (Category) ของ Euromonitor ตาม data/product/product_category.csv (EM_Group จาก euromonitor_mapping.py)
+หมวด = Level 2 (Category) ของ Euromonitor ตาม data/reference/product_category.csv (EM_Group จาก euromonitor_mapping.py)
 และกรองเหลือเฉพาะ Level 1 = Beauty and Personal Care ตั้งแต่โหลดสินค้า (2026-10-01) - ผู้เรียกส่ง "group" ของแต่ละชิ้นมาเอง
 (เดิมใช้ Sub_category ของ Watsons 42 หมวด + แตก Hair Care ด้วย Product_Type: เลิกแล้ว เพราะ L2 ของ Euromonitor
 แยก Hair Care/Skin Care/Sun Care/Colour Cosmetics ฯลฯ ไว้ให้แล้ว)

@@ -27,13 +27,13 @@ import time
 from datetime import datetime
 from pathlib import Path
 from trendlab.core import artifacts  # noqa: E402
-from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 
 from trendlab.reports.report_data import LINKS_FILE, STREAM_FILES, _doc_title, _provenance_docs, read_json  # noqa: E402
 
 ROOT = PROJECT_ROOT                      # main/
-OUTPUT = ROOT / "output"
+OUTPUT = RUNS_DIR
 ENV_PATH = ROOT / ".env"
 NEWS_CACHES = (ROOT / "memory" / "scraped_cache.json",
                PACKAGE_DIR / "legacy" / "news" / "memory" / "scraped_cache.json")

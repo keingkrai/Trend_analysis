@@ -18,10 +18,10 @@
 รายงานไม่ตัดสินว่าแบรนด์ไหนชนะ/แพ้ (เจ้าของงานขอ 2026-10-12) - ไฟล์นี้จึงเรียงแบรนด์ตามขนาดส่วนแบ่ง ไม่ใช่ตามการเปลี่ยนแปลง
 
 ผลลัพธ์:
-    output/<รอบ>/phase7_market_facts.json
+    output/runs/<รอบ>/phase7_market_facts.json
 
 Usage:
-    python -m trendlab.market_report.market_facts                  # รอบใหม่ output/market_share_<วันเวลา>/
+    python -m trendlab.market_report.market_facts                  # รอบใหม่ output/runs/market_share_<วันเวลา>/
     python -m trendlab.market_report.market_facts --run <ชื่อรอบ>   # เขียนทับข้อเท็จจริงของรอบเดิม
     python -m trendlab.market_report.market_facts --no-fda         # ไม่ใช้ข้อมูล อย. (ไม่ต้องรอโหลด ~2.5 นาทีครั้งแรก)
 """
@@ -33,13 +33,13 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 
 from trendlab.market_report.market_data import (AGGREGATE_BRANDS, FDA_CATEGORY_MAP, PRODUCT_CATEGORIES, TOTAL_CATEGORY,  # noqa: E402
                          brand_key, brand_key_text, load_euromonitor, load_fda, source_info, thai_brand_names)
 
-OUTPUT_ROOT = PROJECT_ROOT / "output"
+OUTPUT_ROOT = RUNS_DIR
 CONFIG_PATH = PROJECT_ROOT / "config" / "market_report.json"
 FACTS_FILE = artifacts.MARKET_FACTS
 SEGMENTS = ("Premium Beauty and Personal Care", "Mass Beauty and Personal Care")

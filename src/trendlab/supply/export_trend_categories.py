@@ -18,7 +18,7 @@ import os
 import sys
 from collections import Counter
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -248,7 +248,7 @@ def main():
     ap.add_argument("--run", default=None, help="ชื่อโฟลเดอร์รอบใน main/output (ไม่ใส่ = TREND_RUN_ID หรือรอบล่าสุด)")
     ap.add_argument("--no-links", action="store_true", help="ไม่โหลดแคตตาล็อกเพื่อหาลิงก์สินค้า (เร็วกว่า)")
     a = ap.parse_args()
-    root = PROJECT_ROOT / "output"
+    root = RUNS_DIR
     path, sizes = build(_pick_run(root, a.run), with_links=not a.no_links)
     print(f"✅ บันทึก {path}")
     print("   " + " · ".join(f"{n} {k} แถว" for n, k in sizes.items()))

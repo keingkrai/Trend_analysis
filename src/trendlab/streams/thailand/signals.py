@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, FDA_XLSX, PROJECT_ROOT  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -23,8 +23,7 @@ MAIN_DIR = PROJECT_ROOT
 from trendlab.common import th_concepts as tc  # noqa: E402
 from trendlab.sources import ingest  # noqa: E402
 
-FDA_XLSX = PRODUCT_DIR / "FDA.xlsx"
-FDA_CACHE_DIR = MAIN_DIR / "output" / "_checkpoints" / "th_fda"
+FDA_CACHE_DIR = CACHE_DIR / "th_fda"
 MIN_DAYS = 14          # ช่วงห่างขั้นต่ำระหว่าง 2 ครั้งที่เห็นสินค้า ถึงจะคิดยอดขายต่อ 30 วัน
 MIN_SNAPSHOTS = 2      # โซเชียล: ต้องมีอย่างน้อย 2 รอบถึงจะบอกว่าขึ้นหรือลง
 

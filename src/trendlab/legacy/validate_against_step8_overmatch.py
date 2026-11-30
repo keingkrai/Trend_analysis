@@ -40,7 +40,7 @@ step3_kg_strategic_keywords.csv ของการรันจริง 2026-08-
 import os
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import WATSONS_CSV  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -84,7 +84,7 @@ def build_product_text(row):
 
 
 if __name__ == "__main__":
-    df = pd.read_csv(PRODUCT_DIR / "watsons_product.csv", low_memory=False)
+    df = pd.read_csv(WATSONS_CSV, low_memory=False)
 
     cases = {
         "Eucerin pH5 Sensitive Skin Wash Lotion (true positive - keyword เจอเดิมอยู่แล้ว)":

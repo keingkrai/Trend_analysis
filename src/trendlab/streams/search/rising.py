@@ -2,7 +2,7 @@
 """สาย Search ส่วนดึงข้อมูล: คำค้นที่กำลังขึ้น (rising) + ยอดนิยม (top) ของแต่ละหมวด Google Trends ไม่ใส่คำค้น ระบุแค่หมวด
 ช่วง 12 เดือนล่าสุด (date=today 12-m, tz=420) | 1 หมวด x 1 พื้นที่ = 1 search ของ SerpAPI
 cache รายเดือน: _checkpoints/search_rising/<YYYY-MM>/<พื้นที่>_<หมวด>.json - รอบอื่นในเดือนเดียวกันใช้ซ้ำ ไม่เสียโควตา
-ย้ายจากการทดลอง output/_experiments/open_talk_20261027/fetch_rising.py (2026-10-27)"""
+ย้ายจากการทดลอง output/scratch/experiments/open_talk_20261027/fetch_rising.py (2026-10-27)"""
 import json
 import re
 import threading

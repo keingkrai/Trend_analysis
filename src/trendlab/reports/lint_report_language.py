@@ -25,12 +25,12 @@ import re
 import sys
 from collections import Counter, namedtuple
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 
 from trendlab.reports.plain_text import _BANNED, find_banned  # noqa: E402
 
-OUTPUT_ROOT = PROJECT_ROOT / "output"
+OUTPUT_ROOT = RUNS_DIR
 HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 
 # PDF ที่ pipeline สร้าง: ⑯ trend_report, ⑰ brand_report_<แบรนด์>, ⑱ brand_category_report_<แบรนด์> (+ _TH) - growth_method เป็นเอกสารวิธีการ (เทคนิคโดยเจตนา) จึงไม่ตรวจ

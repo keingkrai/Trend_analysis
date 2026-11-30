@@ -4,7 +4,7 @@
 🆕 (2026-11-25) ใช้โค้ดโมเดลเดิมทั้งหมด (growth_score: ฟีเจอร์, RandomForest ต่อปี ; growth_pool: บันทึกชุด + แคชโมเดล)
 ต่างแค่ "ชุดฝึก" = concept ไทย (geo=TH, คำไทย+อังกฤษ) แทน 517 คำ worldwide - เก็บแยกที่ src/trendlab/streams/thailand/th_pool/
 
-ผลทดสอบ (Phase 2, output/_experiments/th_forecast_20261125): Spearman ปีที่ 1..5 = 0.50 / 0.33 / 0.28 / 0.29 / 0.28
+ผลทดสอบ (Phase 2, output/scratch/experiments/th_forecast_20261125): Spearman ปีที่ 1..5 = 0.50 / 0.33 / 0.28 / 0.29 / 0.28
 (ทายว่าแนวโน้มเดิมต่อไป 0.33 / 0.29 / 0.27 / 0.25 / 0.30) -> ปีที่ 1-2 แสดง % ได้, ปีที่ 3-5 แสดงเป็นทิศทาง + ช่วง
 
 คำสั่ง (จากโฟลเดอร์ main):
@@ -99,7 +99,7 @@ def calibrate(log=print) -> dict:
 
 
 def frozen(log=print) -> dict:
-    """โมเดลไทยที่ฝึกแล้ว (แคชที่ output/_checkpoints/growth_pool_models/ ตามเนื้อชุดฝึก)"""
+    """โมเดลไทยที่ฝึกแล้ว (แคชที่ output/cache/growth_pool_models/ ตามเนื้อชุดฝึก)"""
     return growth_pool.frozen_model(pool_dir=TH_POOL_DIR, log=log)
 
 

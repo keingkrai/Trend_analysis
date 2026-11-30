@@ -24,13 +24,13 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import EUROMONITOR_LLM_LABELS, PROJECT_ROOT  # noqa: E402
 
 import pandas as pd
 
 from trendlab.sources.catalogs import euromonitor_mapping as em  # noqa: E402
 
-LABELS_PATH = PRODUCT_DIR / "euromonitor_llm_labels.jsonl"
+LABELS_PATH = EUROMONITOR_LLM_LABELS
 PROMPT_VERSION = "v3-2026-10-11"   # v3: เปลี่ยนชื่อร้านใน prompt เป็น Konvy (ข้ามแถวที่ไม่ใช่ความงามที่ฝั่งรัน ไม่เปลี่ยนคำตอบ); v2: ชุด/เซ็ตจัดตามสินค้าหลัก + ป้าย B&C ของ Watsons = สินค้าเด็ก (v1 ปล่อยชุดแชมพูเข้า Personal Set /kits และสินค้าเด็กหลุดไป Bath and Shower)
 DEFAULT_MODEL = "zai.glm-5"
 BATCH_SIZE = 25

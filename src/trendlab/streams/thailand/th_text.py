@@ -7,7 +7,7 @@
    เดือนที่ค้นหาสูง/ต่ำจากข้อมูล Google Trends ไทย 5 ปี (ดัชนีฤดูกาล) + ความสม่ำเสมอ + การโตล่าสุด + ค่าที่คาด +
    ปฏิทินไทยที่กำหนดไว้ (ฤดู เทศกาล วันลดราคา) -> โค้ดตรวจ: เดือนที่เอ่ยต้องเป็นเดือนสูง/ต่ำที่ให้ไป, ตัวเลขหลายหลักต้องอยู่ในข้อเท็จจริง
    เหตุผลต้องมาจากปฏิทินที่ให้ (ที่เดือนตรงกัน) และพูดว่า "น่าจะ" - ไม่ผ่าน 2 ครั้ง = ประโยคจากตัวเลขล้วน (ไม่มีเหตุผล)
-cache ตามเนื้อหาที่ส่งให้ LLM: output/_checkpoints/th_text/
+cache ตามเนื้อหาที่ส่งให้ LLM: output/cache/th_text/
 """
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ import json
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, PROJECT_ROOT  # noqa: E402
 
 import numpy as np
 import pandas as pd
 
 MAIN_DIR = PROJECT_ROOT
-CACHE = MAIN_DIR / "output" / "_checkpoints" / "th_text"
+CACHE = CACHE_DIR / "th_text"
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MONTHS_TH = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม",

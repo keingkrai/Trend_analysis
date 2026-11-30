@@ -25,7 +25,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import PROJECT_ROOT, TAXONOMY_CSV  # noqa: E402
 
 import pandas as pd
 
@@ -33,8 +33,6 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 CONCEPTS_CSV = CONFIG_DIR / "th_concepts.csv"
 DRIVERS_CSV = CONFIG_DIR / "th_drivers.csv"
 MASKS_CSV = CONFIG_DIR / "th_word_masks.csv"
-TAXONOMY_CSV = PRODUCT_DIR / "product_category.csv"
-
 CONCEPT_TYPES = ("ingredient", "format", "concern", "claim", "look", "user")
 DRIVER_GROUPS = ("weather", "festival", "commerce", "sport", "health", "aesthetic", "entertainment",
                  "lifestyle", "values", "tech")

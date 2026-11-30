@@ -35,9 +35,9 @@ import sqlite3
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PACKAGE_DIR  # noqa: E402
+from trendlab.core.paths import EXPERIMENTS_DIR, RUNS_DIR  # noqa: E402
 
-OUTPUT_ROOT = PROJECT_ROOT / "output"
+OUTPUT_ROOT = RUNS_DIR
 
 from trendlab.reports.brand_data import FIT_LEVELS, QUADRANTS, safe_file_part  # noqa: E402
 from trendlab.common.horizons import LONG_YEAR, SHORT_YEAR, YEARS  # noqa: E402
@@ -50,7 +50,7 @@ CONTEXT_FILE = artifacts.REPORT_CONTEXT
 BRAND_GLOB = artifacts.BRAND_CONTEXT_GLOB
 EXPORT_DIR = "llm_export"
 XLSX_FILE = "customer_trend_results.xlsx"
-DEFAULT_CUSTOMER_MAP = OUTPUT_ROOT / "_experiments" / "customer_brand_match_20261026" / "customer_brands.xlsx"   # 325 ลูกค้า -> แบรนด์ (ไม่มีไฟล์ = ข้ามชีต customer_coverage)
+DEFAULT_CUSTOMER_MAP = EXPERIMENTS_DIR / "customer_brand_match_20261026" / "customer_brands.xlsx"   # 325 ลูกค้า -> แบรนด์ (ไม่มีไฟล์ = ข้ามชีต customer_coverage)
 STALE_TOLERANCE_S = 60   # ไฟล์ต้นทางใหม่กว่าผล ⑰ เกินกี่วินาทีถึงเตือนว่าผลเก่า (⑬ → ⑰ รันต่อกันห่างกันแค่ไม่กี่วินาที)
 SQL_TYPES = {"text": "TEXT", "int": "INTEGER", "real": "REAL"}
 SY, LY = f"year_{SHORT_YEAR}", f"year_{LONG_YEAR}"      # คีย์ปีใน brief

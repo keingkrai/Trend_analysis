@@ -9,16 +9,13 @@ size_std ของผู้ให้ข้อมูล - ข้ามถ้า�
 import math
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import KONVY_CSV  # noqa: E402
 
 import pandas as pd
 import pytest
 
 
 from trendlab.sources.catalogs import size_standardiser as ss  # noqa: E402
-
-KONVY_CSV = PRODUCT_DIR / "market" / "konvy_product.csv"
-
 
 def _std(name, size, unit, pieces=None):
     return ss.standardise_size(name, size, unit, pieces)

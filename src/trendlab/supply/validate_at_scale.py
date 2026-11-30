@@ -40,7 +40,7 @@ import pickle
 import sys
 import time
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import WATSONS_CSV  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -178,7 +178,7 @@ if __name__ == "__main__":
     print("Phase 3 — ทดสอบสเกลใหญ่: 5 เทรนด์จริง vs สินค้าจริง 1,774 SKU (ไม่ใช่แค่ 3 ตัวที่เลือกมือ)")
     print("=" * 70)
 
-    df = pd.read_csv(PRODUCT_DIR / "watsons_product.csv", low_memory=False)
+    df = pd.read_csv(WATSONS_CSV, low_memory=False)
     print(f"โหลดสินค้าจริงแล้ว: {len(df)} รายการ, {df['brand'].nunique()} แบรนด์\n")
 
     print("กำลัง embed 5 trend profile (ไม่ต้อง pacing เพราะมีแค่ 5 ชิ้น)...")

@@ -11,7 +11,7 @@
 ชีต 'เพิ่ม concept':   แถวใหม่ status v0, match = คำที่คนใช้ (คั่น ;) แบบตรงตัว
 สำรองไฟล์เดิมเป็น config/_backup/<ชื่อ>_<เวลา>.csv ก่อนเขียน ; ตรวจพจนานุกรมหลังแก้ (validate) - พัง = ไม่เขียน
 
-รัน (จากโฟลเดอร์ main): python -m trendlab.concepts.apply_review output/_review/th_concepts_review.xlsx [--dry-run]
+รัน (จากโฟลเดอร์ main): python -m trendlab.concepts.apply_review output/scratch/review/th_concepts_review.xlsx [--dry-run]
 """
 from __future__ import annotations
 

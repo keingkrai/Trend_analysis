@@ -10,7 +10,7 @@ Excel ที่มา + รายละเอียดของแต่ละ�
   phase2_growth_score_result.json      ผลพยากรณ์ + ดัชนีรายเดือน + ผลรายคีย์เวิร์ด
   phase6_report_context.json           อันดับในรายงาน, % ที่คาด, ข้อความ + สินค้าของเทรนด์ที่มีหน้ารายละเอียด
   phase4_trend_analysis.json / phase3_trend_highlights_result.json / phase4_web_evidence.json   (ไม่บังคับ) ข้อความวิเคราะห์ + ข่าว
-  output/_experiments/trend_name_audit_*/trend_name_audit.xlsx   (ไม่บังคับ) ผลตรวจชื่อเทรนด์เทียบคำค้น (ผู้ช่วย AI อ่านเมื่อ 2026-11-12)
+  output/scratch/experiments/trend_name_audit_*/trend_name_audit.xlsx   (ไม่บังคับ) ผลตรวจชื่อเทรนด์เทียบคำค้น (ผู้ช่วย AI อ่านเมื่อ 2026-11-12)
 เขียน <รอบ>/phase2_trend_origin.xlsx (เฉพาะรอบของสาย Search - รอบเก่า Paper/Social/News ไม่มี search_stream_work)
 
 รัน (จากโฟลเดอร์บนสุดของ repo):
@@ -24,7 +24,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -553,10 +553,10 @@ def build(run_dir, audit_path=None, use_audit=True):
 def main():
     ap = argparse.ArgumentParser(description="Excel ที่มา + รายละเอียดของแต่ละเทรนด์ (สาย Search)")
     ap.add_argument("--run", default=None, help="ชื่อโฟลเดอร์รอบใน main/output (ไม่ใส่ = TREND_RUN_ID หรือรอบ Search ล่าสุด)")
-    ap.add_argument("--audit", default=None, help="ไฟล์ผลตรวจชื่อเทรนด์ (ไม่ใส่ = หาใน output/_experiments ที่ตรงรอบ)")
+    ap.add_argument("--audit", default=None, help="ไฟล์ผลตรวจชื่อเทรนด์ (ไม่ใส่ = หาใน output/scratch/experiments ที่ตรงรอบ)")
     ap.add_argument("--no-audit", action="store_true", help="ไม่ใส่ผลตรวจชื่อเทรนด์ (ชีตและคอลัมน์คำตัดสิน)")
     a = ap.parse_args()
-    root = PROJECT_ROOT / "output"
+    root = RUNS_DIR
     path, sizes, warnings = build(_pick_run(root, a.run), audit_path=a.audit, use_audit=not a.no_audit)
     print(f"✅ บันทึก {path}")
     print("   " + " · ".join(f"{n} {k} แถว" for n, k in sizes.items()))

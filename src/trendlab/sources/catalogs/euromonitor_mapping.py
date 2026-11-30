@@ -31,21 +31,21 @@ import os
 import sys
 from collections import defaultdict
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import EUROMONITOR_CATEGORY_MAP_CSV, EUROMONITOR_LLM_LABELS, MARKET_CSV, TAXONOMY_CSV  # noqa: E402
 
 import pandas as pd
 
-TAXONOMY_PATH = PRODUCT_DIR / "product_category.csv"
+TAXONOMY_PATH = TAXONOMY_CSV
 # ตั้งแต่ 2026-11-05 ตลาด = Konvy + Boots, ตั้งแต่ 2026-11-12 + Sasa (build_market_catalog.py --no-eve --with-boots --with-sasa)
 # 🆕 2026-11-24 เจ้าของงานสั่งถอด Boots + Sasa: ตลาด = Konvy ล้วนอีกครั้ง (build_market_catalog.py --no-eve --keep-oos-brands "Eucerin,MizuMi,Srichand,Sureeporn")
 # แคตตาล็อกสินค้า = market_product.csv จาก build_market_catalog.py (ตัด stock<=0 / เลนส์แล้ว) - ตั้งแต่ 2026-10-19 สร้างด้วย --no-eve = Konvy ล้วน
-# (ช่วง 2026-10-15..19 เป็นตลาดรวม Konvy + Eve and Boy; Eve ไม่มียอดขาย จึงถอดออก - ไฟล์รวมเดิมสำรองที่ output/_backups/konvy_only_sales_20261019/catalog/)
+# (ช่วง 2026-10-15..19 เป็นตลาดรวม Konvy + Eve and Boy; Eve ไม่มียอดขาย จึงถอดออก - ไฟล์รวมเดิมสำรองที่ output/scratch/backups/konvy_only_sales_20261019/catalog/)
 # Konvy ล้วน (ตั้งแต่ 2026-10-11, เดิม watsons_product.csv) = konvy_product.csv จาก build_konvy_catalog.py - จะย้อนกลับให้เปลี่ยนบรรทัดนี้
 # และ PRODUCT_CSV ใน phase6_pdf_report/build_pdf_report.py ให้ตรงกัน (tests/test_market_catalog.py ตรวจว่าตรงกัน)
 # TREND_MARKET_CSV = ไฟล์ตลาดอื่น (ลองตลาดทดลองบนสำเนารอบโดยไม่ทับ market_product.csv) - build_pdf_report.PRODUCT_CSV อ่านค่าเดียวกัน
-CSV_PATH = Path(os.environ.get("TREND_MARKET_CSV") or PRODUCT_DIR / "market" / "market_product.csv")
-MAP_PATH = PRODUCT_DIR / "euromonitor_category_map.csv"
-LLM_LABELS_PATH = PRODUCT_DIR / "euromonitor_llm_labels.jsonl"   # ผลที่ LLM จัดหมวด (classify_products_llm.py) - ตัวหลักเมื่อมี; กฎในไฟล์นี้เป็นตัวสำรอง
+CSV_PATH = Path(os.environ.get("TREND_MARKET_CSV") or MARKET_CSV)
+MAP_PATH = EUROMONITOR_CATEGORY_MAP_CSV
+LLM_LABELS_PATH = EUROMONITOR_LLM_LABELS   # ผลที่ LLM จัดหมวด (classify_products_llm.py) - ตัวหลักเมื่อมี; กฎในไฟล์นี้เป็นตัวสำรอง
 GROUP_LEVEL = "L2"   # EM_Group = ระดับนี้ (L1..L4) - รายงานเลือกระดับแสดงผลที่นี่ที่เดียว (เจ้าของงานเลือก L2 2026-10-01)
 BEAUTY = "Beauty and Personal Care"
 BEAUTY_L1 = BEAUTY   # load_catalog() กรองเอาเฉพาะ L1 นี้

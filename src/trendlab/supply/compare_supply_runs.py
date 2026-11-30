@@ -14,13 +14,13 @@ from trendlab.core import artifacts  # noqa: E402
 import json
 import sys
 import os
+from trendlab.core.paths import MARKET_CSV as DEFAULT_MARKET_CSV  # noqa: E402
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
 
 import pandas as pd
 
 RESULT_NAME = artifacts.SUPPLY_MATCH
-MARKET_CSV = Path(os.environ.get("TREND_MARKET_CSV") or PRODUCT_DIR / "market" / "market_product.csv")
+MARKET_CSV = Path(os.environ.get("TREND_MARKET_CSV") or DEFAULT_MARKET_CSV)
 
 
 def _key(p):

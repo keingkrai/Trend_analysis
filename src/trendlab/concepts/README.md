@@ -64,13 +64,13 @@ tc.match_drivers("ไปวิ่งมาราธอน")                     
 1. สุ่มตัวอย่างที่ตัวจับคำจับได้ ต่อ concept: ชื่อสินค้า Konvy ≤ 10, ชื่อ อย. ปี 2025 ≤ 5, โพสต์ Lemon8 feed ความงาม ≤ 5
 2. ให้ GLM-5 บน Bedrock (temperature 0) ตอบแค่ "ใช่ / ไม่ใช่" ต่อตัวอย่าง ไม่มีข้อความจาก LLM เข้ารายงาน
 3. ความแม่น = สัดส่วนที่ตอบ "ใช่" เขียนลงคอลัมน์ `llm_precision` / `llm_n` / `llm_checked`
-4. คำตอบ cache ไว้ที่ `output/_checkpoints/concept_llm_check/` ตามเนื้อหา แก้ concept ไหนก็ถามใหม่เฉพาะตัวนั้น
+4. คำตอบ cache ไว้ที่ `output/cache/concept_llm_check/` ตามเนื้อหา แก้ concept ไหนก็ถามใหม่เฉพาะตัวนั้น
 
 ```powershell
 python -m trendlab.concepts.llm_check
 ```
 
-ผลอยู่ที่ `output/_review/th_concepts_llm_check.xlsx` (ความแม่นต่อ concept + ตัวอย่างที่ LLM ว่าผิด)
+ผลอยู่ที่ `output/scratch/review/th_concepts_llm_check.xlsx` (ความแม่นต่อ concept + ตัวอย่างที่ LLM ว่าผิด)
 
 **รอบแรก 2026-11-25:** แก้คำจับ 2 รอบ ความแม่นเฉลี่ย 0.82 → 0.89 → 0.93 (259 concept, 3,702 ตัวอย่าง)
 
@@ -90,7 +90,7 @@ python -m trendlab.concepts.llm_check
 
 ## รอบตรวจโดยคน (ไม่บังคับ)
 
-1. `python -m trendlab.concepts.coverage` สร้างไฟล์ `output/_review/th_concepts_review.xlsx`
+1. `python -m trendlab.concepts.coverage` สร้างไฟล์ `output/scratch/review/th_concepts_review.xlsx`
 2. คนไทยกรอกคอลัมน์สีเหลือง (ใช้ไหม / แก้ชื่อไทย / แก้หมวด L2 / หมายเหตุ) และเพิ่ม concept ที่ขาดในชีต "เพิ่ม concept"
 3. `python -m trendlab.concepts.apply_review <ไฟล์> --dry-run` เพื่อดูว่าจะเปลี่ยนอะไร แล้วรันอีกครั้งโดยไม่ใส่ `--dry-run`
 4. รัน `coverage.py` ใหม่

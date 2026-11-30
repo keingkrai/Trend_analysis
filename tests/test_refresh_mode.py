@@ -162,7 +162,7 @@ def test_report_dates_refreshed_run_by_refresh_time_and_lists_source_models(tmp_
 
 
 def test_list_available_runs_filters_by_required_files_and_labels_refreshed_runs(tmp_path, monkeypatch):
-    monkeypatch.setattr(pipeline, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(pipeline, "RUNS_DIR", tmp_path)
     source = _source_run(tmp_path)
     refreshed = tmp_path / "topic_20261007_101500"
     pipeline._prepare_refresh_run(source, refreshed, {"topic": "t", "years": 3, "as_of": ""})

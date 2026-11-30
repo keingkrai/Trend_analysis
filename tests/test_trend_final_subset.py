@@ -19,7 +19,7 @@ import re
 import sys
 import types
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 import pytest
 
@@ -30,7 +30,7 @@ ORIG_CANDIDATES = [MAIN_DIR.parent, MAIN_DIR.parent / "_archive" / "root_legacy_
 PAIRS = {"v1": ("trend_final_subset.py", "trend_final.py"),
          "v2": ("trend_final_v2_subset.py", "trend_final_v2.py")}
 MARK = re.compile(r"^# \[(?P<src>[\w.]+) L(?P<a>\d+)-L(?P<b>\d+)\](?P<rest>.*)$")
-REFERENCE_RUN = MAIN_DIR / "output" / "beauty_and_personal_care_20260916_082438"
+REFERENCE_RUN = RUNS_DIR / "beauty_and_personal_care_20260916_082438"
 
 
 def _original_path(tag):

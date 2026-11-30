@@ -3,7 +3,7 @@
 (2) โยงหัวข้อไปหาเครื่องสำอางผ่าน 7 ทางโยงที่ตั้งไว้ล่วงหน้า + หมวดสินค้า Euromonitor L2 (ชุดเดียวกับ ⑫)
 LLM ทำแค่งานภาษา: ตอบเป็น id ของคำค้น / ทางโยง / หลักฐาน - จำนวน ประเทศ ตัวอย่าง นับจากข้อมูลจริงในโค้ด
 กฎ (โค้ด): หัวข้อที่โยงได้ต้องอ้างคำค้นตัวอย่างอย่างน้อย 1 คำ ไม่งั้นนับเป็นไม่โยง | หมวดสินค้าต้องอยู่ในรายการ
-ย้ายจากการทดลอง output/_experiments/open_talk_20261027/ (themes_by_category.py, themes_other_pass.py, link_themes.py)"""
+ย้ายจากการทดลอง output/scratch/experiments/open_talk_20261027/ (themes_by_category.py, themes_other_pass.py, link_themes.py)"""
 import json
 import re
 import time

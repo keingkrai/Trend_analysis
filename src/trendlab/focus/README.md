@@ -20,11 +20,11 @@ python -m trendlab.focus.focus "กันแดด"
 - กลุ่มโพสต์/คอมเมนต์ต้องอ้าง id จริง ≥3 รายการ ; ตัวอย่างที่แสดง = ข้อความจริง ; ตัดคอมเมนต์ของเจ้าของโพสต์และร้านค้า
 - ช่องว่างตลาด = กฎในโค้ด (การค้นหาโตครึ่งบน และ > 10% แต่สินค้า Konvy 1/4 ล่าง หรือ < 10 ชิ้น) - ไม่ใช้ยอดขาย
 
-ผล: `output/focus_<เรื่อง>_<เวลา>/focus_result.json` + `focus.xlsx` + รายงาน `focus_report.pdf` / `focus_report_TH.pdf` + `.pptx` (แก้ไขได้)
+ผล: `output/runs/focus_<เรื่อง>_<เวลา>/focus_result.json` + `focus.xlsx` + รายงาน `focus_report.pdf` / `focus_report_TH.pdf` + `.pptx` (แก้ไขได้)
 
 รายงาน (`build_focus_report.py`, 10 หน้า): ปก · สรุป (ตัวเลขหลัก + ความน่าเชื่อถือ) · เทรนด์ (กราฟจริง 5 ปี + คาดการณ์ 5 ปี, ฤดูกาล, ตลาด) · หัวข้อย่อย · โพสต์พูดเรื่องอะไร + แฮชแท็ก · คอมเมนต์ ปัญหา/อยากได้/คำถาม · คอมเมนต์ ชม/แนะนำ/แบรนด์ · สินค้าในตลาด (8 การ์ดมีรูป Konvy ขายดีสุดก่อน, หมวด, แบรนด์ ● = ถูกเอ่ยถึงใน Lemon8) · สินค้าเพิ่มเติม 12 แถว + ชื่อที่เพิ่งจด อย. 10 รายการ · วิธีคิด
 ใช้ template + Chromium + pptx_export ของ ⑯ (`reports/templates/focus_report.html.j2`, `focus.css`) ; กราฟพยากรณ์และตารางเป็นของ PowerPoint จริง
 ทำรายงานใหม่จากผลเดิม (ไม่เรียก LLM ไม่ใช้ quota): `python -m trendlab.focus.build_focus_report --run <โฟลเดอร์>`
-cache ต่อเรื่องต่อเดือน: `output/_checkpoints/focus/<เรื่อง>/<YYYY-MM>/` (gt/, lemon8/, llm/) - รันซ้ำเดือนเดียวกัน = ไม่เสีย quota ไม่ scrape ซ้ำ ; `--rescrape` = ดึง Lemon8 ใหม่
+cache ต่อเรื่องต่อเดือน: `output/cache/focus/<เรื่อง>/<YYYY-MM>/` (gt/, lemon8/, llm/) - รันซ้ำเดือนเดียวกัน = ไม่เสีย quota ไม่ scrape ซ้ำ ; `--rescrape` = ดึง Lemon8 ใหม่
 
 ตัวเลือก: `--no-report` · `--no-pptx` · `--no-comments` (เร็วขึ้น ~10-15 นาที) · `--no-llm` (ทดสอบ) · `--run <ชื่อโฟลเดอร์>`

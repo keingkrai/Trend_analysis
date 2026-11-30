@@ -3,10 +3,10 @@
 ⑲ รายงานส่วนแบ่งตลาด — ชั้นข้อมูล (Phase 0): โหลด Euromonitor + อย. เป็นตารางยาว (tidy) ที่ทุกขั้นของรายงานใช้ร่วมกัน
 
 แหล่ง:
-    data/product/euromonitor.xlsx  Euromonitor Thailand Beauty and Personal Care (edition 2026) - มีแค่หมวดระดับ 0-1
+    data/reference/euromonitor.xlsx  Euromonitor Thailand Beauty and Personal Care (edition 2026) - มีแค่หมวดระดับ 0-1
                                    (14 หมวด รวม Premium/Mass = L2 ของเรา) ขนาดตลาด 2011-2025 + คาด 2026-2030,
                                    ส่วนแบ่งแบรนด์ 2016-2025 (~95 แบรนด์ต่อหมวด ที่เหลือรวมเป็น "Others")
-    data/product/FDA.xlsx          ใบจดแจ้งเครื่องสำอาง อย. 2021-01 ถึง 2026-08 (รวมที่สิ้นอายุ/ยกเลิก จึงไม่มี survivorship)
+    data/reference/FDA.xlsx          ใบจดแจ้งเครื่องสำอาง อย. 2021-01 ถึง 2026-08 (รวมที่สิ้นอายุ/ยกเลิก จึงไม่มี survivorship)
 
 ตัวเลือกที่ตั้งใจ:
 - ส่วนแบ่งแบรนด์ใช้ sheet "Brand Share GBNL" (ชื่อแบรนด์สากล ย้อนประวัติตามเจ้าของล่าสุด) - การเปลี่ยนเจ้าของ/ผู้จัดจำหน่าย
@@ -18,18 +18,18 @@
   (Facial/Eye Make-Up -> Colour Cosmetics, "Uncertain" 21% และหมวดอื่น = None)
 
 ไฟล์ต้นทางใหญ่ (Euromonitor ~15 วินาทีเฉพาะ sheet ที่ใช้, อย. ~2.5 นาที) - cache ตารางที่จัดแล้วเป็น parquet ใน
-output/_checkpoints/market_*.parquet ผูกกับขนาด + เวลาแก้ไขของไฟล์ต้นทาง (เปลี่ยนไฟล์ = โหลดใหม่เอง)
+output/cache/market_*.parquet ผูกกับขนาด + เวลาแก้ไขของไฟล์ต้นทาง (เปลี่ยนไฟล์ = โหลดใหม่เอง)
 """
 import re
 import unicodedata
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR, PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, EUROMONITOR_XLSX, FDA_XLSX  # noqa: E402
 
 import pandas as pd
 
-CHECKPOINTS = PROJECT_ROOT / "output" / "_checkpoints"
-EURO_FILE = PRODUCT_DIR / "euromonitor.xlsx"
-FDA_FILE = PRODUCT_DIR / "FDA.xlsx"
+CHECKPOINTS = CACHE_DIR
+EURO_FILE = EUROMONITOR_XLSX
+FDA_FILE = FDA_XLSX
 
 EURO_SHEETS = {"market": "Market Sizes", "brand": "Brand Share GBNL", "channel": "Channel", "premium": "Premium vs Mass"}
 NOMINAL = "Historic Current Prices, Forecast Current Prices"

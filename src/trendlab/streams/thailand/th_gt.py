@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Google Trends รายเดือนต่อ concept ไทย - ดึง + cache + อ่าน (สายเทรนด์ไทย v1)
 
-🆕 (2026-11-25) ย้ายจากการทดลอง output/_experiments/th_forecast_20261125/fetch.py
+🆕 (2026-11-25) ย้ายจากการทดลอง output/scratch/experiments/th_forecast_20261125/fetch.py
 
   th : geo=TH, คำค้นทั้งหมดของ concept (ไทย + อังกฤษ ไม่เกิน 5) ในคำขอเดียว -> สเกลเดียวกัน แล้วรวมเป็นเส้นเดียว
   ww : ทั่วโลก, คำอังกฤษของ concept (ไม่มีคำอังกฤษ = ใช้ name_en)
-1 SerpAPI search ต่อ concept ต่อพื้นที่ ; cache ต่อเดือนที่ดึง: output/_checkpoints/th_concepts_gt/<YYYY-MM>/<th|ww>/<concept_id>.json
+1 SerpAPI search ต่อ concept ต่อพื้นที่ ; cache ต่อเดือนที่ดึง: output/cache/th_concepts_gt/<YYYY-MM>/<th|ww>/<concept_id>.json
 เดือนล่าสุดของข้อมูล = เดือนที่จบแล้ว (เดือนที่กำลังดำเนินอยู่ถูกตัดทิ้ง เพราะค่ายังไม่ครบเดือน)
 """
 from __future__ import annotations
@@ -14,12 +14,12 @@ import json
 import shutil
 from datetime import date
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, PROJECT_ROOT  # noqa: E402
 
 import pandas as pd
 
 MAIN_DIR = PROJECT_ROOT
-CACHE_ROOT = MAIN_DIR / "output" / "_checkpoints" / "th_concepts_gt"
+CACHE_ROOT = CACHE_DIR / "th_concepts_gt"
 GEOS = ("th", "ww")
 
 

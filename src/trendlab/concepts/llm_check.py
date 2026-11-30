@@ -7,7 +7,7 @@
 LLM (GLM-5 บน Bedrock, temperature 0) ตอบแค่ใช่ / ไม่ใช่ ต่อแต่ละตัวอย่าง - ไม่เขียนข้อความใดๆ ลงรายงาน
 ความแม่น = ตัวอย่างที่ "ใช่" / ตัวอย่างทั้งหมด ; ต่ำกว่า 0.8 = ต้องแก้คำจับหรือตัด concept
 
-เขียน: output/_review/th_concepts_llm_check.xlsx (สรุป + ตัวอย่างที่ผิด) + .json ; cache คำตอบที่ output/_checkpoints/concept_llm_check/
+เขียน: output/scratch/review/th_concepts_llm_check.xlsx (สรุป + ตัวอย่างที่ผิด) + .json ; cache คำตอบที่ output/cache/concept_llm_check/
        และเขียนคอลัมน์ llm_precision / llm_n / llm_checked ลง config/th_concepts.csv
 รัน (จากโฟลเดอร์ main): python -m trendlab.concepts.llm_check [--only id1,id2] [--no-write]
 """
@@ -20,7 +20,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, PROJECT_ROOT, REVIEW_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -28,8 +28,8 @@ MAIN_DIR = PROJECT_ROOT
 
 from trendlab.common import th_concepts as tc  # noqa: E402
 
-CACHE = MAIN_DIR / "output" / "_checkpoints" / "concept_llm_check"
-OUT_DIR = MAIN_DIR / "output" / "_review"
+CACHE = CACHE_DIR / "concept_llm_check"
+OUT_DIR = REVIEW_DIR
 N_PRODUCT, N_FDA, N_POST = 10, 5, 5
 THRESHOLD = 0.8
 SEED = 7

@@ -23,12 +23,12 @@ import argparse
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import KONVY_CSV, KONVY_XLSX  # noqa: E402
 
 import pandas as pd
 
-XLSX_PATH = PRODUCT_DIR / "market" / "konvy_product.xlsx"
-CSV_PATH = PRODUCT_DIR / "market" / "konvy_product.csv"
+XLSX_PATH = KONVY_XLSX
+CSV_PATH = KONVY_CSV
 
 # ชื่อคอลัมน์เดิม (Watsons) <- คอลัมน์ของ Konvy
 ALIASES = {

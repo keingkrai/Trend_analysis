@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """ข้อความของรอบเทรนด์ไทย (🆕 2026-11-25) - ทับ i18n.STRINGS เมื่อ meta.thai_stream (render.render_html)
 รอบไทย: หน่วย = concept ความงามไทยจากพจนานุกรม, ตัวเลขจาก Google Trends Thailand + โมเดลไทย, ยืนยันด้วย Konvy / อย. / TikTok + Lemon8
-ตัวเลขความแม่นยำมาจาก src/trendlab/streams/thailand/th_pool/pool_manifest.json และการทดสอบ Phase 2 (output/_experiments/th_forecast_20261125)"""
+ตัวเลขความแม่นยำมาจาก src/trendlab/streams/thailand/th_pool/pool_manifest.json และการทดสอบ Phase 2 (output/scratch/experiments/th_forecast_20261125)"""
 
 THAI_STRINGS = {
     "en": {

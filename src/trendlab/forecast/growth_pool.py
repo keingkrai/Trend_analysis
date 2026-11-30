@@ -10,14 +10,14 @@ Phase 2 — ⑥ โมเดลล็อกจากชุดคีย์เว�
 
 วิธีแก้: ฝึกครั้งเดียวจากชุดกลาง (growth_pool/pool_series.csv.gz = ค่าการค้นหารายเดือนของคีย์เวิร์ดจากทุกรอบที่เคยรัน)
 แล้วให้ ⑥ โหลดโมเดลนั้นไปทายคีย์เวิร์ดของแต่ละรอบ - ทุกรอบใช้โมเดลเดียวกัน เทียบข้ามรอบได้ ไม่ขึ้นกับว่ารอบนั้นมีกี่คำ
-  - โมเดลไม่ได้เก็บใน repo (ใหญ่) - ฝึกจากไฟล์ชุดกลางตอนใช้ครั้งแรกแล้วแคชไว้ที่ output/_checkpoints/growth_pool_models/
+  - โมเดลไม่ได้เก็บใน repo (ใหญ่) - ฝึกจากไฟล์ชุดกลางตอนใช้ครั้งแรกแล้วแคชไว้ที่ output/cache/growth_pool_models/
     (คีย์แคช = hash ของชุดกลาง + LAST_TRUSTED_MONTH + พารามิเตอร์/ฟีเจอร์ของโมเดล จึงฝึกใหม่เองเมื่อค่าใดค่าหนึ่งเปลี่ยน)
   - แถบ 80% (FORECAST_BAND_80) ของโมเดลนี้อยู่ใน growth_pool/pool_manifest.json คำนวณจาก walk-forward ที่ "กันคีย์เวิร์ดของรอบ
     ที่ทดสอบออกจากชุดฝึก" (เหมือนกรณีรอบใหม่ที่มีคำใหม่) - รันใหม่ด้วย --calibrate ทุกครั้งที่สร้างชุดกลางใหม่
 
 คำสั่ง (รันจากโฟลเดอร์บนสุดของ repo):
   python -m trendlab.forecast.growth_pool --status       ดูชุดกลางปัจจุบัน
-  python -m trendlab.forecast.growth_pool --build-pool   สร้างชุดกลางใหม่จาก output/*/serpapi_forecast_run (ทับของเดิม)
+  python -m trendlab.forecast.growth_pool --build-pool   สร้างชุดกลางใหม่จาก output/runs/*/serpapi_forecast_run (ทับของเดิม)
   python -m trendlab.forecast.growth_pool --calibrate    คำนวณแถบ 80% + ความแม่นใหม่ ลงใน pool_manifest.json (~10 นาที)
   python -m trendlab.forecast.growth_pool --warm         ฝึกโมเดลล่วงหน้าและแคช
 
@@ -34,7 +34,7 @@ import pickle
 import sys
 from datetime import date
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import CACHE_DIR as CACHE_ROOT, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -43,11 +43,11 @@ HERE = Path(__file__).resolve().parent
 from trendlab.forecast import growth_score as gs  # noqa: E402
 
 MAIN_DIR = PROJECT_ROOT
-OUTPUT_ROOT = MAIN_DIR / "output"
+OUTPUT_ROOT = RUNS_DIR
 POOL_DIR = HERE / "growth_pool"
 POOL_FILE = "pool_series.csv.gz"
 MANIFEST_FILE = "pool_manifest.json"
-CACHE_DIR = OUTPUT_ROOT / "_checkpoints" / "growth_pool_models"
+CACHE_DIR = CACHE_ROOT / "growth_pool_models"
 
 MODEL_VERSION = 1            # เพิ่มเมื่อเปลี่ยนวิธีฝึกที่ไม่อยู่ในคีย์แคชอื่น (เช่น เปลี่ยนชนิดโมเดล)
 MIN_POOL_KEYWORDS = 300      # ต่ำกว่านี้อันดับไม่นิ่ง (Spearman ข้ามชุดฝึก < 0.8) - ใช้เตือนทั้งชุดกลางและโหมดรายรอบ

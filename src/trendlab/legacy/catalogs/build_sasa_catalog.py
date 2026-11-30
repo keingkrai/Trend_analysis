@@ -16,7 +16,7 @@
 import argparse
 import sys
 from pathlib import Path
-from trendlab.core.paths import PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CATALOG_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -25,7 +25,7 @@ from trendlab.legacy.catalogs import build_boots_catalog as bb  # noqa: E402
 from trendlab.sources.catalogs import size_standardiser as ss  # noqa: E402
 from trendlab.sources.catalogs.build_market_catalog import SASA, SASA_CSV  # noqa: E402
 
-SRC_PATH = PRODUCT_DIR / "market" / "sasa.csv"
+SRC_PATH = CATALOG_DIR / "sasa.csv"
 CSV_PATH = SASA_CSV
 RETAILER = SASA
 

@@ -8,7 +8,7 @@
   ด้วยขนาด + คำในตัวอย่าง Members (ลำดับสมาชิกที่สร้างคืนอาจต่างจากเดิม) - จับคู่ไม่ได้ -> ใช้ตัวอย่าง Members 60 ตัวอักษรแทน
 - กฎชื่อ (ผู้ใช้ 2026-10-08: "ชื่อเทรนด์ควรกว้างๆ ไม่เจาะจงหมวดหมู่ ให้คนอ่านไม่เข้าใจผิด"): บอกความต้องการ/พฤติกรรม/การเปลี่ยนแปลงของตลาด,
   ห้ามชื่อหมวด/ประเภทสินค้า (หมวดแสดงแยกในรายงาน), ห้ามแบรนด์และคำโฆษณา, ทิศทางต้องถูก, บอกถ้าเป็นข่าวบริษัท/งานวิจัยด้านสูตร,
-  สะท้อนเรื่องที่แหล่งส่วนใหญ่พูด ไม่ใช่เรื่องรองของแหล่งเดียว, เล่าข่าวตามที่รายงานจริง (ทดสอบใน output/_experiments/llm_category/)
+  สะท้อนเรื่องที่แหล่งส่วนใหญ่พูด ไม่ใช่เรื่องรองของแหล่งเดียว, เล่าข่าวตามที่รายงานจริง (ทดสอบใน output/scratch/experiments/llm_category/)
 
 ชื่อที่ได้เป็น**ร่าง** (approved = false) รายงานยังไม่ใช้ - คนตรวจแล้ว: ชื่อใช้ได้ -> ตั้ง "approved": true / แก้ชื่อ -> เปลี่ยน "display"
 แล้วตั้ง "source": "manual" (รันซ้ำจะไม่ทับ - --force ทับเฉพาะ source = llm) รอบแรก 2026-10-08 หลายชื่อกว้างเกิน/ผิดเรื่อง จึงต้องมีคนตรวจ
@@ -24,7 +24,7 @@ import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 from trendlab.reports.display_names import DISPLAY_FILE  # noqa: E402
 
@@ -96,7 +96,7 @@ def main():
     p.add_argument("--run", required=True, help="ชื่อโฟลเดอร์รอบใน main/output")
     p.add_argument("--force", action="store_true", help="ตั้งชื่อใหม่ทุกเทรนด์ที่ source = llm (ชื่อ manual / curated ไม่ถูกทับ)")
     args = p.parse_args()
-    run_dir = PROJECT_ROOT / "output" / args.run
+    run_dir = RUNS_DIR / args.run
     if not run_dir.is_dir():
         raise SystemExit(f"❌ ไม่พบรอบ {run_dir}")
     os.environ["TREND_RUN_ID"] = run_dir.name   # ต้องตั้งก่อน import bootstrap

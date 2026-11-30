@@ -24,7 +24,7 @@ skin cycling, cbd ฯลฯ) และคำที่เอเชีย/ไท�
 - ตัดข้อมูลที่ ก.ค. 2025 - Google Trends ผิดปกติพร้อมกันทุกคำตั้งแต่ ส.ค. 2025 (Google Trends และ Geo.md)
 - ห้ามเทียบค่าดิบข้ามประเทศ (normalize แยกกันต่อ request) - ใช้แค่อัตราส่วนภายในเส้นเดียวกัน (scale-invariant)
 - เส้นไทย = คำไทย + คำอังกฤษ ใน request เดียวกัน (scale เดียวกัน) แล้วบวกกัน - คนไทยค้นทั้งสองแบบ
-- ดึงผ่าน pytrends (ฟรี) ไม่เสีย SerpAPI quota - cache ทุก request ไว้ใน output/_experiments/ รันซ้ำไม่ยิงใหม่
+- ดึงผ่าน pytrends (ฟรี) ไม่เสีย SerpAPI quota - cache ทุก request ไว้ใน output/scratch/experiments/ รันซ้ำไม่ยิงใหม่
 
 ใช้: python scripts/experiments/thai_vs_global_backtest.py            (ดึงที่ขาด + วิเคราะห์)
      python scripts/experiments/thai_vs_global_backtest.py --no-fetch (วิเคราะห์จาก cache อย่างเดียว)
@@ -35,14 +35,14 @@ import json
 import sys
 import time
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT  # noqa: E402
+from trendlab.core.paths import EXPERIMENTS_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
 
 TIMEFRAME_START = "2012-01-01"
 TIMEFRAME_END = "2025-07-31"
-OUT_DIR = PROJECT_ROOT / "output" / "_experiments" / "thai_vs_global"
+OUT_DIR = EXPERIMENTS_DIR / "thai_vs_global"
 CACHE_DIR = OUT_DIR / "cache"
 
 RISING_RATIO = 1.3      # โต >= 30% เทียบ 12 เดือนก่อนหน้า = "โต"

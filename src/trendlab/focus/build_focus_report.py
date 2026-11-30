@@ -21,7 +21,7 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PACKAGE_DIR  # noqa: E402
+from trendlab.core.paths import PACKAGE_DIR, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 from markupsafe import Markup
 
@@ -407,7 +407,7 @@ def main(argv=None) -> int:
     ap.add_argument("--no-pptx", action="store_true")
     ap.add_argument("--keep-html", action="store_true")
     a = ap.parse_args(argv)
-    run_dir = MAIN_DIR / "output" / a.run
+    run_dir = RUNS_DIR / a.run
     saved = build(run_dir, tuple(x.strip() for x in a.lang.split(",") if x.strip()), not a.no_pptx, a.keep_html)
     return 0 if saved else 1
 

@@ -4,17 +4,17 @@
 
 ขั้นตอน:
 1. ค้น Google ผ่าน SerpAPI (common/serpapi_keys.POOL - เปลี่ยนคีย์เองเมื่อหมด) จำกัดช่วงวันที่ตั้งแต่ 1 ม.ค. ของปีตั้งต้น
-   (search_date_filter) ผลค้นหา cache ใน output/_checkpoints/market_search/ (คีย์ = พารามิเตอร์ ไม่รวม api_key)
+   (search_date_filter) ผลค้นหา cache ใน output/cache/market_search/ (คีย์ = พารามิเตอร์ ไม่รวม api_key)
    รันซ้ำ / รอบอื่นที่ใช้คำค้นเดิมไม่เสียโควตาซ้ำ
 2. ก่อนค้นจริง: นับคำค้นที่ยังไม่มีใน cache แล้วเช็คโควตารวมทุกคีย์ (account.json ไม่เสีย search) ไม่พอ = หยุด
 3. ต่อคำถาม: สลับผลของคำค้นอังกฤษกับไทยตามอันดับ ตัด URL ซ้ำ ข้ามเว็บขายของ/โซเชียล (ไม่มีเนื้อหาบทความ) แล้วดึง
-   pages_per_question หน้าแรก (requests + BeautifulSoup, PDF ด้วย pypdf) - cache ใน output/_checkpoints/market_pages/
+   pages_per_question หน้าแรก (requests + BeautifulSoup, PDF ด้วย pypdf) - cache ใน output/cache/market_pages/
    หน้าเว็บที่ดึงไม่ได้ยังเก็บ title/snippet ไว้ (Phase 4 ใช้ snippet ได้ แต่หลักฐานจากเนื้อหาเต็มน่าเชื่อกว่า)
    ไม่ใช้ Apify (เสียเงิน/ช้า) - หน้าที่ถูกบล็อกบันทึกสาเหตุไว้
 4. แบรนด์: ติดป้าย mentions_brand ถ้าชื่อแบรนด์ (อังกฤษหรือไทยจาก อย.) อยู่ในหัวข้อ/snippet/เนื้อหา
 
 ผลลัพธ์:
-    output/<รอบ>/phase7_market_evidence.json   ต่อคำถาม: ผลค้นหาทุกรายการ (rid เช่น q18-r03) + เนื้อหาหน้าเว็บที่ดึงได้
+    output/runs/<รอบ>/phase7_market_evidence.json   ต่อคำถาม: ผลค้นหาทุกรายการ (rid เช่น q18-r03) + เนื้อหาหน้าเว็บที่ดึงได้
 
 Usage:
     python -m trendlab.market_report.market_search --dry-run          # ดูแผน: จำนวน search ที่ต้องจ่ายจริง + โควตาที่เหลือ
@@ -31,6 +31,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from trendlab.core.paths import CACHE_DIR  # noqa: E402
 from urllib.parse import urlsplit
 
 
@@ -38,7 +39,7 @@ from trendlab.market_report.market_facts import OUTPUT_ROOT, load_config  # noqa
 from trendlab.market_report.market_questions import QUESTIONS_FILE, latest_run  # noqa: E402
 
 EVIDENCE_FILE = artifacts.MARKET_EVIDENCE
-CHECKPOINTS = OUTPUT_ROOT / "_checkpoints"
+CHECKPOINTS = CACHE_DIR
 SEARCH_CACHE = CHECKPOINTS / "market_search"
 PAGE_CACHE = CHECKPOINTS / "market_pages"
 SEARCH_DEFAULTS = {"search_date_filter": True, "pages_per_question": 8, "page_text_max_chars": 15000,

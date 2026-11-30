@@ -550,7 +550,7 @@ def calls(monkeypatch, tmp_path):
         return True
 
     monkeypatch.setattr(pipeline, "run_stage", fake_run_stage)
-    monkeypatch.setattr(pipeline, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(pipeline, "RUNS_DIR", tmp_path)
     return log
 
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""รอบที่กำลังรัน: TREND_RUN_ID -> OUTPUTS (output/<run_id>/), CHECKPOINTS (cache ข้ามรอบ), หัวข้อ/จำนวนปี (prompt_run_config), รอบต้นทางของโหมดอัปเดต (refresh_source_dir)
+"""รอบที่กำลังรัน: TREND_RUN_ID -> OUTPUTS (output/runs/<run_id>/), CHECKPOINTS (cache ข้ามรอบ), หัวข้อ/จำนวนปี (prompt_run_config), รอบต้นทางของโหมดอัปเดต (refresh_source_dir)
 
 แยกออกจาก common/bootstrap.py (restructure Phase 3, 2026-11-30) - ย้ายโค้ดมาตรงตัว ; bootstrap ยัง re-export ชื่อเดิมทั้งหมด
 """
@@ -7,14 +7,15 @@ import atexit
 import os
 from datetime import datetime
 
-from trendlab.core.paths import OUTPUT_ROOT, PACKAGE_DIR
+from trendlab.core.paths import CACHE_DIR, PACKAGE_DIR, RUNS_DIR, SCRATCH_DIR  # noqa: E402
 
 # 🆕 (2026-11-30) ตำแหน่งโฟลเดอร์มาจาก trendlab.core.paths ที่เดียว (restructure Phase 1) - PROJECT_ROOT = main/ ,
 # TOOL_DIR = แพ็กเกจ src/trendlab/ (ชื่อเดิมคงไว้ให้โค้ดที่ยัง import อยู่)
 TOOL_DIR = PACKAGE_DIR
 WORKSPACE = TOOL_DIR  # ชื่อเดิม เก็บไว้เผื่อโค้ดเก่าที่ยัง import WORKSPACE อยู่ (ไม่มีใครใช้จริง ณ ตอนนี้)
 
-_OUTPUT_ROOT = OUTPUT_ROOT
+# 🆕 (2026-11-30 restructure Phase 4) รอบจริงอยู่ใต้ output/runs/ ; รอบ adhoc_* อยู่ใต้ output/scratch/ (ดู core.paths.run_dir)
+_OUTPUT_ROOT = RUNS_DIR
 _RUN_ID = os.environ.get("TREND_RUN_ID") or f"adhoc_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 # 🆕 (2026-09-15) sentinel พิเศษ "_legacy_flat" - ชี้ OUTPUTS ไปที่ output/ ตรงๆ ไม่มี run_id subfolder
 # ใช้กับผลรันจริงที่มีอยู่ก่อนระบบแยกรอบ (2026-09-11) จะมีถึง (เก็บแบนๆ ที่ output/ root) - main.py's
@@ -22,6 +23,8 @@ _RUN_ID = os.environ.get("TREND_RUN_ID") or f"adhoc_{datetime.now().strftime('%Y
 # ไม่กระทบพฤติกรรมเดิมเลยถ้าไม่ได้ตั้ง TREND_RUN_ID=_legacy_flat ตรงๆ
 if _RUN_ID == "_legacy_flat":
     OUTPUTS = _OUTPUT_ROOT
+elif _RUN_ID.startswith("adhoc_"):
+    OUTPUTS = SCRATCH_DIR / _RUN_ID   # รันสคริปต์เดี่ยวโดยไม่ตั้ง TREND_RUN_ID - ไม่ปนกับรอบจริง
 else:
     OUTPUTS = _OUTPUT_ROOT / _RUN_ID  # ผลลัพธ์เฉพาะรอบนี้ (ดู docstring ด้านบน)
 OUTPUTS.mkdir(parents=True, exist_ok=True)
@@ -41,7 +44,7 @@ if _RUN_ID.startswith("adhoc_"):
 
     atexit.register(_remove_run_dir_if_empty)
 
-CHECKPOINTS = _OUTPUT_ROOT / "_checkpoints"  # cache ข้ามรอบ (ไม่ขึ้นกับหัวข้อ) - แบนๆ เสมอ ไม่แยกตามรอบ
+CHECKPOINTS = CACHE_DIR  # cache ข้ามรอบ (ไม่ขึ้นกับหัวข้อ) - แบนๆ เสมอ ไม่แยกตามรอบ
 CHECKPOINTS.mkdir(parents=True, exist_ok=True)
 
 

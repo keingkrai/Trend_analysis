@@ -15,7 +15,7 @@ python -m trendlab.sources.ingest
 |---|---|
 | `ingest.py` | อ่านไฟล์ใน inbox แล้วย้ายไฟล์ที่สำเร็จไป `inbox/_done/<วันที่>/` ส่วนไฟล์ที่ไม่ผ่านย้ายไป `inbox/_rejected/` พร้อมไฟล์ `.reason.txt` |
 | `--from-scraper` | อ่านตรงจาก `Desktop/Web_Scraping/data/*/collected_data` (ไม่ย้ายไฟล์ต้นทาง) |
-| `--backfill-konvy-catalog` | ครั้งเดียว: ใส่ Konvy 6–9 ต.ค. จาก `data/product/market/konvy_product.csv` (sold = 0 ถือว่าร้านซ่อนยอด จึงนับเป็น "ไม่รู้") |
+| `--backfill-konvy-catalog` | ครั้งเดียว: ใส่ Konvy 6–9 ต.ค. จาก `data/catalogs/konvy_product.csv` (sold = 0 ถือว่าร้านซ่อนยอด จึงนับเป็น "ไม่รู้") |
 | `--status` | สรุปแต่ละแหล่ง และเตือนถ้าข้อมูลเก่าเกินกำหนด |
 | `--dry-run` | ดูผลอย่างเดียว ไม่เขียนและไม่ย้ายไฟล์ |
 

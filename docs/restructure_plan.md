@@ -43,7 +43,7 @@ main/
 | 1 | `pyproject.toml` + ย้าย `tool/*` -> `src/trendlab/` (git mv) + เลิก `sys.path.insert` (~170 จุด) + `core/paths.py` + ข้อมูล `tool/product` -> `data/product` + legacy เข้า `trendlab/legacy/` เลย (ไม่ย้าย 2 รอบ) | ✅ 2026-11-30 |
 | 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ของรอบทั้งหมด (~75 ชื่อ + ตัวสร้างชื่อต่อแบรนด์) ที่เดียว ชื่อยังเดิม ; แทน 260+ จุดในโค้ด ; `tests/test_artifacts.py` กันพิมพ์ชื่อตรงๆ (เทสต์อื่นยังใช้ชื่อตรงๆ = ตัวยืนยันว่าชื่อไม่เปลี่ยน -> ย้ายไปใช้ artifacts ใน Phase 5) | ✅ 2026-11-30 |
 | 3 | แตก `common/bootstrap.py` (2,848 -> 87 บรรทัด re-export) -> `core/env` `core/run_context` `core/manifest` `core/trend_selection` `core/llm` + `common/trend_graph` + `forecast/longevity` + `legacy/stream_steps` (ย้ายโค้ดตรงตัว ลำดับ import เดิม) ; โค้ดที่ import จาก bootstrap ยังไม่แก้ (ทยอยเปลี่ยนเป็น import จากโมดูลจริงทีหลัง) | ✅ 2026-11-30 |
-| 4 | ~~ย้ายข้อมูลออกจาก `tool/product`~~ (ทำแล้วใน Phase 1 -> `data/product/`) ; แยก `data/product` เป็น reference / catalogs ; `output/` -> runs / cache / scratch (แคช embedding ต้องตามไปถูกที่) | |
+| 4 | `data/product` -> `data/reference/` + `data/catalogs/` ; `output/` -> `runs/` (13 รอบจริง) + `cache/` (เดิม `_checkpoints`, แคช embedding อ่านได้ครบ 22,392 ไม่ต้อง embed ใหม่) + `scratch/` (adhoc, รอบทดสอบ, ทดลอง, สำรอง, review) ; ชื่อไฟล์ข้อมูล + โฟลเดอร์ทั้งหมดใน `core/paths.py` ; path ของ Web_Scraping -> `core/paths.WEB_SCRAPING_DIR` (env `TREND_WEB_SCRAPING_DIR`) ; แก้ `notebooks/backtest.ipynb` ให้ใช้แพ็กเกจ | ✅ 2026-11-30 |
 | 5 | ชื่อไฟล์ผลลัพธ์ใหม่ + `scripts/migrate_runs.py` แปลงรอบเก่า 31 รอบ | |
 | 6 | ~~ย้ายโค้ดสายเดิมเข้า legacy + งานทดลองเข้า scripts~~ (ทำแล้วใน Phase 1) ; ตัด dependency ไม่ใช้ ; แตก `reports/` (37 ไฟล์) เป็น common / trend / brand | |
 | 7 | CLI `trend thai / refresh / brand / focus / report ...` (`python main.py` ยังเป็นเมนูเดิม) | |
@@ -52,6 +52,6 @@ main/
 ## ผลกระทบนอก repo
 
 - GI_CH มีสำเนา pipeline ของตัวเอง ไม่เรียก main.py นี้ - ไม่กระทบ
-- Web_Scraping: path ที่ ingest อ่าน -> ย้ายไป config/.env (Phase 4)
+- Web_Scraping: ✅ Phase 4 - `core/paths.WEB_SCRAPING_DIR` ตั้งทับด้วย env `TREND_WEB_SCRAPING_DIR`
 - คำสั่งในเอกสาร `python tool/...py` -> เปลี่ยนเป็น `python -m trendlab...` แล้วใน Phase 1 ; คำสั่งสั้น `trend ...` มาใน Phase 7
-- ไฟล์ Excel ที่ `Trend/` ระดับบน (lemon8 / tiktok) -> `data/inbox/` (Phase 4)
+- ไฟล์ Excel ที่ `Trend/` ระดับบน (lemon8 / tiktok) - อยู่นอก repo ไม่ได้ย้าย (ถ้าย้ายเข้า `data/inbox/` ㉓ ingest จะรับเข้าเป็นข้อมูลใหม่ - ให้เจ้าของงานตัดสินใจ)

@@ -36,20 +36,19 @@ import json
 import re
 import sys
 from pathlib import Path
-from trendlab.core.paths import PROJECT_ROOT, PRODUCT_DIR  # noqa: E402
+from trendlab.core.paths import CATALOG_DIR, KONVY_CSV, MARKET_CSV, MARKET_PAIRS_CSV, MARKET_SUMMARY_JSON, PROJECT_ROOT  # noqa: E402
 
 import pandas as pd
 
 
 from trendlab.sources.catalogs import size_standardiser as ss  # noqa: E402
 
-KONVY_CSV = PRODUCT_DIR / "market" / "konvy_product.csv"
-EVE_CSV = PRODUCT_DIR / "market" / "eveandboy_product.csv"
-BOOTS_CSV = PRODUCT_DIR / "market" / "boots_product.csv"
-SASA_CSV = PRODUCT_DIR / "market" / "sasa_product.csv"
-OUT_CSV = PRODUCT_DIR / "market" / "market_product.csv"
-PAIRS_CSV = PRODUCT_DIR / "market" / "market_product_pairs.csv"
-SUMMARY_JSON = PRODUCT_DIR / "market" / "market_product_summary.json"
+EVE_CSV = CATALOG_DIR / "eveandboy_product.csv"
+BOOTS_CSV = CATALOG_DIR / "boots_product.csv"
+SASA_CSV = CATALOG_DIR / "sasa_product.csv"
+OUT_CSV = MARKET_CSV
+PAIRS_CSV = MARKET_PAIRS_CSV
+SUMMARY_JSON = MARKET_SUMMARY_JSON
 ALIASES_JSON = PROJECT_ROOT / "config" / "brand_aliases.json"
 
 KONVY, EVE, BOOTS, SASA = "Konvy", "Eve and Boy", "Boots", "Sasa"
