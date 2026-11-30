@@ -305,7 +305,7 @@ def test_nothing_else_reads_the_web_evidence_file():
       report_data.py - ⑯ อ่านไฟล์ไปแสดงเป็นกล่อง "ข่าวและบทความ" + หน้ารายการบทความ (ช่อง t["web"] / meta.web_docs ที่เทมเพลตแสดงเท่านั้น ไม่มีตัวเลข/อันดับ/เกรด)
       test_pdf_report.py - เทสต์ของกล่องข้างบน
       run_stepic_report.py / stepic_evidence.py - (Phase 3) ⑭-⑮ ให้ 3 มิติ STEPIC (Technology / Environment / Policy) เห็น quote ข่าวเป็นหลักฐานเพิ่ม: ผล STEPIC
-        (phase4_stepic_*.json / phase4_master_trend_report.md) มีแต่รายงาน ⑯ อ่าน (⑬ แค่ต่อท้ายไฟล์ md) และบทสรุปรวม (Takeaway / Signals) ไม่เห็นข่าว (stepic_evidence.search_view)
+        (phase4_stepic_*.json / insight_master_report.md) มีแต่รายงาน ⑯ อ่าน (⑬ แค่ต่อท้ายไฟล์ md) และบทสรุปรวม (Takeaway / Signals) ไม่เห็นข่าว (stepic_evidence.search_view)
       test_stepic_evidence.py - เทสต์ของข้างบน
       export_trend_origin.py - Excel ที่มาของเทรนด์ (2026-11-17) อ่านไฟล์ไปแสดงเป็นชีต "หลักฐานข่าว" อย่างเดียว (ไม่ส่งอะไรเข้าขั้นอื่น ไม่เขียนผลกลับ)"""
     allowed = {"src/trendlab/insight/web_evidence.py", "tests/test_web_evidence.py", "main.py",
@@ -313,7 +313,8 @@ def test_nothing_else_reads_the_web_evidence_file():
                "src/trendlab/insight/run_stepic_report.py", "src/trendlab/insight/stepic_evidence.py", "tests/test_stepic_evidence.py",
                "src/trendlab/streams/search/export_trend_origin.py",
                "tests/test_main_modes.py",
-               "src/trendlab/core/artifacts.py"}   # artifacts: แค่ตั้งชื่อไฟล์ (WEB_EVIDENCE) ไม่ได้อ่าน   # test_main_modes: ลำดับขั้นของ main.py (ชื่อโมดูลอย่างเดียว ไม่อ่านไฟล์)
+               "src/trendlab/core/artifacts.py",
+               "scripts/migrate_runs.py"}   # migrate_runs: แค่เปลี่ยนชื่อไฟล์ของรอบเก่า ไม่ได้อ่าน   # artifacts: แค่ตั้งชื่อไฟล์ (WEB_EVIDENCE) ไม่ได้อ่าน   # test_main_modes: ลำดับขั้นของ main.py (ชื่อโมดูลอย่างเดียว ไม่อ่านไฟล์)
     offenders = []
     for path in [p for d in ("src", "tests", "scripts") for p in (PROJECT_ROOT / d).rglob("*.py")] + [PROJECT_ROOT / "main.py"]:
         rel = path.relative_to(PROJECT_ROOT).as_posix()

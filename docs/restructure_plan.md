@@ -32,7 +32,7 @@ main/
 ```
 
 กฎตั้งชื่อ: โค้ดภาษาอังกฤษ snake_case (คอมเมนต์/README ไทยได้) · โฟลเดอร์ตามหน้าที่ ไม่ใช้เลข phase ·
-เลขขั้น ①-㉔ เป็นป้ายใน registry ของขั้น · ผลในรอบแยกโฟลเดอร์ตามขั้น เช่น `runs/<id>/supply/highlights.json` ·
+เลขขั้น ①-㉔ เป็นป้ายใน registry ของขั้น · ผลในรอบเป็นไฟล์แบนขึ้นต้นด้วยขั้น เช่น `runs/<id>/supply_highlights.json` (Phase 5 - เจ้าของงานเลือกแทนโฟลเดอร์ย่อย) ·
 ชื่อรอบ `<mode>_<zone>_<YYYYMMDD_HHMMSS>` (เตรียมเทรนด์รายโซน)
 
 ## Phase
@@ -44,7 +44,7 @@ main/
 | 2 | `core/artifacts.py` - ชื่อไฟล์ผลลัพธ์ของรอบทั้งหมด (~75 ชื่อ + ตัวสร้างชื่อต่อแบรนด์) ที่เดียว ชื่อยังเดิม ; แทน 260+ จุดในโค้ด ; `tests/test_artifacts.py` กันพิมพ์ชื่อตรงๆ (เทสต์อื่นยังใช้ชื่อตรงๆ = ตัวยืนยันว่าชื่อไม่เปลี่ยน -> ย้ายไปใช้ artifacts ใน Phase 5) | ✅ 2026-11-30 |
 | 3 | แตก `common/bootstrap.py` (2,848 -> 87 บรรทัด re-export) -> `core/env` `core/run_context` `core/manifest` `core/trend_selection` `core/llm` + `common/trend_graph` + `forecast/longevity` + `legacy/stream_steps` (ย้ายโค้ดตรงตัว ลำดับ import เดิม) ; โค้ดที่ import จาก bootstrap ยังไม่แก้ (ทยอยเปลี่ยนเป็น import จากโมดูลจริงทีหลัง) | ✅ 2026-11-30 |
 | 4 | `data/product` -> `data/reference/` + `data/catalogs/` ; `output/` -> `runs/` (13 รอบจริง) + `cache/` (เดิม `_checkpoints`, แคช embedding อ่านได้ครบ 22,392 ไม่ต้อง embed ใหม่) + `scratch/` (adhoc, รอบทดสอบ, ทดลอง, สำรอง, review) ; ชื่อไฟล์ข้อมูล + โฟลเดอร์ทั้งหมดใน `core/paths.py` ; path ของ Web_Scraping -> `core/paths.WEB_SCRAPING_DIR` (env `TREND_WEB_SCRAPING_DIR`) ; แก้ `notebooks/backtest.ipynb` ให้ใช้แพ็กเกจ | ✅ 2026-11-30 |
-| 5 | ชื่อไฟล์ผลลัพธ์ใหม่ + `scripts/migrate_runs.py` แปลงรอบเก่า 31 รอบ | |
+| 5 | ชื่อไฟล์ผลลัพธ์ใหม่แบบแบน ขึ้นต้นด้วยขั้น (`streams_` `forecast_` `supply_` `insight_` `report_` `market_`) - เจ้าของงานเลือกแบบแบนแทนโฟลเดอร์ย่อย (กันสคริปต์ที่เขียนไฟล์โดยไม่สร้างโฟลเดอร์พัง) ; `serpapi_forecast_run/` -> `forecast_google_trends/` (ไฟล์ข้างในชื่อเดิม เพราะโค้ดต้นฉบับเขียน) ; `scripts/migrate_runs.py` แปลง 603 ไฟล์ใน 22 รอบ (runs/ + รอบทดสอบใน scratch/) บันทึก `_migrated_names.json` ย้อนได้ด้วย `--undo` ; เทสต์ใช้ชื่อจาก artifacts ทั้งหมด | ✅ 2026-11-30 |
 | 6 | ~~ย้ายโค้ดสายเดิมเข้า legacy + งานทดลองเข้า scripts~~ (ทำแล้วใน Phase 1) ; ตัด dependency ไม่ใช้ ; แตก `reports/` (37 ไฟล์) เป็น common / trend / brand | |
 | 7 | CLI `trend thai / refresh / brand / focus / report ...` (`python main.py` ยังเป็นเมนูเดิม) | |
 | 8 | ruff + pre-commit + `.gitattributes` (line ending ปน LF/CRLF) + ย้ายคอมเมนต์ประวัติ "🆕 (วันที่)" ไป CHANGELOG + README ใหม่ | |

@@ -19,7 +19,7 @@
 ใส่ตอนค้นจริงใน Phase 3
 
 ผลลัพธ์:
-    output/runs/<รอบ>/phase7_market_questions.json
+    output/runs/<รอบ>/market_questions.json
 
 Usage:
     python -m trendlab.market_report.market_questions                 # รอบ market_share_* ล่าสุดที่มีผล Phase 1

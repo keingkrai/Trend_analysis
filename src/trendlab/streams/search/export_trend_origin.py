@@ -5,13 +5,13 @@ Excel ที่มา + รายละเอียดของแต่ละ�
   -> ผลพยากรณ์ปี 1-5 -> หลักฐานข่าว -> สินค้าใกล้เทรนด์ที่สุด
 
 อ่านผลที่มีอยู่แล้วของรอบ ไม่เรียก API ไม่คำนวณใหม่ (ตัวเลขเดียวกับรายงาน ⑯):
-  phase2_search_stream_result.json     เทรนด์ + หัวข้อต้นทาง + คีย์เวิร์ดที่ AI ตั้ง
+  streams_search.json     เทรนด์ + หัวข้อต้นทาง + คีย์เวิร์ดที่ AI ตั้ง
   search_stream_work/themes|links/     คำค้นดิบทุกคำของแต่ละหัวข้อ (คำ / พื้นที่ / % ที่ Google รายงาน) + ทางโยง + เหตุผล
-  phase2_growth_score_result.json      ผลพยากรณ์ + ดัชนีรายเดือน + ผลรายคีย์เวิร์ด
-  phase6_report_context.json           อันดับในรายงาน, % ที่คาด, ข้อความ + สินค้าของเทรนด์ที่มีหน้ารายละเอียด
-  phase4_trend_analysis.json / phase3_trend_highlights_result.json / phase4_web_evidence.json   (ไม่บังคับ) ข้อความวิเคราะห์ + ข่าว
+  forecast_growth_score.json      ผลพยากรณ์ + ดัชนีรายเดือน + ผลรายคีย์เวิร์ด
+  report_context.json           อันดับในรายงาน, % ที่คาด, ข้อความ + สินค้าของเทรนด์ที่มีหน้ารายละเอียด
+  insight_trend_analysis.json / supply_highlights.json / insight_web_evidence.json   (ไม่บังคับ) ข้อความวิเคราะห์ + ข่าว
   output/scratch/experiments/trend_name_audit_*/trend_name_audit.xlsx   (ไม่บังคับ) ผลตรวจชื่อเทรนด์เทียบคำค้น (ผู้ช่วย AI อ่านเมื่อ 2026-11-12)
-เขียน <รอบ>/phase2_trend_origin.xlsx (เฉพาะรอบของสาย Search - รอบเก่า Paper/Social/News ไม่มี search_stream_work)
+เขียน <รอบ>/streams_trend_origin.xlsx (เฉพาะรอบของสาย Search - รอบเก่า Paper/Social/News ไม่มี search_stream_work)
 
 รัน (จากโฟลเดอร์บนสุดของ repo):
   python -m trendlab.streams.search.export_trend_origin --run <ชื่อรอบ> [--no-audit | --audit <ไฟล์.xlsx>]

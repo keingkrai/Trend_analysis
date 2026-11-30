@@ -9,6 +9,7 @@ import json
 import sys
 from datetime import date, datetime
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PROJECT_ROOT, PACKAGE_DIR  # noqa: E402
 
 import pytest
@@ -38,18 +39,18 @@ def _profile(trend, stream="Social", job="ลดสิว"):
 def _source_run(root, name="topic_20260916_082438", brands=("Mizumi", "Eucerin Pro")):
     """รอบเดิมจำลอง: ผล 3 สาย + ไฟล์เปรียบเทียบ + ⑪ + ⑥ growth + ⑬ + manifest"""
     run = root / name
-    keywords = {"phase1_paper_stream_result.json": "Retinol, peptide serum",
-                "phase2_social_stream_result.json": "retinol ,Body Wash",
-                "phase2_news_stream_result.json": "sunscreen"}
+    keywords = {artifacts.PAPER_STREAM: "Retinol, peptide serum",
+                artifacts.SOCIAL_STREAM: "retinol ,Body Wash",
+                artifacts.NEWS_STREAM: "sunscreen"}
     for fname, kws in keywords.items():
         _write(run / fname, {"topic": "beauty and personal care", "trends": [],
                              "keywords": [{"Trend Name": fname, "Search_Keywords": kws}]})
-    _write(run / "phase2_all_streams_comparison.json", {"ok": True})
-    _write(run / "phase3_trend_highlights_result.json",
+    _write(run / artifacts.ALL_STREAMS_COMPARISON, {"ok": True})
+    _write(run / artifacts.HIGHLIGHTS,
            {"requested_top_n": 8, "profiles": [_profile("Acne")], "extra_profiles": [_profile("Sun", "News")]})
-    _write(run / "phase2_growth_score_result.json", {"as_of": "2026-08"})
+    _write(run / artifacts.GROWTH_SCORE, {"as_of": "2026-08"})
     for b in brands:
-        _write(run / f"phase3_brand_coverage_{b.replace(' ', '_')}.json", {"brand": b})
+        _write(run / artifacts.brand_coverage(b.replace(' ', '_')), {"brand": b})
     _write(run / "_manifest.json", {
         "paper_stream": {"timestamp": "2026-09-16T08:24:38", "years": "3", "models_used": {"zai.glm-5": 14}},
         "social_stream": {"timestamp": "2026-09-16T09:00:00", "years": "3",
@@ -100,12 +101,12 @@ def test_prepare_refresh_run_copies_stream_results_and_records_source(tmp_path):
     copied = pipeline._prepare_refresh_run(source, run, cfg)
 
     # 🆕 (2026-10-27) รอบเก่า = 3 สายเดิม (ไม่มีไฟล์สาย Search ให้สำเนา)
-    assert copied == list(pipeline.LEGACY_STREAM_FILES) + ["phase2_all_streams_comparison.json"]
+    assert copied == list(pipeline.LEGACY_STREAM_FILES) + [artifacts.ALL_STREAMS_COMPARISON]
     for name in copied:
         assert (run / name).read_bytes() == (source / name).read_bytes()
     # ผลขั้นอื่นของรอบเดิม (⑪ ⑥ ⑬) ต้องไม่ติดมา - ⑦ เป็นต้นไปต้องคำนวณใหม่ในรอบนี้
-    assert not (run / "phase3_trend_highlights_result.json").exists()
-    assert not list(run.glob("phase3_brand_coverage_*.json"))
+    assert not (run / artifacts.HIGHLIGHTS).exists()
+    assert not list(run.glob(artifacts.BRAND_COVERAGE_GLOB))
     entry = json.loads((run / "_manifest.json").read_text(encoding="utf-8"))[pipeline.REFRESH_KEY]
     assert entry["refreshed_from"] == source.name and entry["run_id"] == run.name
     assert entry["source_data_as_of"] == "2026-08" and entry["years"] == "4"
@@ -128,15 +129,15 @@ def test_refresh_of_a_refreshed_run_keeps_original_evidence_date_and_models(tmp_
 def test_prepare_refresh_run_copies_search_stream_result_of_new_runs(tmp_path):
     """🆕 (2026-10-27) รอบใหม่มีแต่ผลสาย Search (Google Trends) - สำเนาไฟล์นั้น + รายชื่อที่ตรวจไว้ ไม่ต้องมี 3 สายเดิม"""
     source = tmp_path / "search_run"
-    _write(source / "phase2_search_stream_result.json", {"topic": "beauty", "trends": [],
+    _write(source / artifacts.SEARCH_STREAM, {"topic": "beauty", "trends": [],
                                                           "keywords": [{"Trend Name": "Haze", "Search_Keywords": "a, b"}]})
-    (source / "phase2_search_candidates.csv").write_text("keep,rank\n1,1\n", encoding="utf-8")
+    (source / artifacts.SEARCH_CANDIDATES).write_text("keep,rank\n1,1\n", encoding="utf-8")
     _write(source / "_manifest.json", {"search_stream": {"timestamp": "2026-10-27T10:00:00", "models_used": {"zai.glm-5": 52}}})
     run = tmp_path / "beauty_20261028_090000"
 
     copied = pipeline._prepare_refresh_run(source, run, {"topic": "beauty", "years": 3, "as_of": ""})
 
-    assert copied == ["phase2_search_stream_result.json", "phase2_search_candidates.csv"]
+    assert copied == [artifacts.SEARCH_STREAM, artifacts.SEARCH_CANDIDATES]
     entry = json.loads((run / "_manifest.json").read_text(encoding="utf-8"))[pipeline.REFRESH_KEY]
     assert entry["models_used"] == {"zai.glm-5": 52} and entry["evidence_collected"] == "2026-10-27T10:00:00"
     assert pipeline._get_run_topic(source) == "beauty" and pipeline._count_keywords(source) == 2
@@ -144,7 +145,7 @@ def test_prepare_refresh_run_copies_search_stream_result_of_new_runs(tmp_path):
 
 def test_prepare_refresh_run_stops_before_creating_folder_when_stream_results_missing(tmp_path):
     source = _source_run(tmp_path)
-    (source / "phase2_news_stream_result.json").unlink()
+    (source / artifacts.NEWS_STREAM).unlink()
     run = tmp_path / "new_run"
     with pytest.raises(SystemExit):
         pipeline._prepare_refresh_run(source, run, {"topic": "t", "years": 3, "as_of": ""})
@@ -168,7 +169,7 @@ def test_list_available_runs_filters_by_required_files_and_labels_refreshed_runs
     pipeline._prepare_refresh_run(source, refreshed, {"topic": "t", "years": 3, "as_of": ""})
     (tmp_path / "_backups").mkdir()
     (tmp_path / "half_run").mkdir()   # ไม่มีผล ①-⑤ ครบ
-    _write(tmp_path / "half_run" / "phase1_paper_stream_result.json", {"topic": "x"})
+    _write(tmp_path / "half_run" / artifacts.PAPER_STREAM, {"topic": "x"})
 
     runs = {run_id: label for label, run_id, _ in
             pipeline._list_available_runs(required=pipeline.LEGACY_STREAM_FILES, include_legacy=False)}
@@ -216,7 +217,7 @@ def test_reusable_profiles_keep_source_exclusion_decisions_without_llm(tmp_path)
     """เทรนด์ที่รอบเดิมตัดสินว่าจับคู่ไม่ได้ได้ profile แทนที่ซึ่งให้เหตุผลเดิมผ่าน exclusion_reason ตัวเดียวกับ ⑪ -
     เหตุผลที่ไม่รู้จัก (เช่น ล้มเหลวทางเทคนิค) ไม่ใช้ซ้ำ ให้ LLM ตัดสินใหม่"""
     source = _source_run(tmp_path)
-    path = source / "phase3_trend_highlights_result.json"
+    path = source / artifacts.HIGHLIGHTS
     data = json.loads(path.read_text(encoding="utf-8"))
     data["checked_trends"] = [
         {"stream": "Social", "trend": "Acne", "matchable": True, "reason": None},

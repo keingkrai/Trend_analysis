@@ -30,7 +30,7 @@ import os  # noqa: E402
 from openai import OpenAI  # noqa: E402
 
 RUN_DIR = OUTPUTS / artifacts.FORECAST_DIR
-OUTPUT_DIR = str(OUTPUTS / "serpapi_forecast_run_deepseek")
+OUTPUT_DIR = str(OUTPUTS / "forecast_google_trends_deepseek")
 USER_QUERY = "Global Body Wash Beauty Trends 2030"  # ห้ามมีคำ thailand/thai/ไทย - ดูสคริปต์เดิม
 
 # 🆕 patch tf2.client/tf2.MODEL_NAME/tf2.MODEL_NAME_META ให้ชี้ไป NVIDIA NIM's deepseek-v4-pro-0813

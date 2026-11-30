@@ -18,7 +18,7 @@
 รายงานไม่ตัดสินว่าแบรนด์ไหนชนะ/แพ้ (เจ้าของงานขอ 2026-10-12) - ไฟล์นี้จึงเรียงแบรนด์ตามขนาดส่วนแบ่ง ไม่ใช่ตามการเปลี่ยนแปลง
 
 ผลลัพธ์:
-    output/runs/<รอบ>/phase7_market_facts.json
+    output/runs/<รอบ>/market_facts.json
 
 Usage:
     python -m trendlab.market_report.market_facts                  # รอบใหม่ output/runs/market_share_<วันเวลา>/

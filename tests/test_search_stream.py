@@ -8,6 +8,7 @@
 import json
 import sys
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PACKAGE_DIR  # noqa: E402
 from types import SimpleNamespace
 
@@ -32,9 +33,9 @@ class FakeClient:
 
 
 def test_present_streams_only_returns_streams_with_result_files(tmp_path):
-    (tmp_path / "phase2_search_stream_result.json").write_text("{}", encoding="utf-8")
+    (tmp_path / artifacts.SEARCH_STREAM).write_text("{}", encoding="utf-8")
     assert list(streams.present_streams(tmp_path)) == ["Search"]
-    for f in ("phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json"):
+    for f in (artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM):
         (tmp_path / f).write_text("{}", encoding="utf-8")
     # 3 สายเดิมก่อน Search เสมอ - รอบเก่าเรียงเหมือนเดิม
     assert list(streams.present_streams(tmp_path)) == ["Paper", "Social", "News", "Search"]

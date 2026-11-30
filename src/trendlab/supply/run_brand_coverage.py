@@ -18,7 +18,7 @@ COMPANY_NAME/PRODUCT_CATALOG_PATH ก่อนรันทีละบริษ�
 query/passage) - ใช้ไฟล์เดียวกัน (`validate_at_scale_nvidia.py`) import ฟังก์ชันมาโดยตรง ไม่เขียนซ้ำ
 
 🆕 (2026-09-16) ออกผล 2 ไฟล์ต่อแบรนด์ตามที่เจ้าของงานขอ: JSON เดิม + **Excel**
-(`phase3_brand_coverage_<แบรนด์>.xlsx` ชีต "สรุป" + "รายเทรนด์") - ข้อมูลชุดเดียวกันเป๊ะ ไม่ได้คำนวณเพิ่ม
+(`supply_brand_<แบรนด์>.xlsx` ชีต "สรุป" + "รายเทรนด์") - ข้อมูลชุดเดียวกันเป๊ะ ไม่ได้คำนวณเพิ่ม
 ดู `save_coverage_excel()`
 
 🆕 (2026-10-05) เพิ่ม `coverage[เทรนด์]["price_tiers"]` = เทรนด์ -> หมวด L2 หลัก -> 3 ระดับราคาจากราคาสินค้าของแบรนด์เอง
@@ -299,7 +299,7 @@ def fit_grading():
 
 def l2_grading(brand, coverage_report, map_name=None):
     """🆕 (2026-10-21) ผล ⑬ ของแบรนด์ (dict เทรนด์ -> ผล) -> สำเนาที่ category_fit เป็นแบบหมวด L2 อย่างเดียว (เกรดเทียบในหมวดไม่แยกช่วงราคา - เจ้าของงานสั่งให้ตรงกับรายงาน ⑰)
-    ใช้แผนที่ตลาดระดับหมวด L2 ที่ ⑫ เขียนไว้ในโฟลเดอร์รอบ (phase3_l2_market_map.json.gz); ไม่มีไฟล์ = คืนของเดิม (เกรดแบบหมวด x ช่วงราคา) ไม่แตะ JSON
+    ใช้แผนที่ตลาดระดับหมวด L2 ที่ ⑫ เขียนไว้ในโฟลเดอร์รอบ (supply_l2_market_map.json.gz); ไม่มีไฟล์ = คืนของเดิม (เกรดแบบหมวด x ช่วงราคา) ไม่แตะ JSON
     🆕 (2026-11-18) map_name = ไฟล์แผนที่อื่น (เทรนด์นอกรายงานใช้แผนที่ของ ⑫b)"""
     from trendlab.reports.l2_map import MAP_FILE, l2_coverage, load_map   # fit_grading เติม sys.path ของ phase6_pdf_report ให้แล้ว
 
@@ -354,7 +354,7 @@ def no_close_reason(ag):
 
 def load_no_close_of_run(path=None):
     """{(สาย, เทรนด์): category_agreement} เฉพาะเทรนด์ที่ไม่มีสินค้าที่ใกล้พอ จาก ⑫ ของรอบนี้ (top_matches + main_category) - ไม่มีไฟล์ = {}
-    🆕 (2026-11-18) path = ไฟล์ผลแบบ ⑫ อื่น (ผลของเทรนด์นอกรายงานใน phase3_below_line_trends.json มี "results" แบบเดียวกัน)"""
+    🆕 (2026-11-18) path = ไฟล์ผลแบบ ⑫ อื่น (ผลของเทรนด์นอกรายงานใน supply_below_line_trends.json มี "results" แบบเดียวกัน)"""
     path = Path(path) if path else OUTPUTS / artifacts.SUPPLY_MATCH
     if not path.exists():
         return {}
@@ -619,7 +619,7 @@ def resolve_brand(df, wanted):
 
 def load_trend_overall_rank():
     """🆕 (2026-09-15) โหลดอันดับรวมของเทรนด์ (ข้ามทุกสาย) จาก ⑥ (rank_trends.py's
-    phase2_rank_score_final_mode_result.json) ถ้ามี - เจ้าของงานถามว่า "เรามีลำดับเทรนด์ 1 2 3 4 ไหม"
+    forecast_rank_score.json) ถ้ามี - เจ้าของงานถามว่า "เรามีลำดับเทรนด์ 1 2 3 4 ไหม"
     (มี - ⑥ ทำอยู่แล้ว) แล้วขอให้เติมเข้าผล ⑬ ด้วยว่าเทรนด์นี้อยู่อันดับที่เท่าไหร่
 
     คืน {(stream, trend_name): overall_rank} - คืน dict ว่างถ้าไม่มีไฟล์ (⑥ ไม่ใช่ required stage เลย

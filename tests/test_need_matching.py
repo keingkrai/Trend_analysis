@@ -14,6 +14,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 
 import pytest  # noqa: E402
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.supply import extract_trend_highlights as eth  # noqa: E402
 from trendlab.supply import highlight_evidence as he  # noqa: E402
 from trendlab.supply import match_supply  # noqa: E402
@@ -92,7 +93,7 @@ def test_reusing_this_runs_profiles_skips_the_empty_stubs_so_they_are_asked_agai
 
 
 def test_clusters_of_the_search_stream_carry_the_product_keywords(tmp_path, monkeypatch):
-    stream = tmp_path / "phase2_search_stream_result.json"
+    stream = tmp_path / artifacts.SEARCH_STREAM
     stream.write_text(json.dumps({
         "trends": [{"Trend Name": "A", "Key Benefits": "firming"}, {"Trend Name": "B"}],
         "keywords": [{"Trend Name": "A", "Product_Search_Keywords": "firming lotion, serum"}]}), encoding="utf-8")

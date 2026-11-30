@@ -5,7 +5,7 @@
 อธิบายว่า growth_score.py (⑥) ทายการเติบโตอย่างไร 5 ขั้น พร้อมตัวอย่างจริงจากรอบที่เลือก (ไม่ใช้ตัวเลขสมมติ):
 โจทย์ฝึก 1 ข้อจากข้อมูลย้อนหลัง, คำทายปัจจุบันของคีย์เวิร์ดเดียวกัน, กราฟและคะแนนของเทรนด์อันดับ 1 ของรายงาน
 
-ผลลัพธ์: output/runs/<รอบ>/phase6_growth_method.pdf และ phase6_growth_method_TH.pdf (--keep-html เก็บ .html ไว้ด้วย)
+ผลลัพธ์: output/runs/<รอบ>/report_growth_method.pdf และ report_growth_method_TH.pdf (--keep-html เก็บ .html ไว้ด้วย)
 ตัวเลข backtest ในกล่อง "ความแม่นยำ" มาจากการทดสอบ 2026-09-30 (ดู memory/forecast-backtest-finding) - ไม่ได้คำนวณใหม่ตอนสร้างหน้านี้
 
 ใช้: python -m trendlab.reports.build_method_page [--run <ชื่อรอบ>] [--keep-html]

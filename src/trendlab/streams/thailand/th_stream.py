@@ -12,7 +12,7 @@
 3. สัญญาณยืนยัน (signals.py): Konvy (สินค้า/แบรนด์/ยอดขายต่อ 30 วัน/สินค้าใหม่), อย. 12 เดือน, TikTok + Lemon8
 🆕 (2026-11-27 เจ้าของงานสั่ง) เอาระดับ (stage) ออกทั้งหมด - เดิมไม่มีผลต่ออันดับอยู่แล้ว
 
-เขียนลงโฟลเดอร์รอบ: phase2_th_stream_result.json + phase2_th_trends.xlsx
+เขียนลงโฟลเดอร์รอบ: streams_thailand.json + streams_thailand_trends.xlsx
 รัน (จากโฟลเดอร์ main):
   python -m trendlab.streams.thailand.th_stream                 รอบใหม่ output/runs/thailand_<เวลา>/ ใช้ข้อมูล Google เดือนล่าสุดใน cache
   python -m trendlab.streams.thailand.th_stream --fetch          ดึง Google Trends เดือนนี้ก่อน (~540 search ถ้ายังไม่มี cache)

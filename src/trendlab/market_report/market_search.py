@@ -14,7 +14,7 @@
 4. แบรนด์: ติดป้าย mentions_brand ถ้าชื่อแบรนด์ (อังกฤษหรือไทยจาก อย.) อยู่ในหัวข้อ/snippet/เนื้อหา
 
 ผลลัพธ์:
-    output/runs/<รอบ>/phase7_market_evidence.json   ต่อคำถาม: ผลค้นหาทุกรายการ (rid เช่น q18-r03) + เนื้อหาหน้าเว็บที่ดึงได้
+    output/runs/<รอบ>/market_evidence.json   ต่อคำถาม: ผลค้นหาทุกรายการ (rid เช่น q18-r03) + เนื้อหาหน้าเว็บที่ดึงได้
 
 Usage:
     python -m trendlab.market_report.market_search --dry-run          # ดูแผน: จำนวน search ที่ต้องจ่ายจริง + โควตาที่เหลือ

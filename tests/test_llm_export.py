@@ -16,6 +16,7 @@ import pytest
 
 TOOL = Path(__file__).resolve().parent.parent
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.export import export_llm_data as ex  # noqa: E402
 import main as pipeline  # noqa: E402  (main/main.py)
 
@@ -71,7 +72,7 @@ def make_brand(brand="Acme", level="good", has_product=True, sales=None, similar
 @pytest.fixture
 def run(tmp_path):
     (tmp_path / ex.CONTEXT_FILE).write_text(json.dumps(make_ctx()), encoding="utf-8")
-    (tmp_path / "phase6_brand_context_Acme.json").write_text(json.dumps(make_brand()), encoding="utf-8")
+    (tmp_path / artifacts.brand_context("Acme")).write_text(json.dumps(make_brand()), encoding="utf-8")
     return tmp_path
 
 
@@ -135,7 +136,7 @@ def test_old_style_run_has_empty_sales_axis_and_no_sales_in_brief(run):
 
 def test_grade_box_axes_are_exported_when_the_grade_uses_sales(run):
     """🆕 (2026-11-12) เกรดปัจจุบัน = กล่องความใกล้เทรนด์ x ยอดขาย - ตารางต้องมีสองแกนนี้ ไม่งั้นอธิบายเกรดไม่ได้"""
-    (run / "phase6_brand_context_Acme.json").write_text(json.dumps(make_brand(level="good", sales=SALES_HIGH, similar=False)), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).write_text(json.dumps(make_brand(level="good", sales=SALES_HIGH, similar=False)), encoding="utf-8")
     out = ex.export(run)["out_dir"]
     row = read_csv(out / "customer_trends.csv")[0]
     assert (row["own_is_similar"], row["own_sales_state"], row["own_sales_top_pct"], row["own_units_sold"], row["own_reviews"], row["own_sales_basis"]) \
@@ -148,7 +149,7 @@ def test_grade_box_axes_are_exported_when_the_grade_uses_sales(run):
 def test_units_sold_is_empty_when_the_store_hides_the_counter(run):
     """สินค้าขายหมด: ร้านซ่อนตัวนับ (sold = 0, basis = reviews) -> own_units_sold ว่าง ไม่ใช่ 0"""
     hidden = {**SALES_HIGH, "basis": "reviews", "sold": 0, "soldout": True}
-    (run / "phase6_brand_context_Acme.json").write_text(json.dumps(make_brand(sales=hidden, similar=True, level="excellent")), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).write_text(json.dumps(make_brand(sales=hidden, similar=True, level="excellent")), encoding="utf-8")
     row = read_csv(ex.export(run)["out_dir"] / "customer_trends.csv")[0]
     assert row["own_units_sold"] == "" and row["own_sales_basis"] == "reviews" and row["own_reviews"] == "168" and row["grade_ord"] == "4"
 
@@ -157,7 +158,7 @@ def test_trend_without_sales_data_is_checked_but_not_graded(run):
     """ไม่มีข้อมูลยอดขาย (level None) -> checked = 1, graded = 0, fit_level / grade_ord ว่าง และไม่ถูกนับเป็น below_average"""
     b = make_brand(sales={"state": "unknown", "basis": "none", "pct": None, "top_pct": None}, similar=True)
     b["rows"][0]["level"], b["rows"][0]["no_sales"] = None, True
-    (run / "phase6_brand_context_Acme.json").write_text(json.dumps(b), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).write_text(json.dumps(b), encoding="utf-8")
     out = ex.export(run)["out_dir"]
     row = read_csv(out / "customer_trends.csv")[0]
     assert (row["checked"], row["graded"], row["fit_level"], row["grade_ord"], row["own_sales_state"]) == ("1", "0", "", "", "unknown")
@@ -176,7 +177,7 @@ def grid_brand(brand="Acme", level="good", similar=False, state="high", **kw):
 
 def brief_trend(run, brand_ctx, ctx=None):
     """เขียนผล ⑰ (และ ⑯ ถ้าให้มา) แล้วส่งออก -> (brief ทั้งก้อน, entry ของเทรนด์แรก)"""
-    (run / "phase6_brand_context_Acme.json").write_text(json.dumps(brand_ctx), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).write_text(json.dumps(brand_ctx), encoding="utf-8")
     if ctx is not None:
         (run / ex.CONTEXT_FILE).write_text(json.dumps(ctx), encoding="utf-8")
     brief = json.loads((ex.export(run, xlsx=False)["out_dir"] / "briefs" / "Acme.json").read_text(encoding="utf-8"))
@@ -352,7 +353,7 @@ def test_brief_is_self_contained_and_has_no_empty_values(run):
 
 
 def test_trend_without_customer_product_lists_closest_market_products(run):
-    (run / "phase6_brand_context_Acme.json").write_text(json.dumps(make_brand(has_product=False)), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).write_text(json.dumps(make_brand(has_product=False)), encoding="utf-8")
     out = ex.export(run)["out_dir"]
     t = json.loads((out / "briefs" / "Acme.json").read_text(encoding="utf-8"))["trends"][0]
     assert t["fit"]["level"] == "below_average" and t["fit"]["has_product_in_category"] is False
@@ -376,8 +377,8 @@ def test_run_without_brand_results_exports_trend_tables_only(tmp_path):
 
 def test_rerun_removes_briefs_of_brands_that_disappeared(run):
     out = ex.export(run)["out_dir"]
-    (run / "phase6_brand_context_Acme.json").rename(run / "phase6_brand_context_Other.json")
-    (run / "phase6_brand_context_Other.json").write_text(json.dumps(make_brand("Other")), encoding="utf-8")
+    (run / artifacts.brand_context("Acme")).rename(run / artifacts.brand_context("Other"))
+    (run / artifacts.brand_context("Other")).write_text(json.dumps(make_brand("Other")), encoding="utf-8")
     ex.export(run)
     assert sorted(p.name for p in (out / "briefs").glob("*.json")) == ["Other.json"]
 
@@ -385,7 +386,7 @@ def test_rerun_removes_briefs_of_brands_that_disappeared(run):
 def test_thresholds_that_differ_between_brands_are_reported(run):
     other = make_brand("Other")
     other["top_pct"] = {"excellent": 2, "good": 5, "average": 20}
-    (run / "phase6_brand_context_Other.json").write_text(json.dumps(other), encoding="utf-8")
+    (run / artifacts.brand_context("Other")).write_text(json.dumps(other), encoding="utf-8")
     assert any("thresholds differ" in w for w in ex.export(run)["warnings"])
 
 
@@ -462,8 +463,8 @@ def test_matrix_sheet_colours_the_grade_and_marks_missing_results(run):
     other["rows"][0]["checked"], other["rows"][0]["level"] = False, None          # ไม่ได้เช็กเทรนด์นี้
     third = make_brand("Third")
     third["rows"][0]["level"] = None                                               # เช็กแล้วแต่ไม่มีข้อมูลยอดขาย = ไม่ได้เกรด
-    (run / "phase6_brand_context_Other.json").write_text(json.dumps(other), encoding="utf-8")
-    (run / "phase6_brand_context_Third.json").write_text(json.dumps(third), encoding="utf-8")
+    (run / artifacts.brand_context("Other")).write_text(json.dumps(other), encoding="utf-8")
+    (run / artifacts.brand_context("Third")).write_text(json.dumps(third), encoding="utf-8")
     ws = load_workbook(ex.export(run)["out_dir"] / ex.XLSX_FILE)["matrix"]
     assert [c.value for c in ws[1]][:3] == ["Customer", "Overall level", "Alpha Plain"]
     assert ws["A2"].value.startswith("Trend rank") and ws["C2"].value == 1 and ws["C3"].value == 30          # แถวบริบทของเทรนด์: อันดับ + พยากรณ์ปี 3
@@ -481,7 +482,7 @@ def test_run_without_customer_map_skips_the_coverage_sheet_and_says_so(run):
 
 
 def test_coverage_status_of_every_customer_in_the_list(run, tmp_path):
-    (run / "phase6_brand_context_Zed.json").write_text(json.dumps(make_brand("Zed", level="excellent")), encoding="utf-8")   # แบรนด์ที่ประเมินแล้วแต่ไม่อยู่ในไฟล์แมป
+    (run / artifacts.brand_context("Zed")).write_text(json.dumps(make_brand("Zed", level="excellent")), encoding="utf-8")   # แบรนด์ที่ประเมินแล้วแต่ไม่อยู่ในไฟล์แมป
     out = ex.export(run, customer_map=make_customer_map(tmp_path / "map.xlsx"))["out_dir"]
     wb = load_workbook(out / ex.XLSX_FILE)
     rows = {r["customer_name"]: r for r in sheet_rows(wb, "customer_coverage")}
@@ -517,18 +518,18 @@ def test_no_xlsx_flag_skips_and_removes_an_old_workbook(run):
 
 
 def test_brand_result_older_than_its_sources_is_reported(run):
-    ctx_file, brand_file, cov = run / ex.CONTEXT_FILE, run / "phase6_brand_context_Acme.json", run / "phase3_brand_coverage_Acme.json"
+    ctx_file, brand_file, cov = run / ex.CONTEXT_FILE, run / artifacts.brand_context("Acme"), run / artifacts.brand_coverage("Acme")
     now = time.time()
     os.utime(ctx_file, (now - 7200, now - 7200))
     os.utime(brand_file, (now - 3600, now - 3600))
     assert ex.export(run)["warnings"] == []                                         # ⑰ ใหม่กว่า ⑯ = ปกติ
     os.utime(ctx_file, (now, now))                                                  # ⑯ สร้างใหม่หลังจาก ⑰
-    assert any(w.startswith("Acme:") and "older than phase6_report_context.json" in w for w in ex.export(run)["warnings"])
+    assert any(w.startswith("Acme:") and f"older than {artifacts.REPORT_CONTEXT}" in w for w in ex.export(run)["warnings"])
     os.utime(ctx_file, (now - 7200, now - 7200))
     cov.write_text("{}", encoding="utf-8")                                          # ⑬ รันใหม่หลังจาก ⑰ (กรณี run 110828: Excel ใหม่กว่าผล ⑰)
     os.utime(cov, (now, now))
     result = ex.export(run)
-    assert any("phase3_brand_coverage_Acme.json" in w for w in result["warnings"])
+    assert any(artifacts.brand_coverage("Acme") in w for w in result["warnings"])
     out = result["out_dir"]
     assert result["warnings"] == json.loads((out / "meta.json").read_text(encoding="utf-8"))["warnings"]
     readme = [row for row in load_workbook(out / ex.XLSX_FILE)["README"].iter_rows(values_only=True) if row[0] == "WARNING"]

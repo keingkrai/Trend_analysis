@@ -3,8 +3,8 @@
 ⑳ LLM export — แปลงผลของรอบ (⑯ เทรนด์ + ⑰ แบรนด์) เป็นไฟล์ที่ส่งต่อให้ LLM / pandas / SQL ใช้ได้ (ไม่ใช่รายงาน)
 อ่านไฟล์ของรอบอย่างเดียว ไม่แตะรายงาน ไม่เรียก LLM / API / SerpAPI - รันซ้ำได้ ผลเดิมถูกเขียนทับ
 
-อ่าน:  phase6_report_context.json            ข้อมูลเทรนด์ของรอบ (⑯)
-       phase6_brand_context_<แบรนด์>.json     เกรดความพร้อมต่อแบรนด์ (⑰) - ต้องรัน ⑰ ของแบรนด์นั้นก่อน
+อ่าน:  report_context.json            ข้อมูลเทรนด์ของรอบ (⑯)
+       report_brand_context_<แบรนด์>.json     เกรดความพร้อมต่อแบรนด์ (⑰) - ต้องรัน ⑰ ของแบรนด์นั้นก่อน
 เขียน: <รอบ>/llm_export/
     meta.json                  รอบ/วันที่ข้อมูล/นิยามเกรด/ข้อควรระวังความน่าเชื่อถือ/คำอธิบายทุกคอลัมน์ (ให้ LLM อ่านก่อน)
     trends.csv                 ตารางเทรนด์กลาง - 1 แถวต่อเทรนด์ (พยากรณ์ปี 1-5 + ข้อความ) ใช้ร่วมทุกลูกค้า
@@ -21,7 +21,7 @@
 
 Usage:
     python -m trendlab.export.export_llm_data --run <ชื่อรอบ>
-    python -m trendlab.export.export_llm_data                 # TREND_RUN_ID หรือรอบล่าสุดที่มี phase6_report_context.json
+    python -m trendlab.export.export_llm_data                 # TREND_RUN_ID หรือรอบล่าสุดที่มี report_context.json
     python -m trendlab.export.export_llm_data --no-xlsx       # ไม่สร้างสมุด Excel
     python -m trendlab.export.export_llm_data --customer-map <customer_brands.xlsx>   # ไฟล์แมปลูกค้า -> แบรนด์ (ชีต customer_coverage)
 """
@@ -233,7 +233,7 @@ def _compact(obj):
 
 
 def choose_run(name):
-    """--run > TREND_RUN_ID > รอบล่าสุดที่มี phase6_report_context.json"""
+    """--run > TREND_RUN_ID > รอบล่าสุดที่มี report_context.json"""
     name = name or os.environ.get("TREND_RUN_ID")
     if name:
         run_dir = OUTPUT_ROOT if name == "_legacy_flat" else OUTPUT_ROOT / name
@@ -252,7 +252,7 @@ def choose_run(name):
 # ตารางเทรนด์ (ใช้ร่วมทุกลูกค้า)
 # ---------------------------------------------------------------------------
 def build_trends(ctx, run_id=None):
-    """ctx = phase6_report_context.json -> (แถว trends, แถว trend_top_products, {ชื่อเทรนด์: trend_id})
+    """ctx = report_context.json -> (แถว trends, แถว trend_top_products, {ชื่อเทรนด์: trend_id})
     ชื่อเทรนด์ไม่ซ้ำกันในรอบ - ไฟล์ของแบรนด์ (⑰) เก็บเทรนด์เป็นชื่ออย่างเดียว จึงจับคู่ด้วยชื่อ"""
     detail = {t.get("key"): t for t in ctx.get("trends") or []}
     taken, rows, tops, by_name = set(), [], [], {}
@@ -309,7 +309,7 @@ def grade_ord(level):
 
 
 def build_customer(bctx, by_name, trends_by_id, run_id=None):
-    """phase6_brand_context_<แบรนด์>.json -> (แถว customers, [แถว customer_trends])"""
+    """report_brand_context_<แบรนด์>.json -> (แถว customers, [แถว customer_trends])"""
     brand = bctx["brand"]
     tid_of = {}      # อันดับของเทรนด์ในรายงานแบรนด์ -> trend_id (ไว้แปลง highlights)
     ct_rows = []
@@ -664,7 +664,7 @@ def _mtime(path):
 
 
 def staleness_warnings(run_dir, brand_files, tolerance=STALE_TOLERANCE_S):
-    """🆕 (2026-11-12) เตือนเมื่อผล ⑰ ของแบรนด์เก่ากว่าไฟล์ที่มันสร้างจาก - ⑯ (phase6_report_context.json) หรือ ⑬ (phase3_brand_coverage_<แบรนด์>.json)
+    """🆕 (2026-11-12) เตือนเมื่อผล ⑰ ของแบรนด์เก่ากว่าไฟล์ที่มันสร้างจาก - ⑯ (report_context.json) หรือ ⑬ (supply_brand_<แบรนด์>.json)
     เก่ากว่า = ตัวเลขในตารางส่งออกอาจไม่ตรงกับรายงาน/Excel รายแบรนด์ล่าสุด · brand_files = [(แบรนด์, path ของ phase6_brand_context)]"""
     out, ctx_time = [], _mtime(run_dir / CONTEXT_FILE)
     for brand, path in brand_files:

@@ -8,8 +8,8 @@ Personas เดิมเป็นข้อความระดับตลา�
 จากข้อมูลที่ส่งไป - ไม่ขอตัวเลขคะแนน (หลักเดียวกับ Longevity v2: LLM ให้ verdict โค้ดรวมผล) ช่องที่ระดับ > 0 แต่ไม่มี
 หลักฐานถูกปรับเป็น 0 (QA ข้อ 3 ของ Longevity v2) - ไม่มี LLM -> ไม่มีหน้านี้ (ไม่เดาความเชื่อมโยงด้วยกฎ)
 
-เรียก LLM เทรนด์ละ 1 ครั้ง ผลเป็นภาษาอังกฤษ (หลักฐานไม่แสดงในรายงาน เก็บใน phase6_report_context.json ไว้ตรวจย้อนหลัง)
-cache ที่ไฟล์ภาษาอังกฤษ (phase6_report_enrichment.json) คีย์ "links" - ไม่ import bootstrap (เทสได้ไม่ยิง API)
+เรียก LLM เทรนด์ละ 1 ครั้ง ผลเป็นภาษาอังกฤษ (หลักฐานไม่แสดงในรายงาน เก็บใน report_context.json ไว้ตรวจย้อนหลัง)
+cache ที่ไฟล์ภาษาอังกฤษ (report_enrichment.json) คีย์ "links" - ไม่ import bootstrap (เทสได้ไม่ยิง API)
 """
 import json
 from concurrent.futures import ThreadPoolExecutor

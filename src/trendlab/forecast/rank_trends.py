@@ -306,7 +306,7 @@ def rank_trends_across_streams(df_trends_by_stream, df_keywords_by_stream, growt
 
 
 def rerank_rows(rows, year=RANK_YEAR):
-    """🆕 (2026-10-19) จัดอันดับใหม่จากแถวของไฟล์ผลที่บันทึกไว้แล้ว (list ของ dict - phase2_rank_score_final_mode_result.json) ด้วยคะแนนปีที่ `year`
+    """🆕 (2026-10-19) จัดอันดับใหม่จากแถวของไฟล์ผลที่บันทึกไว้แล้ว (list ของ dict - forecast_rank_score.json) ด้วยคะแนนปีที่ `year`
     โดยไม่ฝึกโมเดลพยากรณ์ซ้ำ - ใช้เมื่อเจ้าของงานเปลี่ยนปีระยะสั้น (common/horizons.py) กับรอบที่รันไปแล้ว: ไฟล์เก็บ Growth_Y1..Y5 ครบอยู่แล้ว
     และโหมด final คือ Rank Score = Growth_Y{year} ปัด 4 ตำแหน่ง (compute_rank_score) จึงคิดซ้ำได้เหมือนรัน ⑥ ใหม่ทุกประการ
     (เทสต์เทียบกับไฟล์จริงด้วย year เดิม) · แถวโหมด preliminary คงคะแนนเดิม · เรียงด้วยกฎเดียวกับ rank_trends_across_streams:
@@ -347,7 +347,7 @@ def _note_rerank_in_manifest(path):
 
 
 def _rerank_file_cli(path):
-    """python rank_trends.py --rerank <phase2_rank_score_final_mode_result.json> - เขียนทับไฟล์ (สำรองก่อนเอง) แล้วพิมพ์ว่าอันดับไหนขยับ"""
+    """python rank_trends.py --rerank <forecast_rank_score.json> - เขียนทับไฟล์ (สำรองก่อนเอง) แล้วพิมพ์ว่าอันดับไหนขยับ"""
     import json as _json
     import pandas as pd
 

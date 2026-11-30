@@ -44,7 +44,7 @@ def category_agreement(top_groups, main_category):
 
 
 def result_agreement(result):
-    """1 เทรนด์ใน phase3_scale_validation_nvidia_result.json ("results"[key]) -> category_agreement ของมัน
+    """1 เทรนด์ใน supply_matches.json ("results"[key]) -> category_agreement ของมัน
     (ใช้ได้กับผลของรอบเก่าด้วย - อ่านแค่ top_matches กับ main_category ที่ ⑫ เก็บไว้แล้ว)"""
     result = result or {}
     main = result.get("main_category")

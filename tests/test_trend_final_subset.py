@@ -19,6 +19,7 @@ import re
 import sys
 import types
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 import pytest
@@ -250,11 +251,11 @@ def test_v2_rules_and_schemas_match(mods):
 def test_v2_stepic_and_report_match_on_reference_run(mods):
     """ใช้ผล STEPIC จริงที่ LLM ตอบไว้ในรอบอ้างอิง ป้อนเข้า analyze_trend/integrate_stepic (client ปลอม) และ
     generate_master_markdown_report - ทั้งผลลัพธ์และ prompt ที่ส่งออกไปต้องเหมือนต้นฉบับ"""
-    if not (REFERENCE_RUN / "phase4_stepic_raw_analysis.json").exists():
+    if not (REFERENCE_RUN / artifacts.STEPIC_RAW).exists():
         pytest.skip("ไม่มีรอบอ้างอิง")
-    raw = json.loads((REFERENCE_RUN / "phase4_stepic_raw_analysis.json").read_text(encoding="utf-8"))
-    insight = json.loads((REFERENCE_RUN / "phase4_stepic_final_insight.json").read_text(encoding="utf-8"))
-    zd = json.loads((REFERENCE_RUN / "phase2_paper_social_z_delta_result.json").read_text(encoding="utf-8"))
+    raw = json.loads((REFERENCE_RUN / artifacts.STEPIC_RAW).read_text(encoding="utf-8"))
+    insight = json.loads((REFERENCE_RUN / artifacts.STEPIC_FINAL).read_text(encoding="utf-8"))
+    zd = json.loads((REFERENCE_RUN / artifacts.FORECAST).read_text(encoding="utf-8"))
     products = [{"Pillar": "p", "Key_Trends": "t", "Brand": "b", "Product Name": "n", "Sale Price (฿)": 1,
                  "Sold": 2, "Why It Fits": "-"}]
     out = []
@@ -275,11 +276,11 @@ def test_v2_stepic_and_report_match_on_reference_run(mods):
 @pytest.mark.skipif(os.getenv("TREND_SUBSET_FULL") != "1", reason="ช้า (~15 นาที) - ตั้ง TREND_SUBSET_FULL=1 เพื่อรัน")
 def test_v2_forecast_matches_on_real_monthly_data(mods, tmp_path, monkeypatch):
     import pandas as pd
-    monthly_path = REFERENCE_RUN / "serpapi_forecast_run" / "step5a_monthly_trends.xlsx"
+    monthly_path = REFERENCE_RUN / artifacts.FORECAST_DIR / "step5a_monthly_trends.xlsx"
     if not monthly_path.exists():
         pytest.skip("ไม่มีข้อมูลรายเดือนของรอบอ้างอิง")
     mapping = {}
-    for fn in ["phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json"]:
+    for fn in [artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM]:
         for row in json.loads((REFERENCE_RUN / fn).read_text(encoding="utf-8"))["keywords"]:
             kws = [k.strip().lower() for k in str(row.get("Search_Keywords", "")).split(",") if k.strip()]
             if kws:

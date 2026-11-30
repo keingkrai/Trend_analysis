@@ -4,13 +4,13 @@
 🆕 (2026-11-25) part 2 ของสายเทรนด์ไทย v1 - รอบไทยไม่รัน ⑦ (ดึง Google worldwide + z-score) และ ⑥ (โมเดล worldwide)
 แต่เขียนไฟล์ชื่อ/รูปแบบเดิมด้วยตัวเลขของโมเดลไทย ขั้นถัดไปจึงทำงานได้โดยแก้น้อยที่สุด:
 
-  phase2_th_stream_result.json                 สาย "Thai": trends / keywords (รูปแบบเดียวกับสาย Search) + concepts ทั้งหมด + meta
-  serpapi_forecast_run/step5a_monthly_trends.xlsx   ค่าการค้นหาไทยรายเดือนต่อ concept (Keyword = concept_id)
-  serpapi_forecast_run/step5b_df_keyword_processed.xlsx  concept -> ชื่อเทรนด์
-  phase2_growth_score_result.json              growth_score.compute_growth_scores() ด้วยโมเดลไทย (th_pool) - % ปีที่ 1-5 + ช่วง 80% + ประวัติ
-  phase2_rank_score_final_mode_result.json     อันดับ = เฉลี่ยอันดับ (โมเดลไทยปีที่ 1, ค้นหาทั่วโลก 12 เดือน) ; Growth_Y1-5 = คะแนนของ ⑥
-  phase2_paper_social_z_delta_result.json      master_report แบบย่อ (Status ว่าง - 🆕 2026-11-27 เอาระดับออก) - รอบไทยไม่มี z-score
-  phase2_category_overall_result.json          ว่าง (⑧-⑨ ไม่ใช้กับรอบไทย)
+  streams_thailand.json                 สาย "Thai": trends / keywords (รูปแบบเดียวกับสาย Search) + concepts ทั้งหมด + meta
+  forecast_google_trends/step5a_monthly_trends.xlsx   ค่าการค้นหาไทยรายเดือนต่อ concept (Keyword = concept_id)
+  forecast_google_trends/step5b_df_keyword_processed.xlsx  concept -> ชื่อเทรนด์
+  forecast_growth_score.json              growth_score.compute_growth_scores() ด้วยโมเดลไทย (th_pool) - % ปีที่ 1-5 + ช่วง 80% + ประวัติ
+  forecast_rank_score.json     อันดับ = เฉลี่ยอันดับ (โมเดลไทยปีที่ 1, ค้นหาทั่วโลก 12 เดือน) ; Growth_Y1-5 = คะแนนของ ⑥
+  forecast.json      master_report แบบย่อ (Status ว่าง - 🆕 2026-11-27 เอาระดับออก) - รอบไทยไม่มี z-score
+  forecast_categories.json          ว่าง (⑧-⑨ ไม่ใช้กับรอบไทย)
 ชื่อเทรนด์ = ชื่ออังกฤษของ concept (รายงานภาษาอังกฤษ) ; ชื่อไทยอยู่ใน "Trend Name TH" ให้รายงานภาษาไทยใช้
 """
 from __future__ import annotations

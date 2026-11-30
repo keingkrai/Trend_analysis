@@ -3,7 +3,7 @@
 ⑱ Brand × Category × Price-Tier Report — รายงาน PDF 1 ไฟล์ต่อ 1 แบรนด์ลูกค้า (อังกฤษ + ไทย) คู่กับรายงานแบรนด์ ⑰
 (รันลูกค้า 1 ครั้งจึงได้ 2 รายงาน: ⑰ เทียบกับตลาดทั้งร้าน / ⑱ เทียบในหมวดของเทรนด์ แล้วแบ่งตามช่วงราคาของแบรนด์)
 
-อ่านผล ⑬ ของแบรนด์ (phase3_brand_coverage_<แบรนด์>.json ช่อง price_tiers - สร้างโดย run_brand_coverage.py ตามหลักใน
+อ่านผล ⑬ ของแบรนด์ (supply_brand_<แบรนด์>.json ช่อง price_tiers - สร้างโดย run_brand_coverage.py ตามหลักใน
 phase3_supply_layer/price_tiers.py) + ข้อมูลเทรนด์ชุดเดียวกับรายงานเทรนด์ของรอบนั้น แล้วจัดหน้า:
 ปก → สรุปผู้บริหาร → ตารางภาพรวม (เทรนด์ → หมวดหลัก → อันดับในหมวด/ในแต่ละระดับราคา) → เทรนด์ละ 1 หน้า
 (3 ระดับราคาของแบรนด์: top 5 ของหมวด∩ระดับราคา + สินค้าที่ดีที่สุดของแบรนด์พร้อมอันดับ) → ภาคผนวก
@@ -12,9 +12,9 @@ phase3_supply_layer/price_tiers.py) + ข้อมูลเทรนด์ชุ
 ผลเก่าที่ยังไม่มี price_tiers: เติมด้วย `python -m trendlab.supply.run_brand_coverage --tiers-only` ก่อน (หน้าเทรนด์นั้นขึ้นข้อความแจ้ง)
 
 ผลลัพธ์ในโฟลเดอร์รอบ (ต่อแบรนด์):
-    phase6_brand_category_report_<แบรนด์>.pdf         ภาษาอังกฤษ
-    phase6_brand_category_report_<แบรนด์>_TH.pdf      ภาษาไทย
-    phase6_brand_category_context_<แบรนด์>.json       ข้อมูลที่ใช้สร้างรายงาน (ไว้ตรวจย้อนหลัง)
+    report_category_tiers_<แบรนด์>.pdf         ภาษาอังกฤษ
+    report_category_tiers_<แบรนด์>_TH.pdf      ภาษาไทย
+    report_category_tiers_context_<แบรนด์>.json       ข้อมูลที่ใช้สร้างรายงาน (ไว้ตรวจย้อนหลัง)
 
 Usage:
     python -m trendlab.reports.build_brand_category_report --run <ชื่อรอบ> --brand Mizumi
@@ -53,7 +53,7 @@ def attach_images(bctx):
 
 
 def _for_json(bctx):
-    """category context สำหรับบันทึก: แทน dict เทรนด์เต็ม (ซ้ำกับ phase6_report_context.json) ด้วยชื่อเทรนด์"""
+    """category context สำหรับบันทึก: แทน dict เทรนด์เต็ม (ซ้ำกับ report_context.json) ด้วยชื่อเทรนด์"""
     out = dict(bctx)
     out["rows"] = [{**{k: v for k, v in r.items() if k != "trend"}, "trend": r["name"]} for r in bctx["rows"]]
     return out

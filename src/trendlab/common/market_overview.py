@@ -4,7 +4,7 @@
 
 เดิมสองจุดนี้มาจากผล ⑦ (z-score / Z_Delta): ข้อความสรุปตลาดกับป้าย 3 ช่องบนหน้า Market Overview ที่ LLM ของ ⑦ เลือกเอง
 และข้อมูลพยากรณ์ที่ป้อนเข้า STEPIC (master_report) - ผลที่ได้คือข้อความบางตอนพูดถึง "breakout" ทั้งที่การจัดอันดับ
-ในรายงานเปลี่ยนไปใช้การเติบโตที่คาดแล้ว ไฟล์นี้เป็นฟังก์ชันล้วน (ไม่เรียก LLM / ไม่อ่านไฟล์) ใช้ผล phase2_growth_score_result.json:
+ในรายงานเปลี่ยนไปใช้การเติบโตที่คาดแล้ว ไฟล์นี้เป็นฟังก์ชันล้วน (ไม่เรียก LLM / ไม่อ่านไฟล์) ใช้ผล forecast_growth_score.json:
 
 - market_snapshot: ภาพรวมตัวเลขของทุกเทรนด์ (มัธยฐานการเติบโตที่คาดปีที่ 1-5, จำนวนเทรนด์ที่สูงกว่าตลาด, ความยั่งยืน)
   🆕 (2026-10-02) 5 ปี: ระยะสั้น = ปีที่ 2 (SHORT_KEY), ระยะยาว = ปีที่ 5 (LONG_KEY) ตามที่เจ้าของงานกำหนด
@@ -110,7 +110,7 @@ def fallback_summary(snapshot):
 
 
 def market_overview(snapshot, summary=None, query=None):
-    """dict ที่บันทึกลง phase4_market_overview.json - โครงเดียวกับ market_overview ของ ⑦ (ป้าย 3 ช่อง + summary)
+    """dict ที่บันทึกลง insight_market_overview.json - โครงเดียวกับ market_overview ของ ⑦ (ป้าย 3 ช่อง + summary)
     เพิ่ม basis = ตัวเลขที่ใช้ตัดสินป้าย (หน้า Market Overview แสดงใต้ป้าย)"""
     out = {"query": query, **market_labels(snapshot), "summary": (summary or "").strip() or fallback_summary(snapshot),
            "summary_source": "llm" if (summary or "").strip() else "numbers",

@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.reports import lint_report_language as lint  # noqa: E402
 
 ALLOW = lint.BASE_ALLOW | {"mizumi", "tint"}
@@ -90,11 +91,11 @@ def _make_run(tmp_path, en_items=None, th_items=None, brand_reason=None):
                                             encoding="utf-8")
     en = {"items": {"Glow Trend": {"output": {"headline": "Skin glows", "insight": "Strong momentum here"}},
                     "Old Trend": {"output": {"headline": "Old YoY text"}}} if en_items is None else en_items}
-    (run / "phase6_report_enrichment.json").write_text(json.dumps(en), encoding="utf-8")
+    (run / artifacts.REPORT_ENRICHMENT).write_text(json.dumps(en), encoding="utf-8")
     th = {"items": th_items or {"Glow Trend": {"output": {"headline": "ผิวสว่างใส", "trend": "ใช้ SKU จำนวนมาก"}}}}
-    (run / "phase6_report_enrichment_TH.json").write_text(json.dumps(th, ensure_ascii=False), encoding="utf-8")
+    (run / artifacts.REPORT_ENRICHMENT_TH).write_text(json.dumps(th, ensure_ascii=False), encoding="utf-8")
     ctx = {"rows": [{"name": "Glow Trend", "products": [{"reason": brand_reason or "Matches the goal of fading spots"}]}]}
-    (run / "phase6_brand_context_Mizumi.json").write_text(json.dumps(ctx), encoding="utf-8")
+    (run / artifacts.brand_context("Mizumi")).write_text(json.dumps(ctx), encoding="utf-8")
     return run
 
 
@@ -117,7 +118,7 @@ def test_name_keys_are_exempt_in_report_blocks(tmp_path):
     th_items = {"Glow Trend": {"output": {"headline": "ผิวสว่างใส"}}}
     run = _make_run(tmp_path, en_items={"Glow Trend": {"output": {"headline": "ok"}}}, th_items=th_items)
     report = {"report": {"takeaway": {"output": {"mega_trend_name": "The Clinical Bio-Convergence guidance", "core_concept": "ปลอดภัย"}}}}
-    (run / "phase6_report_enrichment_TH.json").write_text(
+    (run / artifacts.REPORT_ENRICHMENT_TH).write_text(
         json.dumps({"items": th_items, **report}, ensure_ascii=False), encoding="utf-8")
     assert lint.lint_run_texts(run) == []
 
@@ -142,9 +143,9 @@ def test_main_exit_code_and_report(tmp_path, capsys):
 
 
 def test_pdf_name_filter_only_matches_pipeline_outputs():
-    ok = ["phase6_trend_report.pdf", "phase6_trend_report_TH.pdf", "phase6_brand_report_Eucerin.pdf",
-          "phase6_brand_report_Mizumi_TH.pdf", "phase6_brand_category_report_Srichand.pdf"]
-    bad = ["phase6_trend_reportaa.pdf", "phase6_trend_reportdd.pdf", "phase6_growth_method.pdf", "phase6_trend_report_old.pdf"]
+    ok = [artifacts.TREND_REPORT_PDF, artifacts.TREND_REPORT_PDF_TH, artifacts.brand_report_pdf("Eucerin"),
+          artifacts.brand_report_pdf("Mizumi", "_TH"), artifacts.brand_category_report_pdf("Srichand")]
+    bad = ["report_trendsaa.pdf", "report_trendsdd.pdf", artifacts.GROWTH_METHOD_PDF, "report_trends_old.pdf"]
     assert all(lint.PIPELINE_PDF_RE.match(n) for n in ok)
     assert not any(lint.PIPELINE_PDF_RE.match(n) for n in bad)
 
@@ -158,7 +159,7 @@ def test_appendix_page_detection():
 def test_keyword_phrases_include_google_category_names_and_the_searches_of_the_category_pages(tmp_path):
     """🆕 (2026-10-28) ชื่อหมวดของ Google ("Jobs & Education") กับคำค้นตัวอย่างบนหน้า "คนกำลังค้นหาอะไรมากขึ้น" เป็นข้อมูลตามต้นฉบับ - ตัดออกก่อนตรวจคำต้องห้าม"""
     import json
-    (tmp_path / "phase6_report_context.json").write_text(json.dumps({
+    (tmp_path / artifacts.REPORT_CONTEXT).write_text(json.dumps({
         "trends": [{"keywords": ["holistic health"]}],
         "talk": {"categories": [{"name": "Jobs & Education"}, {"name": "Health"}]},
         "dive": {"categories": [{"name": "Jobs & Education", "linked": [{"searches": ["best job interview tips"], "shown": ["resume job tips"],

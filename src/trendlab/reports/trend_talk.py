@@ -10,7 +10,7 @@
   - LLM ใช้ไม่ได้ (ไม่มีคีย์ / ตอบไม่ผ่านการตรวจ) = แสดงเฉพาะ "ตัวอย่างคำค้น" จากหลักฐาน ไม่มีประโยคอธิบาย (ไม่เดา)
 จำนวนคำค้นและหมวดของ Google ต่อเทรนด์มาจากโค้ด (search_talk.trend_sources)
 
-cache ที่ไฟล์ภาษาอังกฤษ (phase6_report_enrichment.json) คีย์ "talk" - ไม่ import bootstrap (เทสได้ไม่ยิง API)
+cache ที่ไฟล์ภาษาอังกฤษ (report_enrichment.json) คีย์ "talk" - ไม่ import bootstrap (เทสได้ไม่ยิง API)
 """
 import json
 from concurrent.futures import ThreadPoolExecutor

@@ -5,8 +5,8 @@
 
 ทำไมต้องมี: รายงานมี 2 ฉบับ (อังกฤษ + ไทย) แต่ข้อมูลต้นทางปนกัน - จุดเด่นเทรนด์จาก ⑪ (Means-End Chain / JTBD) เป็น
 ภาษาไทย ส่วนบทวิเคราะห์จาก ⑦ ⑫ ⑭-⑮ เป็นภาษาอังกฤษ ขั้นนี้ให้ LLM เรียบเรียง/แปล **จากข้อมูลที่มีอยู่แล้วเท่านั้น**
-(ห้ามเติมข้อเท็จจริง) แล้ว cache ไว้ - ฉบับอังกฤษที่ phase6_report_enrichment.json ฉบับไทยที่
-phase6_report_enrichment_TH.json รันสร้าง PDF ซ้ำกี่รอบก็ไม่เรียก LLM อีก ถ้าข้อมูลต้นทางไม่เปลี่ยน
+(ห้ามเติมข้อเท็จจริง) แล้ว cache ไว้ - ฉบับอังกฤษที่ report_enrichment.json ฉบับไทยที่
+report_enrichment_TH.json รันสร้าง PDF ซ้ำกี่รอบก็ไม่เรียก LLM อีก ถ้าข้อมูลต้นทางไม่เปลี่ยน
 
 ไม่มี LLM (--no-llm / Bedrock ล้มเหลว / คำตอบไม่ผ่านการตรวจ) -> ใช้ข้อความสำรอง (fallback_texts / fallback_texts_th /
 ต้นฉบับภาษาอังกฤษของข้อความระดับรายงาน) รายงานยังสร้างได้เสมอ แค่ภาษาไม่ลื่นเท่า หรือฉบับไทยมีภาษาอังกฤษปน
@@ -420,7 +420,7 @@ def enrich_trends(trends, cache, llm_call=None, parse=json.loads, refresh=False,
 # ย่อความหน้า Macro Forces | STEPIC และ Cross-Dimensional Signals & Outlook (2026-09-26)
 # feedback: 2 หน้านี้ตัวหนังสือเยอะเกิน (STEPIC ~320 คำ, Signals ~280 คำ) - เจ้าของงานขอย่อเฉพาะ 2 หน้านี้ หน้าอื่นคงเดิม
 # ย่อเป็นภาษาอังกฤษก่อน แล้วฉบับไทยแปลจากฉบับย่อ (translate_report_texts) เนื้อหาสองภาษาจึงตรงกัน
-# ข้อความเต็มยังอยู่ใน phase4_stepic_*.json / phase4_master_trend_report.md เหมือนเดิม (ไม่แก้ขั้น ⑭-⑮)
+# ข้อความเต็มยังอยู่ใน phase4_stepic_*.json / insight_master_report.md เหมือนเดิม (ไม่แก้ขั้น ⑭-⑮)
 # ============================================================================
 PROMPT_VERSION_CONDENSE = 3   # 🆕 (2026-10-28) 2 -> 3: ผ่อนขีดจำกัดช่อง STEPIC (หน้า Macro Forces ที่รวมหน้าแล้วมีที่มากขึ้น + LLM ตอบเกินขีดเดิมบ่อยจนต้องตัดที่ประโยคแรก "…")
 # จำนวนคำสูงสุดต่อช่อง (ภาษาอังกฤษ) - ตรวจด้วย validate_condensed ยอมเกินได้ CONDENSE_TOLERANCE เท่า
@@ -517,7 +517,7 @@ def fallback_condensed(section, src):
 def condense_report_texts(ctx, cache, llm_call=None, parse=json.loads, refresh=False, max_workers=2, log=print):
     """ย่อข้อความหน้า STEPIC และ Signals & Outlook แล้วเขียนทับใน ctx (ctx["stepic"], ctx["signals"],
     ctx["takeaway"]["projection"]) - ต้องเรียกก่อน translate_report_texts เพื่อให้ฉบับไทยแปลจากฉบับย่อ
-    cache: cache ภาษาอังกฤษ (phase6_report_enrichment.json) เก็บที่คีย์ "condensed" - คืนสรุปจำนวนต่อแหล่ง"""
+    cache: cache ภาษาอังกฤษ (report_enrichment.json) เก็บที่คีย์ "condensed" - คืนสรุปจำนวนต่อแหล่ง"""
     store = cache.setdefault("condensed", {})
     results, todo, counts = {}, [], {}
     payloads = build_condense_payloads(ctx)

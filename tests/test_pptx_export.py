@@ -18,6 +18,7 @@ from PIL import Image  # noqa: E402
 from pptx import Presentation  # noqa: E402
 from pptx.oxml.ns import qn  # noqa: E402
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.reports import pptx_export as X  # noqa: E402
 
 
@@ -177,10 +178,10 @@ def test_pptx_wanted_flag_or_env(monkeypatch):
 
 
 def test_export_pptx_never_raises_and_reports(monkeypatch, tmp_path, capsys):
-    pdf = tmp_path / "phase6_trend_report.pdf"
+    pdf = tmp_path / artifacts.TREND_REPORT_PDF
     ok = {"slides": 3, "warnings": {}, "overflow": ["Trend 1 / trend text"]}
     monkeypatch.setattr(X, "html_to_pptx", lambda html, path, log=None, **kw: ok)
-    assert render.export_pptx("<html></html>", pdf, "en") == tmp_path / "phase6_trend_report.pptx"
+    assert render.export_pptx("<html></html>", pdf, "en") == tmp_path / artifacts.TREND_REPORT_PDF.replace(".pdf", ".pptx")
     out = capsys.readouterr().out
     assert "3 สไลด์" in out and "Trend 1 / trend text" in out
 

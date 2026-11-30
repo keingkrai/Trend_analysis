@@ -9,11 +9,11 @@
 ข้อความตายตัวของทั้ง 2 ภาษาอยู่ใน i18n.py (เทมเพลตเดียวกัน)
 
 ผลลัพธ์ในโฟลเดอร์รอบ:
-    phase6_trend_report.pdf              รายงานภาษาอังกฤษ
-    phase6_trend_report_TH.pdf           รายงานภาษาไทย
-    phase6_report_context.json           ข้อมูลทั้งหมดที่ใช้สร้างรายงาน ทั้ง 2 ภาษา (ไว้ตรวจย้อนหลัง/ดีบัก)
-    phase6_report_enrichment.json        cache ข้อความภาษาอังกฤษจาก LLM
-    phase6_report_enrichment_TH.json     cache ข้อความ/คำแปลภาษาไทยจาก LLM
+    report_trends.pdf              รายงานภาษาอังกฤษ
+    report_trends_TH.pdf           รายงานภาษาไทย
+    report_context.json           ข้อมูลทั้งหมดที่ใช้สร้างรายงาน ทั้ง 2 ภาษา (ไว้ตรวจย้อนหลัง/ดีบัก)
+    report_enrichment.json        cache ข้อความภาษาอังกฤษจาก LLM
+    report_enrichment_TH.json     cache ข้อความ/คำแปลภาษาไทยจาก LLM
 
 Usage:
     python -m trendlab.reports.build_pdf_report                  # ถามว่าจะใช้รอบไหน (Enter = ล่าสุด)

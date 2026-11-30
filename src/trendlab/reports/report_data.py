@@ -42,7 +42,7 @@ from trendlab.common.match_quality import match_basis, result_agreement  # noqa:
 from trendlab.reports.search_talk import load_talk, trend_sources  # noqa: E402
 from trendlab.reports.category_dive import attach_linked_counts, load_dive  # noqa: E402
 
-# ลำดับคอลัมน์ของ master_report ใน phase2_paper_social_z_delta_result.json (แถวเป็น list ไม่มีชื่อคอลัมน์ -
+# ลำดับคอลัมน์ของ master_report ใน forecast.json (แถวเป็น list ไม่มีชื่อคอลัมน์ -
 # ลำดับตรวจกับ trend_final_v2_subset.py แล้ว)
 MASTER_REPORT_COLS = ["cluster_id", "trend", "model", "status", "current_z", "forecast_avg_z", "z_delta",
                       "peak_month", "keywords", "context", "data_quality", "pct_months_with_data"]
@@ -601,7 +601,7 @@ def _clean_url(url):
 def _source_documents(run_dir):
     """รายการเอกสารต้นทางของรอบ (หน้า "รายการแหล่งข้อมูล" ท้ายรายงาน) -> {papers, discussions, news: [{title, url, platform, search}]}
     เฉพาะกลุ่มที่มีเอกสาร; เอกสารคือที่ให้หลักฐานจริง (เหมือนจำนวนในกล่องแหล่งที่มา)
-    ลิงก์: "documents" ในผลสาย (รอบใหม่) -> phase6_source_links.json (build_source_links.py สำหรับรอบเก่า) -> ไม่มีลิงก์ (แสดงแค่ชื่อ)
+    ลิงก์: "documents" ในผลสาย (รอบใหม่) -> report_source_links.json (build_source_links.py สำหรับรอบเก่า) -> ไม่มีลิงก์ (แสดงแค่ชื่อ)
     Pantip: เอกสารคือหน้าผลค้นหาของคำค้นหนึ่ง (ชื่อ = คำค้น) ลิงก์ = หน้าค้นหาของคำนั้นเสมอ (search = True)"""
     links = (read_json(run_dir / LINKS_FILE) or {}).get("links") or {}
     out = {}
@@ -708,7 +708,7 @@ def no_product_keys(highlights):
 
 
 def market_without_trends(market, growth, rank_rows, trend_rows, dropped_names):
-    """🆕 (2026-10-15) ภาพรวมตลาด (phase4_market_overview.json - มัธยฐานการเติบโต / จำนวนเทรนด์เหนือตลาด / ข้อความสรุป) คิดจากทุกเทรนด์ในรอบ
+    """🆕 (2026-10-15) ภาพรวมตลาด (insight_market_overview.json - มัธยฐานการเติบโต / จำนวนเทรนด์เหนือตลาด / ข้อความสรุป) คิดจากทุกเทรนด์ในรอบ
     เมื่อตัดเทรนด์ที่ไม่พบสินค้าออกจากรายงาน ตัวเลขและข้อความต้องไม่นับ/ไม่เอ่ยชื่อมัน (เจอจริงรอบ 111455: ข้อความสรุปยังเอ่ยชื่อเทรนด์ที่ถูกตัด)
     + 🆕 (2026-10-19) เมื่อไฟล์เขียนตอนระยะสั้นเป็นปีอื่น (ตัวเลข/ข้อความสรุปพูดถึงปีที่ 2 แต่รายงานใช้ปีที่ 3)
     -> คิดใหม่จากเทรนด์ที่เหลือด้วยฟังก์ชันเดียวกับ ⑭-⑮ (common/market_overview.py - ป้าย 3 ช่องจากกฎตายตัว, basis, ข้อความสรุปที่ประกอบจากตัวเลข
@@ -811,7 +811,7 @@ def _data_sources(run_dir, matches, growth, catalog_path, has_categories):
     if keywords:
         out["search"] = {"n_keywords": len(keywords)}
 
-    # 🆕 (2026-11-25) สายเทรนด์ไทย: Konvy ยอดขาย / อย. / TikTok + Lemon8 (ตัวเลขจาก phase2_th_stream_result.json)
+    # 🆕 (2026-11-25) สายเทรนด์ไทย: Konvy ยอดขาย / อย. / TikTok + Lemon8 (ตัวเลขจาก streams_thailand.json)
     thai = read_json(run_dir / STREAM_FILES[THAI_STREAM]) or {}
     if thai.get("concepts"):
         cs = thai["concepts"]
@@ -968,7 +968,7 @@ def _categories(match_result, catalog):
 def build_context(run_dir, catalog_path=None, top_products=5):
     """อ่านทุกไฟล์ของรอบ -> (context, history)
 
-    context เป็น dict ที่ serialize เป็น JSON ได้ (บันทึกเป็น phase6_report_context.json ไว้ดูย้อนหลัง/ดีบัก)
+    context เป็น dict ที่ serialize เป็น JSON ได้ (บันทึกเป็น report_context.json ไว้ดูย้อนหลัง/ดีบัก)
     history = {ชื่อเทรนด์: {"months", "values"}} ดัชนีการค้นหาจริงรายเดือน (ผล ⑥ growth) ใช้วาดกราฟหน้าเทรนด์
     🆕 (2026-09-30) ไม่ใช้ค่าพยากรณ์ z-score/Z_Delta ของ ⑦ แล้ว (เจ้าของงานให้เอาออกจากทุกส่วนที่คนเห็น) - จากผล ⑦
     ยังอ่านแค่คีย์เวิร์ด คุณภาพข้อมูล และบทวิเคราะห์ตลาดของ LLM"""

@@ -12,7 +12,7 @@ production) แต่จำลองตรรกะ recursive forecast + feature
 model spec กับ trend_final_v2.py:2206/2033-2036 แล้ว)
 
 **ไม่ยิง SerpAPI เพิ่มเลย** - ใช้ step5b_df_keyword_processed.xlsx ที่มีอยู่แล้วจาก
-output/runs/legacy_flat_before_run_ids/serpapi_forecast_run/ (feature เดียวกับที่ trend_final_v2.py คำนวณไว้
+output/runs/legacy_flat_before_run_ids/forecast_google_trends/ (feature เดียวกับที่ trend_final_v2.py คำนวณไว้
 แล้วจริง - ไฟล์นี้เป็น flat legacy จากก่อนมีระบบแยกผลตาม run_id (2026-09-11) จึงอ้างอิง path ตรงๆ ไม่ผ่าน
 OUTPUTS ต่อรอบ - 🆕 2026-09-16 ชุด legacy ถูกจัดเข้าโฟลเดอร์เดียวแล้ว path จึงลึกขึ้นมา 1 ชั้น)
 

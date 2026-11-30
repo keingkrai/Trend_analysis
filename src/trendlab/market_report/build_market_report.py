@@ -10,8 +10,8 @@
 มี ERROR = ไม่สร้าง PDF (--force สร้างทั้งที่มี)
 
 ผลลัพธ์ในโฟลเดอร์รอบ:
-    phase7_market_report.pdf / phase7_market_report_TH.pdf
-    phase7_market_report_context.json      ข้อมูลที่ใช้ทำรายงานทั้ง 2 ภาษา (ไว้ตรวจย้อนหลัง)
+    market_report.pdf / market_report_TH.pdf
+    market_report_context.json      ข้อมูลที่ใช้ทำรายงานทั้ง 2 ภาษา (ไว้ตรวจย้อนหลัง)
 
 Usage:
     python -m trendlab.market_report.build_market_report                     # รอบ market_share_* ล่าสุด ทั้ง 2 ภาษา

@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.supply import below_line_trends as blt
 
 
@@ -177,7 +178,7 @@ def test_load_previous_reasons_includes_below_line_trends(tmp_path):
 
     data = {"coverage": {"Search::A": {"brand_top_matches": [{"product_name": "P1", "match_reason": "r1"}]}},
             "below_line": {"coverage": {"Search::B": {"brand_top_matches": [{"product_name": "P2", "match_reason": "r2"}]}}}}
-    path = tmp_path / "phase3_brand_coverage_X.json"
+    path = tmp_path / artifacts.brand_coverage("X")
     path.write_text(json.dumps(data), encoding="utf-8")
     assert rbc.load_previous_reasons(path) == {"Search::A": {"P1": "r1"}, "Search::B": {"P2": "r2"}}
 

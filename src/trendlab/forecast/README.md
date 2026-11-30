@@ -35,7 +35,7 @@ GPT-5.6-Luna ปฏิเสธถูกต้อง - ดู `Detail/05 งา�
 triplets → 6 กลุ่ม → 5 เทรนด์ เทียบกับ Paper stream + baseline (`social/compare_streams.py`): overlap
 เฉลี่ย 0.063-0.088 สูงสุด 0.106-0.149 - **ต่างกันชัดเจนทั้งคู่ ผ่านเกณฑ์**
 
-ผลเต็ม: `../outputs/phase2_social_stream_result.json`, `../outputs/phase2_social_vs_others_comparison.json`
+ผลเต็ม: `../outputs/streams_social.json`, `../outputs/streams_social_vs_others.json`
 (คัดลอกไว้ที่ `Detail/_data/` แล้ว)
 
 ## เป้าหมายหลัก

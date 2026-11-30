@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-⑯/⑰ แผนที่ตลาดระดับหมวด L2 (ฝั่งรายงาน) — อ่าน phase3_l2_market_map.json.gz ของรอบ (⑫ เขียน - src/trendlab/supply/l2_market_map.py)
+⑯/⑰ แผนที่ตลาดระดับหมวด L2 (ฝั่งรายงาน) — อ่าน supply_l2_market_map.json.gz ของรอบ (⑫ เขียน - src/trendlab/supply/l2_market_map.py)
 แล้วจัดอันดับ "ความใกล้เทรนด์" โดยใช้หมวดระดับ 2 อย่างเดียวเป็นกลุ่มเทียบ (🆕 2026-10-21 เจ้าของงานสั่ง):
   อันดับความใกล้เทรนด์ในหมวด -> 4 ระดับตามเกณฑ์ % เดียวกับ ⑰ (config/brand_report.json > fit_top_pct: top 1/5/20% ของหมวด)
 🆕 (2026-10-27) ตัดยอดขาย Konvy ออกทั้งหมด -> ⑯ เหลือแถวเดียว 4 ช่อง; 🆕 (2026-10-29) เกรดของ ⑰ เป็นกล่อง 2x2 ความคล้าย x ยอดขายกลับมา
@@ -179,7 +179,7 @@ def l2_category_fit(fit, products, brand, reasons=None):
 
 
 def l2_coverage(coverage, l2_data):
-    """ผล ⑬ ของ 1 แบรนด์ (dict จากไฟล์ phase3_brand_coverage_<แบรนด์>.json) -> สำเนาที่ category_fit ของทุกเทรนด์เป็นแบบหมวด L2 อย่างเดียว (l2_category_fit)
+    """ผล ⑬ ของ 1 แบรนด์ (dict จากไฟล์ supply_brand_<แบรนด์>.json) -> สำเนาที่ category_fit ของทุกเทรนด์เป็นแบบหมวด L2 อย่างเดียว (l2_category_fit)
     เทรนด์ที่ไม่มีในแผนที่ / หมวดไม่ตรงกับหมวดหลักของ ⑬ คง category_fit เดิมไว้ (รายชื่ออยู่ใน "_l2_skipped" ให้ผู้เรียกเตือน) - ไม่แตะ coverage เดิม
     ไม่มีแผนที่ (None) = คืนของเดิม"""
     if not l2_data:

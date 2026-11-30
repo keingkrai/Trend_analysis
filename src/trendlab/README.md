@@ -19,7 +19,7 @@
 | `supply/` | `tool/phase3_supply_layer/` | ⑪ `extract_trend_highlights.py`, ⑫ `validate_at_scale_nvidia.py` (+ `match_supply.py`, `trend_category.py`, `l2_market_map.py`), ⑫b `below_line_trends.py`, ⑬ `run_brand_coverage.py` + เกรด (`category_fit.py`, `price_tiers.py`, `unit_price_tiers.py`, `sales_level.py`) |
 | `insight/` | `tool/phase5_report/` | ⑭-⑮ `run_stepic_report.py` (+ `stepic_evidence.py`), ㉒ `web_evidence.py` |
 | `reports/` | `tool/phase6_pdf_report/` | ⑯ `build_pdf_report.py`, ⑰ `build_brand_report.py`, เล่มเจาะรายหมวด `build_category_dive.py`, PowerPoint (`pptx_export.py`), ข้อมูลรายงาน (`report_data.py`, `brand_data.py`), ข้อความ (`i18n.py`, `thai_i18n.py` ...) + `templates/`, `assets/` |
-| `market_report/` | `tool/phase7_market_report/` | ⑲ รายงานส่วนแบ่งตลาด `build_market_report.py` (+ facts / questions / search / synthesis) |
+| `market_report/` | `tool/market_report/` | ⑲ รายงานส่วนแบ่งตลาด `build_market_report.py` (+ facts / questions / search / synthesis) |
 | `focus/` | `tool/phase13_focus/` | โหมด 4 เจาะเรื่อง ㉔ `focus.py` + `build_focus_report.py` |
 | `export/` | `tool/phase8_llm_export/` | ⑳ `export_llm_data.py` ส่งออกให้ LLM (brief / CSV / SQLite / Excel) |
 | `legacy/` | หลายที่ | ไม่รันในไปป์ไลน์แล้วแต่เก็บไว้ (เจ้าของงานเลือก 2026-11-30): สาย Paper (`paper/`), Social (`social/`), News (`news/`), ⑩ `cross_category_discovery.py`, แค็ตตาล็อก Boots/Sasa/Eve (`catalogs/`), ตัวตรวจ ⑫ รุ่นเก่า |

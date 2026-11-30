@@ -17,7 +17,7 @@ Phase 2 — ⑥ โมเดลล็อกจากชุดคีย์เว�
 
 คำสั่ง (รันจากโฟลเดอร์บนสุดของ repo):
   python -m trendlab.forecast.growth_pool --status       ดูชุดกลางปัจจุบัน
-  python -m trendlab.forecast.growth_pool --build-pool   สร้างชุดกลางใหม่จาก output/runs/*/serpapi_forecast_run (ทับของเดิม)
+  python -m trendlab.forecast.growth_pool --build-pool   สร้างชุดกลางใหม่จาก output/runs/*/forecast_google_trends (ทับของเดิม)
   python -m trendlab.forecast.growth_pool --calibrate    คำนวณแถบ 80% + ความแม่นใหม่ ลงใน pool_manifest.json (~10 นาที)
   python -m trendlab.forecast.growth_pool --warm         ฝึกโมเดลล่วงหน้าและแคช
 

@@ -15,10 +15,10 @@ input เดิมที่มาจาก pipeline สายเดียวแ�
 | Input เดิมของ trend_final_v2.py | แทนที่ด้วย (v2, ข้อมูลจริงจากรอบนี้) |
 |---|---|
 | `trend_report` (รายงานสายเดียว) | รายงาน 3 สาย (Paper+Social+News) ต่อกัน |
-| `master_report` (forecast คลัสเตอร์เดียว) | `phase2_paper_social_z_delta_result.json` (14 คลัสเตอร์จริง, Z_Delta จริง) - 🆕 2026-10-01 เปลี่ยนเป็นการเติบโตที่คาดของ ⑥ (`phase2_growth_score_result.json` ผ่าน common/market_overview.py) รอบเก่าที่ไม่มีไฟล์นี้ยังใช้ของเดิม |
+| `master_report` (forecast คลัสเตอร์เดียว) | `forecast.json` (14 คลัสเตอร์จริง, Z_Delta จริง) - 🆕 2026-10-01 เปลี่ยนเป็นการเติบโตที่คาดของ ⑥ (`forecast_growth_score.json` ผ่าน common/market_overview.py) รอบเก่าที่ไม่มีไฟล์นี้ยังใช้ของเดิม |
 | `strategix_context` (Strategic Pillar mapping) | สรุปคลัสเตอร์จริง 15 ตัว (ingredients/benefits/Z_Delta/Longevity/market coverage) - ไม่ผ่านระบบ Pillar เดิม (คนละ abstraction กับ v2) |
-| `product_context`/`product_results` (Exfac pillar match) | ผล ⑫ (`phase3_scale_validation_nvidia_result.json`) - Watsons จริง 10,622 SKU |
-| `llm_forecast_analysis` (Step 6-7 narrator) | คีย์ `llm_forecast_analysis` ใน `phase2_paper_social_z_delta_result.json` (🆕 2026-09-16 - เดิม None
+| `product_context`/`product_results` (Exfac pillar match) | ผล ⑫ (`supply_matches.json`) - Watsons จริง 10,622 SKU |
+| `llm_forecast_analysis` (Step 6-7 narrator) | คีย์ `llm_forecast_analysis` ใน `forecast.json` (🆕 2026-09-16 - เดิม None
   เพราะ Step 6-7 ใน ⑦ พังด้วย OpenRouter 402 และไม่ได้เซฟ) - ถ้าไฟล์รุ่นเก่าไม่มีคีย์นี้ ส่วน "Quantitative Cluster
   Forecasts" จะว่างเปล่า ไม่ crash (ฟังก์ชันเดิม handle None อยู่แล้ว) |
 
@@ -153,8 +153,8 @@ def build_merged_trend_report(streams):
 
 def load_cross_source_longevity():
     """🆕 (2026-09-12, audit M1) rank_trends.py คำนวณ Longevity ที่แก้ D2 (cross-source confirmation)
-    แล้วเซฟไว้ที่ phase2_longevity_cross_source_result.json - ไฟล์ stream ดิบ
-    (phase1_paper_stream_result.json ฯลฯ) ที่ load_streams() อ่านไม่มีการแก้นี้ (rank_trends.py คำนวณ
+    แล้วเซฟไว้ที่ forecast_longevity.json - ไฟล์ stream ดิบ
+    (streams_paper.json ฯลฯ) ที่ load_streams() อ่านไม่มีการแก้นี้ (rank_trends.py คำนวณ
     DataFrame ในหน่วยความจำ ไม่เขียนทับไฟล์ stream เดิม) ต้องโหลดมา override เอง มิฉะนั้น D2/Longevity
     Score ที่แก้แล้วจะไม่ไหลไปถึงรายงานสุดท้ายเลย ทั้งที่คำนวณถูกแล้วตั้งแต่ขั้น ⑥
 
@@ -650,7 +650,7 @@ if __name__ == "__main__":
                 sys.exit("❌ --web-dims ใช้กับรอบสาย Search เท่านั้น")
             news = load_web_news(selected_trends)
             if not news:
-                sys.exit(f"❌ ไม่มีข่าวใน {WEB_FILE} (รัน phase5_report/web_evidence.py ก่อน) - ไม่มีอะไรให้เติม")
+                sys.exit(f"❌ ไม่มีข่าวใน {WEB_FILE} (รัน python -m trendlab.insight.web_evidence ก่อน) - ไม่มีอะไรให้เติม")
             print(f"\n🧠 เติมข่าว {len(news)} รายการให้ {', '.join(se.NEWS_DIMS)} (ช่องเดิมของมิติและบทสรุปรวมคงเดิม)...")
             with use_bedrock_v2():
                 stepic_raw_analysis = se.add_news(_chat_json, stepic_raw_analysis, news)
@@ -752,7 +752,7 @@ if __name__ == "__main__":
         product_results=product_results,
         final_stepic_insight=final_stepic_insight,
         # 🆕 (2026-09-26) จัดรูปคำตอบ STEPIC ก่อน - LLM ตอบคนละโครงแต่ละรอบ ตัวเขียนรายงานเลยได้ "N/A" (ดู common/stepic_shape.py)
-        # (ไฟล์ phase4_stepic_raw_analysis.json เก็บแบบแบนจาก normalize_stepic_raw ด้านบน ส่วนตรงนี้เป็นข้อความล้วนให้ตัวเขียนรายงาน)
+        # (ไฟล์ insight_stepic_raw.json เก็บแบบแบนจาก normalize_stepic_raw ด้านบน ส่วนตรงนี้เป็นข้อความล้วนให้ตัวเขียนรายงาน)
         stepic_raw_analysis=stepic_for_report(stepic_raw_analysis),
         master_report_dict=None,
     )

@@ -96,15 +96,15 @@ STAGE_IO_MAP = {
                     artifacts.REPORT_ENRICHMENT, artifacts.REPORT_ENRICHMENT_TH],
     },
     "build_brand_report": {
-        # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ PDF - อ่านผล ⑬ phase3_brand_coverage_<แบรนด์>.json และเขียน
-        # phase6_brand_report_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
+        # 🆕 (2026-09-26) ⑰ รายงานแบรนด์ PDF - อ่านผล ⑬ supply_brand_<แบรนด์>.json และเขียน
+        # report_brand_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
         "inputs": [artifacts.HIGHLIGHTS, artifacts.RANK_SCORE,
                    artifacts.FORECAST, artifacts.SUPPLY_MATCH],
         "outputs": [],
     },
     "build_brand_category_report": {
-        # 🆕 (2026-10-05) ⑱ รายงานหมวด x ระดับราคา PDF - อ่านผล ⑬ (phase3_brand_coverage_<แบรนด์>.json ช่อง price_tiers) และเขียน
-        # phase6_brand_category_report_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
+        # 🆕 (2026-10-05) ⑱ รายงานหมวด x ระดับราคา PDF - อ่านผล ⑬ (supply_brand_<แบรนด์>.json ช่อง price_tiers) และเขียน
+        # report_category_tiers_<แบรนด์>*.pdf ชื่อเปลี่ยนตามแบรนด์ จึงไม่ได้ใส่ในรายการ (ต้องเป็นชื่อตายตัว)
         "inputs": [artifacts.HIGHLIGHTS, artifacts.RANK_SCORE,
                    artifacts.FORECAST, artifacts.SUPPLY_MATCH],
         "outputs": [],

@@ -37,7 +37,7 @@ Thin orchestrator — รันไปป์ไลน์ v2 ทั้งชุด
 🆕 (2026-11-02) --pptx: ⑯ และ ⑰ สร้าง PowerPoint (.pptx) แก้ไขได้ข้างไฟล์ PDF ทุกไฟล์ (ชื่อเดียวกัน นามสกุล .pptx, อังกฤษ + ไทย) จาก HTML ชุดเดียวกัน
 (Chromium อ่านเลย์เอาต์ -> python-pptx, src/trendlab/reports/pptx_export.py) - ไม่บังคับ พังแล้ว PDF ออกตามปกติ ; ตั้ง env TREND_PPTX=1 แทนก็ได้ ;
 สร้างทีหลังได้ด้วย `python -m trendlab.reports.build_pdf_report --run <ชื่อรอบ> --pptx` (และ build_brand_report.py / build_category_dive.py /
-build_brand_category_report.py / phase7_market_report/build_market_report.py ที่มี --pptx เหมือนกัน)
+build_brand_category_report.py / market_report/build_market_report.py ที่มี --pptx เหมือนกัน)
 
 🆕 (2026-10-28) รอบสาย Search: ⑯ มี "ส่วนที่ 2 เจาะรายหมวดของ Google" ต่อท้ายหน้าเทรนด์อยู่ในไฟล์เดียวกัน (ไม่มีขั้นแยก) - เล่มแยกเฉพาะส่วนนี้สร้างเองได้ด้วย
 `python -m trendlab.reports.build_category_dive --run <ชื่อรอบ>`
@@ -60,7 +60,7 @@ build_brand_category_report.py / phase7_market_report/build_market_report.py ท
 
 🆕 (2026-10-27) ①-⑤ เปลี่ยนจาก 3 สาย Paper / Social / News เป็นสาย Search (Google Trends คำค้นที่กำลังขึ้นรายหมวด,
 src/trendlab/streams/search/search_stream.py) ตามที่เจ้าของงานสั่ง - เริ่มจากสิ่งที่คนค้นเพิ่มขึ้นจริงทุกหมวด ไม่ใช้หัวข้อตั้งต้นค้นหา
-(หัวข้อยังถามไว้ใช้ตั้งชื่อรอบ) มีจุดหยุดให้ตรวจรายชื่อเทรนด์ก่อน ⑦ (phase2_search_candidates.csv) / ⑩ ใช้กับ 3 สายเดิมเท่านั้น
+(หัวข้อยังถามไว้ใช้ตั้งชื่อรอบ) มีจุดหยุดให้ตรวจรายชื่อเทรนด์ก่อน ⑦ (streams_search_candidates.csv) / ⑩ ใช้กับ 3 สายเดิมเท่านั้น
 จึงไม่ถามในรอบใหม่ / โหมด 2-3 และการสร้างรายงานใหม่ของรอบเก่ายังใช้ผล 3 สายเดิมของรอบนั้นได้ตามเดิม (common/streams.py)
 
 🆕 (2026-11-30) ถอดโหมด 1 (รันเทรนด์ worldwide ทั้งชุด ①-⑮ + ⑩ รอบค้นพบเพิ่ม) ตามที่เจ้าของงานสั่ง - ต่อไปจะทำเทรนด์แยกรายโซน
@@ -125,7 +125,7 @@ STAGES = [
     # 🆕 (2026-11-18) ⑫b เทรนด์ที่ไม่อยู่ในรายงาน (ใต้ค่ากลางตลาด / จับคู่ไม่ได้) -> Excel ของ ⑬ แสดงทุกเทรนด์ของรอบ (รายงาน PDF ⑯ ⑰ ⑳ ใช้ชุดเดิม)
     # ไม่บังคับ: พัง = Excel มีแค่เทรนด์ในรายงาน; ปิดด้วย TREND_EXCEL_ALL_TRENDS=0
     ("⑫b เทรนด์นอกรายงาน (สำหรับ Excel ⑬ - LLM เทรนด์ละ 1 ครั้งถ้ายังไม่มีจุดเด่น)", "trendlab.supply.below_line_trends", False),
-    # 🆕 (2026-11-02) ㉒ ข่าว/เว็บของคำค้นของเทรนด์ที่ ⑪ คัด -> quote อ้างอิงในรายงาน ⑯ เท่านั้น (ไม่กระทบการทำนาย/อันดับ/จับคู่/เกรด - เขียนไฟล์เดียว phase4_web_evidence.json)
+    # 🆕 (2026-11-02) ㉒ ข่าว/เว็บของคำค้นของเทรนด์ที่ ⑪ คัด -> quote อ้างอิงในรายงาน ⑯ เท่านั้น (ไม่กระทบการทำนาย/อันดับ/จับคู่/เกรด - เขียนไฟล์เดียว insight_web_evidence.json)
     # ไม่บังคับ: พัง/โควตาไม่พอ = รายงานไม่มีกล่องข่าว ส่วนอื่นเหมือนเดิม; รอบ 3 สายเดิมข้ามเอง
     ("㉒ ข่าว/เว็บอ้างอิงของคำค้น (ใช้ในรายงาน ⑯ เท่านั้น - เสีย quota ~20-30 search ถ้ายังไม่มี cache)", "trendlab.insight.web_evidence", False),
     ("⑭-⑮ STEPIC → Master Report", "trendlab.insight.run_stepic_report", True),
@@ -222,7 +222,7 @@ def _print_stage_fix(label, rel_path, run_vars, restart_note):
 
 
 def _get_run_topic(run_dir):
-    """🆕 (2026-09-15) อ่านหัวข้อจริงที่ใช้รันรอบนี้ จาก phase1_paper_stream_result.json's "topic"
+    """🆕 (2026-09-15) อ่านหัวข้อจริงที่ใช้รันรอบนี้ จาก streams_paper.json's "topic"
     field (บันทึกไว้ตั้งแต่ ①-⑤ สาย Paper ขั้นแรกสุด) - เจ้าของงานขอให้เมนูโหมด 2 โชว์ชื่อหัวข้อจริงที่
     กำลังจะเอาไปเทียบด้วย ไม่ใช่แค่ label ทั่วไป ("ข้อมูลเก่า...") หรือชื่อโฟลเดอร์ที่ผ่าน slugify()
     (ตัดวรรค/ตัดความยาว 50 ตัวอักษร) จนบางทีอ่านแล้วไม่รู้เรื่องว่าหัวข้อจริงคืออะไร

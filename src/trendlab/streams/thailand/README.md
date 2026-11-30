@@ -18,7 +18,7 @@ python main.py --thai --top-n 10
 | `signals.py` | Konvy (สินค้า แบรนด์ ขาย/30 วัน ความเร็วเทียบตลาด สินค้าใหม่ - **ปิดอยู่** ตั้งแต่ 2026-11-30 เปิดด้วย `TREND_TH_KONVY_SIGNAL=1`), อย. 12 เดือน (cache `output/cache/th_fda/`), TikTok + Lemon8 |
 | `th_text.py` | LLM ตั้งชื่อเทรนด์ (EN+TH) + อธิบายรูปแบบการค้นหาตลอดปี (เดือนสูง/ต่ำ + ปฏิทินไทย) - โค้ดตรวจทุกเดือน/ตัวเลข |
 | `th_talk.py` | หน้า "คนไทยกำลังพูดถึงอะไร" แยกตามหมวด L2 (ข้อมูลจริงล้วน) |
-| `th_stream.py` | รวมทั้งหมด → อันดับ → `phase2_th_stream_result.json` + `phase2_th_trends.xlsx` ในโฟลเดอร์รอบ |
+| `th_stream.py` | รวมทั้งหมด → อันดับ → `streams_thailand.json` + `streams_thailand_trends.xlsx` ในโฟลเดอร์รอบ |
 
 ```powershell
 python -m trendlab.streams.thailand.th_stream --fetch

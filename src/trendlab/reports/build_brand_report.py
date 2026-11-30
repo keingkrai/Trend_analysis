@@ -2,7 +2,7 @@
 """
 ⑰ Brand × Trend Fit Report — รายงาน PDF 1 ไฟล์ต่อ 1 แบรนด์ลูกค้า (อังกฤษ + ไทย) แยกจากรายงานเทรนด์ (⑯)
 
-อ่านผล ⑬ ของแบรนด์ (phase3_brand_coverage_<แบรนด์>.json) + ข้อมูลเทรนด์ชุดเดียวกับรายงานเทรนด์ของรอบนั้น แล้วจัดหน้า:
+อ่านผล ⑬ ของแบรนด์ (supply_brand_<แบรนด์>.json) + ข้อมูลเทรนด์ชุดเดียวกับรายงานเทรนด์ของรอบนั้น แล้วจัดหน้า:
 ปก → สรุปผู้บริหาร → สินค้าตามเทรนด์ เทียบคู่แข่ง → เทรนด์ละ 2 หน้า (top 5 สินค้าใกล้เทรนด์ที่สุดของตลาด + อันดับของสินค้าแบรนด์;
 🆕 2026-10-27 ตัดหน้าที่ 3 "แผนที่ ความใกล้เทรนด์ x ยอดขาย" ออกพร้อมยอดขายทั้งหมด - เกรดใช้ความใกล้เทรนด์ล้วน)
 → โอกาสพัฒนาสินค้า → ภาคผนวก - ระดับความพร้อม (Excellent/Good/Average/Below average) คิดแบบ เทรนด์ -> หมวด ->
@@ -13,10 +13,10 @@ LLM: แปลเหตุผลจับคู่สินค้าของแ
 รายงานเทรนด์ (⑯) ถ้ายังไม่เคยสร้างรายงานเทรนด์ของรอบนี้จะสร้างข้อความเทรนด์ให้ก่อน (ใช้ cache เดียวกัน)
 
 ผลลัพธ์ในโฟลเดอร์รอบ (ต่อแบรนด์):
-    phase6_brand_report_<แบรนด์>.pdf              ภาษาอังกฤษ
-    phase6_brand_report_<แบรนด์>_TH.pdf           ภาษาไทย
-    phase6_brand_context_<แบรนด์>.json            ข้อมูลที่ใช้สร้างรายงาน (ไว้ตรวจย้อนหลัง)
-    phase6_brand_enrichment_<แบรนด์>_TH.json      cache คำแปลเหตุผลจับคู่สินค้า
+    report_brand_<แบรนด์>.pdf              ภาษาอังกฤษ
+    report_brand_<แบรนด์>_TH.pdf           ภาษาไทย
+    report_brand_context_<แบรนด์>.json            ข้อมูลที่ใช้สร้างรายงาน (ไว้ตรวจย้อนหลัง)
+    report_brand_enrichment_<แบรนด์>_TH.json      cache คำแปลเหตุผลจับคู่สินค้า
 
 Usage:
     python -m trendlab.reports.build_brand_report --run <ชื่อรอบ> --brand Mizumi
@@ -127,7 +127,7 @@ def attach_category_images(cat):
 
 
 def _for_json(bctx):
-    """brand context สำหรับบันทึก: แทน dict เทรนด์เต็ม (ซ้ำกับ phase6_report_context.json) ด้วยชื่อเทรนด์"""
+    """brand context สำหรับบันทึก: แทน dict เทรนด์เต็ม (ซ้ำกับ report_context.json) ด้วยชื่อเทรนด์"""
     out = dict(bctx)
     out["rows"] = [{**{k: v for k, v in r.items() if k != "trend"}, "trend": r["name"]} for r in bctx["rows"]]
     return out

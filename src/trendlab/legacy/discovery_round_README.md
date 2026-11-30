@@ -6,7 +6,7 @@
 > ตอนเขียนจริง งานนี้ (⑩ ในลำดับขั้น ①-⑮ ของ [[Workflow v2 — แยกสายแล้วรวม]]) ถูกจัดไว้ใต้ Phase 2
 > แทน (เพราะต้องใช้ output ของ Phase 2 โดยตรงและรันต่อเนื่องกัน) — โค้ดจริงอยู่ที่:
 > **`workspace/phase2_three_streams/cross_category_discovery.py`**
-> ผลลัพธ์: `workspace/outputs/phase2_cross_category_discovery_result.json`
+> ผลลัพธ์: `workspace/outputs/streams_cross_category_discovery.json`
 >
 > โฟลเดอร์นี้เก็บไว้เฉยๆ กันลิงก์ที่อ้างถึงพัง ไม่ได้ลบทิ้ง — ดูรายละเอียดเต็ม (กลไก + ผลจริง)
 > ที่ [[Workflow v2 — แยกสายแล้วรวม]] หัวข้อ "⑩ รอบค้นพบเพิ่ม" และ

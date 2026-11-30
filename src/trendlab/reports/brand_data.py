@@ -368,7 +368,7 @@ def _level_order(product):
 
 
 def build_brand_context(trend_ctx, coverage, catalog, cfg):
-    """ผล ⑬ ของ 1 แบรนด์ (dict จาก phase3_brand_coverage_<แบรนด์>.json) + trend_ctx (report_data.build_context
+    """ผล ⑬ ของ 1 แบรนด์ (dict จาก supply_brand_<แบรนด์>.json) + trend_ctx (report_data.build_context
     ที่เติมข้อความ text/text_th แล้ว) -> brand context ที่เทมเพลตใช้ (serialize เป็น JSON ได้)
     🆕 (2026-10-07) เกรดแบบ "เทรนด์ -> หมวด -> ช่วงราคา -> สินค้า" (ผู้ใช้เลือก): ต่อเทรนด์ ดูหมวดที่เทรนด์แตะ (category_fit
     ของ ⑬) สินค้าของแบรนด์ในหมวดของเทรนด์เทียบในกลุ่ม หมวด x ช่วงราคาตลาด ของตัวเอง แล้วเกรดของเทรนด์ = เกรดที่ดีที่สุดในหมวดนั้น

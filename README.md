@@ -42,7 +42,7 @@ flowchart LR
         TH["AI จัดเป็นหัวข้อ → โยงเครื่องสำอาง 7 ทาง<br/>(ต้องมีคำค้นตัวอย่างเป็นหลักฐาน)"]
         RQ --> TH
     end
-    TH --> K["กฎตัวเลขเรียงหัวข้อ → AI รวมเป็น ≤ 20 เทรนด์ + คีย์เวิร์ด<br/>(จุดตรวจ phase2_search_candidates.csv)"]
+    TH --> K["กฎตัวเลขเรียงหัวข้อ → AI รวมเป็น ≤ 20 เทรนด์ + คีย์เวิร์ด<br/>(จุดตรวจ streams_search_candidates.csv)"]
     K --> F["⑦ ดึง Google Trends + พยากรณ์ปีที่ 1-5"]
     F --> AG["⑧-⑨ สรุประดับหมวด / ภาพรวม"]
     F --> R["⑥ คะแนนการเติบโต (percentile)"]
@@ -70,8 +70,8 @@ flowchart LR
 4. **เรียงด้วยกฎตัวเลข** (ขึ้นกี่พื้นที่ > มีไทย > จำนวนคำค้น > สัดส่วน Breakout) เอา 40 หัวข้อแรก (2 x `TREND_SEARCH_TOP_K`) → AI รวมหัวข้อที่เป็นความต้องการความงามเดียวกัน
    เป็นเทรนด์ ตั้งชื่อ (3-7 คำ ห้ามชื่อแบรนด์/คน/เหตุการณ์) และเขียน `search_keywords` 3-6 คำ (คำฝั่งความงามที่คนทั่วไปค้น — **คือคีย์เวิร์ดที่ ⑦ ใช้วัดการเติบโต
    เป็นคำที่ AI เสนอ ไม่ใช่คำค้นที่ขึ้นเอง**) กับ `product_keywords` 2-4 คำ (ชนิดสินค้า) รอบ 164405: 15 เทรนด์
-5. **จุดตรวจ** `phase2_search_candidates.csv` — คอลัมน์ `keep` (1 = ใช้, 0 = ตัดทิ้ง) 20 อันดับแรกตั้ง 1 ไว้ รันแบบโต้ตอบจะหยุดให้แก้ก่อน ⑦ (ขั้นที่เสียโควตา)
-6. เขียน `phase2_search_stream_result.json` รูปแบบเดียวกับผลของสายเดิม (⑦ เป็นต้นไปไม่ต้องแก้) + งานกลางทาง `search_stream_work/` (หัวข้อ / ผลโยง / โปรไฟล์เทรนด์)
+5. **จุดตรวจ** `streams_search_candidates.csv` — คอลัมน์ `keep` (1 = ใช้, 0 = ตัดทิ้ง) 20 อันดับแรกตั้ง 1 ไว้ รันแบบโต้ตอบจะหยุดให้แก้ก่อน ⑦ (ขั้นที่เสียโควตา)
+6. เขียน `streams_search.json` รูปแบบเดียวกับผลของสายเดิม (⑦ เป็นต้นไปไม่ต้องแก้) + งานกลางทาง `search_stream_work/` (หัวข้อ / ผลโยง / โปรไฟล์เทรนด์)
    รันขั้นนี้ซ้ำในรอบเดิมใช้ต่อ ไม่ถาม LLM ซ้ำ — ลบไฟล์ในนั้นถ้าต้องการให้ทำใหม่
 
 รายชื่อสายอยู่ที่เดียวใน `src/trendlab/common/streams.py` — แต่ละรอบใช้เฉพาะสายที่มีไฟล์ผล (รอบใหม่ = Search, รอบเก่า = 3 สายเดิม)
@@ -134,17 +134,17 @@ flowchart LR
   - **ธง "ไม่มีสินค้าที่ใกล้พอ"** (`common/match_quality.py`): สินค้า 5 ชิ้นที่ใกล้เทรนด์ที่สุดของทั้งร้านอยู่ในหมวดหลักน้อยกว่า 2 ชิ้น = จัดอันดับในหมวดนั้นแล้วไม่สะท้อนเทรนด์
     ⑯ แสดงหน้าแจ้งแทนสินค้า / ⑰ ไม่ให้เกรด / ⑳ ส่งธงไปด้วย (ใช้เกณฑ์นี้เพราะค่าความคล้ายสูงสุดตัวเดียวแยกผลที่ใช้ได้ออกจากที่ใช้ไม่ได้ไม่ได้ — Long-Wear 0.18 ใช้ได้ Body Contouring 0.23 ใช้ไม่ได้)
   - แยกหมวด (`by_category`, ไม่ใช้ LLM): ดูว่าสินค้า 1% แรกที่ใกล้ที่สุดอยู่หมวดไหน (**Level 2 ของ Euromonitor** ตาม `data/reference/product_category.csv` และตลาดกรองเหลือ
-    **L1 = Beauty and Personal Care** 22,392 ชิ้น) และ `phase3_l2_market_map.json.gz` (ความตรงเทรนด์ของสินค้าทุกชิ้นในหมวดหลัก - ใช้ทำหน้าสินค้าและเกรด) ·
+    **L1 = Beauty and Personal Care** 22,392 ชิ้น) และ `supply_l2_market_map.json.gz` (ความตรงเทรนด์ของสินค้าทุกชิ้นในหมวดหลัก - ใช้ทำหน้าสินค้าและเกรด) ·
     หมวดของสินค้าแต่ละชิ้นจัดโดย LLM ล่วงหน้า ดู `sources/catalogs/classify_products_llm.py` · รอบที่รันก่อนมีการแยกหมวด เติมได้ด้วย `validate_at_scale_nvidia.py --categories-only`
     (NVIDIA เทรนด์ละ 1 ครั้ง ไม่แตะผลเดิม)
 - **⑫b เทรนด์นอกรายงาน** (🆕 2026-11-18) — `below_line_trends.py` ทำจุดเด่น (LLM เทรนด์ละ 1 ครั้ง ใช้ของเดิมถ้ามี) + จับคู่สินค้าแบบ ⑫ ให้ทุกเทรนด์ที่ไม่อยู่ในรายงาน
-  (คาดว่าโตต่ำกว่าค่ากลางตลาด / เกิน Top N / จับคู่ไม่ได้) เขียนแยกไฟล์ `phase3_below_line_trends.json` + `phase3_l2_market_map_below_line.json.gz` — ใช้ใน **Excel ของ ⑬ เท่านั้น** (รายงาน PDF ⑯ ⑰ และ ⑳ ไม่เปลี่ยน) ;
+  (คาดว่าโตต่ำกว่าค่ากลางตลาด / เกิน Top N / จับคู่ไม่ได้) เขียนแยกไฟล์ `supply_below_line_trends.json` + `supply_l2_market_map_below_line.json.gz` — ใช้ใน **Excel ของ ⑬ เท่านั้น** (รายงาน PDF ⑯ ⑰ และ ⑳ ไม่เปลี่ยน) ;
   ไม่บังคับ ปิดด้วย `TREND_EXCEL_ALL_TRENDS=0`
 - **⑬ ค้นหาแบรนด์** — ดูว่าสินค้าของแบรนด์ที่ระบุอยู่ตรงไหนของแต่ละเทรนด์ (ใช้ข้อความจับคู่ชุดเดียวกับ ⑫ จึงต้องรันใหม่เมื่อเปลี่ยนฐานจับคู่)
-  · 🆕 (2026-11-18) Excel `phase3_brand_coverage_<แบรนด์>.xlsx` แสดง**ทุกเทรนด์ของรอบ** พร้อมคอลัมน์ "อยู่ในรายงาน" (เทรนด์ในรายงานเรียงก่อน ค่าไม่เปลี่ยน; เทรนด์นอกรายงานเก็บที่คีย์ `below_line` ของ JSON)
+  · 🆕 (2026-11-18) Excel `supply_brand_<แบรนด์>.xlsx` แสดง**ทุกเทรนด์ของรอบ** พร้อมคอลัมน์ "อยู่ในรายงาน" (เทรนด์ในรายงานเรียงก่อน ค่าไม่เปลี่ยน; เทรนด์นอกรายงานเก็บที่คีย์ `below_line` ของ JSON)
     รอบที่มีผล ⑬ อยู่แล้ว: รัน `below_line_trends.py` แล้ว `run_brand_coverage.py --below-line-only [--brand X]`
-- **Excel รายเทรนด์ x หมวดสินค้า** (🆕 2026-10-29) — `python -m trendlab.supply.export_trend_categories --run <รอบ>` สร้าง `<รอบ>/phase3_trend_categories.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API): สรุปรายเทรนด์ (หมวดหลัก L2 + เหตุผล + % ที่คาด + ความต้องการที่ AI อนุมาน) / ชนิดสินค้าในหมวดหลัก (L4 ในกลุ่มเทียบ 1%) / สินค้าใกล้เทรนด์สุด 15 ชิ้นต่อเทรนด์ / หมวดของ Google ต้นทาง / คำอธิบาย
-- **Excel ที่มา + รายละเอียดของแต่ละเทรนด์** (🆕 2026-11-17, รอบสาย Search) — `python -m trendlab.streams.search.export_trend_origin --run <รอบ>` สร้าง `<รอบ>/phase2_trend_origin.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API) ครบทุกเทรนด์: สรุปรายเทรนด์ / หัวข้อต้นทาง / คำค้นดิบ (ทุกคำ + พื้นที่ + % ที่ Google รายงาน) / คีย์เวิร์ดที่ใช้พยากรณ์ / พยากรณ์ปี 1-5 / ดัชนีรายเดือน / คำอธิบายเทรนด์ / หลักฐานข่าว / สินค้าใกล้เทรนด์ / ตรวจชื่อเทรนด์ (AI, ใส่ `--no-audit` เพื่อตัดออก)
+- **Excel รายเทรนด์ x หมวดสินค้า** (🆕 2026-10-29) — `python -m trendlab.supply.export_trend_categories --run <รอบ>` สร้าง `<รอบ>/supply_trend_categories.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API): สรุปรายเทรนด์ (หมวดหลัก L2 + เหตุผล + % ที่คาด + ความต้องการที่ AI อนุมาน) / ชนิดสินค้าในหมวดหลัก (L4 ในกลุ่มเทียบ 1%) / สินค้าใกล้เทรนด์สุด 15 ชิ้นต่อเทรนด์ / หมวดของ Google ต้นทาง / คำอธิบาย
+- **Excel ที่มา + รายละเอียดของแต่ละเทรนด์** (🆕 2026-11-17, รอบสาย Search) — `python -m trendlab.streams.search.export_trend_origin --run <รอบ>` สร้าง `<รอบ>/streams_trend_origin.xlsx` จากผลที่มีอยู่แล้ว (ไม่เรียก API) ครบทุกเทรนด์: สรุปรายเทรนด์ / หัวข้อต้นทาง / คำค้นดิบ (ทุกคำ + พื้นที่ + % ที่ Google รายงาน) / คีย์เวิร์ดที่ใช้พยากรณ์ / พยากรณ์ปี 1-5 / ดัชนีรายเดือน / คำอธิบายเทรนด์ / หลักฐานข่าว / สินค้าใกล้เทรนด์ / ตรวจชื่อเทรนด์ (AI, ใส่ `--no-audit` เพื่อตัดออก)
 
 ### รายงาน (⑭-⑮)
 
@@ -191,7 +191,7 @@ Chromium คำนวณเลย์เอาต์ด้วยฟอนต์�
   ไม่ผ่านการตรวจใช้ย่อหน้า Trend/Insight แทน) · กล่อง **"Beauty need"** (ชนิดสินค้าที่ AI อนุมาน = ข้อความหลักที่ใช้จับคู่สินค้า)
   (🆕 2026-10-28 ตัดคำถาม Workshop ออกแล้ว)
 - **หน้า 2** — "หลักฐานตลาด" ของหมวดหลัก (L2): แถวเดียว 4 ช่อง = 4 ระดับความตรงเทรนด์ (top 1% / 1-5% / 5-20% / ที่เหลือของหมวด) แต่ละช่องแสดงสินค้าที่ตรงที่สุดในระดับนั้น (รูป ราคา ขนาด อันดับในหมวด)
-  สีช่อง = ระดับ (ชุดสีเดียวกับ ⑰) ข้อมูลจาก `phase3_l2_market_map.json.gz` (รอบเก่าเติมด้วย `validate_at_scale_nvidia.py --l2-map-only`; ไม่มีไฟล์นี้ใช้หน้าแบบเดิม) ใต้หน้ามีประโยคบอกว่า
+  สีช่อง = ระดับ (ชุดสีเดียวกับ ⑰) ข้อมูลจาก `supply_l2_market_map.json.gz` (รอบเก่าเติมด้วย `validate_at_scale_nvidia.py --l2-map-only`; ไม่มีไฟล์นี้ใช้หน้าแบบเดิม) ใต้หน้ามีประโยคบอกว่า
   สินค้าจับคู่กับความต้องการที่ AI อนุมาน · ถ้าติดธง "ไม่มีสินค้าที่ใกล้พอ" (ดู ⑫) หน้านี้เป็นหน้าแจ้งแทนสินค้า (เทรนด์ยังมีหน้า 1)
 
 **ส่วนที่ 2: เจาะรายหมวดของ Google** (🆕 2026-10-28, `category_dive.py` ข้อมูล + `dive_text.py` ประโยคอธิบาย + `templates/_dive_pages.j2`): ในแต่ละหมวดของ Google คนค้นอะไรที่กำลังขึ้น
@@ -207,7 +207,7 @@ Invest / Harvest / Build / Watch แล้ว (เอาออก 2026-09-30) Lo
 ตั้ง `report_data.SHOW_NO_PRODUCT_TRENDS = True` เพื่อให้เทรนด์ที่ ⑪ ตัดว่าไม่พบสินค้ามีหน้าอธิบาย (ค่าเริ่มต้น False = ไม่แสดงเทรนด์เหล่านั้นทั้งเล่ม)
 
 **งานของ LLM ในรายงาน:** ฉบับอังกฤษเรียบเรียงจุดเด่นเทรนด์เป็นภาษาอังกฤษ ฉบับไทยเขียนข้อความต่อเทรนด์เป็นไทยและแปลบทวิเคราะห์ภาษาอังกฤษ ย่อโปรไฟล์เป็น Means-End 3 บรรทัด ย่อ STEPIC / Signals ·
-ข้อความที่ AI เขียนเรื่องคำค้นผ่านตัวตรวจ (ตัวเลขต้องอยู่ในข้อมูล, ห้ามคำบอกเหตุผล/จุดประสงค์/ความรู้สึกที่คำค้นไม่ได้บอก) ไม่ผ่าน = ใช้ข้อความสำรองจากคำค้นจริง · cache ที่ `phase6_report_enrichment.json` / `_TH.json`
+ข้อความที่ AI เขียนเรื่องคำค้นผ่านตัวตรวจ (ตัวเลขต้องอยู่ในข้อมูล, ห้ามคำบอกเหตุผล/จุดประสงค์/ความรู้สึกที่คำค้นไม่ได้บอก) ไม่ผ่าน = ใช้ข้อความสำรองจากคำค้นจริง · cache ที่ `report_enrichment.json` / `_TH.json`
 (คีย์ `items` `report` `condensed` `ladder` `links` `talk` `dive` `plain_en`) · ฉบับไทยคงชื่อเทรนด์ คีย์เวิร์ดค้นหา และชื่อแบรนด์/สินค้าเป็นภาษาอังกฤษ ปีเป็น ค.ศ. ข้อความตายตัวของทั้ง 2 ภาษาอยู่ที่
 `src/trendlab/reports/i18n.py` (ส่วนที่ 2: `dive_i18n.py`) · โลโก้และชื่อบริษัทตั้งที่ `config/report_branding.json`
 
@@ -280,7 +280,7 @@ Phase 0-1 (ไม่เรียก API):
 - `market_data.py` โหลดเป็นตารางยาว + cache parquet ใน `output/cache/market_*.parquet` (ผูกกับขนาด/เวลาแก้ไขของไฟล์ต้นทาง - ครั้งแรก ~3 นาที หลังจากนั้น ~3 วินาที)
   ส่วนแบ่งแบรนด์ใช้ sheet GBNL (ย้อนประวัติตามเจ้าของล่าสุด), ช่องทางขายใช้ระดับใบ (รวมได้ 100%), หมวด อย. แปลงเป็นหมวด Euromonitor ได้ 5 หมวด (Skin/Sun Care,
   Bath and Shower, Hair Care, Colour Cosmetics) ที่เหลือ 21% เป็น "Uncertain"
-- `market_facts.py` → `phase7_market_facts.json`: ขนาดตลาดและอัตราโต (ราคาปัจจุบัน / ตัดเงินเฟ้อ / ช่วงคาดการณ์ถึง 2030), แบรนด์ใหญ่ต่อหมวด, Others / top 5,
+- `market_facts.py` → `market_facts.json`: ขนาดตลาดและอัตราโต (ราคาปัจจุบัน / ตัดเงินเฟ้อ / ช่วงคาดการณ์ถึง 2030), แบรนด์ใหญ่ต่อหมวด, Others / top 5,
   ช่องทางขาย, สัดส่วน premium, ใบจดแจ้ง อย. ต่อปี + สัดส่วนนำเข้า + แบรนด์ใหม่ และ**ปัจจัยของหมวด** 4 ชนิดที่วัดจากข้อมูลได้
   (`channel_shift` / `concentration` / `premium_shift` / `launch_activity` เกณฑ์ใน `config/market_report.json`)
 
@@ -294,12 +294,12 @@ Phase 0-1 (ไม่เรียก API):
 
 Phase 2 (ไม่เรียก API) - `factors.py` = **รายการปัจจัยแบบชุดปิด** 13 ตัว (วัดจากข้อมูล 4: ช่องทางขาย / แบรนด์เล็กและแบรนด์ใหม่ / พรีเมียม / การออกสินค้าใหม่;
 มีแค่หลักฐานจากเว็บ 8: จุดยืนของแบรนด์ / การตลาด / จุดขายของแบรนด์ / ราคาและโปรโมชัน / สินค้าและนวัตกรรม / การเปลี่ยนแปลงของบริษัท / ความเชื่อมั่น /
-พฤติกรรมผู้ซื้อ; + "อื่นๆ" รอคนตรวจ) LLM ใน Phase 4 จัดหลักฐานเข้าได้แค่รายการนี้ - `market_questions.py` → `phase7_market_questions.json` เลือกเรื่องตามกฎ
+พฤติกรรมผู้ซื้อ; + "อื่นๆ" รอคนตรวจ) LLM ใน Phase 4 จัดหลักฐานเข้าได้แค่รายการนี้ - `market_questions.py` → `market_questions.json` เลือกเรื่องตามกฎ
 (เกณฑ์ `*_story_min_*` ใน config) ได้คำถามระดับตลาด (e-commerce ทั้งตลาด, ช่องทางที่เปลี่ยน, แบรนด์เล็ก, พรีเมียม, สินค้านำเข้าใน อย.) + ระดับแบรนด์
 (6 หมวดใหญ่ หมวดละ 3 แบรนด์ที่ส่วนแบ่งเปลี่ยนมากที่สุด) คำถามละ 2 คำค้น (อังกฤษ + ไทย) - คำค้นไทยใส่ชื่อการค้าภาษาไทยจาก อย. ด้วย (`"Mistine" OR "มิสทิน"`)
 เพราะข่าวไทยเขียนชื่อไทย; ถ้อยคำเป็นกลาง ("อะไรเกี่ยวข้องกับการเปลี่ยนแปลง...") รอบแรก: 34 คำถาม = ~68 search
 
-Phase 3 (**เสียโควตา SerpAPI**) - `market_search.py` → `phase7_market_evidence.json`: ค้น Google ผ่านตัวสลับคีย์ (`common/serpapi_keys.POOL`)
+Phase 3 (**เสียโควตา SerpAPI**) - `market_search.py` → `market_evidence.json`: ค้น Google ผ่านตัวสลับคีย์ (`common/serpapi_keys.POOL`)
 จำกัดผลตั้งแต่ 1 ม.ค. ของปีตั้งต้น + ตัดเว็บโซเชียล/ร้านค้าด้วย `-site:` (ทดลองจริง: ไม่ตัด = หน้าแรก Shopee + โพสต์ Facebook 17/20 รายการ) แล้วดึงเนื้อหาเต็ม
 คำถามละ 6 หน้า (requests + BeautifulSoup, PDF ด้วย pypdf ไม่ใช้ Apify) พร้อมวันที่เผยแพร่จาก meta ของหน้า - ผลค้นหาและหน้าเว็บ cache ข้ามรอบใน
 `output/cache/market_search/` และ `market_pages/` (คำค้นเดิมไม่เสียโควตาซ้ำ) ก่อนค้นนับคำค้นที่ยังไม่มีใน cache เทียบโควตารวมทุกคีย์ ไม่พอ = หยุด
@@ -309,7 +309,7 @@ Phase 3 (**เสียโควตา SerpAPI**) - `market_search.py` → `phas
 ผลค้นหาที่ขอซ้ำเมื่อไม่ได้ผล (ไม่จำกัดวันที่) ติด `date_filter: false` - คำค้นข่าว**ไม่ใส่ `-site:`** (SerpAPI ค้างจนหมดเวลาทุกครั้งที่คำค้นข่าวมี `-site:`)
 และ `common/serpapi_keys.py` ตั้ง timeout 60 วินาทีเอง (ค่าเริ่มต้นของ library `serpapi` = 60000 ที่ `requests` อ่านเป็นวินาที ≈ 16 ชั่วโมง) ล้ม = error ชั่วคราว ไม่ cache
 
-Phase 4 (เรียก LLM - GLM-5 ผ่าน Bedrock เหมือน ⑯/⑰) - `market_synthesis.py` → `phase7_market_findings.json`: ต่อคำถาม LLM อ่านหลักฐาน (ไม่เกิน 12 ชิ้น;
+Phase 4 (เรียก LLM - GLM-5 ผ่าน Bedrock เหมือน ⑯/⑰) - `market_synthesis.py` → `market_findings.json`: ต่อคำถาม LLM อ่านหลักฐาน (ไม่เกิน 12 ชิ้น;
 ตัดชิ้นที่เก่ากว่าปีตั้งต้น / เว็บร้านค้า-โซเชียล / คำถามแบรนด์ที่ไม่มีชื่อแบรนด์ เนื้อหาเต็มเหลือเฉพาะบรรทัดที่มีคำสำคัญ) แล้วตอบ findings = ปัจจัย (ชุดปิด) +
 `relevance` (`direct` = แหล่งพูดถึงยอดขาย/ส่วนแบ่ง/ช่องทางในไทยตรงๆ, `background` = จริงแต่ไม่เชื่อมกับยอดขาย) + ประโยคอังกฤษ/ไทยที่บอกว่าใครพูด
 ("ข่าวรายงานว่า" / "แบรนด์ระบุว่า" - ห้ามเขียนคำโฆษณาของแบรนด์เป็นข้อเท็จจริง) + rid ที่อ้าง + ข้อความที่ยกมาตรงตัว **โค้ดตรวจทุก finding**: ปัจจัยอยู่ในรายการ,
@@ -317,13 +317,13 @@ rid มีจริง, ข้อความที่ยกมาอยู่�
 ไม่มีคำว่าชนะ/แพ้และคำต้องห้าม - ไม่ผ่านตัดทิ้งเฉพาะข้อนั้น (เหตุผลอยู่ใน `rejected`) ไม่มี finding = `no_evidence` (รายงานบอกว่ายังไม่พบคำอธิบาย ไม่เดา)
 `by_factor` = ต่อปัจจัย: คำถาม / แบรนด์ (เรียงตามตัวอักษร) / หมวด / จำนวนแหล่ง / จำนวน direct - ใช้ทำหน้าภาพรวมแบบ A; cache ผูกกับ hash ของข้อมูลที่ส่ง
 
-Phase 5 (ไม่เรียก API) - `build_market_report.py` → `phase7_market_report.pdf` / `phase7_market_report_TH.pdf` (+ `phase7_market_report_context.json`)
+Phase 5 (ไม่เรียก API) - `build_market_report.py` → `market_report.pdf` / `market_report_TH.pdf` (+ `market_report_context.json`)
 ระบบ PDF เดียวกับ ⑯/⑰/⑱ (Jinja2 → Playwright Chromium 16:9, branding เดียวกัน, `style.css` + `brand.css` + `templates/market.css`) หน้า: ปก (ตัวเลขหลัก 4 ช่อง) → สรุป
 (ประเด็นสำคัญสร้างจากตัวเลขด้วยโค้ด) → มูลค่าตลาดแยกหมวด → **ภาพรวมปัจจัยแบบ A** (ปัจจัย / สิ่งที่เห็น: ตัวเลขจากข้อมูลหรือ finding แรก / แบรนด์ A-Z / จำนวนแหล่ง)
 (แสดงเฉพาะข้อ direct - ปัจจัยที่มีแต่ข้อพื้นหลังเขียนว่ายังไม่เกี่ยวกับยอดขายในไทย) → **ปัจจัย 2 ต่อหน้า** (ตัวเลขจากข้อมูล + finding ไม่เกิน 4 ข้อ คำถามระดับตลาดก่อน
 direct ก่อน) → **แบรนด์ 3 ต่อหน้า** (กราฟส่วนแบ่งรายปีย่อ สีเดียว + บริษัท/กลุ่มราคา/ใบจดแจ้ง อย. + finding ที่หนักแน่นที่สุด 3 ข้อ) → วิธีการ + การเปลี่ยนแปลงที่ยังไม่พบ
 คำอธิบาย → แหล่งข้อมูล 3 คอลัมน์ (เลข [n] ตามลำดับที่ใช้ครั้งแรก ชื่อโดเมนกดเป็นลิงก์ได้ URL เต็มอยู่ใน context JSON) → **แหล่งข้อมูลและลิขสิทธิ์ (อ้างอิง Euromonitor
-หน้าสุดท้าย)** - ข้อที่ไม่ได้แสดงบอกเป็น "แสดง k ข้อที่หนักแน่นที่สุดจาก n ข้อ" (ทุกข้ออยู่ใน `phase7_market_findings.json`) ข้อความตายตัวอยู่ใน `market_i18n.py`
+หน้าสุดท้าย)** - ข้อที่ไม่ได้แสดงบอกเป็น "แสดง k ข้อที่หนักแน่นที่สุดจาก n ข้อ" (ทุกข้ออยู่ใน `market_findings.json`) ข้อความตายตัวอยู่ใน `market_i18n.py`
 (ชื่อหมวด/แบรนด์คงอังกฤษ ปี ค.ศ.) ก่อนพิมพ์ตรวจภาษาด้วยกติกาของ `lint_report_language.py` + คำว่าชนะ/แพ้ (ยกเว้นหน้าวิธีการ) มี ERROR = ไม่สร้าง PDF
 รอบแรก 40 หน้าต่อภาษา -> เจ้าของงานขอลด (2026-10-12) เหลือ **20 หน้า** แหล่งอ้างอิง 78 ชิ้น
 ข้อจำกัด: ข้อความไทยของ LLM อาจพิมพ์ผิด (เช่น "เหมือนเคือ") ตัวตรวจด้วยโปรแกรมจับไม่ได้ - ควรให้คนอ่านทวนก่อนส่ง
@@ -344,7 +344,7 @@ pytest tests/test_market_facts.py tests/test_market_questions.py tests/test_mark
 
 ส่งต่อผลของรอบให้ LLM ทำงานอื่นนอกจากรายงาน (เขียนอีเมลเสนอขาย สรุปให้ทีม ถามตอบ จัดกลุ่มลูกค้า) - **อ่านไฟล์ของรอบอย่างเดียว ไม่แตะรายงาน ไม่เรียก LLM/API** รันซ้ำได้ (ผลเดิมถูกเขียนทับ)
 **`main.py` รันให้อัตโนมัติ 1 ครั้งหลัง ⑰ ของทุกแบรนด์ในรอบ** (โหมด 1/2/3 ; ข้ามเมื่อไม่ได้รัน ⑰ คือไม่มีแบรนด์หรือใช้ `--skip-pdf` ; ไม่บังคับ พังแล้วไปต่อ) หรือรันเองตามคำสั่งด้านล่าง
-ต้องมี `phase6_report_context.json` (⑯) และ `phase6_brand_context_<แบรนด์>.json` (⑰ ของแต่ละแบรนด์) ; ไม่มีผลแบรนด์ = ได้เฉพาะตารางเทรนด์ (รันเอง)
+ต้องมี `report_context.json` (⑯) และ `report_brand_context_<แบรนด์>.json` (⑰ ของแต่ละแบรนด์) ; ไม่มีผลแบรนด์ = ได้เฉพาะตารางเทรนด์ (รันเอง)
 
 ผลลัพธ์ที่ `<รอบ>/llm_export/`: `meta.json` (นิยามเกรด คำอธิบายทุกคอลัมน์ ข้อควรระวังความน่าเชื่อถือของพยากรณ์ - ให้ LLM อ่านก่อน) · · `trends.csv` มีคอลัมน์ `no_close_product` (ธงไม่มีสินค้าที่ใกล้พอ) และ `match_basis` (`need` = ข้อความจับคู่เริ่มจากความต้องการที่ AI อนุมาน / `evidence` = จากคำค้นอย่างเดียว)
 `briefs/<แบรนด์>.json` (สรุปต่อลูกค้า อ่านจบในตัว ใส่ใน prompt ได้ตรงๆ ราว 13-15 KB; ช่องไม่มีค่าถูกตัดออก ; 🆕 2026-11-12 หมายเหตุใน brief ตรงกับกล่องเกรดจริง (ความคล้าย x ยอดขาย ไม่ใช่ความคล้ายอย่างเดียว) + `fit.meaning` อธิบายเกรดของแต่ละเทรนด์เป็นประโยคจากสองแกนโดยตรง (good = ขายดีแต่ไม่ตรงเทรนด์ ไม่ใช่ "ค่อนข้างตรง") + คำเตือนว่ายอดขายเป็นของตลาดออนไลน์ / เกรดไม่ใช่กำลังผลิตของโรงงาน / ชื่อเทรนด์ตัดสินจาก `keywords` + `keywords` ต่อเทรนด์ + ตัดประโยคตัวเลขสำเร็จรูปที่ซ้ำ forecast ออก + สินค้าที่ไม่มีข้อความเหตุผลเขียนว่า `not available` แทนการปล่อยว่าง ; รอบ 2 หลังทดสอบกับ LLM จริง: หมายเหตุนิยาม market leader / stage / action_group / quick win / similarity ในตัว brief เอง + เตือนค่าเติบโตย้อนหลังที่พอง + ใส่ช่วงคลาดเคลื่อนของพยากรณ์ และไม่ชี้ไป meta.json) ·
@@ -360,7 +360,7 @@ pytest tests/test_market_facts.py tests/test_market_questions.py tests/test_mark
 (schema 1.1 ตัดยอดขายออกตั้งแต่ 2026-10-27 แต่เกรดกลับมาใช้ยอดขายตั้งแต่ 2026-10-29) · `meta.json` / ชีต README เตือนเมื่อผล ⑰ ของแบรนด์เก่ากว่า ⑯ หรือ ⑬ ที่มันสร้างจาก (ต้องรัน ⑰ ของแบรนด์นั้นใหม่)
 
 ```powershell
-python -m trendlab.export.export_llm_data --run <รอบ>   # ไม่ใส่ --run = TREND_RUN_ID หรือรอบล่าสุดที่มี phase6_report_context.json
+python -m trendlab.export.export_llm_data --run <รอบ>   # ไม่ใส่ --run = TREND_RUN_ID หรือรอบล่าสุดที่มี report_context.json
 python -m trendlab.export.export_llm_data --run <รอบ> --no-xlsx                          # ไม่สร้างสมุด Excel
 python -m trendlab.export.export_llm_data --run <รอบ> --customer-map <customer_brands.xlsx>   # ไฟล์แมปลูกค้า -> แบรนด์ (ค่าเริ่มต้น output/scratch/experiments/customer_brand_match_20261026/)
 pytest tests/test_llm_export.py -v
@@ -370,7 +370,7 @@ pytest tests/test_llm_export.py -v
 
 > [!NOTE]
 > 🆕 2026-10-21 **เกรดของ ⑰ / Excel ของ ⑬ และหน้าสินค้าของ ⑯ เทียบในหมวด L2 ทั้งหมวดแล้ว ไม่แบ่งช่วงราคาต่อปริมาณ** (ดู ⑰ ด้านบน) —
-> ช่วงด้านล่างยังใช้กับ `price_tiers` / `category_fit` ใน ⑬ (ผลเดิมของรอบเก่า, ⑱ ที่สร้างแยกเอง) และหน้า ⑯ ของรอบที่ไม่มี `phase3_l2_market_map.json.gz`
+> ช่วงด้านล่างยังใช้กับ `price_tiers` / `category_fit` ใน ⑬ (ผลเดิมของรอบเก่า, ⑱ ที่สร้างแยกเอง) และหน้า ⑯ ของรอบที่ไม่มี `supply_l2_market_map.json.gz`
 
 ช่วง ต่ำ / กลาง / สูง ของหน้าสินค้า ⑯ (⑫) และเกรด ⑰/⑱/Excel (⑬) แบบเดิมแบ่งจาก **ราคาต่อปริมาณ** (฿ ต่อ ml, g หรือชิ้น) เทียบ**ภายในชนิดสินค้า (L4) เดียวกัน**
 แทนราคาขายทั้งหมวด L2 (เดิม: ราคาต่อปริมาณทั้งหมวดจะเรียงตามชนิดสินค้า - เซรั่ม 75% อยู่ช่วงแพง โลชั่นทาตัว 81% อยู่ช่วงถูก) ตั้งค่าที่ `config/market_tiers.json`:
@@ -544,22 +544,22 @@ python main.py --refresh beauty_and_personal_care_20260916_082438
 
 | ลำดับ | ขั้น | สคริปต์ (ต่อจาก `src/trendlab/`) | ผลลัพธ์ในโฟลเดอร์รอบ |
 |---|---|---|---|
-| 1 | ①-⑤ สาย Search 🤖💸 (🆕 2026-10-27 แทน Paper / Social / News) | `streams/search/search_stream.py` | `phase2_search_stream_result.json`, `phase2_search_candidates.csv` (จุดตรวจ), `search_stream_work/` (หัวข้อ ผลโยง โปรไฟล์) |
-| – | (สายเดิม - ไม่รันแล้ว) Paper / Social / News + ตรวจว่า 3 สายต่างกัน | `legacy/paper/paper_stream.py`<br/>`legacy/social/social_stream.py`<br/>`legacy/news/news_stream.py`<br/>`legacy/compare_all_streams.py` | `phase1_paper_stream_result.json`, `phase2_social_stream_result.json`, `phase2_news_stream_result.json`, `phase2_all_streams_comparison.json` (เก็บไว้ให้รอบเก่าสร้างรายงานใหม่) |
-| 2 | ⑦ พยากรณ์ 🤖💸 | `forecast/fetch_trends_worldwide_serpapi.py` | `phase2_paper_social_z_delta_result.json`, `serpapi_forecast_run/step5a-5c_*.xlsx` |
-| 3 | ⑧-⑨ สรุประดับหมวด | `forecast/run_category_aggregation.py` | `phase2_category_overall_result.json` |
-| 4 | ⑥ Rank Score (คะแนนการเติบโต) | `forecast/rank_trends.py` (+ `growth_score.py`) | `phase2_rank_score_final_mode_result.json`, `phase2_longevity_cross_source_result.json`, `phase2_growth_score_result.json` |
-| 5 | ⑪ จุดเด่น + Top N 🤖 (สาย Search: ตรวจหลักฐานด้วยโค้ด + แนบ `beauty_need`) | `supply/extract_trend_highlights.py` (+ `highlight_evidence.py`) | `phase3_trend_highlights_result.json`, `serpapi_forecast_run/step5c_df_cluster_forecast_top{N}.xlsx` |
-| 6 | ⑫ จับคู่สินค้า 🤖 (ข้อความจับคู่เริ่มจากความต้องการที่ AI อนุมาน - ดูหัวข้อ ⑫) | `supply/validate_at_scale_nvidia.py` | `phase3_scale_validation_nvidia_result.json`, `phase3_l2_market_map.json.gz` |
-| 6b (ไม่จำเป็น) | ⑫b เทรนด์นอกรายงาน 🤖 (สำหรับ Excel ⑬ เท่านั้น - 🆕 2026-11-18) | `supply/below_line_trends.py` | `phase3_below_line_trends.json`, `phase3_l2_market_map_below_line.json.gz` |
-| 7 | ⑭-⑮ รายงาน 🤖 (สาย Search: เขียนจากคำค้นจริง โค้ดตรวจ) | `insight/run_stepic_report.py` (+ `stepic_evidence.py`) | `phase4_master_trend_report.md`, `phase4_stepic_*.json`, `phase4_trend_analysis.json`, `phase4_market_overview.json` |
-| (ถาม) | ⑩ รอบค้นพบเพิ่ม 🤖💸 | `legacy/cross_category_discovery.py` | `phase2_cross_category_discovery_result.json` |
-| (ถาม) | ⑬ ค้นหาแบรนด์ 🤖 | `supply/run_brand_coverage.py` | `phase3_brand_coverage_<แบรนด์>.json` / `.xlsx` (ตั้งแต่ 2026-10-05: ลิงก์สินค้าบน Konvy ทุกชิ้น และชีต "รายเทรนด์" จัดตามกลุ่มราคาแบบรายงาน ⑱: ต่อเทรนด์ -> หมวดหลัก (L2) -> กลุ่มราคาของแบรนด์ -> top 5 ของกลุ่ม + สินค้าที่ดีที่สุดของแบรนด์พร้อมอันดับในกลุ่ม (ผลรอบเก่าที่ยังไม่มี price_tiers ใช้ top 5 ตลาดทั้งหมด) - ภาพรวม 1 แถว/เทรนด์ย้ายไปชีต "สรุปรายเทรนด์"; Excel ของรอบเก่าสร้างใหม่ด้วย `--excel-only` ไม่เรียก API) และต่อท้ายหัวข้อแบรนด์ใน `phase4_master_trend_report.md` |
-| (ถาม) ต่อจาก ⑬ แต่ละแบรนด์ | ⑰ รายงานแบรนด์ PDF 🤖 | `reports/build_brand_report.py` | `phase6_brand_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_context_<แบรนด์>.json`, `phase6_brand_enrichment_<แบรนด์>_TH.json` |
-| (เลิกแยก 2026-10-14 - รวมเข้า ⑰) | ⑱ รายงานหมวด x ระดับราคา PDF | `reports/build_brand_category_report.py` | `phase6_brand_category_report_<แบรนด์>.pdf` / `_TH.pdf`, `phase6_brand_category_context_<แบรนด์>.json` (ข้อมูลมาจากช่อง `price_tiers` ในไฟล์ ⑬) |
+| 1 | ①-⑤ สาย Search 🤖💸 (🆕 2026-10-27 แทน Paper / Social / News) | `streams/search/search_stream.py` | `streams_search.json`, `streams_search_candidates.csv` (จุดตรวจ), `search_stream_work/` (หัวข้อ ผลโยง โปรไฟล์) |
+| – | (สายเดิม - ไม่รันแล้ว) Paper / Social / News + ตรวจว่า 3 สายต่างกัน | `legacy/paper/paper_stream.py`<br/>`legacy/social/social_stream.py`<br/>`legacy/news/news_stream.py`<br/>`legacy/compare_all_streams.py` | `streams_paper.json`, `streams_social.json`, `streams_news.json`, `streams_comparison.json` (เก็บไว้ให้รอบเก่าสร้างรายงานใหม่) |
+| 2 | ⑦ พยากรณ์ 🤖💸 | `forecast/fetch_trends_worldwide_serpapi.py` | `forecast.json`, `forecast_google_trends/step5a-5c_*.xlsx` |
+| 3 | ⑧-⑨ สรุประดับหมวด | `forecast/run_category_aggregation.py` | `forecast_categories.json` |
+| 4 | ⑥ Rank Score (คะแนนการเติบโต) | `forecast/rank_trends.py` (+ `growth_score.py`) | `forecast_rank_score.json`, `forecast_longevity.json`, `forecast_growth_score.json` |
+| 5 | ⑪ จุดเด่น + Top N 🤖 (สาย Search: ตรวจหลักฐานด้วยโค้ด + แนบ `beauty_need`) | `supply/extract_trend_highlights.py` (+ `highlight_evidence.py`) | `supply_highlights.json`, `forecast_google_trends/step5c_df_cluster_forecast_top{N}.xlsx` |
+| 6 | ⑫ จับคู่สินค้า 🤖 (ข้อความจับคู่เริ่มจากความต้องการที่ AI อนุมาน - ดูหัวข้อ ⑫) | `supply/validate_at_scale_nvidia.py` | `supply_matches.json`, `supply_l2_market_map.json.gz` |
+| 6b (ไม่จำเป็น) | ⑫b เทรนด์นอกรายงาน 🤖 (สำหรับ Excel ⑬ เท่านั้น - 🆕 2026-11-18) | `supply/below_line_trends.py` | `supply_below_line_trends.json`, `supply_l2_market_map_below_line.json.gz` |
+| 7 | ⑭-⑮ รายงาน 🤖 (สาย Search: เขียนจากคำค้นจริง โค้ดตรวจ) | `insight/run_stepic_report.py` (+ `stepic_evidence.py`) | `insight_master_report.md`, `phase4_stepic_*.json`, `insight_trend_analysis.json`, `insight_market_overview.json` |
+| (ถาม) | ⑩ รอบค้นพบเพิ่ม 🤖💸 | `legacy/cross_category_discovery.py` | `streams_cross_category_discovery.json` |
+| (ถาม) | ⑬ ค้นหาแบรนด์ 🤖 | `supply/run_brand_coverage.py` | `supply_brand_<แบรนด์>.json` / `.xlsx` (ตั้งแต่ 2026-10-05: ลิงก์สินค้าบน Konvy ทุกชิ้น และชีต "รายเทรนด์" จัดตามกลุ่มราคาแบบรายงาน ⑱: ต่อเทรนด์ -> หมวดหลัก (L2) -> กลุ่มราคาของแบรนด์ -> top 5 ของกลุ่ม + สินค้าที่ดีที่สุดของแบรนด์พร้อมอันดับในกลุ่ม (ผลรอบเก่าที่ยังไม่มี price_tiers ใช้ top 5 ตลาดทั้งหมด) - ภาพรวม 1 แถว/เทรนด์ย้ายไปชีต "สรุปรายเทรนด์"; Excel ของรอบเก่าสร้างใหม่ด้วย `--excel-only` ไม่เรียก API) และต่อท้ายหัวข้อแบรนด์ใน `insight_master_report.md` |
+| (ถาม) ต่อจาก ⑬ แต่ละแบรนด์ | ⑰ รายงานแบรนด์ PDF 🤖 | `reports/build_brand_report.py` | `report_brand_<แบรนด์>.pdf` / `_TH.pdf`, `report_brand_context_<แบรนด์>.json`, `report_brand_enrichment_<แบรนด์>_TH.json` |
+| (เลิกแยก 2026-10-14 - รวมเข้า ⑰) | ⑱ รายงานหมวด x ระดับราคา PDF | `reports/build_brand_category_report.py` | `report_category_tiers_<แบรนด์>.pdf` / `_TH.pdf`, `report_category_tiers_context_<แบรนด์>.json` (ข้อมูลมาจากช่อง `price_tiers` ในไฟล์ ⑬) |
 | (ถาม) 1 ครั้งหลัง ⑰ ของทุกแบรนด์ - `main.py` รันให้เอง | ⑳ ส่งออกให้ LLM (ไม่เรียก LLM) | `export/export_llm_data.py` | `llm_export/` (`meta.json`, `briefs/<แบรนด์>.json`, `trends.csv`, `trend_top_products.csv`, `customers.csv`, `customer_trends.csv`, `llm_export.sqlite`, `customer_trend_results.xlsx`) |
-| ท้ายสุด (ไม่จำเป็น) | ⑯ รายงานเทรนด์ PDF 🤖 (รอบสาย Search รวมส่วนที่ 2 เจาะรายหมวดของ Google) | `reports/build_pdf_report.py` | `phase6_trend_report.pdf` (อังกฤษ), `phase6_trend_report_TH.pdf` (ไทย), `phase6_report_context.json`, `phase6_report_enrichment.json` / `_TH.json` |
-| (ไม่จำเป็น - ไม่อยู่ในไปป์ไลน์) | เล่มแยกเฉพาะส่วนที่ 2 เจาะรายหมวดของ Google 🤖 | `reports/build_category_dive.py` | `phase6_category_dive.pdf` / `_TH.pdf`, `phase6_category_dive_context.json` (เนื้อหาเดียวกับส่วนที่ 2 ในรายงานหลัก มีปก + ภาพรวม + วิธีอ่านของตัวเอง; อ่านจาก `search_stream_work/` ไม่รัน ①-⑫ ใหม่ ไม่ใช้ SerpAPI) |
+| ท้ายสุด (ไม่จำเป็น) | ⑯ รายงานเทรนด์ PDF 🤖 (รอบสาย Search รวมส่วนที่ 2 เจาะรายหมวดของ Google) | `reports/build_pdf_report.py` | `report_trends.pdf` (อังกฤษ), `report_trends_TH.pdf` (ไทย), `report_context.json`, `report_enrichment.json` / `_TH.json` |
+| (ไม่จำเป็น - ไม่อยู่ในไปป์ไลน์) | เล่มแยกเฉพาะส่วนที่ 2 เจาะรายหมวดของ Google 🤖 | `reports/build_category_dive.py` | `report_category_dive.pdf` / `_TH.pdf`, `report_category_dive_context.json` (เนื้อหาเดียวกับส่วนที่ 2 ในรายงานหลัก มีปก + ภาพรวม + วิธีอ่านของตัวเอง; อ่านจาก `search_stream_work/` ไม่รัน ①-⑫ ใหม่ ไม่ใช้ SerpAPI) |
 
 ### ตัวแปรที่ปรับพฤติกรรม
 
@@ -569,7 +569,7 @@ python main.py --refresh beauty_and_personal_care_20260916_082438
 | `TREND_SEARCH_GEOS` | `TH,WW` | พื้นที่ที่ดึงทุกหมวดระดับ 1-2 (WW = ทั่วโลก) |
 | `TREND_SEARCH_GEOS_TOP` | ว่าง | พื้นที่ที่ดึงเฉพาะหมวดใหญ่ 25 หมวด เช่น `US,JP,KR` (+25 search ต่อพื้นที่) |
 | `TREND_SEARCH_TOP_K` | `20` | จำนวนเทรนด์สูงสุดที่ส่งให้ ⑦ (หัวข้อที่ส่งให้ AI รวม = 2 เท่า) |
-| `TREND_SEARCH_REVIEW` | `1` | `0` = ไม่หยุดที่จุดตรวจ `phase2_search_candidates.csv` |
+| `TREND_SEARCH_REVIEW` | `1` | `0` = ไม่หยุดที่จุดตรวจ `streams_search_candidates.csv` |
 | `TREND_MATCH_BASIS` | `need` | `evidence` = ⑫ ⑬ จับคู่จากข้อความที่ได้จากคำค้นอย่างเดียว (วิธีเดิมก่อน 2026-10-28) |
 | `GROWTH_MODEL` | `pool` | `per-run` = ⑥ ฝึกโมเดลจากคีย์เวิร์ดของรอบเอง (วิธีเดิมก่อน 2026-10-29 ใช้สร้างรอบเก่าซ้ำ) แทนโมเดลล็อกจากชุดกลาง |
 | `TREND_MATCH_QUOTES` | `1` | `0` = ไม่ต่อท้ายข้อความจับคู่ด้วยคำค้นที่ ⑪ ยืนยันแล้ว |
@@ -629,7 +629,7 @@ ranked = load_ranked_trends()   # ทุกเทรนด์ตามอัน�
 ```
 
 `load_ranked_trends()` / `select_top_trends(n)` ให้อันดับจาก Rank Score อย่างเดียว ชุด Top N ที่ใช้จริงหลัง ⑪ คัดประเภทแล้ว
-อยู่ใน `phase3_trend_highlights_result.json` คีย์ `selected_trends` (`overall_rank` = อันดับจาก ⑥, `top_rank` = 1..N)
+อยู่ใน `supply_highlights.json` คีย์ `selected_trends` (`overall_rank` = อันดับจาก ⑥, `top_rank` = 1..N)
 
 ### เรียก LLM
 

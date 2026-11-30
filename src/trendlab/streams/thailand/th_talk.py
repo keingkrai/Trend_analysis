@@ -4,7 +4,7 @@
 แยกตามหมวดสินค้า L2 (หมวดเดียวกับทั้งเล่มและสินค้า Konvy) - ต่อหมวด นับจากข้อมูลจริงล้วน (ไม่ใช้ LLM):
   การค้นหาไทยที่โตเร็วที่สุด 12 เดือน (concept + %), โพสต์ Lemon8 / แท็ก + วิดีโอ TikTok ที่จับ concept ในหมวดได้ (รอบล่าสุด),
   concept ที่ถูกพูดถึงมากที่สุด, ตัวอย่างหัวข้อโพสต์ Lemon8 จริง (ยอดไลก์สูงสุด), เทรนด์ในรายงานที่อยู่ในหมวดนี้
-เขียน phase2_th_talk.json ในโฟลเดอร์รอบ -> ⑯ (report_data) แสดงเป็นการ์ดต่อหมวด
+เขียน streams_thailand_talk.json ในโฟลเดอร์รอบ -> ⑯ (report_data) แสดงเป็นการ์ดต่อหมวด
 """
 from __future__ import annotations
 from trendlab.core import artifacts  # noqa: E402

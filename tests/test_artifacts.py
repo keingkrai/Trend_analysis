@@ -21,15 +21,53 @@ def test_names_are_unique():
     assert len(values) == len(set(values))
 
 
-def test_builders_keep_the_names_old_runs_have():
-    assert artifacts.brand_coverage("Eucerin_Pro") == "phase3_brand_coverage_Eucerin_Pro.json"
-    assert artifacts.brand_context("Acme") == "phase6_brand_context_Acme.json"
-    assert artifacts.brand_enrichment_th("Acme") == "phase6_brand_enrichment_Acme_TH.json"
-    assert artifacts.brand_report_pdf("Mizumi") == "phase6_brand_report_Mizumi.pdf"
-    assert artifacts.brand_report_pdf("Mizumi", "_TH") == "phase6_brand_report_Mizumi_TH.pdf"
-    assert artifacts.brand_category_report_pdf("Srichand") == "phase6_brand_category_report_Srichand.pdf"
-    assert artifacts.forecast_clusters_top(10) == "step5c_df_cluster_forecast_top10.xlsx"
-    assert artifacts.FORECAST_CLUSTERS_PATH == "serpapi_forecast_run/step5c_df_cluster_forecast.xlsx"
+def test_builders_give_stage_prefixed_names():
+    assert artifacts.brand_coverage("Eucerin_Pro") == "supply_brand_Eucerin_Pro.json"
+    assert artifacts.brand_context("Acme") == "report_brand_context_Acme.json"
+    assert artifacts.brand_enrichment_th("Acme") == "report_brand_enrichment_Acme_TH.json"
+    assert artifacts.brand_report_pdf("Mizumi") == "report_brand_Mizumi.pdf"
+    assert artifacts.brand_report_pdf("Mizumi", "_TH") == "report_brand_Mizumi_TH.pdf"
+    assert artifacts.brand_category_report_pdf("Srichand") == "report_category_tiers_Srichand.pdf"
+    assert artifacts.forecast_clusters_top(10) == "step5c_df_cluster_forecast_top10.xlsx"   # ชื่อใน FORECAST_DIR ไม่เปลี่ยน (โค้ดต้นฉบับเขียน)
+    assert artifacts.FORECAST_CLUSTERS_PATH == "forecast_google_trends/step5c_df_cluster_forecast.xlsx"
+
+
+def test_no_name_keeps_a_phase_number():
+    assert not [v for v in NAMES.values() if v.startswith("phase")]
+
+
+def test_stage_globs_do_not_catch_each_other():
+    """ไฟล์ต่อแบรนด์แต่ละแบบต้องไม่ถูก glob ของอีกแบบจับ (เช่น รายงาน ⑱ ไม่ใช่รายงานแบรนด์ ⑰)"""
+    from fnmatch import fnmatch
+    brand_pdf, tiers_pdf = artifacts.brand_report_pdf("X"), artifacts.brand_category_report_pdf("X")
+    assert fnmatch(artifacts.brand_coverage("X"), artifacts.BRAND_COVERAGE_GLOB)
+    assert not fnmatch(artifacts.brand_context("X"), artifacts.BRAND_COVERAGE_GLOB)
+    assert fnmatch(artifacts.brand_context("X"), artifacts.BRAND_CONTEXT_GLOB) and not fnmatch(brand_pdf, artifacts.BRAND_CONTEXT_GLOB)
+    assert not tiers_pdf.startswith(artifacts.BRAND_REPORT_PREFIX)
+
+
+def test_migration_table_covers_every_renamed_name():
+    """scripts/migrate_runs.py รู้จักชื่อเดิมของทุกค่าที่เปลี่ยน -> รอบเก่าแปลงได้ครบ"""
+    import sys
+    sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+    import migrate_runs as m
+    assert set(m.OLD_NAMES) <= set(NAMES)
+    unchanged = {"MANIFEST", "FOCUS_RESULT", "FOCUS_XLSX", "FOCUS_REPORT_PDF", "FOCUS_REPORT_PDF_TH", "FORECAST_MONTHLY",
+                 "FORECAST_KEYWORDS", "FORECAST_CLUSTERS", "FORECAST_CLUSTERS_TOP_GLOB", "FORECAST_MONTHLY_PATH",
+                 "FORECAST_KEYWORDS_PATH", "FORECAST_CLUSTERS_PATH", "REPORT_FILE_PREFIX", "REPORT_PDF_GLOB"}
+    prefixes = {k for k in NAMES if k.endswith(("_PREFIX", "_GLOB"))}
+    assert set(NAMES) - set(m.OLD_NAMES) - unchanged - prefixes == set()
+    exact, stems = m.rename_table()
+    cases = {"phase3_trend_highlights_result.json": "supply_highlights.json",
+             "phase6_trend_report_TH.pptx": "report_trends_TH.pptx",
+             "phase3_brand_coverage_Beautii_Be.xlsx": "supply_brand_Beautii_Be.xlsx",
+             "phase6_brand_category_report_Srichand_TH.pdf": "report_category_tiers_Srichand_TH.pdf",
+             "phase6_brand_report_Mizumi_TH.pdf": "report_brand_Mizumi_TH.pdf",
+             "serpapi_forecast_run": "forecast_google_trends",
+             "focus_result.json": None, "phase6_trend_reportaa.pdf": None,
+             "supply_highlights.json": None}   # ชื่อใหม่แล้ว = ไม่แตะ (รันซ้ำได้)
+    for old, new in cases.items():
+        assert m.new_name_for(old, exact, stems) == new, old
 
 
 def _file_names():

@@ -20,7 +20,7 @@ LLM ตอบมาแต่ไม่ผ่านเลยสักข้อ -> 
 cache: ผลต่อคำถามผูกกับ hash ของข้อมูลที่ส่ง (ข้อมูลเปลี่ยน = ถามใหม่) - รันซ้ำไม่เรียก LLM
 
 ผลลัพธ์:
-    output/runs/<รอบ>/phase7_market_findings.json
+    output/runs/<รอบ>/market_findings.json
 
 Usage:
     python -m trendlab.market_report.market_synthesis                    # รอบ market_share_* ล่าสุด

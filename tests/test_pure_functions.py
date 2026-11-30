@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.common.bootstrap import (_BedrockClientShim, compute_longevity, evidence_in_document,
                               recompute_longevity_score, verify_report_against_source)
 from trendlab.legacy.social.discover_pantip import clean_pantip_query, extract_search_results_text
@@ -691,7 +692,7 @@ def _write_rank_file(tmp_path, n=15):
     rows = [{"Overall Rank": i, "Stream": ["Paper", "Social", "News"][i % 3], "Trend Name": f"T{i}",
              "Rank Score": round(1.6 - i * 0.1, 2), "Mode": "final (Z_Delta)", "Z_Delta": round(1.6 - i * 0.1, 2)}
             for i in range(n, 0, -1)]
-    path = tmp_path / "phase2_rank_score_final_mode_result.json"
+    path = tmp_path / artifacts.RANK_SCORE
     path.write_text(json.dumps(rows), encoding="utf-8")
     return path
 
@@ -911,7 +912,7 @@ def test_previous_reasons_are_reused_so_only_new_trends_call_the_llm(tmp_path):
                       "category_fit": {"categories": [{"brand_best": {"product_name": "P3", "match_reason": "r3"}},
                                                       {"brand_best": None}]}},
         "Paper::B": {"brand_top_matches": [], "category_fit": None}}}
-    path = tmp_path / "phase3_brand_coverage_X.json"
+    path = tmp_path / artifacts.brand_coverage("X")
     path.write_text(_json.dumps(old), encoding="utf-8")
     assert rbc.load_previous_reasons(path) == {"Social::A": {"P1": "r1", "P3": "r3"}}        # เทรนด์ที่ไม่มีเหตุผลเลยไม่อยู่ในผล
     assert rbc.load_previous_reasons(tmp_path / "missing.json") == {}
@@ -1755,7 +1756,7 @@ def test_brand_coverage_excel_and_markdown_mark_trends_without_close_product(tmp
                                  "top_matches": [{"group": "Hair Care"}] * 5},
                "Social::Old": {"trend_name": "Old", "stream": "Social", "main_category": {"category": "Skin Care"},
                                "top_matches": [{"group": "Skin Care"}] * 5}}
-    (tmp_path / "phase3_scale_validation_nvidia_result.json").write_text(json.dumps({"results": results}), encoding="utf-8")
+    (tmp_path / artifacts.SUPPLY_MATCH).write_text(json.dumps({"results": results}), encoding="utf-8")
     monkeypatch.setattr(rbc, "OUTPUTS", tmp_path)
     assert list(rbc.load_no_close_of_run()) == [("Social", "First")]
     monkeypatch.setattr(rbc, "OUTPUTS", tmp_path / "missing")

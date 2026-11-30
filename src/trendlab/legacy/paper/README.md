@@ -70,6 +70,6 @@ ingredients/benefits ต่อคลัสเตอร์ → คีย์เว
 Phase 2
 
 ## ผลเต็ม
-- [`../outputs/phase1_paper_stream_result.json`](../outputs/phase1_paper_stream_result.json)
-- [`../outputs/phase1_vs_baseline_comparison.json`](../outputs/phase1_vs_baseline_comparison.json)
+- [`../outputs/streams_paper.json`](../outputs/streams_paper.json)
+- [`../outputs/streams_paper_vs_baseline.json`](../outputs/streams_paper_vs_baseline.json)
 - คัดลอกไว้ที่ `Detail/_data/` ด้วยแล้ว

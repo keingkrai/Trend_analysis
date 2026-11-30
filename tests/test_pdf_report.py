@@ -12,6 +12,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.core.paths import RUNS_DIR  # noqa: E402
 
 
@@ -38,7 +39,7 @@ def run_dir(tmp_path):
     """รอบปลอมที่มีแค่ผล ⑪ (ขั้นต่ำสุดที่ทำรายงานได้) + ผล ⑬ ของ 1 แบรนด์ (ใส่ไว้เพื่อพิสูจน์ว่า PDF เมินมัน)"""
     run = tmp_path / "topic_20260101_000000"
     run.mkdir()
-    _write(run, "phase3_trend_highlights_result.json", {
+    _write(run, artifacts.HIGHLIGHTS, {
         "top_n": 2, "n_trends_total": 3,
         "profiles": [{"trend": "Barrier Care", "stream": "Social", "trend_type": "สินค้า",
                       "job_to_be_done": "ฟื้นฟูผิว"}],
@@ -52,7 +53,7 @@ def run_dir(tmp_path):
                              "reason": "เทรนด์ประเภทช่องทาง/พฤติกรรมการซื้อ - ไม่มีคุณสมบัติสินค้าให้จับคู่"}],
         "failed_trends": [],
     })
-    _write(run, "phase3_brand_coverage_Zenith.json", {"brand": "Zenith", "n_skus": 12, "coverage": {
+    _write(run, artifacts.brand_coverage("Zenith"), {"brand": "Zenith", "n_skus": 12, "coverage": {
         "Social::Barrier Care": {"trend_name": "Barrier Care", "tier": "Gap - ยังไม่มีของเข้าเทรนด์นี้",
                                  "brand_best_product": "Zenith Cream 50 ml. ครีมบำรุง", "brand_best_score": 0.1,
                                  "brand_best_percentile_vs_market": 20, "market_best_product": "Other Cream",
@@ -84,7 +85,7 @@ def test_build_context_with_missing_files(run_dir):
     assert any("STEPIC" in m for m in ctx["missing"])
     # เหตุผลภาษาไทยที่เป็นค่าตายตัวถูกแปลงเป็นอังกฤษ
     assert ctx["excluded"][0]["reason"].startswith("Sales-channel")
-    # ผล ⑬ ไม่เกี่ยวกับ PDF - ไฟล์ phase3_brand_coverage_*.json ในโฟลเดอร์รอบถูกเมินทั้งหมด
+    # ผล ⑬ ไม่เกี่ยวกับ PDF - ไฟล์ supply_brand_*.json ในโฟลเดอร์รอบถูกเมินทั้งหมด
     assert "brands" not in ctx
 
 
@@ -294,7 +295,7 @@ def _match_product(name, group, sim, rank, price=199.0):
 
 def _with_categories(run_dir):
     """ผล ⑫ ปลอม: Barrier Care มี by_category 2 หมวด, Stable Retinol เป็นผลรอบเก่า (ไม่มี by_category)"""
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 1000, "results": {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 1000, "results": {
         "Social::Barrier Care": {
             "n_products_compared": 1000, "top_matches": [_match_product("Cream A", "Face Moisture", 0.4, 1)],
             "by_category": {"pool_size": 10,
@@ -340,7 +341,7 @@ def test_render_category_evidence_page_with_fallback(run_dir):
 
 def test_render_split_category_columns_share_parent_colour(run_dir):
     """🆕 (2026-10-01) หมวดที่ครองหน้าแตกเป็นชนิดสินค้า: หัวคอลัมน์ 2 บรรทัด สีตามหมวดแม่ จำนวนคอลัมน์ตามที่มีจริง"""
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 1000, "results": {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 1000, "results": {
         "Social::Barrier Care": {
             "n_products_compared": 1000, "top_matches": [_match_product("Shampoo A", "Hair Care", 0.4, 1)],
             "by_category": {"pool_size": 10, "distribution": [{"group": "Hair Care", "n": 9}, {"group": None, "n": 1}],
@@ -367,7 +368,7 @@ def test_render_category_columns_by_price_tier(run_dir):
         return {"label": label, "price_from": lo, "price_to": hi, "n_total": 100, "n_pool": n_pool,
                 "product": _match_product(name, "Skin Care", 0.4 - rank / 100, rank, price)}
 
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 1000, "results": {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 1000, "results": {
         "Social::Barrier Care": {
             "n_products_compared": 1000, "top_matches": [_match_product("Gel A", "Skin Care", 0.4, 1)],
             "by_category": {"pool_size": 10, "distribution": [{"group": "Skin Care", "n": 10}],
@@ -408,7 +409,7 @@ def test_render_category_page_with_llm_main_category(run_dir):
                 "price_tiers": [tier("low", 29, 198, 1, f"{sub} Low", 7, 149.0), tier("mid", 199, 340, 2, f"{sub} Mid", 9, 275.0),
                                 tier("high", 341, 1290, 3, f"{sub} High", 12, 699.0)]}
 
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 1000, "results": {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 1000, "results": {
         "Social::Barrier Care": {
             "n_products_compared": 1000, "top_matches": [_match_product("Serum A", "Skin Care", 0.4, 1)],
             "by_category": {"pool_size": 10, "main_category": "Skin Care", "n_category": 3231,
@@ -615,7 +616,7 @@ def test_cover_date_has_four_digit_year_and_data_sources(run_dir):
 
 
 # ============================================================================
-# ฉบับภาษาไทย (phase6_trend_report_TH.pdf)
+# ฉบับภาษาไทย (report_trends_TH.pdf)
 # ============================================================================
 from trendlab.reports.enrich import fallback_texts_th, translate_report_texts, validate_same_shape, validate_th  # noqa: E402
 from trendlab.reports.i18n import date_long, dimensions, enum, localize, month_year  # noqa: E402
@@ -786,7 +787,7 @@ def test_condense_without_llm_trims():
 
 
 # ============================================================================
-# ⑰ รายงานแบรนด์ x เทรนด์ (phase6_brand_report_<แบรนด์>.pdf)
+# ⑰ รายงานแบรนด์ x เทรนด์ (report_brand_<แบรนด์>.pdf)
 # ============================================================================
 from trendlab.reports.brand_data import (DEFAULT_CONFIG, build_brand_context, find_coverage_file, fit_level,  # noqa: E402
                         overall_level, quadrant, rank_cuts)
@@ -945,8 +946,8 @@ def test_brand_context_requires_category_fit_with_main_category(run_dir):
 
 
 def test_find_coverage_file(run_dir):
-    assert find_coverage_file(run_dir, "zenith").name == "phase3_brand_coverage_Zenith.json"   # ไม่สนตัวพิมพ์
-    assert find_coverage_file(run_dir, "Zenit").name == "phase3_brand_coverage_Zenith.json"    # พิมพ์ตกไป 1 ตัว
+    assert find_coverage_file(run_dir, "zenith").name == artifacts.brand_coverage("Zenith")   # ไม่สนตัวพิมพ์
+    assert find_coverage_file(run_dir, "Zenit").name == artifacts.brand_coverage("Zenith")    # พิมพ์ตกไป 1 ตัว
     assert find_coverage_file(run_dir, "Nothing Like It") is None
 
 
@@ -1046,7 +1047,7 @@ def test_render_brand_trend_page_variants(run_dir):
 
 
 # ============================================================================
-# ⑱ รายงานหมวด x ช่วงราคา (phase6_brand_category_report_<แบรนด์>.pdf) - รายงานคู่กับ ⑰
+# ⑱ รายงานหมวด x ช่วงราคา (report_category_tiers_<แบรนด์>.pdf) - รายงานคู่กับ ⑰
 # 🆕 (2026-10-07) หมวดสำคัญละ 1 หน้า x ช่วงราคาตลาด + เกรดต่อช่วงราคา (category_fit ชุดเดียวกับ ⑰)
 # ============================================================================
 from trendlab.reports.brand_category_data import STATUS_NO_BRAND, STATUS_NO_TIERS, STATUS_OK, STATUS_UNCHECKED  # noqa: E402
@@ -1220,12 +1221,12 @@ def test_growth_periods_and_old_rank_files():
 
 
 def _with_growth_files(run_dir):
-    _write(run_dir, "phase2_rank_score_final_mode_result.json", [
+    _write(run_dir, artifacts.RANK_SCORE, [
         _rank_row(1, "Social", "Barrier Care", 0.8, 0.6), _rank_row(2, "News", "Live Commerce", 0.7, 0.3),
         _rank_row(3, "Paper", "Stable Retinol", 0.4, 0.9, Recent_Decline=True)])
     # 🆕 (2026-10-02) % ที่คาดต่อเทรนด์ 5 ปี + ค่าที่ทายรายคีย์เวิร์ด (มัธยฐาน = ระดับตลาด +5/+17/+22/+27/+35%, คำ thin ไม่นับ)
     # + ช่วงคลาดเคลื่อน 80% ของปีที่ 2 / 5 (หมายเหตุใต้ตาราง)
-    _write(run_dir, "phase2_growth_score_result.json", {
+    _write(run_dir, artifacts.GROWTH_SCORE, {
         "as_of": "2026-08",
         "method": {"forecast_band_80": {"3": [-0.21, 0.26], "5": [-0.23, 1.31]}},       # ปีระยะสั้น = 3 (growth_score.FORECAST_BAND_80)
         "clusters": [{"trend": "Barrier Care", "forecast": {"change_pct": [13.6, 28.2, 40.0, 47.7, 60.2]}},
@@ -1341,7 +1342,7 @@ def test_signals_accept_list_dimensions_and_insight():
 METHOD_RUN = RUNS_DIR / "beauty_and_personal_care_20260916_082438"
 
 
-@pytest.mark.skipif(not (METHOD_RUN / "phase2_growth_score_result.json").exists(), reason="ไม่มีรอบอ้างอิง")
+@pytest.mark.skipif(not (METHOD_RUN / artifacts.GROWTH_SCORE).exists(), reason="ไม่มีรอบอ้างอิง")
 def test_method_page_fills_real_numbers_in_both_languages():
     from trendlab.reports import build_method_page as bmp
     from trendlab.forecast import growth_score as gs
@@ -1389,7 +1390,7 @@ def test_market_overview_tiles_show_growth_basis_and_fall_back(run_dir):
 def test_report_context_prefers_growth_market_overview_file(run_dir):
     ctx, _ = build_context(run_dir)
     assert "basis" not in ctx["overview"]["market"]                          # ไม่มีไฟล์ใหม่ -> ใช้ของ ⑦ (หรือว่าง)
-    _write(run_dir, "phase4_market_overview.json", {"current_trend_strength": "Weak", "summary": "New text.",
+    _write(run_dir, artifacts.MARKET_OVERVIEW, {"current_trend_strength": "Weak", "summary": "New text.",
                                                     "basis": {"median_change_pct_year_1": 1.0}})
     ctx, _ = build_context(run_dir)
     assert ctx["overview"]["market"]["summary"] == "New text." and ctx["overview"]["market"]["basis"]
@@ -1400,7 +1401,7 @@ def test_report_context_prefers_growth_trend_analysis_file(run_dir):
     before = ctx["trends"][0]["analysis"]
     assert "text_source" not in before                                       # ไม่มีไฟล์ใหม่ -> ใช้ของ ⑦ (หรือว่าง)
     name = ctx["trends"][0]["name"]
-    _write(run_dir, "phase4_trend_analysis.json", {"cluster_analysis": [
+    _write(run_dir, artifacts.TREND_ANALYSIS, {"cluster_analysis": [
         {"cluster_name": name, "executive_summary": "Growth-based summary.", "text_source": "llm"}]})
     ctx, _ = build_context(run_dir)
     assert ctx["trends"][0]["analysis"]["executive_summary"] == "Growth-based summary."
@@ -1421,7 +1422,7 @@ def test_render_trend_report_unit_price_tiers(run_dir):
                 "unit_from": unit_from, "unit_to": unit_to, "unit_label": "ml",
                 "product": {**_match_product(name, "Skin Care", 0.4 - rank / 100, rank, price), **unit}}
 
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {
         "n_products_total": 1000, "tier_basis": "unit_price",
         "results": {"Social::Barrier Care": {
             "n_products_compared": 1000, "top_matches": [_match_product("Serum A", "Skin Care", 0.4, 1)],
@@ -1509,15 +1510,15 @@ def _sources_run(run_dir, tmp_path):
                 for i, t in enumerate(titles)] + [{"triplet": ["c", "r", "d"], "doc_index": 0, "title": titles[0],
                                                    "source_region": region, "evidence": "e2", "verified": True}]
 
-    _write(run_dir, "phase1_paper_stream_result.json", {"pool_size": 126, "n_scraped": 4,
+    _write(run_dir, artifacts.PAPER_STREAM, {"pool_size": 126, "n_scraped": 4,
                                                          "triplet_provenance": prov(["Study A", "Study B", "Study C"])})
-    _write(run_dir, "phase2_social_stream_result.json", {"n_scraped": 7, "triplet_provenance": prov(
+    _write(run_dir, artifacts.SOCIAL_STREAM, {"n_scraped": 7, "triplet_provenance": prov(
         ["Reddit: post 1", "Reddit: post 2", "Pantip: รีวิว", "YouTube: clip"])})
-    _write(run_dir, "phase2_news_stream_result.json", {"pool_intl": 630, "pool_th": 463, "n_scraped_intl": 2, "n_scraped_th": 0,
+    _write(run_dir, artifacts.NEWS_STREAM, {"pool_intl": 630, "pool_th": 463, "n_scraped_intl": 2, "n_scraped_th": 0,
                                                         "triplet_provenance": prov(["Deal A", "Deal B"], "intl")})
-    _write(run_dir, "phase2_growth_score_result.json", {"as_of": "2026-08", "keywords": [
+    _write(run_dir, artifacts.GROWTH_SCORE, {"as_of": "2026-08", "keywords": [
         {"keyword": "retinol"}, {"keyword": "retinol"}, {"keyword": "ceramide"}], "clusters": []})
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 27216, "results": {}})
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 27216, "results": {}})
     csv = tmp_path / "catalog.csv"
     pd.DataFrame({"scraped_date": ["06/10/2026", "09/10/2026", "07/10/2026"], "brand": ["A", "B", "C"],
                   "product_name": ["p1", "p2", "p3"], "main_image": [None] * 3, "product_url": [None] * 3}).to_csv(csv, index=False)
@@ -1572,8 +1573,8 @@ def test_notes_page_lists_data_sources(run_dir, tmp_path):
     th = render_html(localize(ctx, "th"), BRAND, {}, "T", datetime(2026, 1, 1), "x", lang="th")
     assert "แหล่งที่มาของข้อมูล" in th and "ช่องทางออนไลน์" in th
     # รอบที่ไม่มีข้อมูลแหล่งเลย: ไม่มีกล่อง (ไม่ใช่กล่องว่าง)
-    for f in ("phase1_paper_stream_result.json", "phase2_social_stream_result.json", "phase2_news_stream_result.json",
-              "phase2_growth_score_result.json", "phase3_scale_validation_nvidia_result.json"):
+    for f in (artifacts.PAPER_STREAM, artifacts.SOCIAL_STREAM, artifacts.NEWS_STREAM,
+              artifacts.GROWTH_SCORE, artifacts.SUPPLY_MATCH):
         (run_dir / f).unlink()
     ctx2, _ = build_context(run_dir)
     enrich_trends(ctx2["trends"], {}, llm_call=None, log=lambda *_: None)
@@ -1821,7 +1822,7 @@ from trendlab.reports.report_data import no_product_keys, product_trends  # noqa
 
 def _page_rule_run(run_dir):
     """3 เทรนด์ที่ ⑪ เลือก (A เหนือเส้น, B ใต้เส้น) + ช่องทางการขาย C เหนือเส้น (excluded) + D เหนือเส้นแต่ข้อมูลไม่พอ (checked) + E ใต้เส้น"""
-    _write(run_dir, "phase3_trend_highlights_result.json", {
+    _write(run_dir, artifacts.HIGHLIGHTS, {
         "top_n": 2, "requested_top_n": 5, "n_trends_total": 5, "growth_line": 0.5, "profiles": [],
         "selected_trends": [
             {"overall_rank": 1, "stream": "Social", "trend": "Trend A", "rank_score": 0.9, "top_rank": 1},
@@ -1836,7 +1837,7 @@ def _page_rule_run(run_dir):
                             "reason": "ข้อมูลไม่พอทุกช่องที่ใช้จับคู่สินค้า"}]})
     scores = [(1, "Social", "Trend A", 0.9), (2, "News", "Live Commerce", 0.8), (3, "Paper", "Trend D", 0.6),
               (4, "Paper", "Trend E", 0.4), (5, "Paper", "Trend B", 0.3)]
-    _write(run_dir, "phase2_rank_score_final_mode_result.json",
+    _write(run_dir, artifacts.RANK_SCORE,
            [_rank_row(i, st, nm, sc, sc) for i, st, nm, sc in scores])
 
 
@@ -1853,7 +1854,7 @@ def test_no_product_trends_removed_from_context_by_default(run_dir):
     # ร่องรอย: รายชื่อที่ถูกตัดอยู่ใน context + เหตุผลเดิมของ ⑪ ยังอยู่ใน excluded
     assert [t["name"] for t in ctx["no_product_trends"]] == ["Live Commerce", "Trend D", "Trend E"]
     assert [e["name"] for e in ctx["excluded"]] == ["Live Commerce"]
-    assert set(no_product_keys(json.loads((run_dir / "phase3_trend_highlights_result.json").read_text(encoding="utf-8")))) == {
+    assert set(no_product_keys(json.loads((run_dir / artifacts.HIGHLIGHTS).read_text(encoding="utf-8")))) == {
         ("News", "Live Commerce"), ("Paper", "Trend D"), ("Paper", "Trend E")}
 
 
@@ -2249,7 +2250,7 @@ def test_category_agreement_counts_top_five_groups_in_main_category():
 
 
 def test_trend_without_close_product_gets_notice_page_in_both_languages(run_dir):
-    _write(run_dir, "phase3_scale_validation_nvidia_result.json", {"n_products_total": 1000, "results": {
+    _write(run_dir, artifacts.SUPPLY_MATCH, {"n_products_total": 1000, "results": {
         "Social::Barrier Care": {"n_products_compared": 1000, "main_category": {"category": "Skin Care"},
                                  "top_matches": [_match_product(f"Shampoo {i}", "Hair Care", 0.3 - i / 100, i + 1) for i in range(5)]},
         "Paper::Stable Retinol": {"n_products_compared": 1000, "main_category": {"category": "Skin Care"},
@@ -2522,7 +2523,7 @@ def test_old_three_stream_runs_keep_the_personas_page_and_have_no_talk_pages(run
 def test_build_context_drops_personas_and_adds_talk_only_for_search_runs(run_dir):
     final = {"emerging_personas": [{"name": "P", "description": "d", "value_driver": "", "channel_preference": "",
                                     "evidence": ["q"]}], "mega_trend_name": "x"}
-    _write(run_dir, "phase4_stepic_final_insight.json", final)
+    _write(run_dir, artifacts.STEPIC_FINAL, final)
     old, _ = build_context(run_dir)
     assert [p["name"] for p in old["personas"]] == ["P"] and old["talk"] is None            # รอบ 3 สายเดิมยังมี persona
     work = run_dir / "search_stream_work" / "themes"

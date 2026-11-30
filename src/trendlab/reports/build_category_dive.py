@@ -8,12 +8,12 @@
 รายงานหลักรวมเทรนด์ที่คัดจากทุกหมวดของ Google ไว้ด้วยกัน - ส่วนนี้เปิดทีละหมวด: ในหมวดนั้นคนค้นอะไรที่กำลังขึ้น
 (หัวข้อย่อยที่ ① จัดไว้) หัวข้อไหนโยงเข้าสินค้าความงาม และหัวข้อไหนเป็นที่มาของเทรนด์ในรายงานหลัก
 ข้อมูลมาจาก search_stream_work/ ของรอบ (ไม่รัน ①-⑫ ใหม่ ไม่ใช้ SerpAPI) - LLM ใช้แค่เขียนประโยคอธิบายหัวข้อ 2 ภาษา (โค้ดตรวจกับคำค้นจริงทุกประโยค
-ดู category_dive.py) และ cache ไว้ที่ phase6_report_enrichment.json คีย์ "dive"
+ดู category_dive.py) และ cache ไว้ที่ report_enrichment.json คีย์ "dive"
 
 ผลลัพธ์ในโฟลเดอร์รอบ:
-    phase6_category_dive.pdf              ภาษาอังกฤษ
-    phase6_category_dive_TH.pdf           ภาษาไทย
-    phase6_category_dive_context.json     ข้อมูลที่ใช้สร้างเล่ม (ไว้ตรวจย้อนหลัง)
+    report_category_dive.pdf              ภาษาอังกฤษ
+    report_category_dive_TH.pdf           ภาษาไทย
+    report_category_dive_context.json     ข้อมูลที่ใช้สร้างเล่ม (ไว้ตรวจย้อนหลัง)
 
 Usage:
     python -m trendlab.reports.build_category_dive --run <ชื่อรอบ>

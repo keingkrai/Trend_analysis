@@ -125,7 +125,7 @@ def _category_page(cat, index, brand, top_pct, ranges=None, rule=None):
 
 
 def build_category_context(trend_ctx, coverage, catalog, cfg=None, ranges=None):
-    """ผล ⑬ ของ 1 แบรนด์ (dict จาก phase3_brand_coverage_<แบรนด์>.json) + trend_ctx (report_data.build_context ที่เติมข้อความแล้ว)
+    """ผล ⑬ ของ 1 แบรนด์ (dict จาก supply_brand_<แบรนด์>.json) + trend_ctx (report_data.build_context ที่เติมข้อความแล้ว)
     -> category context ที่เทมเพลตใช้ (serialize เป็น JSON ได้ ยกเว้นช่อง "trend" ที่เป็น dict เทรนด์เต็ม)
     🆕 (2026-10-07) เทรนด์ -> หมวด -> ช่วงราคาตลาด -> สินค้า (category_fit ของ ⑬ - ชุดเดียวกับเกรดใน ⑰) แต่ละช่วงราคามีเกรดของแบรนด์
     🆕 (2026-10-08) หมวดของเทรนด์ = หมวดหลักหมวดเดียวที่ LLM เลือก (ไม่นับหมวดควบคู่) เทรนด์ละ 1 หน้า"""

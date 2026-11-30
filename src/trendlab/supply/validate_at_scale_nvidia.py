@@ -284,7 +284,7 @@ def apply_main_category(r, decision, scored, group_sizes, sub_sizes, tier_key=No
 
 
 def write_l2_map(df, groups, tier_recs, entries, decisions, path=None):
-    """🆕 (2026-10-21) แผนที่ตลาดระดับหมวด L2 ของรอบนี้ (l2_market_map.py) -> OUTPUTS/phase3_l2_market_map.json.gz
+    """🆕 (2026-10-21) แผนที่ตลาดระดับหมวด L2 ของรอบนี้ (l2_market_map.py) -> OUTPUTS/supply_l2_market_map.json.gz
     entries = {คีย์: (profile, scored)}, decisions = {คีย์: {"category": หมวดหลักของเทรนด์}} - รายงาน ⑯ ⑰ ใช้เทียบความใกล้เทรนด์ x ยอดขายในหมวด
     🆕 (2026-11-18) path = ไฟล์อื่น (⑫b เทรนด์ใต้ค่ากลางตลาดเขียนแยก ไม่ปนกับไฟล์ที่รายงานอ่าน)"""
     wanted = {d["category"] for key, d in decisions.items() if key in entries and d.get("category")}
@@ -320,7 +320,7 @@ def embed_trend_texts(texts, workers=EMBED_WORKERS, refresh=False):
 
 
 def backfill_l2_map():
-    """🆕 (2026-10-21) เขียน phase3_l2_market_map.json.gz ให้รอบที่มีผล ⑫ อยู่แล้ว (หมวดหลักใช้ของผลเดิมใน main_category) - embed เฉพาะเทรนด์
+    """🆕 (2026-10-21) เขียน supply_l2_market_map.json.gz ให้รอบที่มีผล ⑫ อยู่แล้ว (หมวดหลักใช้ของผลเดิมใน main_category) - embed เฉพาะเทรนด์
     (NVIDIA เทรนด์ละ 1 ครั้ง) ใช้เวกเตอร์สินค้าจาก cache ไม่เรียก LLM ไม่แตะผล ⑫ เดิม; คำนวณใหม่แล้วสินค้าอันดับ 1 ต้องตรงผลเดิมทุกเทรนด์
     ไม่ตรง = เวกเตอร์เทรนด์หรือตลาดเปลี่ยน -> หยุดโดยไม่บันทึกอะไร"""
     if not RESULT_PATH.exists():

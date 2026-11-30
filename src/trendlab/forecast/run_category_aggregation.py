@@ -5,7 +5,7 @@ Phase 2 — เชื่อม ⑧ ชั้น 3-4 (aggregate_forecast.py) ก�
 
 ปัญหาที่ต้องแก้ก่อน: `fetch_trends_worldwide_serpapi.py`'s `build_trend_keyword_mapping()` รวม
 คีย์เวิร์ดจาก 3 สายเป็น dict เดียว (key = trend_name, ไม่ติด tag สาย) ก่อนยิง SerpAPI ครั้งเดียว -
-`master_report` ที่ได้ (บันทึกใน phase2_paper_social_z_delta_result.json) จึงเป็น "14 คลัสเตอร์รวม"
+`master_report` ที่ได้ (บันทึกใน forecast.json) จึงเป็น "14 คลัสเตอร์รวม"
 ไม่ใช่ per-stream แบบที่ aggregate_to_category_level() ต้องการ (dict {stream: master_report_df})
 
 ทางแก้ **ไม่ยิง SerpAPI ซ้ำ** (ประหยัด quota) — ใช้ผลที่มีอยู่แล้ว + สร้าง "การ์ดผูกกลับ" ว่าแต่ละแถวใน

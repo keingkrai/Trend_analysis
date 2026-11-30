@@ -34,7 +34,11 @@ OUTPUT_ROOT = RUNS_DIR
 HIGHLIGHTS_FILE = artifacts.HIGHLIGHTS
 
 # PDF ที่ pipeline สร้าง: ⑯ trend_report, ⑰ brand_report_<แบรนด์>, ⑱ brand_category_report_<แบรนด์> (+ _TH) - growth_method เป็นเอกสารวิธีการ (เทคนิคโดยเจตนา) จึงไม่ตรวจ
-PIPELINE_PDF_RE = re.compile(r"^phase6_(trend_report|category_dive|brand_report_[^_.]+|brand_category_report_[^_.]+)(_TH)?\.pdf$")   # 🆕 (2026-10-28) + category_dive (เล่มเจาะรายหมวด)
+# 🆕 (2026-10-28) + category_dive (เล่มเจาะรายหมวด) ; 🆕 (2026-11-30 restructure Phase 5) สร้างจากชื่อใน artifacts แทนการพิมพ์ชื่อเอง
+PIPELINE_PDF_RE = re.compile(
+    "^(" + "|".join([re.escape(artifacts.TREND_REPORT_PDF.removesuffix(".pdf")), re.escape(artifacts.CATEGORY_DIVE_PDF.removesuffix(".pdf")),
+                     re.escape(artifacts.BRAND_REPORT_PREFIX) + r"[^_.]+", re.escape(artifacts.BRAND_CATEGORY_REPORT_PREFIX) + r"[^_.]+"])
+    + r")(_TH)?\.pdf$")
 
 ERROR, WARN = "ERROR", "WARN"
 Finding = namedtuple("Finding", "source where lang rule level detail excerpt")

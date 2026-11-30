@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest  # noqa: E402
 
+from trendlab.core import artifacts  # noqa: E402
 from trendlab.reports import build_source_links as bsl  # noqa: E402
 from trendlab.reports.enrich import enrich_trends  # noqa: E402
 from trendlab.reports.i18n import localize, source_doc_groups  # noqa: E402
@@ -43,7 +44,7 @@ def _prov(*titles):
 def run_dir(tmp_path):
     run = tmp_path / "topic_20260101_000000"
     run.mkdir()
-    _write(run, "phase3_trend_highlights_result.json", {
+    _write(run, artifacts.HIGHLIGHTS, {
         "top_n": 1, "n_trends_total": 1, "profiles": [],
         "selected_trends": [{"overall_rank": 1, "stream": "Social", "trend": "Barrier Care", "rank_score": 0.9, "top_rank": 1}],
         "excluded_trends": [], "failed_trends": []})
@@ -54,12 +55,12 @@ ASR = " [automatic speech-to-text transcript: product/ingredient names may be mi
 
 
 def _streams(run):
-    _write(run, "phase1_paper_stream_result.json", {
+    _write(run, artifacts.PAPER_STREAM, {
         "triplet_provenance": _prov("Study A", "Study B"),
         "documents": [{"title": "Study A", "source": "MDPI (native)", "link": "https://www.mdpi.com/a"}]})   # รอบใหม่: ลิงก์ในผลสาย
-    _write(run, "phase2_social_stream_result.json", {
+    _write(run, artifacts.SOCIAL_STREAM, {
         "triplet_provenance": _prov("YouTube: clip one" + ASR, "Pantip: ผมร่วง ทำไงดี", "Reddit: post one")})
-    _write(run, "phase2_news_stream_result.json", {
+    _write(run, artifacts.NEWS_STREAM, {
         "triplet_provenance": _prov("Deal A"),
         "documents": [{"title": "Deal A", "source": "Intl RSS", "link": "https://news.example/a?utm_source=rss&id=7&utm_medium=x"}]})
 
@@ -72,7 +73,7 @@ def test_doc_title_strips_prefix_and_asr_note():
 
 def test_source_documents_links_order_and_pantip(run_dir):
     _streams(run_dir)
-    _write(run_dir, "phase6_source_links.json", {"links": {
+    _write(run_dir, artifacts.SOURCE_LINKS, {"links": {
         "Study B": {"url": "https://doi.org/b", "title": None},
         "Reddit: post one": {"url": "https://www.reddit.com/r/x/1", "title": "post one &amp; more - full title"}}})
     docs = build_context(run_dir)[0]["meta"]["source_docs"]

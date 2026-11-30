@@ -248,7 +248,7 @@ def assess_opportunity(trend_name, coverage_th, all_th_scores, z_delta=None):
 
 
 # 5 trend profile รวม 2 ตัวเดิมจาก เกณฑ์สกัดจุดเด่นเทรนด์สำหรับจับคู่สินค้า.md + 3 ตัวใหม่ที่ทำ
-# manual เพิ่มตอนนี้ (2026-09-07) จากข้อมูลจริงใน phase1_paper_stream_result.json (Key Ingredients/
+# manual เพิ่มตอนนี้ (2026-09-07) จากข้อมูลจริงใน streams_paper.json (Key Ingredients/
 # Key Benefits/Target/Outlook/Analysis) - ทำตามกฎเดียวกันทุกประการ (ห้ามเดาเกินข้อมูลที่ให้มา
 # โดยเฉพาะ psychosocial_consequence ที่เสี่ยงตีความเกินสุด)
 #

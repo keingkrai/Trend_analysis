@@ -65,7 +65,7 @@ def stepic_for_report(raw):
     return report
 
 
-# 🆕 (2026-09-26) บทสังเคราะห์ (integrate_stepic -> phase4_stepic_final_insight.json) ก็ตั้งชื่อช่องต่างกันแต่ละรอบ:
+# 🆕 (2026-09-26) บทสังเคราะห์ (integrate_stepic -> insight_stepic_final.json) ก็ตั้งชื่อช่องต่างกันแต่ละรอบ:
 # สัญญาณข้ามมิติ รอบ 082438 = "dimensions", รอบ 111455 = "convergence_pattern" (PDF ฉบับไทยพิมพ์ "None")
 # personas รอบ 082438 = value_driver/channel_preference, รอบ 111455 = motivations (list) (PDF ไม่แสดงเลย)
 _SIGNAL_DIMENSIONS = ("dimensions", "convergence_pattern", "dimension", "pattern")
