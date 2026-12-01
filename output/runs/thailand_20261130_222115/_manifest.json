@@ -1,0 +1,105 @@
+{
+  "extract_trend_highlights": {
+    "timestamp": "2026-11-30T22:23:47",
+    "run_id": "thailand_20261130_222115",
+    "topic": "beauty and personal care (Thailand)",
+    "years": "5",
+    "models_used": {},
+    "input_hashes": {
+      "forecast_rank_score.json": "c1c039462a5ea8c3d8bc0130c30dd615fff0348905b5a8c1255af7c0a859780c",
+      "forecast_google_trends/step5c_df_cluster_forecast.xlsx": "02bce6d24c8e0d0cb2b9f18668b7e358a1cb337f932c8048803ffca94c62060a"
+    },
+    "output_hashes": {
+      "supply_highlights.json": "1252252ef43824127b1eb4c4a98da67cb357134ba4d68a8bbcc66f7c0e47e415"
+    },
+    "input_warnings": []
+  },
+  "validate_at_scale_nvidia": {
+    "timestamp": "2026-11-30T22:26:19",
+    "run_id": "thailand_20261130_222115",
+    "topic": "beauty and personal care (Thailand)",
+    "years": "5",
+    "models_used": {
+      "amazon.nova-lite-v1:0": 50
+    },
+    "input_hashes": {
+      "supply_highlights.json": "1252252ef43824127b1eb4c4a98da67cb357134ba4d68a8bbcc66f7c0e47e415"
+    },
+    "output_hashes": {
+      "supply_matches.json": "4dad5e424714f44bdc1d61bcf96dc9b9d0ec005f7b2b6628ca2facc68c768a08"
+    },
+    "input_warnings": []
+  },
+  "run_stepic_report": {
+    "timestamp": "2026-11-30T22:29:04",
+    "run_id": "thailand_20261130_222115",
+    "topic": "beauty and personal care (Thailand)",
+    "years": "5",
+    "models_used": {
+      "zai.glm-5": 5
+    },
+    "input_hashes": {
+      "supply_matches.json": "4dad5e424714f44bdc1d61bcf96dc9b9d0ec005f7b2b6628ca2facc68c768a08",
+      "forecast.json": "3a002d02ded585f0bc4c8b7ee4a5e048c0ef403dac7a9656807c0bd5caf4b8de",
+      "forecast_longevity.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "supply_highlights.json": "1252252ef43824127b1eb4c4a98da67cb357134ba4d68a8bbcc66f7c0e47e415",
+      "forecast_growth_score.json": "9c3620e15053e99ee93ba79b4c6462f86f69852c5423d1456f03c2a921f6bb52",
+      "forecast_rank_score.json": "c1c039462a5ea8c3d8bc0130c30dd615fff0348905b5a8c1255af7c0a859780c"
+    },
+    "output_hashes": {
+      "insight_master_report.md": "2674900c7897cf2c22b5cceb61971458c3b2613441dd20cb224ca6131575c195",
+      "insight_stepic_raw.json": "9067bb5275551d732412e30678615a17603515bb6f5f43a316ac091ec7c3211f",
+      "insight_stepic_final.json": "49232462530006894b6853b51734616e0f8a680fa12d98c731e86d0cea2a3637",
+      "insight_market_overview.json": "2a72e86137375531e12eff9e4a76942506380876a859591dd1c3aac6fa68e621",
+      "insight_trend_analysis.json": "f979daeb427c322aefbbf75afc90748041abd6892b7d1df431ccdfa32def5f47"
+    },
+    "input_warnings": []
+  },
+  "build_pdf_report": {
+    "timestamp": "2026-11-30T22:31:07",
+    "run_id": "thailand_20261130_222115",
+    "topic": "beauty and personal care (Thailand)",
+    "years": "5",
+    "models_used": {
+      "zai.glm-5": 1
+    },
+    "input_hashes": {
+      "supply_highlights.json": "1252252ef43824127b1eb4c4a98da67cb357134ba4d68a8bbcc66f7c0e47e415",
+      "forecast_rank_score.json": "c1c039462a5ea8c3d8bc0130c30dd615fff0348905b5a8c1255af7c0a859780c",
+      "forecast.json": "3a002d02ded585f0bc4c8b7ee4a5e048c0ef403dac7a9656807c0bd5caf4b8de",
+      "forecast_longevity.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "forecast_categories.json": "7355359d4264f77b53156b3d46d130d2fcab892fef5fc537ca94ade9daba2591",
+      "supply_matches.json": "4dad5e424714f44bdc1d61bcf96dc9b9d0ec005f7b2b6628ca2facc68c768a08",
+      "insight_stepic_final.json": "49232462530006894b6853b51734616e0f8a680fa12d98c731e86d0cea2a3637",
+      "insight_stepic_raw.json": "9067bb5275551d732412e30678615a17603515bb6f5f43a316ac091ec7c3211f",
+      "forecast_growth_score.json": "9c3620e15053e99ee93ba79b4c6462f86f69852c5423d1456f03c2a921f6bb52",
+      "insight_market_overview.json": "2a72e86137375531e12eff9e4a76942506380876a859591dd1c3aac6fa68e621",
+      "insight_trend_analysis.json": "f979daeb427c322aefbbf75afc90748041abd6892b7d1df431ccdfa32def5f47"
+    },
+    "output_hashes": {
+      "report_trends.pdf": "76951ed95f88cecfb7b8ee8db9c348170fbbdf2a82d726b51fc5ec1b1fb6e329",
+      "report_trends_TH.pdf": "466888522e5b6ab4bf589e79cf53a16d8bee96bb84df21a9fa32a57057e7203c",
+      "report_context.json": "b9b1b4f4a1f7a3f6d1286a5b5442a03ba298af441cd1d94b4cdd1234a0b7d121",
+      "report_enrichment.json": "d1099418f16aee5410bf35ab25fb06ab491cd23e76353921e6c4a7673c41dad7",
+      "report_enrichment_TH.json": "918db2f392c95414b15974602b2dcb63fc52a1f17683a1aec8016c1a36a1fb5f"
+    },
+    "input_warnings": []
+  },
+  "build_brand_report": {
+    "timestamp": "2026-11-30T22:37:50",
+    "run_id": "thailand_20261130_222115",
+    "topic": "MizuMi",
+    "years": "",
+    "models_used": {
+      "zai.glm-5": 2
+    },
+    "input_hashes": {
+      "supply_highlights.json": "1252252ef43824127b1eb4c4a98da67cb357134ba4d68a8bbcc66f7c0e47e415",
+      "forecast_rank_score.json": "c1c039462a5ea8c3d8bc0130c30dd615fff0348905b5a8c1255af7c0a859780c",
+      "forecast.json": "3a002d02ded585f0bc4c8b7ee4a5e048c0ef403dac7a9656807c0bd5caf4b8de",
+      "supply_matches.json": "4dad5e424714f44bdc1d61bcf96dc9b9d0ec005f7b2b6628ca2facc68c768a08"
+    },
+    "output_hashes": {},
+    "input_warnings": []
+  }
+}

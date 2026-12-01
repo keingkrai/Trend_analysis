@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.2",
+  "generated_at": "2026-12-01T09:31:38",
+  "run": {
+    "run_id": "thailand_20261130_222115",
+    "topic": "beauty and personal care (Thailand)",
+    "title": "Beauty and Personal Care (Thailand)",
+    "data_as_of": "Oct 2026",
+    "forecast_start": "Nov 2026",
+    "forecast_end": "Oct 2029",
+    "n_trends_total": 15,
+    "n_trends_with_product_analysis": 10,
+    "n_products_compared": 22394,
+    "catalogue": "Konvy online catalogues, collected 2026-10-06 to 2026-10-09"
+  },
+  "horizons": {
+    "years": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "short_year": 3,
+    "long_year": 5,
+    "meaning": "short term = years 1-3 (ranked at year 3); long term = years 4-5 (ranked at year 5)"
+  },
+  "past_growth_inflated": false,
+  "market_median_expected_pct": {
+    "year_1": -2.8,
+    "year_2": -5.0,
+    "year_3": -5.7,
+    "year_4": -13.7,
+    "year_5": -10.0
+  },
+  "forecast_band_80_pct": {
+    "year_3": [
+      -10,
+      12
+    ],
+    "year_5": [
+      -27,
+      48
+    ]
+  },
+  "reliability_notes": [
+    "The forecast is expected worldwide Google Trends search interest, not sales or revenue. It has never been checked against real sales data.",
+    "Back-test (walk-forward on past years, about 130 keywords): the ranking of keywords correlates with realised growth at about 0.5 (Spearman) at year 1, falling to about 0.4 at year 5. It is useful for ordering trends, weak for exact numbers.",
+    "Error band: in back-tests the realised level was within -10% to +12% of the forecast at year 3 and -27% to +48% at year 5 in 80% of cases (forecast_band_80_pct). Years 4-5 are the least reliable; never quote them as promises.",
+    "Fit grades are relative: they compare the customer's products with the Konvy catalogue only (one online retailer). Each product is placed in a closeness-to-trend x sales box within the trend's main category; sales are cumulative units sold x current price, ranked within the category at Konvy, so older products are favoured, and products without sales data are not graded."
+  ],
+  "grading": {
+    "levels": [
+      "excellent",
+      "good",
+      "average",
+      "below_average"
+    ],
+    "product_level": "Each product of the customer in a trend's main category (L2) is placed in a box using two measures, both compared with all market products (Konvy) of that category: closeness to the trend (close = top 5%) and sales at Konvy (sells well = top 20%). excellent = close and sells well; good = sells well but not close; average = close but does not sell as well; below_average = neither. A product without sales data is not graded; a trend where none of the customer's products has sales data is not graded and is left out of overall_level.",
+    "trend_level": "Best product level of the customer in the trend's main category; no product there = below_average (has_product_in_category = 0).",
+    "overall_level": "Highest level reached by MORE than half of the checked trends (exactly half does not count).",
+    "action_groups": {
+      "growth_split": 0.95,
+      "meaning": "growth = year-3 growth score of the trend vs the median of the listed trends; ready = excellent or good. defend = high growth & ready; build = high growth & not ready; maintain = lower growth & ready; monitor = lower growth & not ready."
+    }
+  },
+  "usage_notes": [
+    "Read this file first. Each customer brief in briefs/ stands alone; the CSV tables and llm_export.sqlite hold the same facts for queries across customers.",
+    "Levels and numbers come from the finished reports; use them as given and do not re-grade.",
+    "Use display_name when writing to customers; name is the technical title.",
+    "A customer is a brand as sold in the Konvy catalogues: a level says how the brand's range sits against the trend in those shops, not what a factory makes or could make for the customer.",
+    "Trends are groups of search terms named by an AI: judge what a trend is from keywords and consumer_intent, not from its name; some trends mix unrelated topics. executive_summary can be only a sentence built from the forecast numbers (briefs leave that sentence out).",
+    "Empty values mean 'not available', not zero. Briefs leave such fields out.",
+    "Product names belong to each customer. Keep one customer's data out of another customer's output."
+  ],
+  "customers": [
+    "MizuMi"
+  ],
+  "warnings": [],
+  "files": {
+    "meta.json": "this file",
+    "briefs/<customer>.json": "self-contained summary per customer (put straight into a prompt)",
+    "llm_export.sqlite": "all tables below + glossary (table, column, type, description) + run_info",
+    "trends.csv": "One row per trend of the run (all trends, including those below the market line). Shared by all customers.",
+    "trend_top_products.csv": "The 5 market products (Konvy) closest to each trend. Shared by all customers.",
+    "customers.csv": "One row per customer: overall readiness and portfolio.",
+    "customer_trends.csv": "One row per customer x trend with the customer's grade, best product and the market leader.",
+    "customer_trend_results.xlsx": "Excel workbook with the same tables + README, matrix (customer x trend grades), customer_coverage and glossary sheets"
+  },
+  "tables": {
+    "trends": {
+      "file": "trends.csv",
+      "description": "One row per trend of the run (all trends, including those below the market line). Shared by all customers.",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "text",
+          "description": "Id of the pipeline run that produced the row. trend_id is only stable inside one run, so join across runs on (run_id, trend_id)."
+        },
+        {
+          "name": "trend_id",
+          "type": "text",
+          "description": "Stable id of the trend inside this run (slug of the name). Join key for every table (together with run_id across runs)."
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "description": "Original technical trend name."
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "description": "Plain-language trend title used in the reports. Use this when writing to customers."
+        },
+        {
+          "name": "stream",
+          "type": "text",
+          "description": "Data stream that found the trend: Search (Google Trends rising searches per category, runs from 2026-10-27) or, in older runs, Paper, Social or News."
+        },
+        {
+          "name": "rank_short",
+          "type": "int",
+          "description": "Rank among all trends by growth score at year 3 (1 = strongest). Used for the short-term ranking."
+        },
+        {
+          "name": "rank_long",
+          "type": "int",
+          "description": "Rank among all trends by growth score at year 5."
+        },
+        {
+          "name": "above_market_line",
+          "type": "int",
+          "description": "1 if the year-3 growth score is above the market median (0.5)."
+        },
+        {
+          "name": "in_product_analysis",
+          "type": "int",
+          "description": "1 if the trend was matched against products (it has customer fit grades and top products). 0 = below the market line: only forecast numbers exist."
+        },
+        {
+          "name": "no_close_product",
+          "type": "int",
+          "description": "1 = the trend was matched but no market product (Konvy) is close enough to show: the 5 products closest to it are mostly outside the trend's main category. It then has no top products and no customer fit grades. 0 = matched normally. Empty = not matched."
+        },
+        {
+          "name": "match_basis",
+          "type": "text",
+          "description": "What the trend's text matched against products was built from: 'need' = the beauty need an AI inferred from the searches (product types and benefits - used first) followed by what the searches show; 'evidence' = what the searches show only. Empty = not matched."
+        },
+        {
+          "name": "expected_pct_y1",
+          "type": "real",
+          "description": "Expected search interest in year 1 vs the last 12 months, % (e.g. 53 = 53% higher). Cumulative level, not a yearly change."
+        },
+        {
+          "name": "expected_pct_y2",
+          "type": "real",
+          "description": "Expected search interest in year 2 vs the last 12 months, % (e.g. 53 = 53% higher). Cumulative level, not a yearly change."
+        },
+        {
+          "name": "expected_pct_y3",
+          "type": "real",
+          "description": "Expected search interest in year 3 vs the last 12 months, % (e.g. 53 = 53% higher). Cumulative level, not a yearly change."
+        },
+        {
+          "name": "expected_pct_y4",
+          "type": "real",
+          "description": "Expected search interest in year 4 vs the last 12 months, % (e.g. 53 = 53% higher). Cumulative level, not a yearly change."
+        },
+        {
+          "name": "expected_pct_y5",
+          "type": "real",
+          "description": "Expected search interest in year 5 vs the last 12 months, % (e.g. 53 = 53% higher). Cumulative level, not a yearly change."
+        },
+        {
+          "name": "growth_score_y1",
+          "type": "real",
+          "description": "Growth score at year 1, 0-1: percentile of the trend's keywords against all keywords of the run (0.5 = market median)."
+        },
+        {
+          "name": "growth_score_y2",
+          "type": "real",
+          "description": "Growth score at year 2, 0-1: percentile of the trend's keywords against all keywords of the run (0.5 = market median)."
+        },
+        {
+          "name": "growth_score_y3",
+          "type": "real",
+          "description": "Growth score at year 3, 0-1: percentile of the trend's keywords against all keywords of the run (0.5 = market median)."
+        },
+        {
+          "name": "growth_score_y4",
+          "type": "real",
+          "description": "Growth score at year 4, 0-1: percentile of the trend's keywords against all keywords of the run (0.5 = market median)."
+        },
+        {
+          "name": "growth_score_y5",
+          "type": "real",
+          "description": "Growth score at year 5, 0-1: percentile of the trend's keywords against all keywords of the run (0.5 = market median)."
+        },
+        {
+          "name": "cagr_pct_short",
+          "type": "real",
+          "description": "Expected compound yearly growth up to year 3, %."
+        },
+        {
+          "name": "cagr_pct_long",
+          "type": "real",
+          "description": "Expected compound yearly growth up to year 5, %."
+        },
+        {
+          "name": "past_growth_pct",
+          "type": "real",
+          "description": "Search growth of the last 12 months vs the 12 months before, %. Inflated for every trend by a jump in the Google Trends data (see reliability_notes); compare trends against each other, not against zero."
+        },
+        {
+          "name": "recent_decline",
+          "type": "int",
+          "description": "1 if recent months are falling."
+        },
+        {
+          "name": "main_category",
+          "type": "text",
+          "description": "Main product category (L2) the trend belongs to - the category customers' products are compared in."
+        },
+        {
+          "name": "trend_stage",
+          "type": "text",
+          "description": "Life-cycle stage written by the analysis (e.g. Growing)."
+        },
+        {
+          "name": "primary_driver",
+          "type": "text",
+          "description": "What drives the trend (e.g. Structural Growth)."
+        },
+        {
+          "name": "estimated_duration",
+          "type": "text",
+          "description": "Expected duration (e.g. Medium-term)."
+        },
+        {
+          "name": "longevity_score",
+          "type": "int",
+          "description": "0-100 durability score; higher = more likely to last."
+        },
+        {
+          "name": "longevity_band",
+          "type": "text",
+          "description": "Text band of the durability score."
+        },
+        {
+          "name": "data_quality",
+          "type": "text",
+          "description": "How much search data supports the trend (rich / ...)."
+        },
+        {
+          "name": "n_keywords",
+          "type": "int",
+          "description": "Number of search keywords grouped into the trend."
+        },
+        {
+          "name": "keywords",
+          "type": "text",
+          "description": "Main search keywords, separated by '; '."
+        },
+        {
+          "name": "target_consumer",
+          "type": "text",
+          "description": "Who the trend is for."
+        },
+        {
+          "name": "key_ingredients",
+          "type": "text",
+          "description": "Key ingredients linked to the trend. Often empty in Search-stream runs."
+        },
+        {
+          "name": "key_benefits",
+          "type": "text",
+          "description": "Key benefits linked to the trend. Often empty in Search-stream runs."
+        },
+        {
+          "name": "executive_summary",
+          "type": "text",
+          "description": "Short summary of the trend. When the AI text failed its number check it is only a sentence built from the forecast numbers ('Search interest in X is expected to change +79% by year 3 ...'), which says nothing about what the trend is - use keywords and consumer_intent for that."
+        },
+        {
+          "name": "consumer_intent",
+          "type": "text",
+          "description": "What consumers are looking for (from the search terms)."
+        },
+        {
+          "name": "risk_if_forecast_fails",
+          "type": "text",
+          "description": "What could make the forecast wrong."
+        }
+      ]
+    },
+    "trend_top_products": {
+      "file": "trend_top_products.csv",
+      "description": "The 5 market products (Konvy) closest to each trend. Shared by all customers.",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "text",
+          "description": "Id of the pipeline run that produced the row. trend_id is only stable inside one run, so join across runs on (run_id, trend_id)."
+        },
+        {
+          "name": "trend_id",
+          "type": "text",
+          "description": "Trend id (join to trends)."
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "description": "1 = market product (Konvy) closest to the trend (by description similarity)."
+        },
+        {
+          "name": "store",
+          "type": "text",
+          "description": "Store the product comes from: Konvy."
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "description": "Brand of the market product."
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "description": "Product name."
+        },
+        {
+          "name": "price_thb",
+          "type": "real",
+          "description": "Current price, THB."
+        },
+        {
+          "name": "size",
+          "type": "real",
+          "description": "Pack size in unit_label."
+        },
+        {
+          "name": "unit_label",
+          "type": "text",
+          "description": "ml / g / pc ..."
+        },
+        {
+          "name": "unit_price_thb",
+          "type": "real",
+          "description": "Price per unit_label, THB."
+        },
+        {
+          "name": "is_mini",
+          "type": "int",
+          "description": "1 = trial/mini size."
+        },
+        {
+          "name": "similarity",
+          "type": "real",
+          "description": "Cosine similarity between the product and the trend description (higher = closer)."
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "description": "Why the product matches the trend."
+        }
+      ]
+    },
+    "customers": {
+      "file": "customers.csv",
+      "description": "One row per customer: overall readiness and portfolio.",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "text",
+          "description": "Id of the pipeline run that produced the row. trend_id is only stable inside one run, so join across runs on (run_id, trend_id)."
+        },
+        {
+          "name": "customer",
+          "type": "text",
+          "description": "Customer (brand) name as graded: the brand name used in the Konvy catalogues. Join key."
+        },
+        {
+          "name": "n_skus",
+          "type": "int",
+          "description": "Number of the customer's products in the market catalogue (Konvy)."
+        },
+        {
+          "name": "portfolio_categories",
+          "type": "text",
+          "description": "Largest categories as 'category:count', separated by '; '."
+        },
+        {
+          "name": "price_min_thb",
+          "type": "real",
+          "description": "Cheapest product, THB."
+        },
+        {
+          "name": "price_median_thb",
+          "type": "real",
+          "description": "Median product price, THB."
+        },
+        {
+          "name": "price_max_thb",
+          "type": "real",
+          "description": "Most expensive product, THB."
+        },
+        {
+          "name": "overall_level",
+          "type": "text",
+          "description": "Overall readiness: excellent / good / average / below_average. The highest level that MORE than half of the graded trends reach."
+        },
+        {
+          "name": "overall_level_ord",
+          "type": "int",
+          "description": "overall_level as a number for sorting: 4 = excellent ... 1 = below_average. Empty = no overall level."
+        },
+        {
+          "name": "overall_trends_at_level",
+          "type": "int",
+          "description": "How many graded trends reach overall_level or better."
+        },
+        {
+          "name": "n_trends_checked",
+          "type": "int",
+          "description": "Trends checked for this customer."
+        },
+        {
+          "name": "n_trends_graded",
+          "type": "int",
+          "description": "Checked trends that received a grade. A trend whose products have no sales data is checked but not graded and is left out of overall_level."
+        },
+        {
+          "name": "n_excellent",
+          "type": "int",
+          "description": "Trends graded excellent."
+        },
+        {
+          "name": "n_good",
+          "type": "int",
+          "description": "Trends graded good."
+        },
+        {
+          "name": "n_average",
+          "type": "int",
+          "description": "Trends graded average."
+        },
+        {
+          "name": "n_below_average",
+          "type": "int",
+          "description": "Trends graded below_average."
+        },
+        {
+          "name": "one_trend_from_level",
+          "type": "text",
+          "description": "If set: one more trend at or above this level would lift overall_level to it."
+        },
+        {
+          "name": "strongest_trend_id",
+          "type": "text",
+          "description": "Trend where the customer's best product is graded best."
+        },
+        {
+          "name": "opportunity_trend_id",
+          "type": "text",
+          "description": "Fastest-growing trend where the customer is not yet ready (quadrant build)."
+        },
+        {
+          "name": "quick_win_trend_id",
+          "type": "text",
+          "description": "Trend (below excellent) where the customer's best product is closest to the market leader."
+        },
+        {
+          "name": "build_trend_ids",
+          "type": "text",
+          "description": "Growing trends where the customer is not ready (quadrant build), by growth, separated by '; '."
+        },
+        {
+          "name": "not_checked_trends",
+          "type": "text",
+          "description": "Trends in the report with no result for this customer (the customer's search was run on an older trend list)."
+        }
+      ]
+    },
+    "customer_trends": {
+      "file": "customer_trends.csv",
+      "description": "One row per customer x trend with the customer's grade, best product and the market leader.",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "text",
+          "description": "Id of the pipeline run that produced the row. trend_id is only stable inside one run, so join across runs on (run_id, trend_id)."
+        },
+        {
+          "name": "customer",
+          "type": "text",
+          "description": "Customer (brand) name (join to customers)."
+        },
+        {
+          "name": "trend_id",
+          "type": "text",
+          "description": "Trend id (join to trends)."
+        },
+        {
+          "name": "trend",
+          "type": "text",
+          "description": "Display name of the trend."
+        },
+        {
+          "name": "checked",
+          "type": "int",
+          "description": "1 = the customer was checked on this trend; 0 = no result (fit columns are empty)."
+        },
+        {
+          "name": "graded",
+          "type": "int",
+          "description": "1 = the customer received a grade on this trend (fit_level is set). 0 = checked but not graded (no sales data for any of the customer's products in the category) or not checked. A not-graded trend is NOT below_average; it is left out of the overall level."
+        },
+        {
+          "name": "fit_level",
+          "type": "text",
+          "description": "Customer's grade on the trend: excellent / good / average / below_average. Best product in the trend's main category. Since 2026-10-29 the level is the box of closeness to the trend x sales within that category (see meta grading.product_level; own_is_similar x own_sales_state give the box); older runs rank by similarity alone."
+        },
+        {
+          "name": "grade_ord",
+          "type": "int",
+          "description": "fit_level as a number for sorting and models: 4 = excellent ... 1 = below_average. Empty = not graded. Ordinal: levels are ranks, not equal steps."
+        },
+        {
+          "name": "quadrant",
+          "type": "text",
+          "description": "Action group: defend / build / maintain / monitor. defend = growing trend and customer ready; build = growing, not ready; maintain = slower, ready; monitor = slower, not ready."
+        },
+        {
+          "name": "main_category",
+          "type": "text",
+          "description": "Category (L2) the customer was compared in."
+        },
+        {
+          "name": "has_product_in_category",
+          "type": "int",
+          "description": "0 = the customer has no product in the trend's main category (fit_level is then below_average)."
+        },
+        {
+          "name": "expected_pct_short",
+          "type": "real",
+          "description": "Trend's expected search level in year 3 vs last 12 months, % (copy of trends.expected_pct_y3)."
+        },
+        {
+          "name": "expected_pct_long",
+          "type": "real",
+          "description": "Same at year 5."
+        },
+        {
+          "name": "growth_score_short",
+          "type": "real",
+          "description": "Trend's growth score at year 3, 0-1."
+        },
+        {
+          "name": "own_product",
+          "type": "text",
+          "description": "Customer's best product for this trend (the one that sets fit_level)."
+        },
+        {
+          "name": "own_store",
+          "type": "text",
+          "description": "Store the product comes from: Konvy."
+        },
+        {
+          "name": "own_price_thb",
+          "type": "real",
+          "description": "Its price, THB."
+        },
+        {
+          "name": "own_size",
+          "type": "real",
+          "description": "Pack size in own_unit_label."
+        },
+        {
+          "name": "own_unit_label",
+          "type": "text",
+          "description": "ml / g / pc ..."
+        },
+        {
+          "name": "own_unit_price_thb",
+          "type": "real",
+          "description": "Price per unit_label, THB."
+        },
+        {
+          "name": "own_is_mini",
+          "type": "int",
+          "description": "1 = trial/mini size."
+        },
+        {
+          "name": "own_similarity",
+          "type": "real",
+          "description": "Cosine similarity between the product and the trend description."
+        },
+        {
+          "name": "own_rank_in_category",
+          "type": "int",
+          "description": "Its similarity rank among all market products (Konvy) in the category (1 = closest)."
+        },
+        {
+          "name": "own_category_size",
+          "type": "int",
+          "description": "Number of market products (Konvy) in the category."
+        },
+        {
+          "name": "own_top_pct_in_category",
+          "type": "real",
+          "description": "Its similarity position as 'top X%' of the category (0.58 = top 0.58%). Continuous: better for sorting than the 4 levels."
+        },
+        {
+          "name": "own_is_similar",
+          "type": "int",
+          "description": "Closeness axis of the grade box: 1 = the product is within the top similar_top_pct % (meta grading) of the category by similarity to the trend. Empty on runs graded by similarity alone."
+        },
+        {
+          "name": "own_sales_state",
+          "type": "text",
+          "description": "Sales axis of the grade box: high = the product sells in the top sales_top_pct % of its category at Konvy, low = it does not, unknown = no sales data. Sales = cumulative units sold x current price (reviews when the store hides the sold counter). Older products are favoured."
+        },
+        {
+          "name": "own_sales_top_pct",
+          "type": "real",
+          "description": "Its sales position as 'top X%' of the category at Konvy (4 = top 4%). Empty when unknown."
+        },
+        {
+          "name": "own_units_sold",
+          "type": "int",
+          "description": "Cumulative units sold shown by the store (Konvy) when own_sales_basis = sales. Empty when the store hides the counter."
+        },
+        {
+          "name": "own_reviews",
+          "type": "int",
+          "description": "Number of customer reviews of the product on the store (public number)."
+        },
+        {
+          "name": "own_sales_basis",
+          "type": "text",
+          "description": "What own_sales_state is based on: sales = sold counter; reviews = review count (sold-out product with a hidden counter); none = no data."
+        },
+        {
+          "name": "own_reason_en",
+          "type": "text",
+          "description": "Why the product matches the trend (English)."
+        },
+        {
+          "name": "own_reason_th",
+          "type": "text",
+          "description": "Same in Thai (empty if the Thai report was not built)."
+        },
+        {
+          "name": "leader_brand",
+          "type": "text",
+          "description": "Brand of the closest market product (Konvy) to the trend in that category."
+        },
+        {
+          "name": "leader_product",
+          "type": "text",
+          "description": "That product."
+        },
+        {
+          "name": "leader_store",
+          "type": "text",
+          "description": "Store that product comes from: Konvy."
+        },
+        {
+          "name": "leader_price_thb",
+          "type": "real",
+          "description": "Its price, THB."
+        },
+        {
+          "name": "leader_similarity",
+          "type": "real",
+          "description": "Its similarity to the trend."
+        },
+        {
+          "name": "leader_is_customer",
+          "type": "int",
+          "description": "1 = the market leader is the customer's own product."
+        },
+        {
+          "name": "gap_to_leader",
+          "type": "real",
+          "description": "leader_similarity minus own_similarity (0 = no gap; smaller = closer to the leader)."
+        }
+      ]
+    }
+  }
+}

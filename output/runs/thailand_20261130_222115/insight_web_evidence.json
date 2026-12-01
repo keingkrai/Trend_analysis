@@ -1,0 +1,642 @@
+{
+ "meta": {
+  "generated_at": "2026-11-30T22:27:47",
+  "window": [
+   "11/30/2025",
+   "11/30/2026"
+  ],
+  "queries_per_trend": 3,
+  "searches_paid": 0,
+  "searches_cached": 27,
+  "queries_rejected": 10,
+  "search_errors": 1,
+  "pages_ok": 74,
+  "pages_failed": 9,
+  "quotes_given": 38,
+  "quotes_verified": 33,
+  "quotes_dropped": {
+   "too_long": 2,
+   "not_in_results": 3
+  },
+  "llm_failed_queries": [],
+  "note": "Citation only: quotes copied from news/web results and checked by code. Not used by the forecast, ranking, matching or grades."
+ },
+ "trends": {
+  "Salmon DNA Skincare": {
+   "queries": [
+    {
+     "query": "แซลมอน dna",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 1,
+     "quotes_dropped": {
+      "too_long": 1
+     },
+     "llm_failed": false
+    },
+    {
+     "query": "pdrn skincare",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "salmon dna skincare",
+     "results": 5,
+     "quotes_given": 3,
+     "quotes_verified": 2,
+     "quotes_dropped": {
+      "not_in_results": 1
+     },
+     "llm_failed": false
+    }
+   ],
+   "items": [
+    {
+     "query": "แซลมอน dna",
+     "quote": "PDRN is a blend of DNA fragments taken from salmon trout or chum salmon sperm.",
+     "basis": "article",
+     "source": "Los Angeles Times",
+     "title": "Salmon DNA (PDRN) Is Now Everywhere in Skincare. But Does It Actually Work?",
+     "url": "https://www.latimes.com/live-well/body/skin/story/salmon-dna-pdrn-skincare-does-it-work",
+     "domain": "latimes.com",
+     "date": "2026-09-30",
+     "date_approx": false,
+     "date_raw": "30 ก.ย. 2569"
+    },
+    {
+     "query": "pdrn skincare",
+     "quote": "PDRN has been one of the buzziest skincare ingredients of the year",
+     "basis": "article",
+     "source": "Cosmopolitan",
+     "title": "Would You Put Salmon Sperm on Your Face? Derms Say It Offers Legit Skin Benefits",
+     "url": "https://www.cosmopolitan.com/style-beauty/beauty/a65911695/pdrn-skincare/",
+     "domain": "cosmopolitan.com",
+     "date": "2026-11-25",
+     "date_approx": true,
+     "date_raw": "5 days ago"
+    },
+    {
+     "query": "pdrn skincare",
+     "quote": "PDRN Has Quickly Taken Over Skin Care",
+     "basis": "title",
+     "source": "Allure",
+     "title": "PDRN Has Quickly Taken Over Skin Care",
+     "url": "https://www.allure.com/story/what-is-pdrn-skin-care-salmon-sperm",
+     "domain": "allure.com",
+     "date": "2026-04-30",
+     "date_approx": false,
+     "date_raw": "Apr 30, 2026"
+    },
+    {
+     "query": "salmon dna skincare",
+     "quote": "Salmon sperm skincare uses PDRN (purified DNA)",
+     "basis": "snippet",
+     "source": "Women's Health",
+     "title": "Can Salmon Sperm Skincare Make You Look Younger? Here's What Experts Thing of the K-Beauty Trend.",
+     "url": "https://www.womenshealthmag.com/beauty/a70906995/salmon-sperm-skincare-benefits/",
+     "domain": "womenshealthmag.com",
+     "date": "2026-04-02",
+     "date_approx": false,
+     "date_raw": "Apr 2, 2026"
+    }
+   ]
+  },
+  "Oil Control Skincare": {
+   "queries": [
+    {
+     "query": "คุมมัน",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "oil control skincare",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "หน้ามัน",
+     "results": 5,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "คุมมัน",
+     "quote": "เผย 7 ไพรเมอร์คุมมัน อำพรางรูขุมขน ผิวหน้าเนียน",
+     "basis": "article",
+     "source": "Vogue Thailand",
+     "title": "เผย 7 ไพรเมอร์คุมมัน อำพรางรูขุมขน ผิวหน้าเนียน เมกอัพติดทนทั้งวัน",
+     "url": "https://vogue.co.th/beauty/article/make-up-primer-oil-control",
+     "domain": "vogue.co.th",
+     "date": "2026-01-17",
+     "date_approx": false,
+     "date_raw": "17 ม.ค. 2569"
+    },
+    {
+     "query": "คุมมัน",
+     "quote": "10 แป้งคุมมัน ยี่ห้อไหนดี 2026 คุมมันเก่ง",
+     "basis": "article",
+     "source": "thairath.co.th",
+     "title": "10 แป้งคุมมัน ยี่ห้อไหนดี 2026 คุมมันเก่ง ช่วยล็อกเมกอัพให้ติดทนทั้งวัน",
+     "url": "https://www.thairath.co.th/shopping/beauty-and-personal-care/1001054",
+     "domain": "thairath.co.th",
+     "date": "2026-06-29",
+     "date_approx": false,
+     "date_raw": "29 มิ.ย. 2569"
+    },
+    {
+     "query": "oil control skincare",
+     "quote": "Oily skin isn't about removing all oil - it's about balance.",
+     "basis": "article",
+     "source": "British GQ",
+     "title": "Skin getting oily by noon? Here’s how keep it in check, according to the experts",
+     "url": "https://www.gq-magazine.co.uk/article/mens-skincare-routine-for-oily-skin",
+     "domain": "gq-magazine.co.uk",
+     "date": "2026-06-20",
+     "date_approx": false,
+     "date_raw": "Jun 20, 2026"
+    },
+    {
+     "query": "oil control skincare",
+     "quote": "Oily skin requires certain formulas for a shine-free finish.",
+     "basis": "snippet",
+     "source": "Who What Wear",
+     "title": "Oily Skin Needs Structure—7 Products Dermatologists Say You Should Be Using",
+     "url": "https://www.whowhatwear.com/beauty/skin/best-skincare-for-oily-skin",
+     "domain": "whowhatwear.com",
+     "date": "2026-04-30",
+     "date_approx": false,
+     "date_raw": "Apr 30, 2026"
+    }
+   ]
+  },
+  "Waterproof Makeup": {
+   "queries": [
+    {
+     "query": "ติดทน",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "กันน้ำกันเหงื่อ",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "waterproof makeup",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    }
+   ],
+   "items": [
+    {
+     "query": "ติดทน",
+     "quote": "ลิปสติก กันน้ำ ติดทนนาน ไม่ต้องหยิบมาเติมบ่อย",
+     "basis": "article",
+     "source": "Vogue Thailand",
+     "title": "6 ลิปสติก กันน้ำ ติดทนนาน ไม่ต้องหยิบมาเติมบ่อย",
+     "url": "https://vogue.co.th/beauty/article/waterproof-lipstick",
+     "domain": "vogue.co.th",
+     "date": "2026-04-02",
+     "date_approx": false,
+     "date_raw": "2 เม.ย. 2569"
+    },
+    {
+     "query": "ติดทน",
+     "quote": "15 บลัชออน ยี่ห้อไหนดี 2026 แก้มสวยละมุน สีติดทนนาน",
+     "basis": "article",
+     "source": "thairath.co.th",
+     "title": "15 บลัชออน ยี่ห้อไหนดี 2026 แก้มสวยละมุน สีติดทนนาน",
+     "url": "https://www.thairath.co.th/shopping/beauty-and-personal-care/1000932",
+     "domain": "thairath.co.th",
+     "date": "2026-02-23",
+     "date_approx": false,
+     "date_raw": "23 ก.พ. 2569"
+    },
+    {
+     "query": "กันน้ำกันเหงื่อ",
+     "quote": "5 เครื่องสำอาง กันน้ำกันเหงื่อ ราคาถูกและดีในเซเว่น",
+     "basis": "article",
+     "source": "TrueID",
+     "title": "5 เครื่องสำอาง กันน้ำกันเหงื่อ ราคาถูกและดีในเซเว่น ปี 2026 หน้าเป๊ะสู้แดด ไม่ไหลเยิ้ม!",
+     "url": "https://women.trueid.net/detail/VO9YXaLe6nNO",
+     "domain": "women.trueid.net",
+     "date": "2026-03-18",
+     "date_approx": false,
+     "date_raw": "18 มี.ค. 2569"
+    },
+    {
+     "query": "กันน้ำกันเหงื่อ",
+     "quote": "ครีมกันแดดตัวไหนดี กันน้ำ กันเหงื่อ เอาอยู่ทุกสถานการณ์",
+     "basis": "title",
+     "source": "Lifestyle Asia",
+     "title": "ครีมกันแดดตัวไหนดี กันน้ำ กันเหงื่อ เอาอยู่ทุกสถานการณ์",
+     "url": "https://www.lifestyleasia.com/bk-th/beauty-grooming/skin/best-waterproof-sunscreen-for-face-and-body/",
+     "domain": "lifestyleasia.com",
+     "date": "2026-11-29",
+     "date_approx": true,
+     "date_raw": "1 วันที่ผ่านมา"
+    }
+   ]
+  },
+  "Azelaic Acid Skincare": {
+   "queries": [
+    {
+     "query": "azelaic acid skincare",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "อะเซลาอิก",
+     "results": 0,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "azelaic acid skincare",
+     "quote": "Azelaic acid is an acne-fighting ingredient for those with sensitive skin",
+     "basis": "article",
+     "source": "NBC News",
+     "title": "Have acne, rosacea or dark spots? This skin care ingredient can tame all three",
+     "url": "https://www.nbcnews.com/select/shopping/best-azelaic-acid-products-rcna343499",
+     "domain": "nbcnews.com",
+     "date": "2026-05-19",
+     "date_approx": false,
+     "date_raw": "May 19, 2026"
+    },
+    {
+     "query": "azelaic acid skincare",
+     "quote": "Azelaic acid can fight acne, calm redness, and fade dark spots",
+     "basis": "snippet",
+     "source": "Verywell Health",
+     "title": "Azelaic Acid Is Trending for Acne-Prone Skin—A Dermatologist Explains Why",
+     "url": "https://www.verywellhealth.com/azelaic-acid-for-acne-prone-skin-12138445",
+     "domain": "verywellhealth.com",
+     "date": "2026-10-31",
+     "date_approx": true,
+     "date_raw": "1 month ago"
+    }
+   ]
+  },
+  "Smooth Hair Care": {
+   "queries": [
+    {
+     "query": "smooth hair",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "ผมนุ่มลื่น",
+     "results": 5,
+     "rejected": "too few results about the query"
+    },
+    {
+     "query": "ยืดผม",
+     "results": 5,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "smooth hair",
+     "quote": "6 Steps to Smooth, Frizz-Free Hair",
+     "basis": "title",
+     "source": "Vogue",
+     "title": "6 Steps to Smooth, Frizz-Free Hair",
+     "url": "https://www.vogue.com/article/how-to-fix-frizzy-hair",
+     "domain": "vogue.com",
+     "date": "2026-09-22",
+     "date_approx": false,
+     "date_raw": "Sep 22, 2026"
+    },
+    {
+     "query": "smooth hair",
+     "quote": "This Viral $69 Blow-Dry Brush Gave Me Smooth, Bouncy Hair in 10 Minutes",
+     "basis": "title",
+     "source": "Yahoo",
+     "title": "This Viral $69 Blow-Dry Brush Gave Me Smooth, Bouncy Hair in 10 Minutes",
+     "url": "https://shopping.yahoo.com/beauty/hair/articles/viral-69-blow-dry-brush-202116708.html",
+     "domain": "shopping.yahoo.com",
+     "date": "2026-05-14",
+     "date_approx": false,
+     "date_raw": "May 14, 2026"
+    }
+   ]
+  },
+  "Caffeine Eye Care": {
+   "queries": [
+    {
+     "query": "คาเฟอีน ใต้ตา",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "caffeine eye",
+     "results": 5,
+     "quotes_given": 3,
+     "quotes_verified": 2,
+     "quotes_dropped": {
+      "not_in_results": 1
+     },
+     "llm_failed": false
+    }
+   ],
+   "items": [
+    {
+     "query": "คาเฟอีน ใต้ตา",
+     "quote": "ยังมีกรดไฮยาลูโรนิก คาเฟอีน และเซราไมด์ช่วยเติมความชุ่มชื้น",
+     "basis": "article",
+     "source": "GQThailand",
+     "title": "6 อายมาสก์กู้ใต้ตาคล้ำ ตัวช่วยสำหรับคนนอนดึก",
+     "url": "https://gqthailand.com/article/eye-masks-for-dark-circles",
+     "domain": "gqthailand.com",
+     "date": "2025-12-08",
+     "date_approx": false,
+     "date_raw": "8 ธ.ค. 2568"
+    },
+    {
+     "query": "คาเฟอีน ใต้ตา",
+     "quote": "ผสานสปิคูลที่ละลายได้, PDRN จากพืช, คาเฟอีน และไนอะซินาไมด์",
+     "basis": "article",
+     "source": "Hypebae",
+     "title": "Jin วง BTS เปิดตัวแผ่นแปะใต้ตารุ่นแรกจาก Laneige",
+     "url": "https://hypebae.com/th/2026/9/laneige-bts-jin-bouncy-firm-cooling-hydrogel-eye-patches-campaign-where-to-buy",
+     "domain": "hypebae.com",
+     "date": "2026-09-18",
+     "date_approx": false,
+     "date_raw": "18 ก.ย. 2569"
+    },
+    {
+     "query": "caffeine eye",
+     "quote": "Caffeine acts mainly as a vasoconstrictor, meaning it temporarily constricts superficial blood vessels",
+     "basis": "article",
+     "source": "Allure",
+     "title": "We Found the Best Caffeine Eye Creams for Tired, Puffy Eyes",
+     "url": "https://www.allure.com/story/best-caffeine-eye-creams",
+     "domain": "allure.com",
+     "date": "2026-03-08",
+     "date_approx": false,
+     "date_raw": "Mar 8, 2026"
+    },
+    {
+     "query": "caffeine eye",
+     "quote": "topical caffeine may be helpful to temporarily constrict the blood vessels",
+     "basis": "article",
+     "source": "Vogue",
+     "title": "The Best Caffeine Eye Creams Are Powerful Enough to Fade Dark Circles",
+     "url": "https://www.vogue.com/article/best-caffeine-eye-cream",
+     "domain": "vogue.com",
+     "date": "2025-12-11",
+     "date_approx": false,
+     "date_raw": "Dec 11, 2025"
+    }
+   ]
+  },
+  "Beauty Drink Supplements": {
+   "queries": [
+    {
+     "query": "beauty drink",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "คอลลาเจนผง",
+     "results": 5,
+     "rejected": "too few results about the query"
+    },
+    {
+     "query": "กลูต้าแบบกิน",
+     "results": 5,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "beauty drink",
+     "quote": "Advanced Skin Hydration is essentially a beauty drink with a science-backed formula",
+     "basis": "article",
+     "source": "W Magazine",
+     "title": "Putting Kylie Jenner’s Hydration Drink to a 30-Day Test",
+     "url": "https://www.wmagazine.com/beauty/kylie-jenner-sprinter-k2o-advanced-skin-hydration-drink-review",
+     "domain": "wmagazine.com",
+     "date": "2026-05-19",
+     "date_approx": false,
+     "date_raw": "May 19, 2026"
+    },
+    {
+     "query": "beauty drink",
+     "quote": "Met Foods just launched Mushus, a range of sparkling fruit drinks that target beauty",
+     "basis": "article",
+     "source": "Plant Based News",
+     "title": "Met Foods Introduces Sparkling Fruit Skincare Drinks Featuring Vegan Collagen",
+     "url": "https://plantbasednews.org/news/met-foods-sparkling-fruit-skincare-drinks/",
+     "domain": "plantbasednews.org",
+     "date": "2026-05-26",
+     "date_approx": false,
+     "date_raw": "May 26, 2026"
+    }
+   ]
+  },
+  "Skin Barrier Care": {
+   "queries": [
+    {
+     "query": "skin barrier",
+     "results": 5,
+     "quotes_given": 3,
+     "quotes_verified": 2,
+     "quotes_dropped": {
+      "too_long": 1
+     },
+     "llm_failed": false
+    },
+    {
+     "query": "สกินแบริเออร์",
+     "results": 5,
+     "rejected": "too few results about the query"
+    },
+    {
+     "query": "บำรุงผิวชั้นนอก",
+     "results": 5,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "skin barrier",
+     "quote": "The skin barrier is crucial for protecting against environmental challenges, preventing water loss",
+     "basis": "article",
+     "source": "Nature",
+     "title": "SERPINB7 maintains skin barrier by regulating protein O-GalNAc glycosylation",
+     "url": "https://www.nature.com/articles/s41420-025-02935-6",
+     "domain": "nature.com",
+     "date": "2025-12-30",
+     "date_approx": false,
+     "date_raw": "Dec 30, 2025"
+    },
+    {
+     "query": "skin barrier",
+     "quote": "Skin barrier protection is emerging as the next major focus in skincare",
+     "basis": "snippet",
+     "source": "Forbes",
+     "title": "Why Skin Barrier Protection Is Beauty’s Next Big Trend",
+     "url": "https://www.forbes.com/sites/laiafarrangraves/2026/10/06/why-skin-barrier-protection-is-beautys-next-big-trend/",
+     "domain": "forbes.com",
+     "date": "2026-10-31",
+     "date_approx": true,
+     "date_raw": "1 month ago"
+    }
+   ]
+  },
+  "Matte Foundation": {
+   "queries": [
+    {
+     "query": "matte foundation",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "หน้าแมท",
+     "results": 5,
+     "rejected": "too few results about the query"
+    },
+    {
+     "query": "แป้งคุมมัน",
+     "results": 5,
+     "rejected": "too few results about the query"
+    }
+   ],
+   "items": [
+    {
+     "query": "matte foundation",
+     "quote": "These Matte Foundations Make Skin Look Airbrushed",
+     "basis": "title",
+     "source": "Allure",
+     "title": "These Matte Foundations Make Skin Look Airbrushed",
+     "url": "https://www.allure.com/story/best-matte-foundation",
+     "domain": "allure.com",
+     "date": "2026-06-25",
+     "date_approx": false,
+     "date_raw": "Jun 25, 2026"
+    },
+    {
+     "query": "matte foundation",
+     "quote": "Rare Beauty is debuting a brand new foundation",
+     "basis": "article",
+     "source": "NewBeauty",
+     "title": "Selena Gomez Has Been Secretly Wearing This New Rare Beauty Foundation for Months",
+     "url": "https://www.newbeauty.com/view/selena-gomez-rare-beauty-matte-foundation",
+     "domain": "newbeauty.com",
+     "date": "2026-03-27",
+     "date_approx": false,
+     "date_raw": "Mar 27, 2026"
+    }
+   ]
+  },
+  "Damaged Hair Repair": {
+   "queries": [
+    {
+     "query": "ผมเสีย",
+     "results": 5,
+     "quotes_given": 2,
+     "quotes_verified": 2,
+     "quotes_dropped": {},
+     "llm_failed": false
+    },
+    {
+     "query": "bond repair hair",
+     "results": 5,
+     "quotes_given": 3,
+     "quotes_verified": 2,
+     "quotes_dropped": {
+      "not_in_results": 1
+     },
+     "llm_failed": false
+    }
+   ],
+   "items": [
+    {
+     "query": "ผมเสีย",
+     "quote": "หมดปัญหาผมแห้งเสีย จัดแต่งทรงง่าย",
+     "basis": "article",
+     "source": "Vogue Thailand",
+     "title": "แนะนำ 7 สเปรย์กันความร้อน หมดปัญหาผมแห้งเสีย จัดแต่งทรงง่าย",
+     "url": "https://vogue.co.th/beauty/article/heat-protecter-spray",
+     "domain": "vogue.co.th",
+     "date": "2026-01-23",
+     "date_approx": false,
+     "date_raw": "23 ม.ค. 2569"
+    },
+    {
+     "query": "ผมเสีย",
+     "quote": "กู้ผิว-ผมเสียหลังสงกรานต์",
+     "basis": "article",
+     "source": "Sanook",
+     "title": "found & found ชวนกู้ผิว-ผมเสียหลังสงกรานต์ ด้วย 8 ไอเทม J/K Beauty ฟื้นลุคให้กลับมาปังอีกครั้ง",
+     "url": "https://www.sanook.com/women/268949/",
+     "domain": "sanook.com",
+     "date": "2026-04-24",
+     "date_approx": false,
+     "date_raw": "24 เม.ย. 2569"
+    },
+    {
+     "query": "bond repair hair",
+     "quote": "A bond repair treatment goes in and physically relinks the broken bits back together.",
+     "basis": "article",
+     "source": "Who What Wear",
+     "title": "Since Adding This Product to My Routine, My Hair Has Never Been Stronger or Smoother",
+     "url": "https://www.whowhatwear.com/beauty/hair/best-bond-repair-masks",
+     "domain": "whowhatwear.com",
+     "date": "2026-04-27",
+     "date_approx": false,
+     "date_raw": "Apr 27, 2026"
+    },
+    {
+     "query": "bond repair hair",
+     "quote": "Bond repair treatments have earned their place as a hair care staple",
+     "basis": "article",
+     "source": "Cosmopolitan",
+     "title": "13 best bond repair treatments to fix breakage, frizz and split ends",
+     "url": "https://www.cosmopolitan.com/uk/beauty-hair/hair/g60229957/best-bond-repair-treatment/",
+     "domain": "cosmopolitan.com",
+     "date": "2026-11-09",
+     "date_approx": true,
+     "date_raw": "3 weeks ago"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,262 @@
+{
+  "cluster_analysis": [
+    {
+      "cluster_name": "Salmon DNA Skincare",
+      "keywords": [
+        "pdrn"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Organic Seasonality",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Salmon DNA Skincare is expected to change +34% by year 1 and -15% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'pdrn', 'แซลมอน dna', and 'salmon dna'.",
+      "driver_explanation": "Search interest is expected to change +34% in year 1, +34% in year 1 and -15% in year 5 compared with the last 12 months (above market median in year 1). Interest is seasonal, peaking around May and Jun (swing 233%).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 34.3,
+        "year_2": 6.4,
+        "year_3": -14.0,
+        "year_4": -12.4,
+        "year_5": -15.0
+      },
+      "intent_evidence": [
+        "pdrn",
+        "แซลมอน dna",
+        "salmon dna"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Oil Control Skincare",
+      "keywords": [
+        "oily_skin"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Oil Control Skincare is expected to change +50% by year 1 and -2% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'คุมมัน', 'หน้ามัน' and 'oil control'.",
+      "driver_explanation": "Search interest is expected to change +50% in year 1, +50% in year 1 and -2% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 50.5,
+        "year_2": -8.4,
+        "year_3": -12.5,
+        "year_4": -20.5,
+        "year_5": -1.7
+      },
+      "intent_evidence": [
+        "คุมมัน",
+        "หน้ามัน",
+        "oil control"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Waterproof Makeup",
+      "keywords": [
+        "long_wear"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Waterproof Makeup is expected to change +18% by year 1 and -16% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'ติดทน', 'กันน้ำกันเหงื่อ', and 'waterproof makeup'.",
+      "driver_explanation": "Search interest is expected to change +18% in year 1, +18% in year 1 and -16% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 17.6,
+        "year_2": -12.1,
+        "year_3": -17.3,
+        "year_4": -24.1,
+        "year_5": -16.0
+      },
+      "intent_evidence": [
+        "ติดทน",
+        "กันน้ำกันเหงื่อ",
+        "waterproof makeup"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Azelaic Acid Skincare",
+      "keywords": [
+        "azelaic"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Organic Seasonality",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Azelaic Acid Skincare is expected to change +26% by year 1 and -22% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'อะเซลาอิก' and 'azelaic acid'.",
+      "driver_explanation": "Search interest is expected to change +26% in year 1, +26% in year 1 and -22% in year 5 compared with the last 12 months (above market median in year 1). Interest is seasonal, peaking around Mar and Apr (swing 51%).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 25.8,
+        "year_2": -6.8,
+        "year_3": -29.1,
+        "year_4": -34.7,
+        "year_5": -21.8
+      },
+      "intent_evidence": [
+        "อะเซลาอิก",
+        "azelaic acid"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Smooth Hair Care",
+      "keywords": [
+        "smooth_hair"
+      ],
+      "trend_stage": "Declining",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Smooth Hair Care is expected to change +24% by year 1 and -30% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'ผมนุ่มลื่น', 'ยืดผม', and 'smooth hair'.",
+      "driver_explanation": "Search interest is expected to change +24% in year 1, +24% in year 1 and -30% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 24.1,
+        "year_2": 24.5,
+        "year_3": 9.2,
+        "year_4": -39.8,
+        "year_5": -30.1
+      },
+      "intent_evidence": [
+        "ผมนุ่มลื่น",
+        "ยืดผม",
+        "smooth hair"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Caffeine Eye Care",
+      "keywords": [
+        "caffeine"
+      ],
+      "trend_stage": "Growing",
+      "primary_driver": "Organic Seasonality",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Caffeine Eye Care is expected to change +18% by year 1 and +86% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'คาเฟอีน ใต้ตา' and 'caffeine eye' for under-eye care.",
+      "driver_explanation": "Search interest is expected to change +18% in year 1, +18% in year 1 and +86% in year 5 compared with the last 12 months (above market median in year 1). Interest is seasonal, peaking around Oct and Nov (swing 600%).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 17.6,
+        "year_2": 39.6,
+        "year_3": 51.0,
+        "year_4": 54.4,
+        "year_5": 86.1
+      },
+      "intent_evidence": [
+        "คาเฟอีน ใต้ตา",
+        "caffeine eye"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Beauty Drink Supplements",
+      "keywords": [
+        "beauty_drink"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Beauty Drink Supplements is expected to change +14% by year 1 and +2% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'คอลลาเจนผง', 'กลูต้าแบบกิน' and 'beauty drink'.",
+      "driver_explanation": "Search interest is expected to change +14% in year 1, +14% in year 1 and +2% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 13.5,
+        "year_2": 9.0,
+        "year_3": -0.4,
+        "year_4": -2.9,
+        "year_5": 1.6
+      },
+      "intent_evidence": [
+        "คอลลาเจนผง",
+        "กลูต้าแบบกิน",
+        "beauty drink"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Skin Barrier Care",
+      "keywords": [
+        "barrier"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Skin Barrier Care is expected to change +14% by year 1 and +3% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'skin barrier', 'สกินแบริเออร์' and 'บำรุงผิวชั้นนอก'.",
+      "driver_explanation": "Search interest is expected to change +14% in year 1, +14% in year 1 and +3% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 13.5,
+        "year_2": 0.7,
+        "year_3": -15.3,
+        "year_4": -16.6,
+        "year_5": 3.0
+      },
+      "intent_evidence": [
+        "skin barrier",
+        "สกินแบริเออร์",
+        "บำรุงผิวชั้นนอก"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Matte Foundation",
+      "keywords": [
+        "matte_finish"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Matte Foundation is expected to change +10% by year 1 and -16% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'หน้าแมท', 'แป้งคุมมัน', and 'matte foundation'.",
+      "driver_explanation": "Search interest is expected to change +10% in year 1, +10% in year 1 and -16% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 9.7,
+        "year_2": 10.5,
+        "year_3": 9.9,
+        "year_4": -18.6,
+        "year_5": -15.6
+      },
+      "intent_evidence": [
+        "หน้าแมท",
+        "แป้งคุมมัน",
+        "matte foundation"
+      ],
+      "text_source": "evidence"
+    },
+    {
+      "cluster_name": "Damaged Hair Repair",
+      "keywords": [
+        "damaged_hair"
+      ],
+      "trend_stage": "Stable",
+      "primary_driver": "Mixed/Uncertain",
+      "estimated_duration": null,
+      "executive_summary": "Search interest in Damaged Hair Repair is expected to change +21% by year 1 and -19% by year 5 compared with the last 12 months (above market median in year 1).",
+      "consumer_intent_signal": "People in Thailand search for 'ผมเสีย', 'ฟื้นฟูผมเสีย', and 'bond repair'.",
+      "driver_explanation": "Search interest is expected to change +21% in year 1, +21% in year 1 and -19% in year 5 compared with the last 12 months (above market median in year 1).",
+      "risk_scenario_if_forecast_fails": "Actual search growth could fall short of the expected path; later years are much less certain than years 1, so read the five-year figure as a direction.",
+      "expected_search_growth_pct": {
+        "year_1": 21.2,
+        "year_2": 6.4,
+        "year_3": -9.3,
+        "year_4": -24.3,
+        "year_5": -18.7
+      },
+      "intent_evidence": [
+        "ผมเสีย",
+        "ฟื้นฟูผมเสีย",
+        "bond repair"
+      ],
+      "text_source": "evidence"
+    }
+  ]
+}

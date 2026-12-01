@@ -1,0 +1,63 @@
+{
+  "mega_trend_name": "Science-Backed Skincare and Long-Lasting Beauty",
+  "macro_direction": "Thai consumers are rapidly adopting niche, ingredient-led skincare trends like Salmon DNA and Azelaic Acid while maintaining strong interest in functional makeup formats like matte foundation and waterproof products.",
+  "core_concept": "The trend is defined by a surge in technical skincare searches and regulatory activity, specifically a 339% increase in Salmon DNA Skincare searches and 821 Thai FDA notifications, alongside sustained interest in oil control and long-wear makeup aesthetics.",
+  "3_month_projection": "",
+  "key_risk": "High volatility is evident as some trends like Azelaic Acid Skincare show 279% search growth but zero Thai FDA notifications, indicating potential regulatory or supply gaps.",
+  "key_opportunity": "Caffeine Eye Care shows a strong long-term growth forecast with 'year_5 86.1' expected search growth, significantly outperforming the market median.",
+  "evidence": [
+    "Thai search last 12 months vs the 12 before: 339%",
+    "Thai FDA notifications last 12 months: 821 (411% vs the 12 months before)",
+    "Thai search last 12 months vs the 12 before: 279%",
+    "year_1 34.3, year_2 6.4, year_3 -14.0, year_4 -12.4, year_5 -15.0"
+  ],
+  "_audit": {
+    "top_quotes_given": 4,
+    "top_quotes_verified": 4,
+    "fields_blanked": [],
+    "top_quotes_not_found": []
+  },
+  "emerging_personas": [
+    {
+      "name": "Ingredient-Conscious Skincare Adopter",
+      "description": "Searchers driving a 339% increase in Salmon DNA Skincare queries and a 279% increase in Azelaic Acid Skincare queries, focusing on technical ingredients.",
+      "value_driver": "",
+      "channel_preference": "",
+      "evidence": [
+        "Thai search last 12 months vs the 12 before: 339%",
+        "Thai search last 12 months vs the 12 before: 279%"
+      ]
+    },
+    {
+      "name": "Functional Makeup Seeker",
+      "description": "Consumers searching for specific aesthetic outcomes like 'waterproof makeup', 'กันน้ำกันเหงื่อ', 'หน้าแมท', and 'oil control'.",
+      "value_driver": "",
+      "channel_preference": "",
+      "evidence": [
+        "ติดทน | กันน้ำกันเหงื่อ | waterproof makeup",
+        "หน้าแมท | แป้งคุมมัน | matte foundation",
+        "คุมมัน | หน้ามัน | oil control"
+      ]
+    }
+  ],
+  "cross_dimensional_signals": [
+    {
+      "dimensions": "SOCIETY + TECHNOLOGY",
+      "signal": "The 339% surge in Salmon DNA Skincare searches coincides with 821 Thai FDA notifications for the category, showing simultaneous consumer interest and regulatory activity.",
+      "implication": "",
+      "evidence": [
+        "Thai search last 12 months vs the 12 before: 339%",
+        "Thai FDA notifications last 12 months: 821 (411% vs the 12 months before)"
+      ]
+    },
+    {
+      "dimensions": "SOCIETY + INDUSTRY",
+      "signal": "Caffeine Eye Care searches have only started recently from near zero, while the forecast model predicts 86.1% growth in year five, the highest among tracked trends.",
+      "implication": "",
+      "evidence": [
+        "searches only started recently from near zero",
+        "year_1 17.6, year_2 39.6, year_3 51.0, year_4 54.4, year_5 86.1"
+      ]
+    }
+  ]
+}

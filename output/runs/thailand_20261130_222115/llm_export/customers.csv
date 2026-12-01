@@ -1,0 +1,2 @@
+﻿run_id,customer,n_skus,portfolio_categories,price_min_thb,price_median_thb,price_max_thb,overall_level,overall_level_ord,overall_trends_at_level,n_trends_checked,n_trends_graded,n_excellent,n_good,n_average,n_below_average,one_trend_from_level,strongest_trend_id,opportunity_trend_id,quick_win_trend_id,build_trend_ids,not_checked_trends
+thailand_20261130_222115,MizuMi,148,Skin Care:82; Sun Care:63; Colour Cosmetics:3,39.0,245.0,890.0,good,3,7,9,9,2,5,0,2,,skin-barrier-care,smooth-hair-care,beauty-drink-supplements,smooth-hair-care; damaged-hair-repair,

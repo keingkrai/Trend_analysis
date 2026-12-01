@@ -1,0 +1,16 @@
+{
+  "query": "beauty and personal care (Thailand)",
+  "current_trend_strength": "Strong",
+  "overall_direction": "Stable",
+  "estimated_trend_duration": null,
+  "summary": "Search interest in the beauty and personal care sector is projected to rise by a median of 20.8% in year 1 before declining 11.7% by year 5, with all 15 tracked trends performing above the market median in the first year. The highest growth areas center on oil control and scalp care, specifically Oil Control Skincare and Oily Scalp Care, alongside scientifically advanced ingredients like Salmon DNA Skincare and Ectoin Skincare. While most trends show a deceleration after the first year, Ectoin Skincare and Hydrogel Eye Patch are notable for maintaining substantial long-term growth projections through year 5.",
+  "summary_source": "llm",
+  "basis": {
+    "short_year": 1,
+    "long_year": 5,
+    "median_change_pct_short": 20.8,
+    "median_change_pct_long": -11.7,
+    "median_durability": null,
+    "n_trends": 15
+  }
+}

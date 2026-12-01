@@ -1,0 +1,522 @@
+{
+ "schema_version": "1.2",
+ "run_id": "thailand_20261130_222115",
+ "data_as_of": "Oct 2026",
+ "customer": "MizuMi",
+ "summary": {
+  "overall_level": "good",
+  "overall_meaning": "7 of 9 checked trends reach good or better (overall level = highest level reached by more than half of the trends)",
+  "trends_by_level": {
+   "excellent": 2,
+   "good": 5,
+   "average": 0,
+   "below_average": 2
+  },
+  "strongest_trend": {
+   "trend_id": "skin-barrier-care",
+   "trend": "Skin Barrier Care"
+  },
+  "growth_opportunity_not_ready": {
+   "trend_id": "smooth-hair-care",
+   "trend": "Smooth Hair Care"
+  },
+  "quick_win_closest_to_market_leader": {
+   "trend_id": "beauty-drink-supplements",
+   "trend": "Beauty Drink Supplements"
+  },
+  "growing_trends_not_ready": [
+   {
+    "trend_id": "smooth-hair-care",
+    "trend": "Smooth Hair Care"
+   },
+   {
+    "trend_id": "damaged-hair-repair",
+    "trend": "Damaged Hair Repair"
+   }
+  ],
+  "portfolio": {
+   "n_skus": 148,
+   "price_thb": {
+    "min": 39.0,
+    "median": 245.0,
+    "max": 890.0
+   },
+   "top_categories": [
+    {
+     "category": "Skin Care",
+     "n": 82
+    },
+    {
+     "category": "Sun Care",
+     "n": 63
+    },
+    {
+     "category": "Colour Cosmetics",
+     "n": 3
+    }
+   ]
+  }
+ },
+ "market_median_search_change_pct": {
+  "year_1": -2.8,
+  "year_2": -5.0,
+  "year_3": -5.7,
+  "year_4": -13.7,
+  "year_5": -10.0
+ },
+ "trends": [
+  {
+   "trend_id": "oil-control-skincare",
+   "trend": "Oil Control Skincare",
+   "stage": "Stable",
+   "keywords": "คุมมัน; หน้ามัน; oil control",
+   "consumer_intent": "People in Thailand search for 'คุมมัน', 'หน้ามัน' and 'oil control'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -12.5,
+     "year_5": -1.7
+    },
+    "growth_score": {
+     "year_3": 0.3589,
+     "year_5": 0.6694
+    },
+    "past_12m_change_pct": 67.1
+   },
+   "fit": {
+    "level": "good",
+    "meaning": "Sells well (top 20% by sales in its shop) but is NOT among the closest products to the trend.",
+    "action_group": "defend",
+    "category": "Colour Cosmetics",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": false,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 17
+   },
+   "best_product": {
+    "name": "MizuMi Lip Oil Serum 1.6g",
+    "price_thb": 145.0,
+    "size": 1.6,
+    "unit": "g",
+    "unit_price_thb": 90.62,
+    "is_mini": false,
+    "similarity": 0.2898,
+    "rank_in_category": 506,
+    "category_size": 8424,
+    "top_pct_in_category": 6.01,
+    "why_it_matches": "The product focuses on lip hydration and plumping, not oil control for skin.",
+    "why_it_matches_th": "ผลิตภัณฑ์เน้นเติมความชุ่มชื้นและเติมให้ปากดูอวบ ไม่ใช่ผลิตภัณฑ์ควบคุมความมันบนใบหน้า"
+   },
+   "market_leader": {
+    "brand": "KATE",
+    "product": "KATE The BB (Cover & Oil Block) 30g #Ex-1",
+    "price_thb": 441.0,
+    "similarity": 0.4699,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.1802
+   }
+  },
+  {
+   "trend_id": "salmon-dna-skincare",
+   "trend": "Salmon DNA Skincare",
+   "stage": "Stable",
+   "keywords": "pdrn; แซลมอน dna; salmon dna",
+   "consumer_intent": "People in Thailand search for 'pdrn', 'แซลมอน dna', and 'salmon dna'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -14.0,
+     "year_5": -15.0
+    },
+    "growth_score": {
+     "year_3": 0.3065,
+     "year_5": 0.3387
+    },
+    "past_12m_change_pct": 338.6
+   },
+   "fit": {
+    "level": "good",
+    "meaning": "Sells well (top 20% by sales in its shop) but is NOT among the closest products to the trend.",
+    "action_group": "defend",
+    "category": "Skin Care",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": false,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 19
+   },
+   "best_product": {
+    "name": "MizuMi Multi-Micellar 4X Smooth Cleansing Water Hydrating 500ml",
+    "price_thb": 245.0,
+    "size": 500.0,
+    "unit": "ml",
+    "unit_price_thb": 0.49,
+    "is_mini": false,
+    "similarity": 0.1166,
+    "rank_in_category": 449,
+    "category_size": 6332,
+    "top_pct_in_category": 7.09,
+    "why_it_matches": "not available - no reason text was produced for this product; do not invent one"
+   },
+   "market_leader": {
+    "brand": "Rojukiss",
+    "product": "Rojukiss Pdrn10X Treatment Mask [24ml x 2pcs]",
+    "price_thb": 100.0,
+    "similarity": 0.3794,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.2628
+   }
+  },
+  {
+   "trend_id": "azelaic-acid-skincare",
+   "trend": "Azelaic Acid Skincare",
+   "stage": "Stable",
+   "keywords": "อะเซลาอิก; azelaic acid",
+   "consumer_intent": "People in Thailand search for 'อะเซลาอิก' and 'azelaic acid'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -29.1,
+     "year_5": -21.8
+    },
+    "growth_score": {
+     "year_3": 0.0161,
+     "year_5": 0.1411
+    },
+    "past_12m_change_pct": 278.9
+   },
+   "fit": {
+    "level": "excellent",
+    "meaning": "Close to the trend (top 5% of its category by similarity) and sells well (top 20% by sales in its shop).",
+    "action_group": "defend",
+    "category": "Skin Care",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": true,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 20
+   },
+   "best_product": {
+    "name": "MizuMi AHA BHA Acne Serum 13g",
+    "price_thb": 115.0,
+    "size": 13.0,
+    "unit": "g",
+    "unit_price_thb": 8.85,
+    "is_mini": false,
+    "similarity": 0.2626,
+    "rank_in_category": 239,
+    "category_size": 6332,
+    "top_pct_in_category": 3.77,
+    "why_it_matches": "The product reduces acne and minimizes pores, aligning with the trend focused on azelaic acid for skin care.",
+    "why_it_matches_th": "ผลิตภัณฑ์ช่วยลดสิวและกระชับรูขุมขน ตรงกับเทรนด์ที่เน้น azelaic acid ในการดูแลผิว"
+   },
+   "market_leader": {
+    "brand": "Yuskin",
+    "product": "Yuskin A Cream 120g",
+    "price_thb": 418.0,
+    "similarity": 0.3407,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.0781
+   }
+  },
+  {
+   "trend_id": "smooth-hair-care",
+   "trend": "Smooth Hair Care",
+   "stage": "Declining",
+   "keywords": "ผมนุ่มลื่น; ยืดผม; smooth hair",
+   "consumer_intent": "People in Thailand search for 'ผมนุ่มลื่น', 'ยืดผม', and 'smooth hair'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": 9.2,
+     "year_5": -30.1
+    },
+    "growth_score": {
+     "year_3": 0.8145,
+     "year_5": 0.0323
+    },
+    "past_12m_change_pct": 19.4
+   },
+   "fit": {
+    "level": "below_average",
+    "meaning": "The customer has no product in this trend's main category.",
+    "action_group": "build",
+    "category": "Hair Care",
+    "has_product_in_category": false
+   },
+   "closest_market_products": [
+    {
+     "brand": "OGX",
+     "product": "OGX Ever Straightening Brazilian Keratin Shampoo Smooth & Sleek 385ml",
+     "price_thb": 347.0,
+     "similarity": 0.4927,
+     "why_it_matches": "The product smooths and straightens hair, aligning with the trend's goal of achieving smooth, silky, and straight hair."
+    },
+    {
+     "brand": "Ellips",
+     "product": "Ellips Hair Vitamin - Smooth & Silky 6 capsules",
+     "price_thb": 65.0,
+     "similarity": 0.4902,
+     "why_it_matches": "The product provides heat protection, keratin replenishment, and moisture retention, aligning with the trend's focus on smooth, silky, and straight hair."
+    },
+    {
+     "brand": "Vita Keratin",
+     "product": "Vita Keratin Treatment Salon Daily Silky Straight 250ml",
+     "price_thb": 92.0,
+     "similarity": 0.485,
+     "why_it_matches": "The product's benefits align with the trend by offering a solution for smooth, silky, and straight hair through keratin treatment."
+    }
+   ]
+  },
+  {
+   "trend_id": "damaged-hair-repair",
+   "trend": "Damaged Hair Repair",
+   "stage": "Stable",
+   "keywords": "ผมเสีย; ฟื้นฟูผมเสีย; bond repair",
+   "consumer_intent": "People in Thailand search for 'ผมเสีย', 'ฟื้นฟูผมเสีย', and 'bond repair'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -9.3,
+     "year_5": -18.7
+    },
+    "growth_score": {
+     "year_3": 0.4234,
+     "year_5": 0.2218
+    },
+    "past_12m_change_pct": 34.7
+   },
+   "fit": {
+    "level": "below_average",
+    "meaning": "The customer has no product in this trend's main category.",
+    "action_group": "build",
+    "category": "Hair Care",
+    "has_product_in_category": false
+   },
+   "closest_market_products": [
+    {
+     "brand": "Moist Diane",
+     "product": "Hello Diane Goodbye Damage Repairing Treatment 400ml",
+     "price_thb": 320.0,
+     "similarity": 0.542,
+     "why_it_matches": "The product repairs dry and damaged hair, aligning with the trend of restoring damaged and dry hair."
+    },
+    {
+     "brand": "Lolane",
+     "product": "Lolane Pixxle Bond Resetter Treatment 500g",
+     "price_thb": 262.0,
+     "similarity": 0.5197,
+     "why_it_matches": "The product repairs damaged hair bonds and restores protein, aligning with the trend of addressing damaged and dry hair."
+    },
+    {
+     "brand": "Tresemme",
+     "product": "Tresemme Shampoo Bond Repair 380ml",
+     "price_thb": 139.0,
+     "similarity": 0.5194,
+     "why_it_matches": "Tresemme Shampoo addresses damaged and dry hair by strengthening and repairing, aligning with the need for bond repair and hair restoration."
+    }
+   ]
+  },
+  {
+   "trend_id": "waterproof-makeup",
+   "trend": "Waterproof Makeup",
+   "stage": "Stable",
+   "keywords": "ติดทน; กันน้ำกันเหงื่อ; waterproof makeup",
+   "consumer_intent": "People in Thailand search for 'ติดทน', 'กันน้ำกันเหงื่อ', and 'waterproof makeup'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -17.3,
+     "year_5": -16.0
+    },
+    "growth_score": {
+     "year_3": 0.2056,
+     "year_5": 0.3105
+    },
+    "past_12m_change_pct": 35.1
+   },
+   "fit": {
+    "level": "good",
+    "meaning": "Sells well (top 20% by sales in its shop) but is NOT among the closest products to the trend.",
+    "action_group": "maintain",
+    "category": "Colour Cosmetics",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": false,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 17
+   },
+   "best_product": {
+    "name": "MizuMi Lip Oil Serum 1.6g",
+    "price_thb": 145.0,
+    "size": 1.6,
+    "unit": "g",
+    "unit_price_thb": 90.62,
+    "is_mini": false,
+    "similarity": 0.2525,
+    "rank_in_category": 5119,
+    "category_size": 8424,
+    "top_pct_in_category": 60.77,
+    "why_it_matches": "not available - no reason text was produced for this product; do not invent one"
+   },
+   "market_leader": {
+    "brand": "ODBO",
+    "product": "ODBO Lash Up Waterproof Mascara 4.5g #D9007",
+    "price_thb": 159.0,
+    "similarity": 0.5556,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.3031
+   }
+  },
+  {
+   "trend_id": "skin-barrier-care",
+   "trend": "Skin Barrier Care",
+   "stage": "Stable",
+   "keywords": "skin barrier; สกินแบริเออร์; บำรุงผิวชั้นนอก",
+   "consumer_intent": "People in Thailand search for 'skin barrier', 'สกินแบริเออร์' and 'บำรุงผิวชั้นนอก'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -15.3,
+     "year_5": 3.0
+    },
+    "growth_score": {
+     "year_3": 0.2702,
+     "year_5": 0.7661
+    },
+    "past_12m_change_pct": 147.9
+   },
+   "fit": {
+    "level": "excellent",
+    "meaning": "Close to the trend (top 5% of its category by similarity) and sells well (top 20% by sales in its shop).",
+    "action_group": "maintain",
+    "category": "Skin Care",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": true,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 10
+   },
+   "best_product": {
+    "name": "MizuMi Skin Barrier Soothing Cream 45g",
+    "price_thb": 345.0,
+    "size": 45.0,
+    "unit": "g",
+    "unit_price_thb": 7.67,
+    "is_mini": false,
+    "similarity": 0.4647,
+    "rank_in_category": 11,
+    "category_size": 6332,
+    "top_pct_in_category": 0.17,
+    "why_it_matches": "The product strengthens the skin barrier, reducing irritation and acne, aligning with the trend focused on skin barrier protection.",
+    "why_it_matches_th": "ผลิตภัณฑ์ช่วยเสริมเกราะป้องกันผิวให้แข็งแรง ลดการระคายเคืองและปัญหาสิว ซึ่งตรงกับเทรนด์ที่เน้นการปกป้องเกราะผิว"
+   },
+   "market_leader": {
+    "brand": "The skin Collection",
+    "product": "The skin Collection Barrier 30ml",
+    "price_thb": 359.0,
+    "similarity": 0.5191,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.0544
+   }
+  },
+  {
+   "trend_id": "beauty-drink-supplements",
+   "trend": "Beauty Drink Supplements",
+   "stage": "Stable",
+   "keywords": "คอลลาเจนผง; กลูต้าแบบกิน; beauty drink",
+   "consumer_intent": "People in Thailand search for 'คอลลาเจนผง', 'กลูต้าแบบกิน' and 'beauty drink'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": -0.4,
+     "year_5": 1.6
+    },
+    "growth_score": {
+     "year_3": 0.6855,
+     "year_5": 0.7419
+    },
+    "past_12m_change_pct": 49.0
+   },
+   "fit": {
+    "level": "good",
+    "meaning": "Sells well (top 20% by sales in its shop) but is NOT among the closest products to the trend.",
+    "action_group": "maintain",
+    "category": "Skin Care",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": false,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 18
+   },
+   "best_product": {
+    "name": "MizuMi Advance Niosome C Concentrate Serum 30ml",
+    "price_thb": 445.0,
+    "size": 30.0,
+    "unit": "ml",
+    "unit_price_thb": 14.83,
+    "is_mini": false,
+    "similarity": 0.3071,
+    "rank_in_category": 593,
+    "category_size": 6332,
+    "top_pct_in_category": 9.37,
+    "why_it_matches": "not available - no reason text was produced for this product; do not invent one"
+   },
+   "market_leader": {
+    "brand": "SuperShades",
+    "product": "Supershades Glow Collagen Ampoule Pads 8 Pads",
+    "price_thb": 69.0,
+    "similarity": 0.4274,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.1203
+   }
+  },
+  {
+   "trend_id": "matte-foundation",
+   "trend": "Matte Foundation",
+   "stage": "Stable",
+   "keywords": "หน้าแมท; แป้งคุมมัน; matte foundation",
+   "consumer_intent": "People in Thailand search for 'หน้าแมท', 'แป้งคุมมัน', and 'matte foundation'.",
+   "forecast": {
+    "search_change_pct_vs_last_12m": {
+     "year_3": 9.9,
+     "year_5": -15.6
+    },
+    "growth_score": {
+     "year_3": 0.8306,
+     "year_5": 0.3306
+    },
+    "past_12m_change_pct": 27.2
+   },
+   "fit": {
+    "level": "good",
+    "meaning": "Sells well (top 20% by sales in its shop) but is NOT among the closest products to the trend.",
+    "action_group": "maintain",
+    "category": "Colour Cosmetics",
+    "has_product_in_category": true,
+    "best_product_close_to_trend": false,
+    "best_product_sales": "high",
+    "best_product_sales_top_pct_in_category": 17
+   },
+   "best_product": {
+    "name": "MizuMi Lip Oil Serum 1.6g",
+    "price_thb": 145.0,
+    "size": 1.6,
+    "unit": "g",
+    "unit_price_thb": 90.62,
+    "is_mini": false,
+    "similarity": 0.1414,
+    "rank_in_category": 8107,
+    "category_size": 8424,
+    "top_pct_in_category": 96.24,
+    "why_it_matches": "not available - no reason text was produced for this product; do not invent one"
+   },
+   "market_leader": {
+    "brand": "Time Phoria",
+    "product": "Time Phoria Timeless Optima Cover-Blur Skin Perfection Powder Foundation 8.5g #02N Ivora",
+    "price_thb": 359.0,
+    "similarity": 0.5873,
+    "is_customer_product": false,
+    "similarity_gap_to_customer": 0.4459
+   }
+  }
+ ],
+ "notes": [
+  "Levels (best to worst): excellent, good, average, below_average. A level is a BOX made of two measures for the customer's best product in the trend's main category (L2), both compared with all market products (Konvy) of that category: closeness to the trend (close = top 5% by description similarity) and sales (sells well = top 20% within the product's own shop). excellent = close and sells well; good = sells well but NOT close to the trend; average = close to the trend but does NOT sell as well; below_average = neither. So 'good' does not mean 'fairly close': read fit.meaning, best_product_close_to_trend and best_product_sales. Levels are relative ranks, not product quality.",
+  "Similarity = cosine similarity between the text description of the trend and of a product (0 to 1). Scores are low for every product (about 0.15 to 0.45) and mean something only inside one trend and category: 'close' is decided by the product's RANK in its category, so the same score can be close in a large category and not close in another. Do not read 0.26 as '26% match'.",
+  "Sales = cumulative units sold x current price shown by the shop (the review count when a sold-out product hides its counter), ranked within each shop, so older products are favoured. It is the market sales of this brand's products on Konvy, not the customer's own sales.",
+  "market_leader = the product of the same category that is CLOSEST to the trend by similarity. It is not the best seller and can be a cheap or different kind of product (a wipe, a gift set). similarity_gap_to_customer = its similarity minus the similarity of the customer's best product.",
+  "A customer here is a brand as sold in the Konvy catalogues. A level says how that brand's range sits against the trend in those shops; it does not say what a factory makes or could make for the customer. Do not claim that it does.",
+  "Trends are groups of search terms named by an AI. Judge what a trend is from its keywords and consumer_intent, not from its name, and say so when the keywords or searches mix unrelated topics (for example sunscreen and teeth whitening). stage (Growing, Peaking ...) is the life-cycle label written by the analysis; it is separate from the growth score.",
+  "action_group sorts each trend by two tests: high growth (the trend's year-3 growth score is at or above the median of the trends listed) and ready (the customer's best product is graded excellent or good). defend = high growth and ready; build = high growth and not ready; maintain = lower growth and ready; monitor = lower growth and not ready. 'growing_trends_not_ready' lists the build trends (high growth SCORE, so a trend whose stage is Peaking can be in it). strongest_trend = where the best product is graded best (a tie goes to the product closest to its trend); growth_opportunity_not_ready = the fastest-growing build trend; quick_win_closest_to_market_leader = among the other trends below excellent, the one whose best product has the smallest similarity gap to the market leader (an excellent trend can have a smaller gap and still not be the quick win).",
+  "Forecast numbers are expected Google Trends search interest vs the last 12 months, not sales. Use them to order trends; do not present year-4/5 percentages as promises. In back-tests the ranking of trends was only moderately reliable (rank correlation about 0.5 at year 1, about 0.4 at year 5) and the realised level was between 10% below and 12% above the forecast at year 3 and between 27% below and 48% above the forecast at year 5 in 80% of cases.",
+  "Use the levels and numbers as given; do not re-grade. Fields with no value are left out (unknown, not zero). A field that says 'not available' means there is no such text: say so, do not invent one. Do not mix this customer's data with another customer's."
+ ]
+}

@@ -1,0 +1,1283 @@
+{
+ "categories": [
+  {
+   "l2": "Skin Care",
+   "n_concepts": 134,
+   "n_lemon8": 689,
+   "n_tiktok": 90,
+   "rising": [
+    {
+     "en": "PDRN / salmon DNA",
+     "th": "PDRN / แซลมอน",
+     "pct": 339
+    },
+    {
+     "en": "Azelaic acid",
+     "th": "อะเซลาอิก",
+     "pct": 279
+    },
+    {
+     "en": "Gold",
+     "th": "ทองคำ",
+     "pct": 227
+    }
+   ],
+   "talked": [
+    {
+     "en": "Whitening / brightening",
+     "th": "ผิวขาว / กระจ่างใส",
+     "n": 149
+    },
+    {
+     "en": "Hydrating / moisturising",
+     "th": "ชุ่มชื้น / มอยส์",
+     "n": 65
+    },
+    {
+     "en": "Aura / glow",
+     "th": "ออร่า / โกลว์",
+     "n": 65
+    }
+   ],
+   "examples": [
+    "🌸แชร์ทริคไอเท็มตัวหอม 🫧💕หอมจนคนทัก",
+    "ผิวแห้งจนต้องกลับเมืองบาดาล!! 😶‍🌫️"
+   ],
+   "in_report": [
+    {
+     "rank": 1,
+     "en": "Salmon DNA Skincare",
+     "th": "สกินแคร์แซลมอน DNA"
+    },
+    {
+     "rank": 2,
+     "en": "Oil Control Skincare",
+     "th": "สกินแคร์คุมมัน"
+    },
+    {
+     "rank": 4,
+     "en": "Azelaic Acid Skincare",
+     "th": "สกินแคร์อะเซลาอิก"
+    },
+    {
+     "rank": 6,
+     "en": "Caffeine Eye Care",
+     "th": "บำรุงใต้ตาคาเฟอีน"
+    },
+    {
+     "rank": 8,
+     "en": "Skin Barrier Care",
+     "th": "บำรุง Skin Barrier"
+    },
+    {
+     "rank": 11,
+     "en": "Ectoin Skincare",
+     "th": "สกินแคร์เอ็กโทอีน"
+    },
+    {
+     "rank": 13,
+     "en": "Hydrogel Eye Patch",
+     "th": "ไฮโดรเจลมาส์กใต้ตา"
+    },
+    {
+     "rank": 14,
+     "en": "Body Serum",
+     "th": "บอดี้เซรั่ม"
+    },
+    {
+     "rank": 15,
+     "en": "Redness Relief Care",
+     "th": "ลดปัญหาผิวแดง"
+    }
+   ],
+   "rank": 1,
+   "summary": {
+    "en": "Searches for PDRN / salmon DNA and Azelaic acid are rising rapidly. Posts focus on Whitening / brightening and Hydrating / moisturising.",
+    "th": "คำค้นหา PDRN / แซลมอน และอะเซลาอิก เพิ่มขึ้นรวดเร็ว โพสต์ส่วนใหญ่เน้นเรื่องผิวขาว / กระจ่างใส และความชุ่มชื้น"
+   }
+  },
+  {
+   "l2": "Colour Cosmetics",
+   "n_concepts": 46,
+   "n_lemon8": 425,
+   "n_tiktok": 15,
+   "rising": [
+    {
+     "en": "Mini / travel size",
+     "th": "ขนาดพกพา / มินิ",
+     "pct": 105
+    },
+    {
+     "en": "Serum / skin-tint foundation",
+     "th": "เซรั่มรองพื้น",
+     "pct": 82
+    },
+    {
+     "en": "Stick foundation",
+     "th": "รองพื้นแบบแท่ง",
+     "pct": 78
+    }
+   ],
+   "talked": [
+    {
+     "en": "Dewy / glass / glazed skin finish (face)",
+     "th": "หน้าฉ่ำ / ผิวโกลว์",
+     "n": 52
+    },
+    {
+     "en": "Long-wear / waterproof",
+     "th": "ติดทน / กันน้ำ",
+     "n": 45
+    },
+    {
+     "en": "Blush",
+     "th": "บลัชออน",
+     "n": 38
+    }
+   ],
+   "examples": [
+    "เมคอัพที่รู้งี้น่าจะลองไปนานแล้ว",
+    "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖"
+   ],
+   "in_report": [
+    {
+     "rank": 3,
+     "en": "Waterproof Makeup",
+     "th": "เมคอัพกันน้ำ"
+    },
+    {
+     "rank": 9,
+     "en": "Matte Foundation",
+     "th": "ฟองเดชั่นแมท"
+    }
+   ],
+   "rank": 2,
+   "summary": {
+    "en": "Mini / travel size and Serum / skin-tint foundation are top rising searches. Posts highlight Dewy / glass / glazed skin finish and Long-wear / waterproof.",
+    "th": "ขนาดพกพา / มินิ และเซรั่มรองพื้น เป็นคำค้นหาที่เพิ่มขึ้นมาก โพสต์นิยมพูดถึงหน้าฉ่ำ / ผิวโกลว์ และติดทน / กันน้ำ"
+   }
+  },
+  {
+   "l2": "Hair Care",
+   "n_concepts": 34,
+   "n_lemon8": 292,
+   "n_tiktok": 30,
+   "rising": [
+    {
+     "en": "Heat protectant",
+     "th": "กันความร้อนผม",
+     "pct": 133
+    },
+    {
+     "en": "Dry shampoo",
+     "th": "ดรายแชมพู",
+     "pct": 110
+    },
+    {
+     "en": "Volume / thickening hair",
+     "th": "ผมมีวอลลุ่ม",
+     "pct": 104
+    }
+   ],
+   "talked": [
+    {
+     "en": "Hairstyle / haircut",
+     "th": "ทรงผม",
+     "n": 116
+    },
+    {
+     "en": "Fashion hair colours",
+     "th": "สีผมแฟชั่น",
+     "n": 62
+    },
+    {
+     "en": "Hair colour",
+     "th": "สีย้อมผม",
+     "n": 34
+    }
+   ],
+   "examples": [
+    "ผมทรงนี้พร้อมเสิร์ฟจ้า",
+    "Long layer"
+   ],
+   "in_report": [
+    {
+     "rank": 5,
+     "en": "Smooth Hair Care",
+     "th": "ผมนุ่มลื่นสุขภาพดี"
+    },
+    {
+     "rank": 10,
+     "en": "Damaged Hair Repair",
+     "th": "ฟื้นฟูผมเสีย"
+    },
+    {
+     "rank": 12,
+     "en": "Oily Scalp Care",
+     "th": "ดูแลหนังศีรษะมัน"
+    }
+   ],
+   "rank": 3,
+   "summary": {
+    "en": "Heat protectant and Dry shampoo searches are growing fast. Posts discuss Hairstyle / haircut and Fashion hair colours.",
+    "th": "คำค้นหากันความร้อนผม และดรายแชมพู เติบโตเร็วที่สุด โพสต์พูดคุยเกี่ยวกับทรงผม และสีผมแฟชั่น"
+   }
+  },
+  {
+   "l2": "Fragrances",
+   "n_concepts": 15,
+   "n_lemon8": 48,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Woody scents (sandalwood, cedar, sage wood...)",
+     "th": "กลิ่นไม้ (จันทน์ ซีดาร์ ฯลฯ)",
+     "pct": 133
+    },
+    {
+     "en": "Perfume layering / dupes",
+     "th": "เลเยอร์น้ำหอม",
+     "pct": 93
+    },
+    {
+     "en": "Fruity / gourmand",
+     "th": "กลิ่นผลไม้หวาน",
+     "pct": 64
+    }
+   ],
+   "talked": [
+    {
+     "en": "Fresh / long-lasting scent",
+     "th": "หอมสดชื่น / หอมติดทน",
+     "n": 12
+    },
+    {
+     "en": "Perfume (EDP/EDT)",
+     "th": "น้ำหอม",
+     "n": 12
+    },
+    {
+     "en": "Vanilla",
+     "th": "วานิลลา",
+     "n": 5
+    }
+   ],
+   "examples": [
+    "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖",
+    "👀ตัวหอมฟุ้ง ฉบับติดทนทั้งวัน✨"
+   ],
+   "in_report": [],
+   "rank": 4,
+   "summary": {
+    "en": "Woody scents and Perfume layering are rising in searches. Posts mention Fresh / long-lasting scent and Perfume.",
+    "th": "กลิ่นไม้ และเลเยอร์น้ำหอม ได้รับความสนใจค้นหาเพิ่มขึ้น โพสต์มักพูดถึงหอมสดชื่น / หอมติดทน และน้ำหอม"
+   }
+  },
+  {
+   "l2": "Bath and Shower",
+   "n_concepts": 6,
+   "n_lemon8": 35,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Body wash / shower gel",
+     "th": "ครีมอาบน้ำ",
+     "pct": 28
+    },
+    {
+     "en": "Feminine care (wash, wipes, spray)",
+     "th": "ดูแลจุดซ่อนเร้น (ล้าง เช็ด สเปรย์)",
+     "pct": 4
+    },
+    {
+     "en": "Sanitary pads / period care",
+     "th": "ผ้าอนามัย",
+     "pct": 4
+    }
+   ],
+   "talked": [
+    {
+     "en": "Body wash / shower gel",
+     "th": "ครีมอาบน้ำ",
+     "n": 14
+    },
+    {
+     "en": "Feminine care (wash, wipes, spray)",
+     "th": "ดูแลจุดซ่อนเร้น (ล้าง เช็ด สเปรย์)",
+     "n": 13
+    },
+    {
+     "en": "Bar soap",
+     "th": "สบู่ก้อน",
+     "n": 7
+    }
+   ],
+   "examples": [
+    "🌸แชร์ทริคไอเท็มตัวหอม 🫧💕หอมจนคนทัก",
+    "มัดรวมไอเท็มตัวหอม ที่ใช้แล้วจะหมา\nเด็ก หมาแก่ก็ชอบ หอมฟุ้งจนโดนสกิด\nไม่หยุดเลย✨😊"
+   ],
+   "in_report": [],
+   "rank": 5,
+   "summary": {
+    "en": "Body wash / shower gel searches are rising. Posts focus on Body wash / shower gel and Feminine care.",
+    "th": "ครีมอาบน้ำ เป็นคำค้นหาที่เพิ่มขึ้น โพสต์เน้นเรื่องครีมอาบน้ำ และการดูแลจุดซ่อนเร้น"
+   }
+  },
+  {
+   "l2": "Sun Care",
+   "n_concepts": 8,
+   "n_lemon8": 23,
+   "n_tiktok": 2,
+   "rising": [
+    {
+     "en": "Light-texture sunscreen (serum, fluid, water, essence)",
+     "th": "กันแดดเนื้อเซรั่ม",
+     "pct": 92
+    },
+    {
+     "en": "Sun stick",
+     "th": "กันแดดแบบแท่ง",
+     "pct": 70
+    },
+    {
+     "en": "After-sun",
+     "th": "อาฟเตอร์ซัน",
+     "pct": 58
+    }
+   ],
+   "talked": [
+    {
+     "en": "Sun protection",
+     "th": "กันแดด",
+     "n": 18
+    },
+    {
+     "en": "Tone-up",
+     "th": "โทนอัพ",
+     "n": 3
+    },
+    {
+     "en": "Light-texture sunscreen (serum, fluid, water, essence)",
+     "th": "กันแดดเนื้อเซรั่ม",
+     "n": 3
+    }
+   ],
+   "examples": [
+    "ใต้ตาคล้ำทำไงดี? | เรามีวิธีง่ายๆมาดู!!",
+    "ป้ายยาไอเทมเด็ด✨"
+   ],
+   "in_report": [],
+   "rank": 6,
+   "summary": {
+    "en": "Light-texture sunscreen and Sun stick are fast-rising searches. Posts mention Sun protection and Tone-up.",
+    "th": "กันแดดเนื้อเซรั่ม และกันแดดแบบแท่ง เป็นคำค้นหาที่เพิ่มขึ้นเร็ว โพสต์พูดถึงกันแดด และโทนอัพ"
+   }
+  },
+  {
+   "l2": "Deodorants",
+   "n_concepts": 3,
+   "n_lemon8": 25,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Body odour / sweat",
+     "th": "กลิ่นตัว / เหงื่อ",
+     "pct": 36
+    },
+    {
+     "en": "Dark underarm / elbow / knee / bikini",
+     "th": "ข้อศอกดำ / ขาหนีบดำ / รักแร้ดำ",
+     "pct": 28
+    },
+    {
+     "en": "Deodorant / roll-on",
+     "th": "โรลออน / ระงับกลิ่นกาย",
+     "pct": 12
+    }
+   ],
+   "talked": [
+    {
+     "en": "Body odour / sweat",
+     "th": "กลิ่นตัว / เหงื่อ",
+     "n": 11
+    },
+    {
+     "en": "Dark underarm / elbow / knee / bikini",
+     "th": "ข้อศอกดำ / ขาหนีบดำ / รักแร้ดำ",
+     "n": 10
+    },
+    {
+     "en": "Deodorant / roll-on",
+     "th": "โรลออน / ระงับกลิ่นกาย",
+     "n": 4
+    }
+   ],
+   "examples": [
+    "ออยล์อะไรหอมเกินหน้าที่ไปมาก….",
+    "ใครเข่าดำแล้วอยากลองทำสครับใช้เองบ้างงง 💚😂"
+   ],
+   "in_report": [],
+   "rank": 7,
+   "summary": {
+    "en": "Body odour / sweat and Dark underarm searches are rising. Posts discuss Body odour / sweat and Dark underarm.",
+    "th": "คำค้นหากลิ่นตัว / เหงื่อ และข้อศอกดำ / รักแร้ดำ เพิ่มขึ้น โพสต์พูดถึงกลิ่นตัว / เหงื่อ และปัญหาผิวดำ"
+   }
+  },
+  {
+   "l2": "Baby and Child-specific Products",
+   "n_concepts": 2,
+   "n_lemon8": 24,
+   "n_tiktok": 1,
+   "rising": [
+    {
+     "en": "Kids",
+     "th": "เด็ก",
+     "pct": 40
+    },
+    {
+     "en": "Baby",
+     "th": "เด็กเล็ก / ทารก",
+     "pct": 6
+    }
+   ],
+   "talked": [
+    {
+     "en": "Kids",
+     "th": "เด็ก",
+     "n": 15
+    },
+    {
+     "en": "Baby",
+     "th": "เด็กเล็ก / ทารก",
+     "n": 10
+    }
+   ],
+   "examples": [
+    "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖",
+    "ผิวขาวแบบว่าคนรอบข้างทัก"
+   ],
+   "in_report": [],
+   "rank": 8,
+   "summary": {
+    "en": "Searches for Kids products are rising significantly. Posts focus on Kids and Baby topics.",
+    "th": "คำค้นหาเด็ก เพิ่มขึ้นอย่างเห็นได้ชัด โพสต์ส่วนใหญ่เน้นเรื่องเด็ก และเด็กเล็ก / ทารก"
+   }
+  },
+  {
+   "l2": "Oral Care",
+   "n_concepts": 6,
+   "n_lemon8": 18,
+   "n_tiktok": 4,
+   "rising": [
+    {
+     "en": "Mouthwash / mouth spray",
+     "th": "น้ำยาบ้วนปาก / สเปรย์ระงับกลิ่นปาก",
+     "pct": 23
+    },
+    {
+     "en": "Bad breath",
+     "th": "กลิ่นปาก",
+     "pct": 21
+    },
+    {
+     "en": "Toothpaste",
+     "th": "ยาสีฟัน",
+     "pct": 14
+    }
+   ],
+   "talked": [
+    {
+     "en": "Gum / cavity / sensitive teeth",
+     "th": "เหงือก / ฟันผุ / เสียวฟัน",
+     "n": 9
+    },
+    {
+     "en": "Teeth whitening",
+     "th": "ฟันขาว",
+     "n": 9
+    },
+    {
+     "en": "Toothpaste",
+     "th": "ยาสีฟัน",
+     "n": 3
+    }
+   ],
+   "examples": [
+    "How to ฟันขาวแบบไม่เสียวฟัน ในงบหลักร้อย 🚫ไม่ต้องฟอก",
+    "อาบน้ำกันมั้ยคะ😁🥰🥰 แจกคำสั่งฟรี"
+   ],
+   "in_report": [],
+   "rank": 9,
+   "summary": {
+    "en": "Mouthwash / mouth spray and Bad breath searches are rising. Posts mention Gum / cavity / sensitive teeth and Teeth whitening.",
+    "th": "คำค้นหาน้ำยาบ้วนปาก / สเปรย์ระงับกลิ่นปาก และกลิ่นปาก เพิ่มขึ้น โพสต์พูดถึงเหงือก / ฟันผุ และฟันขาว"
+   }
+  },
+  {
+   "l2": "Eye Care",
+   "n_concepts": 2,
+   "n_lemon8": 17,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Lens solution / eye drops",
+     "th": "น้ำยาล้างคอนแทคเลนส์",
+     "pct": 8
+    },
+    {
+     "en": "Contact lenses",
+     "th": "คอนแทคเลนส์",
+     "pct": -3
+    }
+   ],
+   "talked": [
+    {
+     "en": "Contact lenses",
+     "th": "คอนแทคเลนส์",
+     "n": 17
+    }
+   ],
+   "examples": [
+    "แต่งตาง่ายๆปังๆ ทำตามง่ายมาก 🇨🇳",
+    "Shot on iPhone 18 Pro"
+   ],
+   "in_report": [],
+   "rank": 10,
+   "summary": {
+    "en": "Lens solution / eye drops searches are rising. Posts primarily mention Contact lenses.",
+    "th": "คำค้นหาน้ำยาล้างคอนแทคเลนส์ เพิ่มขึ้น โพสต์ส่วนใหญ่พูดถึงคอนแทคเลนส์"
+   }
+  },
+  {
+   "l2": "Beauty Supplements",
+   "n_concepts": 1,
+   "n_lemon8": 5,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Beauty drink / supplement",
+     "th": "เครื่องดื่ม / อาหารเสริมความงาม",
+     "pct": 49
+    }
+   ],
+   "talked": [
+    {
+     "en": "Beauty drink / supplement",
+     "th": "เครื่องดื่ม / อาหารเสริมความงาม",
+     "n": 5
+    }
+   ],
+   "examples": [
+    "ใครผิวโทรม-ร่างพัง มารวมตรงนี้! สรุปให้แล้วตัวไหนช่วยเรื่องอะไรบ้าง? 👀✨",
+    "มัดรวมอาหารเสริม ซ้ำ/ไม่ซ้ำ พิกัด7-eleven"
+   ],
+   "in_report": [
+    {
+     "rank": 7,
+     "en": "Beauty Drink Supplements",
+     "th": "อาหารเสริมความงาม"
+    }
+   ],
+   "rank": 11,
+   "summary": {
+    "en": "Beauty drink / supplement searches are growing. Posts discuss Beauty drink / supplement.",
+    "th": "คำค้นหาเครื่องดื่ม / อาหารเสริมความงาม เพิ่มขึ้น โพสต์พูดถึงเครื่องดื่ม / อาหารเสริมความงาม"
+   }
+  },
+  {
+   "l2": "Makeup Tools & Equipment",
+   "n_concepts": 3,
+   "n_lemon8": 14,
+   "n_tiktok": 0,
+   "rising": [
+    {
+     "en": "Brushes / sponges / puffs",
+     "th": "แปรง / ฟองน้ำแต่งหน้า",
+     "pct": 5
+    },
+    {
+     "en": "False lashes",
+     "th": "ขนตาปลอม",
+     "pct": 4
+    },
+    {
+     "en": "Lash curler",
+     "th": "ที่ดัดขนตา",
+     "pct": -1
+    }
+   ],
+   "talked": [
+    {
+     "en": "Brushes / sponges / puffs",
+     "th": "แปรง / ฟองน้ำแต่งหน้า",
+     "n": 8
+    },
+    {
+     "en": "False lashes",
+     "th": "ขนตาปลอม",
+     "n": 6
+    }
+   ],
+   "examples": [
+    "Makeup looks🎀👀🧑🏻‍🩰",
+    "เมคอัพที่รู้งี้น่าจะลองไปนานแล้ว"
+   ],
+   "in_report": [],
+   "rank": 12,
+   "summary": {
+    "en": "Brushes / sponges / puffs searches are rising slightly. Posts mention Brushes / sponges / puffs and false lashes.",
+    "th": "คำค้นหาแปรง / ฟองน้ำแต่งหน้า เพิ่มขึ้นเล็กน้อย โพสต์พูดถึงแปรง / ฟองน้ำแต่งหน้า และขนตาปลอม"
+   }
+  }
+ ],
+ "pages": [
+  [
+   {
+    "l2": "Skin Care",
+    "n_concepts": 134,
+    "n_lemon8": 689,
+    "n_tiktok": 90,
+    "rising": [
+     {
+      "en": "PDRN / salmon DNA",
+      "th": "PDRN / แซลมอน",
+      "pct": 339
+     },
+     {
+      "en": "Azelaic acid",
+      "th": "อะเซลาอิก",
+      "pct": 279
+     },
+     {
+      "en": "Gold",
+      "th": "ทองคำ",
+      "pct": 227
+     }
+    ],
+    "talked": [
+     {
+      "en": "Whitening / brightening",
+      "th": "ผิวขาว / กระจ่างใส",
+      "n": 149
+     },
+     {
+      "en": "Hydrating / moisturising",
+      "th": "ชุ่มชื้น / มอยส์",
+      "n": 65
+     },
+     {
+      "en": "Aura / glow",
+      "th": "ออร่า / โกลว์",
+      "n": 65
+     }
+    ],
+    "examples": [
+     "🌸แชร์ทริคไอเท็มตัวหอม 🫧💕หอมจนคนทัก",
+     "ผิวแห้งจนต้องกลับเมืองบาดาล!! 😶‍🌫️"
+    ],
+    "in_report": [
+     {
+      "rank": 1,
+      "en": "Salmon DNA Skincare",
+      "th": "สกินแคร์แซลมอน DNA"
+     },
+     {
+      "rank": 2,
+      "en": "Oil Control Skincare",
+      "th": "สกินแคร์คุมมัน"
+     },
+     {
+      "rank": 4,
+      "en": "Azelaic Acid Skincare",
+      "th": "สกินแคร์อะเซลาอิก"
+     },
+     {
+      "rank": 6,
+      "en": "Caffeine Eye Care",
+      "th": "บำรุงใต้ตาคาเฟอีน"
+     },
+     {
+      "rank": 8,
+      "en": "Skin Barrier Care",
+      "th": "บำรุง Skin Barrier"
+     },
+     {
+      "rank": 11,
+      "en": "Ectoin Skincare",
+      "th": "สกินแคร์เอ็กโทอีน"
+     },
+     {
+      "rank": 13,
+      "en": "Hydrogel Eye Patch",
+      "th": "ไฮโดรเจลมาส์กใต้ตา"
+     },
+     {
+      "rank": 14,
+      "en": "Body Serum",
+      "th": "บอดี้เซรั่ม"
+     },
+     {
+      "rank": 15,
+      "en": "Redness Relief Care",
+      "th": "ลดปัญหาผิวแดง"
+     }
+    ],
+    "rank": 1,
+    "summary": {
+     "en": "Searches for PDRN / salmon DNA and Azelaic acid are rising rapidly. Posts focus on Whitening / brightening and Hydrating / moisturising.",
+     "th": "คำค้นหา PDRN / แซลมอน และอะเซลาอิก เพิ่มขึ้นรวดเร็ว โพสต์ส่วนใหญ่เน้นเรื่องผิวขาว / กระจ่างใส และความชุ่มชื้น"
+    }
+   },
+   {
+    "l2": "Colour Cosmetics",
+    "n_concepts": 46,
+    "n_lemon8": 425,
+    "n_tiktok": 15,
+    "rising": [
+     {
+      "en": "Mini / travel size",
+      "th": "ขนาดพกพา / มินิ",
+      "pct": 105
+     },
+     {
+      "en": "Serum / skin-tint foundation",
+      "th": "เซรั่มรองพื้น",
+      "pct": 82
+     },
+     {
+      "en": "Stick foundation",
+      "th": "รองพื้นแบบแท่ง",
+      "pct": 78
+     }
+    ],
+    "talked": [
+     {
+      "en": "Dewy / glass / glazed skin finish (face)",
+      "th": "หน้าฉ่ำ / ผิวโกลว์",
+      "n": 52
+     },
+     {
+      "en": "Long-wear / waterproof",
+      "th": "ติดทน / กันน้ำ",
+      "n": 45
+     },
+     {
+      "en": "Blush",
+      "th": "บลัชออน",
+      "n": 38
+     }
+    ],
+    "examples": [
+     "เมคอัพที่รู้งี้น่าจะลองไปนานแล้ว",
+     "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖"
+    ],
+    "in_report": [
+     {
+      "rank": 3,
+      "en": "Waterproof Makeup",
+      "th": "เมคอัพกันน้ำ"
+     },
+     {
+      "rank": 9,
+      "en": "Matte Foundation",
+      "th": "ฟองเดชั่นแมท"
+     }
+    ],
+    "rank": 2,
+    "summary": {
+     "en": "Mini / travel size and Serum / skin-tint foundation are top rising searches. Posts highlight Dewy / glass / glazed skin finish and Long-wear / waterproof.",
+     "th": "ขนาดพกพา / มินิ และเซรั่มรองพื้น เป็นคำค้นหาที่เพิ่มขึ้นมาก โพสต์นิยมพูดถึงหน้าฉ่ำ / ผิวโกลว์ และติดทน / กันน้ำ"
+    }
+   },
+   {
+    "l2": "Hair Care",
+    "n_concepts": 34,
+    "n_lemon8": 292,
+    "n_tiktok": 30,
+    "rising": [
+     {
+      "en": "Heat protectant",
+      "th": "กันความร้อนผม",
+      "pct": 133
+     },
+     {
+      "en": "Dry shampoo",
+      "th": "ดรายแชมพู",
+      "pct": 110
+     },
+     {
+      "en": "Volume / thickening hair",
+      "th": "ผมมีวอลลุ่ม",
+      "pct": 104
+     }
+    ],
+    "talked": [
+     {
+      "en": "Hairstyle / haircut",
+      "th": "ทรงผม",
+      "n": 116
+     },
+     {
+      "en": "Fashion hair colours",
+      "th": "สีผมแฟชั่น",
+      "n": 62
+     },
+     {
+      "en": "Hair colour",
+      "th": "สีย้อมผม",
+      "n": 34
+     }
+    ],
+    "examples": [
+     "ผมทรงนี้พร้อมเสิร์ฟจ้า",
+     "Long layer"
+    ],
+    "in_report": [
+     {
+      "rank": 5,
+      "en": "Smooth Hair Care",
+      "th": "ผมนุ่มลื่นสุขภาพดี"
+     },
+     {
+      "rank": 10,
+      "en": "Damaged Hair Repair",
+      "th": "ฟื้นฟูผมเสีย"
+     },
+     {
+      "rank": 12,
+      "en": "Oily Scalp Care",
+      "th": "ดูแลหนังศีรษะมัน"
+     }
+    ],
+    "rank": 3,
+    "summary": {
+     "en": "Heat protectant and Dry shampoo searches are growing fast. Posts discuss Hairstyle / haircut and Fashion hair colours.",
+     "th": "คำค้นหากันความร้อนผม และดรายแชมพู เติบโตเร็วที่สุด โพสต์พูดคุยเกี่ยวกับทรงผม และสีผมแฟชั่น"
+    }
+   },
+   {
+    "l2": "Fragrances",
+    "n_concepts": 15,
+    "n_lemon8": 48,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Woody scents (sandalwood, cedar, sage wood...)",
+      "th": "กลิ่นไม้ (จันทน์ ซีดาร์ ฯลฯ)",
+      "pct": 133
+     },
+     {
+      "en": "Perfume layering / dupes",
+      "th": "เลเยอร์น้ำหอม",
+      "pct": 93
+     },
+     {
+      "en": "Fruity / gourmand",
+      "th": "กลิ่นผลไม้หวาน",
+      "pct": 64
+     }
+    ],
+    "talked": [
+     {
+      "en": "Fresh / long-lasting scent",
+      "th": "หอมสดชื่น / หอมติดทน",
+      "n": 12
+     },
+     {
+      "en": "Perfume (EDP/EDT)",
+      "th": "น้ำหอม",
+      "n": 12
+     },
+     {
+      "en": "Vanilla",
+      "th": "วานิลลา",
+      "n": 5
+     }
+    ],
+    "examples": [
+     "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖",
+     "👀ตัวหอมฟุ้ง ฉบับติดทนทั้งวัน✨"
+    ],
+    "in_report": [],
+    "rank": 4,
+    "summary": {
+     "en": "Woody scents and Perfume layering are rising in searches. Posts mention Fresh / long-lasting scent and Perfume.",
+     "th": "กลิ่นไม้ และเลเยอร์น้ำหอม ได้รับความสนใจค้นหาเพิ่มขึ้น โพสต์มักพูดถึงหอมสดชื่น / หอมติดทน และน้ำหอม"
+    }
+   },
+   {
+    "l2": "Bath and Shower",
+    "n_concepts": 6,
+    "n_lemon8": 35,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Body wash / shower gel",
+      "th": "ครีมอาบน้ำ",
+      "pct": 28
+     },
+     {
+      "en": "Feminine care (wash, wipes, spray)",
+      "th": "ดูแลจุดซ่อนเร้น (ล้าง เช็ด สเปรย์)",
+      "pct": 4
+     },
+     {
+      "en": "Sanitary pads / period care",
+      "th": "ผ้าอนามัย",
+      "pct": 4
+     }
+    ],
+    "talked": [
+     {
+      "en": "Body wash / shower gel",
+      "th": "ครีมอาบน้ำ",
+      "n": 14
+     },
+     {
+      "en": "Feminine care (wash, wipes, spray)",
+      "th": "ดูแลจุดซ่อนเร้น (ล้าง เช็ด สเปรย์)",
+      "n": 13
+     },
+     {
+      "en": "Bar soap",
+      "th": "สบู่ก้อน",
+      "n": 7
+     }
+    ],
+    "examples": [
+     "🌸แชร์ทริคไอเท็มตัวหอม 🫧💕หอมจนคนทัก",
+     "มัดรวมไอเท็มตัวหอม ที่ใช้แล้วจะหมา\nเด็ก หมาแก่ก็ชอบ หอมฟุ้งจนโดนสกิด\nไม่หยุดเลย✨😊"
+    ],
+    "in_report": [],
+    "rank": 5,
+    "summary": {
+     "en": "Body wash / shower gel searches are rising. Posts focus on Body wash / shower gel and Feminine care.",
+     "th": "ครีมอาบน้ำ เป็นคำค้นหาที่เพิ่มขึ้น โพสต์เน้นเรื่องครีมอาบน้ำ และการดูแลจุดซ่อนเร้น"
+    }
+   },
+   {
+    "l2": "Sun Care",
+    "n_concepts": 8,
+    "n_lemon8": 23,
+    "n_tiktok": 2,
+    "rising": [
+     {
+      "en": "Light-texture sunscreen (serum, fluid, water, essence)",
+      "th": "กันแดดเนื้อเซรั่ม",
+      "pct": 92
+     },
+     {
+      "en": "Sun stick",
+      "th": "กันแดดแบบแท่ง",
+      "pct": 70
+     },
+     {
+      "en": "After-sun",
+      "th": "อาฟเตอร์ซัน",
+      "pct": 58
+     }
+    ],
+    "talked": [
+     {
+      "en": "Sun protection",
+      "th": "กันแดด",
+      "n": 18
+     },
+     {
+      "en": "Tone-up",
+      "th": "โทนอัพ",
+      "n": 3
+     },
+     {
+      "en": "Light-texture sunscreen (serum, fluid, water, essence)",
+      "th": "กันแดดเนื้อเซรั่ม",
+      "n": 3
+     }
+    ],
+    "examples": [
+     "ใต้ตาคล้ำทำไงดี? | เรามีวิธีง่ายๆมาดู!!",
+     "ป้ายยาไอเทมเด็ด✨"
+    ],
+    "in_report": [],
+    "rank": 6,
+    "summary": {
+     "en": "Light-texture sunscreen and Sun stick are fast-rising searches. Posts mention Sun protection and Tone-up.",
+     "th": "กันแดดเนื้อเซรั่ม และกันแดดแบบแท่ง เป็นคำค้นหาที่เพิ่มขึ้นเร็ว โพสต์พูดถึงกันแดด และโทนอัพ"
+    }
+   }
+  ],
+  [
+   {
+    "l2": "Deodorants",
+    "n_concepts": 3,
+    "n_lemon8": 25,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Body odour / sweat",
+      "th": "กลิ่นตัว / เหงื่อ",
+      "pct": 36
+     },
+     {
+      "en": "Dark underarm / elbow / knee / bikini",
+      "th": "ข้อศอกดำ / ขาหนีบดำ / รักแร้ดำ",
+      "pct": 28
+     },
+     {
+      "en": "Deodorant / roll-on",
+      "th": "โรลออน / ระงับกลิ่นกาย",
+      "pct": 12
+     }
+    ],
+    "talked": [
+     {
+      "en": "Body odour / sweat",
+      "th": "กลิ่นตัว / เหงื่อ",
+      "n": 11
+     },
+     {
+      "en": "Dark underarm / elbow / knee / bikini",
+      "th": "ข้อศอกดำ / ขาหนีบดำ / รักแร้ดำ",
+      "n": 10
+     },
+     {
+      "en": "Deodorant / roll-on",
+      "th": "โรลออน / ระงับกลิ่นกาย",
+      "n": 4
+     }
+    ],
+    "examples": [
+     "ออยล์อะไรหอมเกินหน้าที่ไปมาก….",
+     "ใครเข่าดำแล้วอยากลองทำสครับใช้เองบ้างงง 💚😂"
+    ],
+    "in_report": [],
+    "rank": 7,
+    "summary": {
+     "en": "Body odour / sweat and Dark underarm searches are rising. Posts discuss Body odour / sweat and Dark underarm.",
+     "th": "คำค้นหากลิ่นตัว / เหงื่อ และข้อศอกดำ / รักแร้ดำ เพิ่มขึ้น โพสต์พูดถึงกลิ่นตัว / เหงื่อ และปัญหาผิวดำ"
+    }
+   },
+   {
+    "l2": "Baby and Child-specific Products",
+    "n_concepts": 2,
+    "n_lemon8": 24,
+    "n_tiktok": 1,
+    "rising": [
+     {
+      "en": "Kids",
+      "th": "เด็ก",
+      "pct": 40
+     },
+     {
+      "en": "Baby",
+      "th": "เด็กเล็ก / ทารก",
+      "pct": 6
+     }
+    ],
+    "talked": [
+     {
+      "en": "Kids",
+      "th": "เด็ก",
+      "n": 15
+     },
+     {
+      "en": "Baby",
+      "th": "เด็กเล็ก / ทารก",
+      "n": 10
+     }
+    ],
+    "examples": [
+     "ป้ายยาไอเทมตัวหอมที่ควรมีติดบ้าน 💖",
+     "ผิวขาวแบบว่าคนรอบข้างทัก"
+    ],
+    "in_report": [],
+    "rank": 8,
+    "summary": {
+     "en": "Searches for Kids products are rising significantly. Posts focus on Kids and Baby topics.",
+     "th": "คำค้นหาเด็ก เพิ่มขึ้นอย่างเห็นได้ชัด โพสต์ส่วนใหญ่เน้นเรื่องเด็ก และเด็กเล็ก / ทารก"
+    }
+   },
+   {
+    "l2": "Oral Care",
+    "n_concepts": 6,
+    "n_lemon8": 18,
+    "n_tiktok": 4,
+    "rising": [
+     {
+      "en": "Mouthwash / mouth spray",
+      "th": "น้ำยาบ้วนปาก / สเปรย์ระงับกลิ่นปาก",
+      "pct": 23
+     },
+     {
+      "en": "Bad breath",
+      "th": "กลิ่นปาก",
+      "pct": 21
+     },
+     {
+      "en": "Toothpaste",
+      "th": "ยาสีฟัน",
+      "pct": 14
+     }
+    ],
+    "talked": [
+     {
+      "en": "Gum / cavity / sensitive teeth",
+      "th": "เหงือก / ฟันผุ / เสียวฟัน",
+      "n": 9
+     },
+     {
+      "en": "Teeth whitening",
+      "th": "ฟันขาว",
+      "n": 9
+     },
+     {
+      "en": "Toothpaste",
+      "th": "ยาสีฟัน",
+      "n": 3
+     }
+    ],
+    "examples": [
+     "How to ฟันขาวแบบไม่เสียวฟัน ในงบหลักร้อย 🚫ไม่ต้องฟอก",
+     "อาบน้ำกันมั้ยคะ😁🥰🥰 แจกคำสั่งฟรี"
+    ],
+    "in_report": [],
+    "rank": 9,
+    "summary": {
+     "en": "Mouthwash / mouth spray and Bad breath searches are rising. Posts mention Gum / cavity / sensitive teeth and Teeth whitening.",
+     "th": "คำค้นหาน้ำยาบ้วนปาก / สเปรย์ระงับกลิ่นปาก และกลิ่นปาก เพิ่มขึ้น โพสต์พูดถึงเหงือก / ฟันผุ และฟันขาว"
+    }
+   },
+   {
+    "l2": "Eye Care",
+    "n_concepts": 2,
+    "n_lemon8": 17,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Lens solution / eye drops",
+      "th": "น้ำยาล้างคอนแทคเลนส์",
+      "pct": 8
+     },
+     {
+      "en": "Contact lenses",
+      "th": "คอนแทคเลนส์",
+      "pct": -3
+     }
+    ],
+    "talked": [
+     {
+      "en": "Contact lenses",
+      "th": "คอนแทคเลนส์",
+      "n": 17
+     }
+    ],
+    "examples": [
+     "แต่งตาง่ายๆปังๆ ทำตามง่ายมาก 🇨🇳",
+     "Shot on iPhone 18 Pro"
+    ],
+    "in_report": [],
+    "rank": 10,
+    "summary": {
+     "en": "Lens solution / eye drops searches are rising. Posts primarily mention Contact lenses.",
+     "th": "คำค้นหาน้ำยาล้างคอนแทคเลนส์ เพิ่มขึ้น โพสต์ส่วนใหญ่พูดถึงคอนแทคเลนส์"
+    }
+   },
+   {
+    "l2": "Beauty Supplements",
+    "n_concepts": 1,
+    "n_lemon8": 5,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Beauty drink / supplement",
+      "th": "เครื่องดื่ม / อาหารเสริมความงาม",
+      "pct": 49
+     }
+    ],
+    "talked": [
+     {
+      "en": "Beauty drink / supplement",
+      "th": "เครื่องดื่ม / อาหารเสริมความงาม",
+      "n": 5
+     }
+    ],
+    "examples": [
+     "ใครผิวโทรม-ร่างพัง มารวมตรงนี้! สรุปให้แล้วตัวไหนช่วยเรื่องอะไรบ้าง? 👀✨",
+     "มัดรวมอาหารเสริม ซ้ำ/ไม่ซ้ำ พิกัด7-eleven"
+    ],
+    "in_report": [
+     {
+      "rank": 7,
+      "en": "Beauty Drink Supplements",
+      "th": "อาหารเสริมความงาม"
+     }
+    ],
+    "rank": 11,
+    "summary": {
+     "en": "Beauty drink / supplement searches are growing. Posts discuss Beauty drink / supplement.",
+     "th": "คำค้นหาเครื่องดื่ม / อาหารเสริมความงาม เพิ่มขึ้น โพสต์พูดถึงเครื่องดื่ม / อาหารเสริมความงาม"
+    }
+   },
+   {
+    "l2": "Makeup Tools & Equipment",
+    "n_concepts": 3,
+    "n_lemon8": 14,
+    "n_tiktok": 0,
+    "rising": [
+     {
+      "en": "Brushes / sponges / puffs",
+      "th": "แปรง / ฟองน้ำแต่งหน้า",
+      "pct": 5
+     },
+     {
+      "en": "False lashes",
+      "th": "ขนตาปลอม",
+      "pct": 4
+     },
+     {
+      "en": "Lash curler",
+      "th": "ที่ดัดขนตา",
+      "pct": -1
+     }
+    ],
+    "talked": [
+     {
+      "en": "Brushes / sponges / puffs",
+      "th": "แปรง / ฟองน้ำแต่งหน้า",
+      "n": 8
+     },
+     {
+      "en": "False lashes",
+      "th": "ขนตาปลอม",
+      "n": 6
+     }
+    ],
+    "examples": [
+     "Makeup looks🎀👀🧑🏻‍🩰",
+     "เมคอัพที่รู้งี้น่าจะลองไปนานแล้ว"
+    ],
+    "in_report": [],
+    "rank": 12,
+    "summary": {
+     "en": "Brushes / sponges / puffs searches are rising slightly. Posts mention Brushes / sponges / puffs and false lashes.",
+     "th": "คำค้นหาแปรง / ฟองน้ำแต่งหน้า เพิ่มขึ้นเล็กน้อย โพสต์พูดถึงแปรง / ฟองน้ำแต่งหน้า และขนตาปลอม"
+    }
+   }
+  ]
+ ],
+ "n_posts": 4514,
+ "n_concepts": 266,
+ "social_days": {
+  "lemon8_feed": [
+   "2026-11-24"
+  ],
+  "tiktok_hashtags": [
+   "2026-11-20"
+  ],
+  "tiktok_videos": [
+   "2026-11-20",
+   "2026-11-25"
+  ]
+ },
+ "data_month": "2026-11"
+}

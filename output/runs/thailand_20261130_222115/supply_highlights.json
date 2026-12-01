@@ -1,0 +1,558 @@
+{
+  "_note": "⑪ จุดเด่นเทรนด์ผ่าน LLM - แทนที่ match_supply.py's TREND_PROFILES ที่เคยทำ manual ทั้งหมด",
+  "profiles": [
+    {
+      "trend": "Salmon DNA Skincare",
+      "trend_type": "สินค้า",
+      "attribute": "PDRN / salmon DNA (สกินแคร์แซลมอน DNA)",
+      "functional_consequence": "PDRN / salmon DNA (สกินแคร์แซลมอน DNA)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "pdrn",
+          "แซลมอน dna",
+          "salmon dna",
+          "PDRN / salmon DNA"
+        ],
+        "key_benefits": "PDRN / salmon DNA",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Oil Control Skincare",
+      "trend_type": "สินค้า",
+      "attribute": "Oily skin / oil control (สกินแคร์คุมมัน)",
+      "functional_consequence": "Oily skin / oil control (สกินแคร์คุมมัน)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "คุมมัน",
+          "หน้ามัน",
+          "oil control",
+          "Oily skin / oil control"
+        ],
+        "key_benefits": "Oily skin / oil control",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Waterproof Makeup",
+      "trend_type": "สินค้า",
+      "attribute": "Long-wear / waterproof (เมคอัพกันน้ำ)",
+      "functional_consequence": "Long-wear / waterproof (เมคอัพกันน้ำ)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "ติดทน",
+          "กันน้ำกันเหงื่อ",
+          "waterproof makeup",
+          "Long-wear / waterproof"
+        ],
+        "key_benefits": "Long-wear / waterproof",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Colour Cosmetics"
+        ]
+      }
+    },
+    {
+      "trend": "Azelaic Acid Skincare",
+      "trend_type": "สินค้า",
+      "attribute": "Azelaic acid (สกินแคร์อะเซลาอิก)",
+      "functional_consequence": "Azelaic acid (สกินแคร์อะเซลาอิก)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "อะเซลาอิก",
+          "azelaic acid",
+          "Azelaic acid"
+        ],
+        "key_benefits": "Azelaic acid",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Smooth Hair Care",
+      "trend_type": "สินค้า",
+      "attribute": "Smooth / silky / straight hair (incl. keratin smoothing) (ผมนุ่มลื่นสุขภาพดี)",
+      "functional_consequence": "Smooth / silky / straight hair (incl. keratin smoothing) (ผมนุ่มลื่นสุขภาพดี)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "ผมนุ่มลื่น",
+          "ยืดผม",
+          "smooth hair",
+          "Smooth / silky / straight hair (incl. keratin smoothing)"
+        ],
+        "key_benefits": "Smooth / silky / straight hair (incl. keratin smoothing)",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Hair Care"
+        ]
+      }
+    },
+    {
+      "trend": "Caffeine Eye Care",
+      "trend_type": "สินค้า",
+      "attribute": "Caffeine / coffee (บำรุงใต้ตาคาเฟอีน)",
+      "functional_consequence": "Caffeine / coffee (บำรุงใต้ตาคาเฟอีน)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "คาเฟอีน ใต้ตา",
+          "caffeine eye",
+          "Caffeine / coffee"
+        ],
+        "key_benefits": "Caffeine / coffee",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Beauty Drink Supplements",
+      "trend_type": "สินค้า",
+      "attribute": "Beauty drink / supplement (อาหารเสริมความงาม)",
+      "functional_consequence": "Beauty drink / supplement (อาหารเสริมความงาม)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "คอลลาเจนผง",
+          "กลูต้าแบบกิน",
+          "beauty drink",
+          "Beauty drink / supplement"
+        ],
+        "key_benefits": "Beauty drink / supplement",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Beauty Supplements"
+        ]
+      }
+    },
+    {
+      "trend": "Skin Barrier Care",
+      "trend_type": "สินค้า",
+      "attribute": "Skin barrier (บำรุง Skin Barrier)",
+      "functional_consequence": "Skin barrier (บำรุง Skin Barrier)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "skin barrier",
+          "สกินแบริเออร์",
+          "บำรุงผิวชั้นนอก",
+          "Skin barrier"
+        ],
+        "key_benefits": "Skin barrier",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Matte Foundation",
+      "trend_type": "สินค้า",
+      "attribute": "Matte / blur / soft-focus finish (ฟองเดชั่นแมท)",
+      "functional_consequence": "Matte / blur / soft-focus finish (ฟองเดชั่นแมท)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "หน้าแมท",
+          "แป้งคุมมัน",
+          "matte foundation",
+          "Matte / blur / soft-focus finish"
+        ],
+        "key_benefits": "Matte / blur / soft-focus finish",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Colour Cosmetics"
+        ]
+      }
+    },
+    {
+      "trend": "Damaged Hair Repair",
+      "trend_type": "สินค้า",
+      "attribute": "Damaged / dry hair (ฟื้นฟูผมเสีย)",
+      "functional_consequence": "Damaged / dry hair (ฟื้นฟูผมเสีย)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "ผมเสีย",
+          "ฟื้นฟูผมเสีย",
+          "bond repair",
+          "Damaged / dry hair"
+        ],
+        "key_benefits": "Damaged / dry hair",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Hair Care"
+        ]
+      }
+    }
+  ],
+  "failed": [],
+  "top_n": 10,
+  "requested_top_n": 10,
+  "n_trends_total": 15,
+  "growth_line": 0.5,
+  "selected_trends": [
+    {
+      "overall_rank": 1,
+      "stream": "Thai",
+      "trend": "Salmon DNA Skincare",
+      "rank_score": 0.986,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9879,
+      "growth_long": 0.3387,
+      "top_rank": 1
+    },
+    {
+      "overall_rank": 2,
+      "stream": "Thai",
+      "trend": "Oil Control Skincare",
+      "rank_score": 0.968,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.996,
+      "growth_long": 0.6694,
+      "top_rank": 2
+    },
+    {
+      "overall_rank": 3,
+      "stream": "Thai",
+      "trend": "Waterproof Makeup",
+      "rank_score": 0.963,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9234,
+      "growth_long": 0.3105,
+      "top_rank": 3
+    },
+    {
+      "overall_rank": 4,
+      "stream": "Thai",
+      "trend": "Azelaic Acid Skincare",
+      "rank_score": 0.949,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9677,
+      "growth_long": 0.1411,
+      "top_rank": 4
+    },
+    {
+      "overall_rank": 5,
+      "stream": "Thai",
+      "trend": "Smooth Hair Care",
+      "rank_score": 0.946,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9597,
+      "growth_long": 0.0323,
+      "top_rank": 5
+    },
+    {
+      "overall_rank": 6,
+      "stream": "Thai",
+      "trend": "Caffeine Eye Care",
+      "rank_score": 0.94,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9315,
+      "growth_long": 0.9677,
+      "top_rank": 6
+    },
+    {
+      "overall_rank": 7,
+      "stream": "Thai",
+      "trend": "Beauty Drink Supplements",
+      "rank_score": 0.928,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.8831,
+      "growth_long": 0.7419,
+      "top_rank": 7
+    },
+    {
+      "overall_rank": 8,
+      "stream": "Thai",
+      "trend": "Skin Barrier Care",
+      "rank_score": 0.927,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.8911,
+      "growth_long": 0.7661,
+      "top_rank": 8
+    },
+    {
+      "overall_rank": 9,
+      "stream": "Thai",
+      "trend": "Matte Foundation",
+      "rank_score": 0.919,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.8427,
+      "growth_long": 0.3306,
+      "top_rank": 9
+    },
+    {
+      "overall_rank": 10,
+      "stream": "Thai",
+      "trend": "Damaged Hair Repair",
+      "rank_score": 0.918,
+      "mode": "final (thai: model y1 + world search)",
+      "growth_short": 0.9516,
+      "growth_long": 0.2218,
+      "top_rank": 10
+    }
+  ],
+  "excluded_trends": [],
+  "failed_trends": [],
+  "checked_trends": [
+    {
+      "overall_rank": 1,
+      "stream": "Thai",
+      "trend": "Salmon DNA Skincare",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 2,
+      "stream": "Thai",
+      "trend": "Oil Control Skincare",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 3,
+      "stream": "Thai",
+      "trend": "Waterproof Makeup",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 4,
+      "stream": "Thai",
+      "trend": "Azelaic Acid Skincare",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 5,
+      "stream": "Thai",
+      "trend": "Smooth Hair Care",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 6,
+      "stream": "Thai",
+      "trend": "Caffeine Eye Care",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 7,
+      "stream": "Thai",
+      "trend": "Beauty Drink Supplements",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 8,
+      "stream": "Thai",
+      "trend": "Skin Barrier Care",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 9,
+      "stream": "Thai",
+      "trend": "Matte Foundation",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 10,
+      "stream": "Thai",
+      "trend": "Damaged Hair Repair",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 11,
+      "stream": "Thai",
+      "trend": "Ectoin Skincare",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 12,
+      "stream": "Thai",
+      "trend": "Oily Scalp Care",
+      "matchable": true,
+      "reason": null
+    },
+    {
+      "overall_rank": 13,
+      "stream": "Thai",
+      "trend": "Hydrogel Eye Patch",
+      "matchable": true,
+      "reason": null
+    }
+  ],
+  "extra_profiles": [
+    {
+      "trend": "Ectoin Skincare",
+      "trend_type": "สินค้า",
+      "attribute": "Ectoin (สกินแคร์เอ็กโทอีน)",
+      "functional_consequence": "Ectoin (สกินแคร์เอ็กโทอีน)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "ectoin",
+          "เอ็กโทอีน",
+          "Ectoin"
+        ],
+        "key_benefits": "Ectoin",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    },
+    {
+      "trend": "Oily Scalp Care",
+      "trend_type": "สินค้า",
+      "attribute": "Oily hair / scalp (ดูแลหนังศีรษะมัน)",
+      "functional_consequence": "Oily hair / scalp (ดูแลหนังศีรษะมัน)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "ผมมัน",
+          "oily scalp",
+          "Oily hair / scalp"
+        ],
+        "key_benefits": "Oily hair / scalp",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Hair Care"
+        ]
+      }
+    },
+    {
+      "trend": "Hydrogel Eye Patch",
+      "trend_type": "สินค้า",
+      "attribute": "Eye patch / hydrogel (ไฮโดรเจลมาส์กใต้ตา)",
+      "functional_consequence": "Eye patch / hydrogel (ไฮโดรเจลมาส์กใต้ตา)",
+      "psychosocial_consequence": "ข้อมูลไม่พอ",
+      "job_to_be_done": "ข้อมูลไม่พอ",
+      "point_of_difference": "ข้อมูลไม่พอ",
+      "point_of_parity": "ข้อมูลไม่พอ",
+      "source": "th_concepts dictionary (no LLM)",
+      "stream": "Thai",
+      "beauty_need": {
+        "source": "th_concepts",
+        "product_keywords": [
+          "มาส์กใต้ตา",
+          "hydrogel eye patch",
+          "Eye patch / hydrogel"
+        ],
+        "key_benefits": "Eye patch / hydrogel",
+        "needs_th": [],
+        "link_paths": [],
+        "product_categories": [
+          "Skin Care"
+        ]
+      }
+    }
+  ],
+  "reused_from": null,
+  "n_reused_profiles": 0,
+  "reused_own_profiles": false
+}

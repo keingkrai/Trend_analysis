@@ -32,6 +32,11 @@ memory/
 # ผลรันทุกรอบ + cache (มีไฟล์ใหญ่เกินที่ GitHub รับ เช่น embedding 175MB) - เก็บไว้แค่ README อธิบายโครงโฟลเดอร์
 /output/*
 !/output/README.md
+# 🆕 (2026-12-01) เจ้าของงานให้ขึ้นตัวอย่างผลเทรนด์ไทย 1 รอบ (ลูกค้า 1 ราย: MizuMi ; llm_export สร้างใหม่โดยไม่มีรายชื่อลูกค้า 325 ราย)
+# รอบอื่นทั้งหมดยังไม่ขึ้น git - เพิ่มรอบใหม่ต้องเพิ่มบรรทัด ! ที่นี่เองและตรวจว่าไม่มีข้อมูลลูกค้า
+!/output/runs/
+/output/runs/*
+!/output/runs/thailand_20261130_222115/
 
 # ข้อมูลสินค้า/ตลาด: ไฟล์ใหญ่เกิน 100MB ที่ GitHub รับ และข้อมูล Euromonitor / FDA / ที่ scrape จากร้านค้า ไม่ควรเผยแพร่
 # (เก็บไว้ในเครื่อง - รายการไฟล์ที่ต้องมีดู data/README.md) ; ที่อยู่ใน git: data/reference/product_category.csv + data/catalogs/watsons_product.csv

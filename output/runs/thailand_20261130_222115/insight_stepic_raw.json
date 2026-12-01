@@ -1,0 +1,82 @@
+{
+  "society": {
+    "status": "evidence",
+    "concept": "Thai consumers search for skincare trends including Salmon DNA, Azelaic Acid, and Skin Barrier Care.",
+    "key_drivers": "No data",
+    "behavioral_shift": "Search interest in 'Salmon DNA Skincare' and 'Azelaic Acid Skincare' has risen significantly, while 'Caffeine Eye Care' searches only started recently from near zero.",
+    "current_status": "Searches for 'Salmon DNA Skincare' increased by 339% in the last 12 months compared to the 12 before.",
+    "projected_impact": "No data",
+    "example_products_or_brands": "No data",
+    "proof_point": "Thai search last 12 months vs the 12 before: 339% | searches only started recently from near zero | Thai search last 12 months vs the 12 before: 148% | Thai search last 12 months vs the 12 before: 279%"
+  },
+  "technology": {
+    "status": "evidence",
+    "core_technology": "Searches name specific technical ingredients and treatments including 'pdrn', 'salmon dna', 'azelaic acid' and 'bond repair'.",
+    "innovation_driver": "No data",
+    "adoption_stage": "Thai FDA notifications for Salmon DNA Skincare reached '821 (411% vs the 12 months before)'.",
+    "commercialization_signal": "No data",
+    "projected_growth": "No data",
+    "example_products_or_brands": "No data",
+    "proof_point": "pdrn | แซลมอน dna | salmon dna | อะเซลาอิก | azelaic acid | bond repair | Thai FDA notifications last 12 months: 821 (411% vs the 12 months before)",
+    "news": [
+      {
+        "quote": "PDRN is a blend of DNA fragments taken from salmon trout or chum salmon sperm.",
+        "source": "Los Angeles Times",
+        "title": "Salmon DNA (PDRN) Is Now Everywhere in Skincare. But Does It Actually Work?",
+        "url": "https://www.latimes.com/live-well/body/skin/story/salmon-dna-pdrn-skincare-does-it-work",
+        "date": "2026-09-30",
+        "query": "แซลมอน dna",
+        "trend": "Salmon DNA Skincare"
+      },
+      {
+        "quote": "Azelaic acid is an acne-fighting ingredient for those with sensitive skin",
+        "source": "NBC News",
+        "title": "Have acne, rosacea or dark spots? This skin care ingredient can tame all three",
+        "url": "https://www.nbcnews.com/select/shopping/best-azelaic-acid-products-rcna343499",
+        "date": "2026-05-19",
+        "query": "azelaic acid skincare",
+        "trend": "Azelaic Acid Skincare"
+      }
+    ]
+  },
+  "environment": {
+    "status": "no_evidence",
+    "note": "The evidence does not contain any searches that name weather, climate, pollution, haze, heat, a season or sustainability.",
+    "environmental_factor": "No data",
+    "ESG_driver": "No data",
+    "regulatory_pressure": "No data",
+    "sustainability_opportunity": "No data",
+    "risk_factor": "No data",
+    "proof_point": "No data",
+    "example_products_or_brands": "No data"
+  },
+  "policy": {
+    "status": "no_evidence",
+    "note": "The evidence contains Thai FDA notification counts but no searches naming a law, rule, regulation, recall, government programme or authority.",
+    "regulatory_trend": "No data",
+    "government_role": "No data",
+    "legal_barrier_or_support": "No data",
+    "geopolitical_factor": "No data",
+    "business_impact": "No data",
+    "proof_point": "No data"
+  },
+  "industry": {
+    "status": "evidence",
+    "market_structure": "No data",
+    "competitive_landscape": "No data",
+    "growth_rate_estimate": "The median of the trends in this run shows expected search growth of 20.8% in year one, 6.4% in year two, -12.5% in year three, -18.5% in year four, and -11.7% in year five. Salmon DNA Skincare shows expected search growth of 34.3% in year one, 6.4% in year two, -14.0% in year three, -12.4% in year four, and -15.0% in year five. Caffeine Eye Care shows expected search growth of 17.6% in year one, 39.6% in year two, 51.0% in year three, 54.4% in year four, and 86.1% in year five.",
+    "key_players": "No data",
+    "strategic_positioning": "The shop product closest to the Matte Foundation trend is Time Phoria Timeless Optima Cover-Blur Skin Perfection Powder Foundation 8.5g #02N Ivora with a similarity of 0.5873. The shop product closest to the Waterproof Makeup trend is ODBO Lash Up Waterproof Mascara 4.5g #D9007 with a similarity of 0.5556. The shop product closest to the Damaged Hair Repair trend is Moist Diane Hello Diane Goodbye Damage Repairing Treatment 400ml with a similarity of 0.542.",
+    "investment_signal": "No data",
+    "proof_point": "median_expected_growth_pct = {'year_1': 20.8, 'year_2': 6.4, 'year_3': -12.5, 'year_4': -18.5, 'year_5': -11.7} | year_1 34.3, year_2 6.4, year_3 -14.0, year_4 -12.4, year_5 -15.0 | year_1 17.6, year_2 39.6, year_3 51.0, year_4 54.4, year_5 86.1 | Time Phoria Timeless Optima Cover-Blur Skin Perfection Powder Foundation 8.5g #02N Ivora (similarity=0.5873)"
+  },
+  "creativity": {
+    "status": "evidence",
+    "brand_expression": "No data",
+    "product_innovation": "No data",
+    "consumer_emotional_trigger": "Searches show interest in looks and styles including 'waterproof makeup', 'กันน้ำกันเหงื่อ', 'หน้าแมท', 'ผมนุ่มลื่น', and 'ยืดผม'.",
+    "differentiation_strategy": "No data",
+    "example_products_or_brands": "No data",
+    "proof_point": "ติดทน | กันน้ำกันเหงื่อ | waterproof makeup | หน้าแมท | แป้งคุมมัน | matte foundation | ผมนุ่มลื่น | ยืดผม | smooth hair | คุมมัน | หน้ามัน | oil control"
+  }
+}

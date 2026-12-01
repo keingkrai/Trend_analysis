@@ -1,0 +1,505 @@
+{
+  "condensed": {
+    "stepic": {
+      "input_hash": "b02d2247e60f0d713447b1c4ee411a83cbba987ce52884f882b97031bc12c98f",
+      "output": {
+        "items": [
+          {
+            "headline": "Thai consumers search for Salmon DNA skincare",
+            "body": "Search interest in 'Salmon DNA Skincare' and 'Azelaic Acid Skincare' has risen significantly, while 'Caffeine Eye Care' searches started recently from near zero."
+          },
+          {
+            "headline": "Searches name technical ingredients and treatments",
+            "body": "Searches name specific technical ingredients and treatments including 'pdrn', 'salmon dna', 'azelaic acid' and 'bond repair'."
+          },
+          {
+            "headline": "No data",
+            "body": "The rising searches in this run say nothing about this force."
+          },
+          {
+            "headline": "No data",
+            "body": "The rising searches in this run say nothing about this force."
+          },
+          {
+            "headline": "",
+            "body": "Time Phoria Timeless Optima Cover-Blur Skin Perfection Powder Foundation 8.5g #02N Ivora matches Matte Foundation. ODBO Lash Up Waterproof Mascara 4.5g #D9007 matches Waterproof Makeup."
+          }
+        ]
+      },
+      "created_at": "2026-11-30T22:29:21"
+    },
+    "signals": {
+      "input_hash": "55b1e31f9040c4e0cfc73187d4d68f4dc036d34905b515b2f13f214bfb0f440f",
+      "output": {
+        "items": [
+          {
+            "signal": "Salmon DNA Skincare searches surged 339% alongside 821 Thai FDA notifications, showing simultaneous consumer interest and regulatory activity.",
+            "implication": ""
+          },
+          {
+            "signal": "Caffeine Eye Care searches started recently from near zero, with a forecast of 86.1% growth in year five.",
+            "implication": ""
+          }
+        ],
+        "outlook": ""
+      },
+      "created_at": "2026-11-30T22:29:21"
+    }
+  },
+  "plain_en": {
+    "takeaway": {
+      "input_hash": "8f5e5068231a4ca31d44c54d1938084847e10334be3d7f9a8547eea38127a84e",
+      "output": {
+        "mega_trend_name": "Science-Backed Skincare and Long-Lasting Beauty",
+        "macro_direction": "Thai consumers are trying niche skincare trends focused on ingredients like Salmon DNA and Azelaic Acid. They also remain interested in functional makeup like matte foundation and waterproof products.",
+        "core_concept": "Searches for technical skincare are rising fast and regulators are active. Salmon DNA Skincare searches rose 339% and there were 821 Thai FDA notifications. Interest in oil control and long-wear makeup remains steady.",
+        "key_opportunity": "Caffeine Eye Care is set for strong long-term growth. It has an expected search growth of 86.1% in year 5, which is well above the market median.",
+        "key_risk": "Some trends are volatile. Azelaic Acid Skincare shows 279% search growth but zero Thai FDA notifications, which may signal regulatory or supply gaps."
+      },
+      "created_at": "2026-11-30T22:29:24"
+    },
+    "market": {
+      "input_hash": "42c18ea348c0d78f71514bd04ff51c1bcb79bf75ff8acda92391ed61c6c923c9",
+      "output": {
+        "summary": "Search interest in beauty and personal care is expected to rise by a median of 20.8% in year 1. It then falls 11.7% by year 5. All 15 tracked trends perform above the market median in the first year. The strongest growth is in oil control and scalp care. This includes Oil Control Skincare and Oily Scalp Care. High-growth areas also include scientifically advanced ingredients like Salmon DNA Skincare and Ectoin Skincare. Most trends slow down after the first year. Ectoin Skincare and Hydrogel Eye Patch are different because they keep growing strongly through year 5."
+      },
+      "created_at": "2026-11-30T22:29:24"
+    }
+  },
+  "ladder": {
+    "Oil Control Skincare": {
+      "input_hash": "bbaca9097cc79c6c30817ec5671e4e2318850d1210feb9f31a909e6ea2d64f69",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Controls oily skin",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "ควบคุมผิวมัน",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:25"
+    },
+    "Smooth Hair Care": {
+      "input_hash": "9a1746a18953c6ce48ba3f077eead5b0cd8adca3915252aeb91c40ab4e79da76",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Makes hair smooth, silky and straight",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "ทำให้ผมนุ่มลื่นและตรงสุขภาพดี",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:26"
+    },
+    "Damaged Hair Repair": {
+      "input_hash": "ff9e89eec70c64b7b1c8cdec456a9ba55c74d410f9786e6e9f6474ebd2cd889b",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Repairs damaged and dry hair",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "ฟื้นฟูผมเสียและผมแห้ง",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:26"
+    },
+    "Caffeine Eye Care": {
+      "input_hash": "42d2284e765a4ed28ac65d40128a557f39ae05b1bf963384d3e9e2b743f2b75e",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Caffeine / coffee nourishes the under-eye area",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "Caffeine / coffee บำรุงผิวใต้ตา",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:27"
+    },
+    "Waterproof Makeup": {
+      "input_hash": "14a9a6be3f94998511ad9de132433b777a3527cbf357b234544cff6aa37c7238",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Makeup stays on longer with waterproof formulas",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "เมคอัพทนทาน กันน้ำ อยู่บนใบหน้าได้นานขึ้น",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:27"
+    },
+    "Skin Barrier Care": {
+      "input_hash": "b76b72d1e04e40dae56fcd78fbd3221569592186e303bd4bdc234862fb1af87a",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Nourishes and strengthens the skin barrier",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "บำรุงและเสริมความแข็งแรงให้ Skin Barrier",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:28"
+    },
+    "Matte Foundation": {
+      "input_hash": "2607d60bed2c87b3ba657a79526c7af10d608d0416ab7d484575f003a68520b7",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Matte, blur, soft-focus finish",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "ฟินิชแมท เบลอ ซอฟต์โฟกัส",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:29:28"
+    },
+    "Beauty Drink Supplements": {
+      "input_hash": "1b5e1a1d1878ec7359269f3b1328f5e88bcad6c3aae845f0f34855ba6b44f2e1",
+      "output": {
+        "en": {
+          "difference": "",
+          "benefit": "Beauty drink / supplement products",
+          "feeling": ""
+        },
+        "th": {
+          "difference": "",
+          "benefit": "อาหารเสริมความงาม",
+          "feeling": ""
+        }
+      },
+      "created_at": "2026-11-30T22:37:08"
+    }
+  },
+  "links": {
+    "Oil Control Skincare": {
+      "input_hash": "5ba5180f18f8c05c06e0f6bda794c14e3d584854aab8a6b7446d7f01f921882e",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Technology": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Industry": {
+            "level": 1,
+            "evidence": "Industry summary mentions 'Matte Foundation' and 'Powder Foundation', which relate to oil control."
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:30"
+    },
+    "Salmon DNA Skincare": {
+      "input_hash": "b704a3970ccd9f60c434ad4086ce77240d6eacebb6297800cda0f1afe631cc99",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 1,
+            "evidence": "Thai consumers search for Salmon DNA skincare with significant rise in interest."
+          },
+          "Technology": {
+            "level": 2,
+            "evidence": "Searches name specific technical ingredients including 'pdrn' and 'salmon dna'."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:30"
+    },
+    "Azelaic Acid Skincare": {
+      "input_hash": "60df4ba0c336f16d759b2d1cb29a2f1b9e20be68926ae224c9f418bc97fea081",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 1,
+            "evidence": "Summary explicitly lists Azelaic Acid Skincare as having risen significantly in search interest."
+          },
+          "Technology": {
+            "level": 2,
+            "evidence": "Summary lists azelaic acid as a specific technical ingredient consumers are searching for by name."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:30"
+    },
+    "Smooth Hair Care": {
+      "input_hash": "d3c33115e43633c0ef7613001750fdd3b7e2bc643945062769a181083b516c7e",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 1,
+            "evidence": "The trend focuses on smooth, silky, straight hair appearance, which relates to societal beauty standards."
+          },
+          "Technology": {
+            "level": 1,
+            "evidence": "The profile mentions keratin smoothing, which is a technical hair treatment method."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:30"
+    },
+    "Damaged Hair Repair": {
+      "input_hash": "75f5fd1f8d536147f4eb723bd064b2879c07764a89cf00b8d1c7c007db872e3e",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Technology": {
+            "level": 2,
+            "evidence": "Rising search 'bond repair' explicitly matches the technical ingredient cited in the Technology force summary."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:31"
+    },
+    "Caffeine Eye Care": {
+      "input_hash": "b3e542c7131319cb50f3ddf5d0674d48c350e36eeb29b3cd168bf5213af413a0",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 1,
+            "evidence": "The summary notes that 'Caffeine Eye Care' searches started recently from near zero, placing it within consumer search trends."
+          },
+          "Technology": {
+            "level": 1,
+            "evidence": "The trend profile identifies 'Caffeine' as a specific active ingredient used for under-eye care."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:31"
+    },
+    "Waterproof Makeup": {
+      "input_hash": "09d6bd424cdde545d8c38438ff4d68209485ea5333bc598d1c12bd326af03be9",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Technology": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Industry": {
+            "level": 2,
+            "evidence": "ODBO Lash Up Waterproof Mascara matches the Waterproof Makeup trend."
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:32"
+    },
+    "Skin Barrier Care": {
+      "input_hash": "c3ee65d1dc390dfedc2df67dbef2b75b1d765519e963a67ef7a74acde217713b",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 1,
+            "evidence": "Rising searches for skin barrier indicate growing consumer awareness and interest in skincare health."
+          },
+          "Technology": {
+            "level": 1,
+            "evidence": "The trend focuses on 'skin barrier', a specific technical skincare concept and ingredient terminology."
+          },
+          "Industry": {
+            "level": 2,
+            "evidence": "FDA data shows 582 products with 77% growth, indicating strong industry product development activity."
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:32"
+    },
+    "Beauty Drink Supplements": {
+      "input_hash": "e2602b88cfdb5e47ca4bdbcc15ff219aeeb12d347676a5313e8e833cafa81903",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 2,
+            "evidence": "Trend focuses on beauty supplements, aligning with consumer interest in skincare ingredients like Salmon DNA."
+          },
+          "Technology": {
+            "level": 1,
+            "evidence": "Rising searches for specific ingredients like 'collagen powder' and 'gluta' show technical awareness."
+          },
+          "Industry": {
+            "level": 0,
+            "evidence": ""
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:32"
+    },
+    "Matte Foundation": {
+      "input_hash": "aee0a941c4f2a6883c71270af3789990ef9b57c86bd2282c2ac6e904bbcc6781",
+      "output": {
+        "stepic": {
+          "Society": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Technology": {
+            "level": 0,
+            "evidence": ""
+          },
+          "Industry": {
+            "level": 1,
+            "evidence": "A powder foundation product is identified as matching the Matte Foundation trend."
+          }
+        },
+        "personas": []
+      },
+      "created_at": "2026-11-30T22:29:33"
+    }
+  },
+  "talk": {},
+  "items": {
+    "Oil Control Skincare": {
+      "input_hash": "0c16c74f4711fc6c09bd97b7c30e270543a08fc0c89ae43f960bcaa2fc57d8ac",
+      "output": {
+        "headline": "Searches for oil control skincare in Thailand show mixed interest over five years.",
+        "trend": "This trend covers skincare products for oily skin and oil control. The products aim to manage excess oil on the face. They differ from ordinary skincare by focusing on oil regulation rather than hydration.",
+        "insight": "Consumers search for terms like oil control and oily face in Thailand. The searches relate to managing oily skin. Thai FDA notifications for these products total 297 in the last 12 months."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Salmon DNA Skincare": {
+      "input_hash": "d7f34474ebd55883a21d3c28825e524cd9dac2e92f1a23bea16b19ae273a29a8",
+      "output": {
+        "headline": "Salmon DNA skincare products show a sharp rise in Thailand.",
+        "trend": "The trend covers skincare products that contain PDRN or salmon DNA. These products appear in searches for pdrn, salmon dna and related terms in Thailand. Thai FDA notifications for this category reached 821 in the last 12 months, a 411% increase.",
+        "insight": "Search interest is expected to rise 34.3% in year one and 6.4% in year two. Interest then falls by 14.0%, 12.4% and 15.0% in years three through five. The target consumers are people who search for these terms in Thailand."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Azelaic Acid Skincare": {
+      "input_hash": "df4247cd6ad7a4085f9e172ba48c0ce8b57ad088aed64fe9e0f922ebaea88a40",
+      "output": {
+        "headline": "Searches for azelaic acid skincare in Thailand show mixed interest over five years.",
+        "trend": "This trend covers skincare products that contain azelaic acid. The profile links the ingredient to the same skincare category.",
+        "insight": "People in Thailand search for azelaic acid and its Thai name. Search interest is expected to rise 25.8% in the first year before falling in later years."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Smooth Hair Care": {
+      "input_hash": "c29ddf236d2227f5514dc2c245bf6040f057cbc4e32f8afdb19dde65d5ee6ac1",
+      "output": {
+        "headline": "Searches for smooth and straight hair treatments are rising in Thailand.",
+        "trend": "This trend covers products and treatments that give smooth, silky or straight hair, including keratin smoothing. Thai FDA notifications for these products totalled 603 in the last 12 months, a decrease of 3.0 percent. Searches for smooth hair and hair straightening in Thailand show expected growth of 24.1 percent in year one and 24.5 percent in year two.",
+        "insight": "People in Thailand search for these terms to achieve smooth, silky or straight hair. The searches show strong interest in the first two years before expected declines in later years."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Damaged Hair Repair": {
+      "input_hash": "84b2425db09034b0123094c04cd9f3564028d3246e5b77eadc371d436f990df9",
+      "output": {
+        "headline": "Searches for damaged hair repair rise in Thailand as consumers seek bond repair solutions.",
+        "trend": "This trend covers products that repair damaged or dry hair. The focus is on bond repair, a technology that targets hair structure. Thai FDA notifications for this category reached 619 in the last 12 months, a decrease of 5.0 percent.",
+        "insight": "Consumers search for these terms when they have damaged or dry hair. They want to fix the condition of their hair. Search interest is expected to increase 21.2 percent in year one and 6.4 percent in year two before declining in later years."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Caffeine Eye Care": {
+      "input_hash": "bf68f28df14bf63ceb40408a4e11a21131df653136c92c4b5f14b1aaf332c209",
+      "output": {
+        "headline": "Searches for caffeine eye products are rising in Thailand.",
+        "trend": "Eye care products contain caffeine or coffee to care for the under-eye area. These products use the ingredient to provide the same care benefit to the skin under the eyes.",
+        "insight": "People in Thailand search for caffeine eye products to address their under-eye concerns. They look for this specific ingredient as a solution for the eye area."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Waterproof Makeup": {
+      "input_hash": "97413ec9e44e3aefcddb2c0a5fb9fddf22521bac6a93e0410786a359e2a88d41",
+      "output": {
+        "headline": "Thai consumers search for waterproof makeup that stays on through water and sweat.",
+        "trend": "This trend covers makeup products with long-wear and waterproof formulas. The products resist water and sweat to stay in place. Thai FDA notifications for these products reached 919 in the last 12 months, a 22.0% increase.",
+        "insight": "Search interest for these products in Thailand is expected to rise 17.6% in the first year. After that, interest is expected to fall each year for the next four years."
+      },
+      "created_at": "2026-11-30T22:37:11"
+    },
+    "Beauty Drink Supplements": {
+      "input_hash": "e62821a6dbf2722ba7e3a7b3f3830f229a27a31000262db6668c6998356f17dd",
+      "output": {
+        "headline": "Searches for beauty drink supplements are rising in Thailand.",
+        "trend": "These products are beauty drinks or supplements that people consume for beauty benefits. Thai FDA notifications for this category reached 24 in the last 12 months, an increase of 79%. Searches include collagen powder, oral glutathione and beauty drinks.",
+        "insight": "Expected search interest is 13.5% higher in year one and 9% higher in year two compared with the last 12 months. Interest is expected to decline slightly in years three and four before a small recovery in year five."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Matte Foundation": {
+      "input_hash": "32a07d1a1499c844ae16f98193d92d327d2e61a3b833c4f3a98409e36a56d41c",
+      "output": {
+        "headline": "Matte foundation remains popular in Thailand with steady consumer interest.",
+        "trend": "Searches for matte foundation and oil-control powder in Thailand show sustained demand. These products create a matte, blur or soft-focus finish on the skin. Thai FDA notifications for matte foundation reached 1643 in the last 12 months, a 15% increase.",
+        "insight": "People who search for these terms want a matte look that controls shine. The products deliver a smooth, blurred appearance. Expected search interest grows around 10% for the first three years before declining later."
+      },
+      "created_at": "2026-11-30T22:29:42"
+    },
+    "Skin Barrier Care": {
+      "input_hash": "9b83b9bfd4479c35c21e45084cef79ec09a53b5dc297f1362482fba46692b87c",
+      "output": {
+        "headline": "Searches for skin barrier care grow as Thai consumers focus on outer skin health.",
+        "trend": "This trend covers products that support the skin barrier. These products help maintain the outer layer of the skin. The Thai FDA recorded 582 new product notifications in the last 12 months, a 77.0 percent increase.",
+        "insight": "People in Thailand search for skin barrier products to care for their skin. Search interest is expected to rise 13.5 percent in the first year compared with the last 12 months."
+      },
+      "created_at": "2026-11-30T22:37:11"
+    }
+  },
+  "prompt_version": 2
+}
