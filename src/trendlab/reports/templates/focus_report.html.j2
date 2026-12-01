@@ -117,13 +117,14 @@
 {#- ======================= 5. โพสต์พูดเรื่องอะไร ======================= -#}
 <section class="page" data-label="Posts">
   {{ bar_header(T.h_posts) }}
-  <div class="fc-grid posts" style="width: 700px; bottom: 34px; grid-template-columns: repeat(3, 1fr);">
+  <div class="fc-grid posts" style="width: 700px; bottom: 44px; grid-template-columns: repeat(3, 1fr);">
     {% for g in v.post_groups %}{{ card(g, "examples") }}{% else %}<div class="empty">{{ T.none }}</div>{% endfor %}
   </div>
   <div class="fc-tags">
     <h3>{{ T.tags_title }}</h3>
     {% for t in v.hashtags %}<div class="t"><span>{{ t[0] }}</span><span>{{ t[1] }}</span></div>{% endfor %}
   </div>
+  <div class="fc-note" style="right: auto; width: 700px;">{{ T.posts_src }}</div>
   {{ footer() }}
 </section>
 

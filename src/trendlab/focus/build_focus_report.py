@@ -28,6 +28,7 @@ from markupsafe import Markup
 MAIN_DIR = PROJECT_ROOT
 REPORT_DIR = PACKAGE_DIR / "reports"
 
+SHOW_COMMENT_PAGES = False  # 🆕 (2026-12-01) หน้า "คอมเมนต์พูดอะไร" ปิดไว้ตามที่เจ้าของงานสั่ง
 PDF_FILES = {"en": artifacts.FOCUS_REPORT_PDF, "th": artifacts.FOCUS_REPORT_PDF_TH}
 MAX_GROWTH_SHOWN = 1000
 # อีโมจิหลายตัวไม่มีในฟอนต์รายงาน (กลายเป็นกล่อง □ ใน PDF / PPTX) - ตัดออกจากข้อความตัวอย่าง ; "@ชื่อ: " = ตอบกลับคนอื่น
@@ -66,7 +67,7 @@ T = {
         "sub_note": "Searches = Google Trends Thailand. Expected year 1 = Thai model, % vs the last 12 months (80% range). Lemon8 / FDA / Konvy = posts or products "
                     "whose text carries the sub-topic words. Market gap = searches rising in the top half of sub-topics but Konvy products in the bottom quarter (or under 10), "
                     "with at least 5 FDA notifications and 5 Lemon8 posts. Sales are not used.",
-        "h_posts": "What Lemon8 posts talk about", "posts_n": "{n} posts · ♥ {likes:,}", "tags_title": "Most used hashtags (posts)",
+        "h_posts": "What social media is talking about", "posts_src": "Source: Lemon8", "posts_n": "{n} posts · ♥ {likes:,}", "tags_title": "Most used hashtags (posts)",
         "h_comments": "What comments say: problems, wants, questions", "h_comments2": "What comments say: praise, tips, brands",
         "k_pain": "Problems / complaints", "k_want": "Wants / looking for", "k_question": "Questions", "k_praise": "Praise", "k_tip": "Tips",
         "k_brand": "Brands named in comments", "comments_n": "{n} comments · {p} people", "h_comments_x": "What comments say: {kinds}",
@@ -129,7 +130,7 @@ T = {
         "t_gap": "ช่องว่างตลาด", "t_thin": "ข้อมูลค้นหาน้อย", "t_new": "เพิ่งเริ่มมีคนค้น", "new": "ใหม่",
         "sub_note": "การค้นหา = Google Trends ไทย · คาดปีที่ 1 = โมเดลไทย % เทียบ 12 เดือนล่าสุด (ช่วง 80%) · Lemon8 / อย. / Konvy = โพสต์หรือสินค้าที่ข้อความมีคำของหัวข้อย่อย · "
                     "ช่องว่างตลาด = การค้นหาโตอยู่ครึ่งบนของหัวข้อย่อย แต่สินค้า Konvy อยู่ 1/4 ล่าง (หรือไม่ถึง 10 ชิ้น) และมีการจด อย. อย่างน้อย 5 รายการ กับโพสต์ Lemon8 อย่างน้อย 5 โพสต์ · ไม่ใช้ยอดขาย",
-        "h_posts": "โพสต์ Lemon8 พูดเรื่องอะไร", "posts_n": "{n} โพสต์ · ♥ {likes:,}", "tags_title": "แฮชแท็กที่ใช้บ่อย (โพสต์)",
+        "h_posts": "Social media กำลังพูดถึงอะไร", "posts_src": "ที่มา: Lemon8", "posts_n": "{n} โพสต์ · ♥ {likes:,}", "tags_title": "แฮชแท็กที่ใช้บ่อย (โพสต์)",
         "h_comments": "คอมเมนต์พูดอะไร: ปัญหา · อยากได้ · คำถาม", "h_comments2": "คอมเมนต์พูดอะไร: ชม · แนะนำ · แบรนด์",
         "k_pain": "ปัญหา / ที่บ่น", "k_want": "อยากได้ / ถามหา", "k_question": "คำถาม", "k_praise": "ชม / ใช้แล้วชอบ", "k_tip": "แนะนำ / เคล็ดลับ",
         "k_brand": "แบรนด์ที่ถูกพูดถึงในคอมเมนต์", "comments_n": "{n} คอมเมนต์ · {p} คน", "h_comments_x": "คอมเมนต์พูดอะไร: {kinds}",
@@ -339,7 +340,8 @@ def view(result, lang, img_dir: Path | None = None) -> dict:
     cols = [{"kind": k, "groups": cg[k]} for k in ("pain", "want", "question", "praise", "tip") if cg[k]]
     if brands:
         cols.append({"kind": "brand", "groups": []})
-    comment_pages = [{"cols": cols[i:i + 3], "title": t["h_comments_x"].format(kinds=" · ".join(t["ks"][c["kind"]] for c in cols[i:i + 3]))}
+    # 🆕 (2026-12-01) เจ้าของงานสั่งเอาหน้า "คอมเมนต์พูดอะไร" ออกจากสไลด์ (ข้อมูลคอมเมนต์ยังอยู่ใน focus.xlsx / focus_result.json)
+    comment_pages = [] if not SHOW_COMMENT_PAGES else [{"cols": cols[i:i + 3], "title": t["h_comments_x"].format(kinds=" · ".join(t["ks"][c["kind"]] for c in cols[i:i + 3]))}
                      for i in range(0, len(cols), 3)] or [{"cols": [], "title": t["h_comments_x"].format(kinds="–")}]
     missing = [t["ks"][k] for k in ("pain", "want", "question", "praise", "tip") if not cg[k]]
     comment_missing = t["c_missing"].format(kinds=", ".join(missing)) if missing and cols else ""
