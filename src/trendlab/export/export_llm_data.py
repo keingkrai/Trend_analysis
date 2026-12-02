@@ -748,6 +748,8 @@ def main():
     except Exception:
         pass
     run_dir = choose_run(args.run)
+    from trendlab.common.horizons import ensure_run_horizon
+    ensure_run_horizon(run_dir, "trendlab.export.export_llm_data")   # รอบไทย = ระยะสั้นปีที่ 1
     print("=" * 70)
     print(f"⑳ LLM export — รอบ {run_dir.name}")
     print("=" * 70)

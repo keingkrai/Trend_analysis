@@ -9,6 +9,7 @@ report_data.scatter_view + report.html.j2). pptx_extract.js hands that spec to P
   growth   per-trend page: grey YoY columns + blue CAGR line with value labels  (column chart + line chart sharing the axes)
   share    ⑲ brand page: market share by year, labels on the base and last year
   scatter  all-trends page: CAGR (x) vs YoY (y) dots labelled with the trend number, dashed market lines
+  level    ㉔ focus trend page: search-level columns (actual dark / forecast light blue) + % change line on a hidden 2nd axis
 
 Only the look of the SVG is approximated (PowerPoint lays charts out itself); the numbers are exactly the same. add() returns False when a
 chart cannot be built so the caller falls back to the picture of the SVG.
@@ -299,7 +300,89 @@ def scatter(slide, pr, spec, fonts):
     return gf
 
 
-KINDS = {"growth": growth, "share": share, "scatter": scatter}
+# ------------------------------------------------------------------ level: search-level columns + % line on a second axis (㉔ focus)
+ACTUAL_BAR, LEVEL_FC_BAR = "4A4944", "A9C6EE"
+
+
+def level(slide, pr, spec, fonts):
+    labels, lv, pct, na = spec["labels"], spec["level"], spec["pct"], spec["n_actual"]
+    cd = CategoryChartData(number_format='0.0')
+    cd.categories = [a + "\n" + t for a, t in zip(labels, spec["level_text"])]
+    cd.add_series("Search level (index)", lv)
+    cd.add_series("% change vs year before", pct)
+    gf, chart = _frame(slide, pr, XL_CHART_TYPE.COLUMN_CLUSTERED, cd)
+    plot = chart.plots[0]
+    plot.gap_width = 79                                        # SVG bar width = 0.56 of the slot
+    plot.vary_by_categories = False
+    bar = plot.series[0]
+    bar.format.fill.solid()
+    bar.format.fill.fore_color.rgb = _rgb(ACTUAL_BAR)
+    _no_line(bar.format)
+    for i in range(na, len(lv)):                               # forecast columns: light blue
+        pt = bar.points[i].format
+        pt.fill.solid()
+        pt.fill.fore_color.rgb = _rgb(LEVEL_FC_BAR)
+        _no_line(pt)
+
+    # axes first: python-pptx finds them by element class, the raw 2nd axes added below would confuse it
+    va, ca = chart.value_axis, chart.category_axis
+    hi = spec["left_hi"]
+    step = next((st for st in (1, 2, 5, 10, 20, 25, 50, 100) if hi / st <= 7), 200)
+    _style_value_axis(va, fonts, lo=0, hi=math.ceil(hi / step) * step, step=step, fmt="0")
+    ca.format.line.fill.background()
+    ca.major_tick_mark = XL_TICK_MARK.NONE
+    ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    _font(ca.tick_labels.font, 8, INK2, True, fonts, text="".join(labels))
+
+    # series 2 -> line chart on its own (hidden) value axis, like the SVG's right axis
+    pa = chart._chartSpace.chart.plotArea
+    bar_chart = pa.find(qn("c:barChart"))
+    ser = bar_chart.findall(qn("c:ser"))[1]
+    bar_chart.remove(ser)
+    for tag in ("c:invertIfNegative", "c:spPr", "c:dPt", "c:dLbls"):
+        for el in ser.findall(qn(tag)):
+            ser.remove(el)
+    ln = f'<a:ln w="25400" cap="rnd"><a:solidFill><a:srgbClr val="{BLUE}"/></a:solidFill><a:round/></a:ln>'
+    sp = _x(f'<c:spPr>{ln}</c:spPr>')
+    marker = _x(f'<c:marker><c:symbol val="circle"/><c:size val="7"/><c:spPr><a:solidFill><a:srgbClr val="{BLUE}"/></a:solidFill>'
+                f'<a:ln w="19050"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:ln></c:spPr></c:marker>')
+    dash = f'<a:ln w="25400" cap="rnd"><a:solidFill><a:srgbClr val="{BLUE}"/></a:solidFill><a:prstDash val="dash"/><a:round/></a:ln>'
+    dpts = [_x(f'<c:dPt><c:idx val="{i}"/><c:bubble3D val="0"/><c:spPr>{dash}</c:spPr></c:dPt>') for i in range(na, len(pct))]
+    lat = fonts[0]
+    dlbls = _x(f'<c:dLbls><c:numFmt formatCode="+0&quot;%&quot;;-0&quot;%&quot;;0&quot;%&quot;" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>'
+               f'<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="850" b="1"><a:solidFill><a:srgbClr val="{BLUE_INK}"/></a:solidFill>'
+               f'<a:latin typeface="{lat}"/></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="t"/>'
+               f'<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/>'
+               f'<c:showBubbleSize val="0"/></c:dLbls>')
+    prev = ser.find(qn("c:tx"))
+    for el in [sp, marker] + dpts + [dlbls]:
+        prev.addnext(el)
+        prev = el
+    ser.append(_x('<c:smooth val="0"/>'))
+    line_chart = _x('<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/></c:lineChart>')
+    line_chart.append(ser)
+    line_chart.append(_x('<c:marker val="1"/>'))
+    line_chart.append(_x('<c:axId val="90001"/>'))
+    line_chart.append(_x('<c:axId val="90002"/>'))
+    bar_chart.addnext(line_chart)
+    last_ax = pa.findall(qn("c:valAx"))[-1]
+    cat2 = _x('<c:catAx><c:axId val="90001"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/>'
+              '<c:axPos val="b"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'
+              '<c:crossAx val="90002"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/>'
+              '<c:noMultiLvlLbl val="0"/></c:catAx>')
+    val2 = _x(f'<c:valAx><c:axId val="90002"/><c:scaling><c:orientation val="minMax"/><c:max val="{spec["right_hi"]:.2f}"/>'
+              f'<c:min val="{spec["right_lo"]:.2f}"/></c:scaling><c:delete val="0"/><c:axPos val="r"/><c:numFmt formatCode="0" sourceLinked="0"/>'
+              '<c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="none"/>'
+              '<c:spPr><a:ln><a:noFill/></a:ln></c:spPr><c:crossAx val="90001"/>'
+              '<c:crosses val="max"/><c:crossBetween val="between"/></c:valAx>')
+    last_ax.addnext(val2)                                      # Excel's own order: primary cat, primary val, secondary val, secondary cat
+    val2.addnext(cat2)
+
+    _plot_layout(chart, 0.06, 0.04, 0.93, 0.74)
+    return gf
+
+
+KINDS = {"growth": growth, "share": share, "scatter": scatter, "level": level}
 
 
 def add(slide, pr, fonts, log=print):

@@ -974,9 +974,16 @@
   {% if past_inflated %}<div class="kpi-note">{{ L.past_note }}</div>{% endif %}
   <div class="t-row{{ ' th-row' if meta.thai_stream }}">
     <div class="t-chart">
+      {% if t.chart_level %}
+      {#- 🆕 (2026-12-02) กราฟแท่งระดับการค้นหา + เส้น % (CHART_STYLE ใน build_pdf_report.py) -#}
+      <div class="cap"><b>{{ L.chart_caption_level }}</b>
+        <span class="lg"><i class="act"></i>{{ L.legend_lv_actual }}</span><span class="lg"><i class="lvfc"></i>{{ L.legend_lv_fc }}</span>
+        <span class="lg"><i class="cagr"></i>{{ L.legend_lv_pct }}</span></div>
+      {% else %}
       <div class="cap"><b>{{ L.chart_caption }}{% if meta.data_as_of %}{{ L.chart_caption_end.format(end=meta.data_as_of) }}{% endif %}</b>
         {%- if meta.thai_stream %}<span class="lg"><i class="act"></i>{{ L.legend_actual }}</span>{% endif %}
         <span class="lg"><i class="cagr"></i>{{ L.legend_cagr }}</span><span class="lg"><i class="yoy"></i>{{ L.legend_yoy }}</span></div>
+      {% endif %}
       {% if charts[t.name] %}<img src="{{ charts[t.name] }}" alt="{{ L.chart_alt }}">{% else %}<div class="ph" style="height:268px;font-size:12px">{{ L.no_history }}</div>{% endif %}
       <div class="kw"><span class="k">{{ L.tracked_keywords }}</span>{% for k in t.keywords[:4] %}<span class="chip">{{ k }}</span>{% endfor %}</div>
     </div>

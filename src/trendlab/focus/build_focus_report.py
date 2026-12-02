@@ -28,6 +28,8 @@ from markupsafe import Markup
 MAIN_DIR = PROJECT_ROOT
 REPORT_DIR = PACKAGE_DIR / "reports"
 
+CHART_STYLE = "level"       # 🆕 (2026-12-02 ตัวอย่าง) "level" = แท่งระดับการค้นหา + เส้น % ; "growth" = แบบเดิม (แท่ง % + เส้น CAGR)
+SHOW_CONFIDENCE = False     # 🆕 (2026-12-02) กล่อง "ความน่าเชื่อถือ" หน้าสรุป ปิดไว้ตามที่เจ้าของงานสั่ง
 SHOW_COMMENT_PAGES = False  # 🆕 (2026-12-01) หน้า "คอมเมนต์พูดอะไร" ปิดไว้ตามที่เจ้าของงานสั่ง
 PDF_FILES = {"en": artifacts.FOCUS_REPORT_PDF, "th": artifacts.FOCUS_REPORT_PDF_TH}
 MAX_GROWTH_SHOWN = 1000
@@ -51,6 +53,8 @@ T = {
         "src_numbers": "Summary text built from the numbers only (the AI text did not pass the number check).",
         "h_trend": "Trend: {topic}", "chart_title": "Thai searches: actual change per year, then the forecast",
         "lg_actual": "Actual change vs year before", "lg_yoy": "Forecast: change vs year before", "lg_cagr": "Forecast: average growth per year",
+        "chart_title_level": "Thai search level per year (Google Trends index, not number of searches), then the forecast",
+        "lg_lv_actual": "Actual level", "lg_lv_fc": "Forecast level", "lg_lv_range": "Forecast range (80%)", "lg_lv_pct": "% change vs year before",
         "no_chart": "Not enough Thai search data for a forecast",
         "trend_text": "Expected Thai searches vs the last 12 months: year 1 {y1} (80% of past results fell between {lo} and {hi}), year 3 {y3}, year 5 {y5}. "
                       "Years 3-5 have wide ranges (±40-60%): read them as a direction.",
@@ -115,6 +119,8 @@ T = {
         "src_numbers": "ข้อความสรุปสร้างจากตัวเลขล้วน (ข้อความจาก AI ไม่ผ่านการตรวจตัวเลข)",
         "h_trend": "เทรนด์: {topic}", "chart_title": "การค้นหาในไทย: การเปลี่ยนแปลงจริงรายปี ต่อด้วยค่าคาดการณ์",
         "lg_actual": "ข้อมูลจริง เทียบปีก่อน", "lg_yoy": "คาดการณ์ เทียบปีก่อน", "lg_cagr": "คาดการณ์ โตเฉลี่ยต่อปี",
+        "chart_title_level": "ระดับการค้นหาในไทยรายปี (ดัชนี Google Trends ไม่ใช่จำนวนครั้ง) ต่อด้วยค่าคาดการณ์",
+        "lg_lv_actual": "ระดับจริง", "lg_lv_fc": "ระดับที่คาด", "lg_lv_range": "ช่วงคาดการณ์ (80%)", "lg_lv_pct": "% เปลี่ยนจากปีก่อน",
         "no_chart": "ข้อมูลการค้นหาในไทยไม่พอสำหรับคาดการณ์",
         "trend_text": "คาดการค้นหาในไทยเทียบ 12 เดือนล่าสุด: ปีที่ 1 {y1} (ผลจริงในอดีต 80% อยู่ระหว่าง {lo} ถึง {hi}) ปีที่ 3 {y3} ปีที่ 5 {y5} "
                       "ปีที่ 3-5 ช่วงกว้าง (±40-60%) ใช้ดูทิศทางมากกว่าตัวเลขตรงๆ",
@@ -198,6 +204,11 @@ def chart(result, lang):
     if all(c is None for c in cums):
         return None
     s = result["series"].get("main") or {}
+    if CHART_STYLE == "level" and s:
+        from trendlab.reports.shared.charts import level_chart_svg
+        svg = level_chart_svg(list(s), list(s.values()), cums, [m.get(f"y{h}_low_pct") for h in range(1, 6)],
+                              [m.get(f"y{h}_high_pct") for h in range(1, 6)], width_px=560, height_px=300, lang=lang)
+        return Markup(svg) if svg else None
     actual = actual_yoy({"months": list(s), "values": list(s.values())}) if s else None
     svg = growth_chart_svg([_cagr(c, i + 1) for i, c in enumerate(cums)], _yoy(cums), width_px=560, height_px=300, lang=lang, actual=actual)
     return Markup(svg) if svg else None
@@ -359,7 +370,7 @@ def view(result, lang, img_dir: Path | None = None) -> dict:
             "cover_sources": t["cover_sources"].format(end=meta.get("data_end") or "–", posts=tk["posts_relevant"], comments=tk["comments_used"]),
             "summary": {"headline": s["headline"], "bullets": s["bullets"][:5]},
             "summary_source": t["src_llm"] if result["summary"].get("source") == "llm" else t["src_numbers"],
-            "kpis": kpis, "conf": {"level": conf["level"], "text": t["conf"][conf["level"]], "why": why},
+            "kpis": kpis, "chart_style": CHART_STYLE, "show_conf": SHOW_CONFIDENCE, "conf": {"level": conf["level"], "text": t["conf"][conf["level"]], "why": why},
             "chart": chart(result, lang),
             "trend_text": t["trend_text"].format(y1=pct(m.get("y1_pct")), lo=pct(m.get("y1_low_pct")), hi=pct(m.get("y1_high_pct")),
                                                  y3=pct(m.get("y3_pct")), y5=pct(m.get("y5_pct"))),

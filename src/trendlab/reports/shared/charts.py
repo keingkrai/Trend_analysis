@@ -266,3 +266,117 @@ def history_chart_svg(history, width_px=536, height_px=188, lang="en"):
     plt.close(fig)
     svg = buf.getvalue()
     return svg[svg.find("<svg"):]  # ตัด XML prolog/DOCTYPE ออก - ฝังเป็น data URI ได้เลย
+
+
+# 🆕 (2026-12-02 ตัวอย่างที่เจ้าของงานขอ - ใช้ในรายงานเจาะเรื่อง ㉔ เท่านั้น ; ⑯ ยังใช้ growth_chart_svg)
+LEVEL_TEXT = {
+    "en": {"axis_level": "Search level (index, 12-month average)", "axis_pct": "Change vs year before",
+           "year_n": "Year {n}", "zone_actual": "Actual", "zone_forecast": "Forecast"},
+    "th": {"axis_level": "ระดับการค้นหา (ดัชนี เฉลี่ย 12 เดือน)", "axis_pct": "% เปลี่ยนจากปีก่อน",
+           "year_n": "ปีที่ {n}", "zone_actual": "ข้อมูลจริง", "zone_forecast": "คาดการณ์"},
+}
+LEVEL_FC_BAR = "#a9c6ee"          # แท่งคาดการณ์ (ฟ้าอ่อน) ; แท่งจริง = ACTUAL_BAR
+LEVEL_ACTUAL_YEARS = 6
+LEVEL_MIN_BASE = 5.0       # ระดับปีฐานต่ำกว่านี้ไม่คิด % เทียบปีก่อน (ดัชนี 3 -> 0 = -100% ไม่มีความหมาย)
+SHOW_LEVEL_RANGE = False   # 🆕 (2026-12-02) ขีดช่วงคาดการณ์บนแท่งฟ้า - เจ้าของงานสั่งเอาออก
+
+
+def level_chart_svg(months, values, cum_pct, low_pct, high_pct, width_px=560, height_px=300, lang="en",
+                    years=LEVEL_ACTUAL_YEARS):
+    """แท่ง = ระดับการค้นหาเฉลี่ย 12 เดือน (ดัชนี Google Trends ไม่ใช่จำนวนครั้ง) ช่วงละ 12 เดือนที่จบที่เดือนล่าสุด ย้อนหลัง `years` ช่วง
+    + ปีที่ 1-5 ที่คาด (= ระดับ 12 เดือนล่าสุด x (1 + % สะสมที่ทาย)) พร้อมขีดช่วงต่ำ-สูง
+    เส้น (แกนขวา) = % เปลี่ยนจากช่วงก่อนหน้า ; ส่วนคาดการณ์เป็นเส้นประ
+    months = ["YYYY-MM", ...] รายเดือน, values = ค่ารายเดือน, cum_pct/low/high = list 5 ค่า (% สะสมเทียบ 12 เดือนล่าสุด)"""
+    v = np.asarray(values, dtype=float)
+    if len(v) < 24 or not any(c is not None for c in cum_pct):
+        return None
+    txt = LEVEL_TEXT[lang]
+    k = min(years + 1, len(v) // 12)                       # +1 ช่วงไว้คำนวณ % ของแท่งจริงแท่งแรก
+    lv = [v[len(v) - 12 * (j + 1):len(v) - 12 * j].mean() for j in range(k)][::-1]
+    ends = [months[len(v) - 1 - 12 * j] for j in range(k)][::-1]
+    base = lv[-1]
+    a_lv, a_end = lv[1:], ends[1:]
+    # ฐานต่ำกว่า LEVEL_MIN_BASE (ดัชนี) = % ไม่มีความหมาย (0.5 -> 1 = +100%) ไม่แสดงจุด ; แท่งยังเล่าเรื่องได้
+    a_pct = [(lv[j] / lv[j - 1] - 1) * 100 if lv[j - 1] >= LEVEL_MIN_BASE else None for j in range(1, k)]
+    f_lv = [None if c is None else base * (1 + c / 100) for c in cum_pct]
+    f_lo = [None if c is None else base * (1 + c / 100) for c in low_pct]
+    f_hi = [None if c is None else base * (1 + c / 100) for c in high_pct]
+    f_pct, prev = [], base
+    for x in f_lv:
+        f_pct.append(None if x is None or not prev or prev < LEVEL_MIN_BASE else (x / prev - 1) * 100)
+        prev = x
+    na, nf = len(a_lv), len(f_lv)
+    xa, xf = np.arange(1 - na, 1), np.arange(1, nf + 1)
+
+    fig, ax = plt.subplots(figsize=(width_px / 96, height_px / 96), dpi=96)
+    ax.bar(xa, a_lv, width=0.56, color=ACTUAL_BAR, zorder=2, lw=0)
+    for x, y, lo, hi in zip(xf, f_lv, f_lo, f_hi):
+        if y is None:
+            continue
+        ax.bar(x, y, width=0.56, color=LEVEL_FC_BAR, zorder=2, lw=0)
+        if SHOW_LEVEL_RANGE and lo is not None and hi is not None:
+            ax.plot([x, x], [lo, hi], color="#5b84bd", lw=1.2, zorder=3)
+            ax.plot([x - 0.12, x + 0.12], [lo, lo], color="#5b84bd", lw=1.2, zorder=3)
+            ax.plot([x - 0.12, x + 0.12], [hi, hi], color="#5b84bd", lw=1.2, zorder=3)
+    top = max([y for y in a_lv + f_lv + (f_hi if SHOW_LEVEL_RANGE else []) if y is not None] + [1])
+    ax.set_ylim(0, top * 1.75)
+    ax.axvline(0.5, color="#b4b2a9", lw=1, ls=(0, (3, 3)), zorder=1)
+    ax.axvspan(0.5, nf + 0.6, color="#f4f3ee", lw=0, zorder=0)
+    # ป้ายช่วงอยู่เหนือพื้นที่กราฟ ; กราฟเตี้ย (⑯ รอบไทย) ไม่ใส่ - ชนป้าย % (พื้นจาง + เส้นแบ่ง + ชื่อปีบอกช่วงอยู่แล้ว)
+    zones = height_px >= 260
+    zone_labels = (((1 - na) / 2, txt["zone_actual"], ACTUAL_INK), ((1 + nf) / 2, txt["zone_forecast"], SERIES)) if zones else ()
+    for xc, label, ink in zone_labels:
+        ax.text(xc, 1.01, label, transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=ink)
+
+    # เส้น % (แกนขวา) - ให้อยู่ครึ่งบนของกราฟ ไม่ทับแท่งมาก
+    ax2 = ax.twinx()
+    pts = [(x, p) for x, p in zip(list(xa) + list(xf), a_pct + f_pct) if p is not None]
+    pv = [p for _, p in pts] + [0.0]
+    plo, phi = min(pv), max(pv)
+    span = (phi - plo) or 10.0
+    ax2.set_ylim(plo - span * 1.45, phi + span * 0.7)   # ที่ว่างเหนือจุดสูงสุดให้ป้าย % ไม่ชนป้ายช่วง
+    act = [(x, p) for x, p in pts if x <= 0]
+    fc = [(x, p) for x, p in pts if x >= 0] if act and act[-1][0] == 0 else [(x, p) for x, p in pts if x > 0]
+    if act:
+        ax2.plot([x for x, _ in act], [p for _, p in act], color=SERIES, lw=2, zorder=4)
+    if fc:
+        ax2.plot([x for x, _ in fc], [p for _, p in fc], color=SERIES, lw=2, ls=(0, (4, 2)), zorder=4)
+    ax2.scatter([x for x, _ in pts], [p for _, p in pts], s=34, color=SERIES, edgecolors="white", linewidths=1.4, zorder=5)
+    box = {"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.9}
+    for x, p in pts:
+        ax2.annotate(_sp(p), (x, p), xytext=(0, 6), textcoords="offset points", ha="center", va="bottom",
+                     fontsize=8.5, fontweight="bold", color=LAST_INK, bbox=box, zorder=6)
+
+    ax.set_xlim(0.4 - na, nf + 0.6)
+    ax.set_xticks([])
+    for a_ in (ax, ax2):
+        for side in ("top", "right", "left", "bottom"):
+            a_.spines[side].set_visible(False)
+    ax.tick_params(axis="y", labelsize=8, length=0)
+    ax2.set_yticks([])
+    ax.grid(axis="y", color=GRID, lw=1)
+    ax.set_axisbelow(True)
+    # แถวใต้แกน: ชื่อช่วง + ระดับ (ตัวเลข)
+    for x, m, y in zip(xa, a_end, a_lv):
+        ax.text(x, -0.05, _month_label(m, lang), transform=ax.get_xaxis_transform(), ha="center", va="top",
+                fontsize=8, fontweight="bold", color=ACTUAL_INK)
+        ax.text(x, -0.15, f"{y:.0f}", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=8.5, color=YOY_INK)
+    for x, y in zip(xf, f_lv):
+        ax.text(x, -0.05, txt["year_n"].format(n=int(x)), transform=ax.get_xaxis_transform(), ha="center", va="top",
+                fontsize=8, fontweight="bold", color=TEXT_SECONDARY)
+        ax.text(x, -0.15, "–" if y is None else f"{y:.0f}", transform=ax.get_xaxis_transform(), ha="center", va="top",
+                fontsize=8.5, color=YOY_INK)
+    top_in = (0.18 if zones else 0.04) / (height_px / 96)   # ~17px สำหรับป้ายช่วงด้านบน ไม่ว่ากราฟสูงเท่าไร
+    fig.subplots_adjust(left=0.06, right=0.99, top=1 - top_in, bottom=0.2 if height_px >= 260 else 0.25)
+    buf = io.StringIO()
+    fig.savefig(buf, format="svg", transparent=True)
+    plt.close(fig)
+    svg = buf.getvalue()
+    # ข้อมูลดิบให้ pptx_charts.level สร้างกราฟ PowerPoint จริง (แก้ข้อมูลได้)
+    labels = [_month_label(m, lang) for m in a_end] + [txt["year_n"].format(n=i + 1) for i in range(nf)]
+    lv_all = [float(y) for y in a_lv] + [None if y is None else float(y) for y in f_lv]
+    spec = {"kind": "level", "labels": labels, "level": lv_all, "level_text": ["–" if y is None else f"{y:.0f}" for y in lv_all],
+            # % ปัดเป็นจำนวนเต็มแบบเดียวกับป้ายใน SVG (_sp) - PowerPoint ปัด .5 ขึ้นเสมอ ทำให้ +27% กลายเป็น +28%
+            "pct": [None if p is None else float(f"{p:.0f}") for p in a_pct + f_pct], "n_actual": na,
+            "left_hi": float(top * 1.75), "right_lo": float(plo - span * 1.45), "right_hi": float(phi + span * 0.7)}
+    return with_chart_data(svg[svg.find("<svg"):], spec)

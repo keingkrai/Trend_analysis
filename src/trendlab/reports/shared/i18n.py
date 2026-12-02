@@ -238,6 +238,9 @@ STRINGS = {
         "legend_cagr": "Average growth per year",
         "legend_yoy": "Change vs the year before",
         "legend_hist": "Actual",
+        # 🆕 (2026-12-02) กราฟแบบใหม่: แท่งระดับการค้นหา + เส้น % (เหมือนรายงานเจาะเรื่อง)
+        "chart_caption_level": "Search level per year (Google Trends index, not number of searches)",
+        "legend_lv_actual": "Actual level", "legend_lv_fc": "Forecast level", "legend_lv_pct": "% change vs year before",
         "legend_avg": "12-month avg",
         "kpi_short": "Short term · year @S@",
         "kpi_long": "Long term · year 5",
@@ -689,6 +692,8 @@ STRINGS = {
         "legend_cagr": "เติบโตเฉลี่ยต่อปี",
         "legend_yoy": "เปลี่ยนเทียบปีก่อนหน้า",
         "legend_hist": "ข้อมูลจริง",
+        "chart_caption_level": "ระดับการค้นหาต่อปี (ดัชนี Google Trends ไม่ใช่จำนวนครั้ง)",
+        "legend_lv_actual": "ระดับจริง", "legend_lv_fc": "ระดับที่คาด", "legend_lv_pct": "% เปลี่ยนจากปีก่อน",
         "legend_avg": "เฉลี่ย 12 เดือน",
         "kpi_short": "ระยะสั้น · ปีที่ @S@",
         "kpi_long": "ระยะยาว · ปีที่ 5",

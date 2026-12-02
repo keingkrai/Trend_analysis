@@ -33,7 +33,7 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
-from trendlab.core.paths import KONVY_CSV, PROJECT_ROOT, WEB_SCRAPING_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, KONVY_CSV, PROJECT_ROOT, WEB_SCRAPING_DIR  # noqa: E402
 
 import pandas as pd
 
@@ -366,9 +366,10 @@ def inbox_files() -> list:
 
 def scraper_files() -> list:
     root = scraper_dir()
-    if not root.exists():
-        return []
-    return sorted(p for p in root.glob("*/collected_data/*")
+    found = list(root.glob("*/collected_data/*")) if root.exists() else []
+    # 🆕 (2026-12-01) Lemon8 scraper อยู่ในโปรเจกต์แล้ว (trendlab.sources.scrapers.lemon8) - ผลลง output/cache/lemon8/collected_data
+    found += list((CACHE_DIR / "lemon8" / "collected_data").glob("*"))
+    return sorted(p for p in found
                   if p.is_file() and detect_source(p.name) is not None and not p.name.startswith("~$"))
 
 

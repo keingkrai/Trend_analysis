@@ -45,15 +45,19 @@ python -m trendlab.sources.ingest
 - ทุกค่าเก็บเป็นข้อความตามไฟล์ดิบ (ไม่แปลงชนิดข้อมูล) และมีคอลัมน์ระบบ `_id` `_obs_date` `_file` `_ingested_at`
 - ไฟล์ที่ id ยาวเกิน 15 หลักโดนปัด (เปิดแล้วกด save ใน Excel) จะถูกปฏิเสธ เพราะเอาไปจับคู่ข้ามสัปดาห์ไม่ได้
 
-## รอบเก็บข้อมูล (รันใน `Desktop/Web_Scraping`)
+## รอบเก็บข้อมูล (Lemon8 รันในโปรเจกต์นี้ ; ที่เหลือยังรันใน `Desktop/Web_Scraping`)
 
 | แหล่ง | ความถี่ | คำสั่ง | หมายเหตุ |
 |---|---|---|---|
 | TikTok แฮชแท็ก ความงาม | ทุกสัปดาห์ | `python scrapers/cloak_tiktok_hashtags.py --country TH --industries "Beauty & Personal Care" --periods all` | ใช้เป็นชั้นเทรนด์ ต้องให้คนล็อกอิน |
 | TikTok แฮชแท็ก ทุกหมวด | ทุกสัปดาห์ | `python scrapers/cloak_tiktok_hashtags.py --country TH --periods all` | ใช้เป็นชั้นเหตุ |
 | TikTok วิดีโอ ความงาม | ทุกสัปดาห์ | `python scrapers/cloak_tiktok_videos.py --country TH --categories "Beauty & Care" --periods all` | สิ่งที่แบรนด์ดัน (ฝั่งผู้ขาย) |
-| Lemon8 ทุก feed | ทุกสัปดาห์ | `python scrapers/cloak_lemon8.py --feeds ALL` | feed สกินแคร์รอบ 24 พ.ย. ได้แค่ 2 โพสต์ ให้ตรวจดู |
+| Lemon8 ทุก feed | ทุกสัปดาห์ | `python -m trendlab.sources.scrapers.lemon8 --feeds ALL` (รันในโปรเจกต์นี้ ผลลง `output/cache/lemon8/`) | feed สกินแคร์รอบ 24 พ.ย. ได้แค่ 2 โพสต์ ให้ตรวจดู |
 | Konvy | ทุก 2 สัปดาห์ | `run_all_brands(...)` ใน `scrapers/cloak_konvy.py` (แบบที่ใช้อยู่) | รอบใหม่ต้องไม่ต่อ checkpoint ของรอบก่อน ; ช่วงโปร 12.12 ยอดพอง |
 | Watsons | ทุก 2 สัปดาห์ | `run_all_brands(...)` ใน `scrapers/cloak_watsons.py` (แบบที่ใช้อยู่) | รอบ 17–25 พ.ย. ยังเหลือ 183 แบรนด์ที่ยังไม่ได้รัน |
 
 แล้วรัน `ingest.py --from-scraper` หรือคัดลอกไฟล์ไปไว้ใน inbox แล้วรัน `ingest.py`
+
+## Scraper ในโปรเจกต์ (`scrapers/`)
+
+- `scrapers/lemon8.py` - Lemon8 (feed / รายละเอียดโพสต์ / คอมเมนต์ / ค้นตามคำ) คัดลอกมาจาก `Web_Scraping/scrapers/cloak_lemon8.py` (commit 426ffab) เมื่อ 2026-12-01 ; ㉔ เจาะเรื่องใช้ตัวนี้ ไม่ import โค้ดจาก Web_Scraping อีก ; แก้ที่นี่ได้เลย

@@ -59,10 +59,13 @@
   <div class="fc-kpis">
     {% for k in v.kpis %}<div class="fc-kpi"><div class="v {{ k.cls }}">{{ k.value }}</div><div class="l">{{ k.label }}</div></div>{% endfor %}
   </div>
+  {#- 2026-12-01: กล่อง "ความน่าเชื่อถือ" เอาออกตามที่เจ้าของงานสั่ง (SHOW_CONFIDENCE ใน build_focus_report.py) -#}
+  {% if v.show_conf %}
   <div class="fc-conf fit" data-name="confidence">
     <div class="lv {{ v.conf.level }}">{{ T.conf_label }}: {{ v.conf.text }}</div>
     <ul>{% for w in v.conf.why %}<li>{{ w }}</li>{% endfor %}</ul>
   </div>
+  {% endif %}
   <div class="fc-note">{{ v.summary_source }}</div>
   {{ footer() }}
 </section>
@@ -70,9 +73,13 @@
 {#- ======================= 3. เทรนด์ ======================= -#}
 <section class="page" data-label="Trend">
   {{ bar_header(T.h_trend.format(topic=v.topic)) }}
-  <div class="fc-sec" style="left:24px; top:72px;">{{ T.chart_title }}</div>
+  <div class="fc-sec" style="left:24px; top:72px;">{{ T.chart_title_level if v.chart_style == "level" else T.chart_title }}</div>
   {% if v.chart %}<div class="fc-chart">{{ v.chart }}</div>
+  {% if v.chart_style == "level" %}
+  <div class="fc-legend"><span><i style="background:#4a4944"></i>{{ T.lg_lv_actual }}</span><span><i style="background:#a9c6ee"></i>{{ T.lg_lv_fc }}</span><span><i class="ln" style="background:#2a78d6"></i>{{ T.lg_lv_pct }}</span></div>
+  {% else %}
   <div class="fc-legend"><span><i style="background:#4a4944"></i>{{ T.lg_actual }}</span><span><i style="background:#d3d1c7"></i>{{ T.lg_yoy }}</span><span><i class="ln" style="background:#2a78d6"></i>{{ T.lg_cagr }}</span></div>
+  {% endif %}
   {% else %}<div class="fc-chart" style="display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:13px;">{{ T.no_chart }}</div>{% endif %}
   <div class="fc-tfacts fit" data-name="trend facts">{{ v.trend_text }}</div>
   <div class="fc-side">

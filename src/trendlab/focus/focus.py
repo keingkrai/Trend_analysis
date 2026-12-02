@@ -8,7 +8,7 @@
    b) Google Trends ไทย "คำค้นที่เกี่ยวข้อง" (top + rising, 12 เดือน) ของคำหลัก (≤2 search)
    c) LLM เสนอหัวข้อย่อย (≤12) จากคำค้นที่เกี่ยวข้อง + พจนานุกรม concept ไทย -> โค้ดตรวจ (concept_id ต้องมีจริง,
       คำค้นที่อ้างต้องอยู่ในรายการจริง) ; หัวข้อย่อยที่ไม่มีข้อมูล Google ไทยและ Lemon8 ไม่ถึง 2 โพสต์ = ตัดทิ้ง
-2. Lemon8: ค้นตามคำของเรื่องด้วย scraper ของ Web_Scraping (cloak_lemon8: แฮชแท็ก + หน้าค้นหา) + ฟีดในตารางประวัติ
+2. Lemon8: ค้นตามคำของเรื่องด้วย scraper ในโปรเจกต์ (trendlab.sources.scrapers.lemon8: แฮชแท็ก + หน้าค้นหา) + ฟีดในตารางประวัติ
    -> รายละเอียดโพสต์ที่ไลก์สูง -> คอมเมนต์ของโพสต์ที่คอมเมนต์เยอะ (cache ต่อเรื่องต่อเดือน)
    นับจากข้อมูลจริง: โพสต์/ไลก์/วิว ต่อหัวข้อย่อย, แฮชแท็กที่ใช้บ่อย, โพสต์ตัวอย่าง
    LLM จัดกลุ่ม "โพสต์พูดเรื่องอะไร" และ "คอมเมนต์: ปัญหา / อยากได้ / ชม / ถาม" -> ทุกกลุ่มต้องอ้าง id โพสต์/คอมเมนต์จริง
@@ -37,7 +37,7 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from trendlab.core.paths import CACHE_DIR, FDA_XLSX, KONVY_CSV, PROJECT_ROOT, RUNS_DIR, WEB_SCRAPING_DIR  # noqa: E402
+from trendlab.core.paths import CACHE_DIR, FDA_XLSX, KONVY_CSV, PROJECT_ROOT, RUNS_DIR  # noqa: E402
 
 import numpy as np
 import pandas as pd
@@ -52,7 +52,6 @@ from trendlab.streams.thailand import th_text  # noqa: E402
 from trendlab.streams.thailand.th_stream import FLAT_BAND, direction, forecast_table  # noqa: E402
 
 CACHE_ROOT = CACHE_DIR / "focus"
-SCRAPER_DIR = Path(os.getenv("TREND_SCRAPER_CODE") or WEB_SCRAPING_DIR / "scrapers")   # core.paths (env TREND_WEB_SCRAPING_DIR)
 RESULT_FILE, EXCEL_FILE = artifacts.FOCUS_RESULT, artifacts.FOCUS_XLSX
 
 MAX_SUB = 12              # หัวข้อย่อยสูงสุด
@@ -316,13 +315,9 @@ def expand(topic: str, folder: Path, chat) -> dict:
 
 # ------------------------------------------------------------------ 2. Lemon8
 def _scraper(raw_dir: Path):
+    # 🆕 (2026-12-01) scraper อยู่ในโปรเจกต์นี้แล้ว (trendlab.sources.scrapers.lemon8) - ไม่ import โค้ดจาก Web_Scraping
+    from trendlab.sources.scrapers import lemon8 as cl
     raw_dir.mkdir(parents=True, exist_ok=True)
-    old = os.getcwd()
-    os.chdir(raw_dir)   # โมดูลสร้างโฟลเดอร์ ./data/lemon8/... ตอน import - ให้ไปอยู่ใน cache ของเรื่องนี้
-    try:
-        import cloak_lemon8 as cl
-    finally:
-        os.chdir(old)
     cl.OUTPUT_DIR, cl.TEMP_DIR, cl.LOG_DIR = str(raw_dir), str(raw_dir / "temp"), str(raw_dir / "log")
     for d in (cl.TEMP_DIR, cl.LOG_DIR):
         Path(d).mkdir(parents=True, exist_ok=True)
@@ -332,6 +327,18 @@ def _scraper(raw_dir: Path):
 def _post_text(df: pd.DataFrame) -> pd.Series:
     cols = [c for c in ("title", "text_preview", "content", "hashtags", "image_text_ocr", "ai_title", "ai_summary") if c in df.columns]
     return df[cols].fillna("").astype(str).agg(" ".join, axis=1)
+
+
+def _na_to_none(df: pd.DataFrame) -> pd.DataFrame:
+    """🆕 (2026-12-01) คอลัมน์ข้อความชนิด string ของ pandas ใช้ pd.NA แทนช่องว่าง - `x or y` / `if x` บน pd.NA พัง
+    (TypeError: boolean value of NA is ambiguous) -> แปลงเป็น object + None ตอนโหลด"""
+    if df is None or df.empty:
+        return df
+    df = df.copy()
+    for c in df.columns:
+        if pd.api.types.is_string_dtype(df[c].dtype) or df[c].dtype == object:
+            df[c] = df[c].astype(object).where(df[c].notna(), None)
+    return df
 
 
 def lemon8_collect(main, subs, folder: Path, rescrape: bool, comments: bool, chat=None) -> dict:
@@ -345,12 +352,12 @@ def lemon8_collect(main, subs, folder: Path, rescrape: bool, comments: bool, cha
         log(f"  Lemon8 ค้น {len(keywords)} คำ (แฮชแท็ก + หน้าค้นหา, {SCAN_DAYS} วัน): {', '.join(keywords)}")
         scan = asyncio.run(cl.run_keyword_scan(keywords=keywords, days=SCAN_DAYS, resume=False))
         _save_pq(scan, files["scan"])
-    scan = pd.read_parquet(files["scan"])
+    scan = _na_to_none(pd.read_parquet(files["scan"]))
 
     # ฟีดในตารางประวัติ (เก็บไว้แล้ว) ที่ตรงเรื่อง
     hist = ingest.load_history(ingest.SOURCE_BY_NAME["lemon8_feed"])
     if not hist.empty:
-        hist = hist.drop_duplicates("post_id", keep="last").assign(brand="(ฟีด Lemon8 ที่เก็บไว้)", found_via="feed")
+        hist = _na_to_none(hist).drop_duplicates("post_id", keep="last").assign(brand="(ฟีด Lemon8 ที่เก็บไว้)", found_via="feed")
     posts = pd.concat([scan.assign(found_via=scan.get("found_via", "")), hist], ignore_index=True) if not hist.empty else scan
     posts = posts[posts["post_id"].astype(str).str.len() > 0].copy()
     posts["likes_n"] = _num(posts["likes"]).values
@@ -382,7 +389,7 @@ def lemon8_collect(main, subs, folder: Path, rescrape: bool, comments: bool, cha
         log(f"  Lemon8 เปิดรายละเอียด {len(top)} โพสต์ (ไลก์สูงสุด)")
         det = asyncio.run(cl.run_post_detail(df_posts=top[["post_id", "post_url"]], resume=False))
         _save_pq(det, files["detail"])
-    det = pd.read_parquet(files["detail"])
+    det = _na_to_none(pd.read_parquet(files["detail"]))
     det = det[det.get("status", pd.Series(dtype=str)).astype(str) == "ok"] if not det.empty else det
 
     if comments and (rescrape or not files["comments"].exists()) and not det.empty:
@@ -393,7 +400,7 @@ def lemon8_collect(main, subs, folder: Path, rescrape: bool, comments: bool, cha
         com = asyncio.run(cl.run_post_comments(df_posts=pick[["post_id", "post_url", "comments"]],
                                                max_comments_per_post=COMMENTS_PER_POST, resume=False))
         _save_pq(com, files["comments"])
-    com = pd.read_parquet(files["comments"]) if files["comments"].exists() else pd.DataFrame()
+    com = _na_to_none(pd.read_parquet(files["comments"])) if files["comments"].exists() else pd.DataFrame()
     _jsave(d / "meta.json", {"keywords": keywords, "scan_days": SCAN_DAYS, "built": datetime.now().isoformat(timespec="seconds")})
     return {"posts": posts, "detail": det, "comments": com, "keywords": keywords, "matchers": sub_m, "main_matcher": is_main,
             "off": off}
@@ -420,7 +427,8 @@ def keep_filter(main, rel: pd.DataFrame, folder: Path, chat) -> set:
 
 
 def _clip(t, n):
-    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    t = "" if t is None or (not isinstance(t, str) and pd.isna(t)) else t   # ช่องว่างจาก pandas = pd.NA / NaN (bool(pd.NA) error)
+    t = re.sub(r"\s+", " ", str(t)).strip()
     return t if len(t) <= n else t[:n - 1] + "…"
 
 

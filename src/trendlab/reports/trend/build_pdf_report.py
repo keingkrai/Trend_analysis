@@ -175,6 +175,7 @@ def enrich(ctx, run_dir, bs, langs, use_llm, refresh):
     return sources
 
 
+CHART_STYLE = "level"   # 🆕 (2026-12-02) หน้ารายเทรนด์: "level" = แท่งระดับการค้นหา + เส้น % ; "growth" = แบบเดิม (แท่ง % + เส้น CAGR)
 TH_CHART_H = 206   # 🆕 (2026-11-26 Phase C) ความสูงกราฟหน้าเทรนด์รอบไทย (px) - ตรงกับ .th-page .t-chart img ใน style.css
 
 
@@ -195,6 +196,8 @@ def main():
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
     run_dir = choose_run(args.run)
+    from trendlab.common.horizons import ensure_run_horizon
+    ensure_run_horizon(run_dir, "trendlab.reports.trend.build_pdf_report")   # รอบไทย = ระยะสั้นปีที่ 1
     # ต้องตั้งก่อน import bootstrap (OUTPUTS + manifest ผูกกับค่านี้)
     os.environ["TREND_RUN_ID"] = "_legacy_flat" if run_dir == OUTPUT_ROOT else run_dir.name
     print("=" * 70)
@@ -222,7 +225,7 @@ def main():
         json.dump(ctx, f, ensure_ascii=False, indent=2)
 
     from trendlab.reports.shared.assets import attach_product_images, svg_data_uri
-    from trendlab.reports.shared.charts import actual_yoy, growth_chart_svg
+    from trendlab.reports.shared.charts import actual_yoy, growth_chart_svg, level_chart_svg
     from trendlab.reports.shared.i18n import localize
     from trendlab.reports.trend.report_data import yoy_series
     from trendlab.reports.shared.render import export_pptx, html_to_pdf, pptx_wanted, render_html
@@ -239,15 +242,27 @@ def main():
     for lang in langs:
         # กราฟวาดแยกต่อภาษา (ป้ายแกน/คำอธิบายในกราฟเป็นภาษานั้น) - 🆕 (2026-10-19) หน้ารายเทรนด์ใช้กราฟ CAGR (เส้น) + YoY (แท่ง) ปี 1-5
         # แทนกราฟประวัติการค้นหา + แถบ 80% (เดิม 2026-09-30 ดัชนีการค้นหาจริง) · หน้าแผนที่กลยุทธ์ 2x2 และ Trend Map (Z_Delta) ถูกลบ
-        charts = {}
+        charts, level_names = {}, set()
         for t in ctx["trends"]:
             g = t.get("growth") or {}
             # 🆕 (2026-11-25 เจ้าของงานขอ) รอบไทย: แท่งข้อมูลจริงก่อนหน้า (% เทียบปีก่อน) ต่อหน้าปีที่ 1-5 - 🆕 (2026-11-30) 5 ปี (charts.ACTUAL_YEARS)
             thai = ctx["meta"].get("thai_stream")
             act = actual_yoy(_history.get(t["name"])) if thai else None
             # 🆕 (2026-11-26 Phase C) รอบไทย: กราฟเตี้ยลง (เผื่อแถวตัวเลขตลาดใต้กราฟ) + แถบ 12 เดือน
-            charts[t["name"]] = svg_data_uri(growth_chart_svg(g.get("forecast_cagr"), yoy_series(g.get("forecast_pct") or []), lang=lang,
-                                                              actual=act, **({"height_px": TH_CHART_H} if thai else {})))
+            hist = _history.get(t["name"]) or {}
+            svg = None
+            if CHART_STYLE == "level" and hist.get("months") and g.get("forecast_pct"):
+                # 🆕 (2026-12-02 เจ้าของงานสั่ง) แท่งระดับการค้นหา (เฉลี่ย 12 เดือน) + เส้น % เปลี่ยนจากปีก่อน - แบบเดียวกับรายงานเจาะเรื่อง
+                fp = (list(g["forecast_pct"]) + [None] * 5)[:5]
+                svg = level_chart_svg(hist["months"], hist["values"], fp, [None] * 5, [None] * 5, width_px=536,
+                                      height_px=TH_CHART_H if thai else 268, lang=lang)
+            if svg is None:   # ไม่มีประวัติ -> กราฟเดิม (แท่ง % + เส้น CAGR)
+                svg = growth_chart_svg(g.get("forecast_cagr"), yoy_series(g.get("forecast_pct") or []), lang=lang,
+                                       actual=act, **({"height_px": TH_CHART_H} if thai else {}))
+            else:
+                level_names.add(t["name"])
+            t["chart_level"] = t["name"] in level_names   # เทมเพลตเลือก legend / หัวกราฟตามนี้
+            charts[t["name"]] = svg_data_uri(svg)
             if thai:
                 t["th_season"] = season_profile(_history.get(t["name"]))
 

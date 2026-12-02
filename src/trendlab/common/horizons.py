@@ -45,3 +45,19 @@ def apply_tokens(obj):
     if isinstance(obj, tuple):
         return tuple(apply_tokens(v) for v in obj)
     return obj
+
+
+def ensure_run_horizon(run_dir, module):
+    """🆕 (2026-12-02) รอบไทย (โฟลเดอร์ thailand_*) สร้างด้วย TREND_SHORT_YEAR=1 - สร้างรายงานซ้ำทีหลังโดยไม่ตั้งค่านี้
+    ได้เส้นตลาด/ชุดเทรนด์คนละชุดกับรายงานเดิม (เจอจริง: 10 เทรนด์เหลือ 4) -> รันโมดูลนี้ซ้ำในโปรเซสใหม่พร้อมค่าที่ถูก
+    เรียกหลังเลือกรอบ ก่อนอ่านข้อมูล ; ตั้ง TREND_SHORT_YEAR เองแล้ว = ไม่ยุ่ง"""
+    import subprocess
+    import sys
+    from pathlib import Path
+    if Path(run_dir).name.startswith("thailand_") and not os.environ.get("TREND_SHORT_YEAR"):
+        print("  ↻ รอบไทย: ระยะสั้น = ปีที่ 1 (TREND_SHORT_YEAR=1) - รันใหม่ด้วยค่านี้")
+        argv = list(sys.argv[1:])
+        if "--run" not in argv:
+            argv += ["--run", Path(run_dir).name]
+        env = {**os.environ, "TREND_SHORT_YEAR": "1"}
+        sys.exit(subprocess.run([sys.executable, "-m", module, *argv], env=env).returncode)

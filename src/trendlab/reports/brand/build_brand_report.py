@@ -211,6 +211,8 @@ def main():
     langs = ["en", "th"] if args.lang == "both" else [args.lang]
 
     run_dir = trend_report.choose_run(args.run)
+    from trendlab.common.horizons import ensure_run_horizon
+    ensure_run_horizon(run_dir, "trendlab.reports.brand.build_brand_report")   # รอบไทย = ระยะสั้นปีที่ 1
     os.environ["TREND_RUN_ID"] = "_legacy_flat" if run_dir == trend_report.OUTPUT_ROOT else run_dir.name
     print("=" * 70)
     print(f"⑰ Brand × Trend Fit Report — รอบ {run_dir.name}")

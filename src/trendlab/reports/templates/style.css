@@ -397,6 +397,7 @@ b, strong { font-weight: 600; }
 .t-chart .lg i.cagr { border-top: 2px solid var(--series); }                                   /* 🆕 (2026-10-19) เส้น CAGR */
 .t-chart .lg i.yoy { border-top: 0; background: #d3d1c7; height: 8px; width: 12px; }
 .t-chart .lg i.act { border-top: 0; background: #4a4944; height: 8px; width: 12px; }   /* 🆕 (2026-11-25) แท่งข้อมูลจริง 3 ปี (รอบไทย) */           /* 🆕 แท่ง YoY */
+.t-chart .lg i.lvfc { border-top: 0; background: #a9c6ee; height: 8px; width: 12px; }   /* 🆕 (2026-12-02) แท่งระดับที่คาด */
 .t-chart .lg i.avg { border-top: 3px solid #1c5cab; }
 .t-chart .lg i.fc { border-top: 2px dashed #b54a1c; }
 .t-chart .lg i.band { border-top: 0; background: #fbe6d8; height: 8px; width: 12px; }
