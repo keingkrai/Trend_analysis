@@ -56,7 +56,7 @@
     "input_warnings": []
   },
   "build_pdf_report": {
-    "timestamp": "2026-11-30T22:31:07",
+    "timestamp": "2026-12-02T09:39:54",
     "run_id": "thailand_20261130_222115",
     "topic": "beauty and personal care (Thailand)",
     "years": "5",
@@ -77,10 +77,10 @@
       "insight_trend_analysis.json": "f979daeb427c322aefbbf75afc90748041abd6892b7d1df431ccdfa32def5f47"
     },
     "output_hashes": {
-      "report_trends.pdf": "76951ed95f88cecfb7b8ee8db9c348170fbbdf2a82d726b51fc5ec1b1fb6e329",
-      "report_trends_TH.pdf": "466888522e5b6ab4bf589e79cf53a16d8bee96bb84df21a9fa32a57057e7203c",
-      "report_context.json": "b9b1b4f4a1f7a3f6d1286a5b5442a03ba298af441cd1d94b4cdd1234a0b7d121",
-      "report_enrichment.json": "d1099418f16aee5410bf35ab25fb06ab491cd23e76353921e6c4a7673c41dad7",
+      "report_trends.pdf": "b83b5dc7a92acc6ad8b5cf85be036c156bd6a14bff805c8598c3dd9eb15cc2ba",
+      "report_trends_TH.pdf": "bd56bfa90ba3070d715ed0fba863762ff5337b4002e3a240d266521c35c03055",
+      "report_context.json": "800dadaa304ee6748d62bfca9534086e9a04c2a8e9728d4257560edf4411cccf",
+      "report_enrichment.json": "0e76a2fbd34fe8d76928f27c34ad26eb3657c124a4c43e6a42e2f0161ffae70e",
       "report_enrichment_TH.json": "918db2f392c95414b15974602b2dcb63fc52a1f17683a1aec8016c1a36a1fb5f"
     },
     "input_warnings": []
